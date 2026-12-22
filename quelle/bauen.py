@@ -255,14 +255,23 @@ def meta(f):
     return f'{e(f["datum"])}, {e(f["dauer"])} {T("Minuten")}'
 
 
+PLAY = schichten.PLAY
+
+
 def zuletzt(projekte):
-    """Startseite: je Sendung nur eine Textzeile zur neuesten Folge, damit keine Sendung heraussticht."""
+    """Startseite: je Sendung nur eine Zeile zur neuesten Folge mit Abspielknopf, damit keine Sendung heraussticht."""
     zeilen = []
     for p in sorted((p for p in projekte if p.get("startseite") and not p.get("archiv")), key=lambda p: p["startseite"]):
         titel, url = ((p["liste"][0]["titel"], p["liste"][0]["url"]) if p.get("liste") else
                       (p["suche"][0]["t"], p["suche"][0]["u"]) if p.get("suche") else (None, None))
         if titel:
-            zeilen.append(f'<li><a href="{url}"><span>{e(p["titel"])}</span> {e(titel)}</a></li>')
+            if p.get("liste"):
+                f = p["liste"][0]
+                ton = {"id": f["id"], "titel": titel, "url": url, "datei": ("" if sprache.IST == "de" else "../") + "audio/" + f["datei"], "dauer": sekunden(f["dauer"])}
+            else:
+                ton = schichten.neueste_folge()
+            daten = e(json.dumps(ton, ensure_ascii=False, separators=(",", ":")))
+            zeilen.append(f'<li><a class="sp-play" href="{url}" data-hoeren="{daten}" aria-label="{e(p["titel"])}{T(" anhören")}">{PLAY}</a><a href="{url}"><span>{e(p["titel"])}</span> {e(titel)}</a></li>')
     return "<ul>\n" + "\n".join(zeilen) + "\n</ul>"
 
 

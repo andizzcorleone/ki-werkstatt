@@ -634,3 +634,17 @@ html.intro .sprachhinweis, html.hoert .sprachhinweis { display: none; }
 @media (max-width: 51.99rem) and (max-height: 38.99rem) { .ort-karte.foto { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); grid-template-rows: auto 1fr; width: 14.6rem; padding: .3rem; column-gap: .3rem; } .ort-karte.foto img { grid-row: 1 / 3; width: 100%; height: 100%; min-height: 4.6rem; object-fit: cover; aspect-ratio: auto; } .ort-karte:not(.foto):not(.portraet) { width: 12rem; } }
 /* Folgenliste: Titel in eigener Zeile, darunter Anhören und Quellen */
 .themen-folgen li { gap: 0 .6rem; } .themen-folgen button { flex-basis: 100%; } .themen-folgen li > .quellen-weg { font-weight: 400; }
+/* Ein Abspielknopf für alles: rund, gelb, in Listen kleiner */
+.sp-play .zu-aus, .sp-play.an .zu-an { display: none; } .sp-play.an .zu-aus { display: inline; }
+.themen-folgen .sp-play, .neueste .sp-play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; } .themen-folgen .sp-play svg, .neueste .sp-play svg { width: 21px; height: 21px; } .themen-folgen a:hover .sp-play, .neueste .sp-play:hover { background: #ffd04a; }
+.themen-folgen li > a:has(.sp-play) { display: flex; align-items: center; gap: .7rem; padding: .35rem .8rem; text-underline-offset: .25em; }
+.neueste li { display: flex; align-items: center; gap: .8rem; } .neueste li > a:last-child { flex: 1; min-width: 0; } .schirm .neueste { width: calc(24rem + var(--rand)); }
+.hinab-knopf { justify-self: start; padding: .6rem 1.1rem; border: 2px solid var(--gelb); border-radius: 12px; background: #0b1d1bd9; color: var(--creme); text-decoration: none; text-shadow: none !important; } .hinab-knopf:hover { background: var(--gelb); color: #17211f; }
+/* Handy: flache Titelkarte, damit der eigentliche Inhalt sofort zu sehen ist */
+@media (max-width: 51.99rem) {
+  .projekt .buehne { --p: 1.35rem; } .projekt .buehne .zurueck { margin: 0; } .projekt .buehne .zurueck a { padding: .3rem 0; }
+  .projekt .buehne .buehne-bild.dreh { display: block; position: absolute; top: 12px; right: 12px; z-index: 1; width: 3.9rem; height: 3.1rem; margin: 0; border: 0; border-radius: 0 7px 0 12px; } .projekt .buehne .dreh-zeichen { display: none; }
+  .projekt .buehne h1 { font-size: clamp(1.6rem, 7.6vw, 2rem); margin: .5rem 0 .3rem; } .projekt .buehne .lead { font-size: var(--g2); line-height: 1.4; margin-bottom: .3rem; } .projekt .buehne .klein { font-size: 14px; line-height: 1.4; }
+  .projekt .buehne + * { margin-top: .9rem; }
+  .js .seite-weltlage .themen-block { margin-top: -13.5rem; } .seite-weltlage .buehne { row-gap: .8rem; }
+}

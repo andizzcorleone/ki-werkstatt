@@ -138,6 +138,17 @@ def kapitel(folge):
     return namen
 
 
+# Abspielzeichen für alle Hörlinks, js/weiter.js blendet beim Laufen auf Pause um
+PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu-an" d="M7 4.500v15l12-7.500z"/><path class="zu-aus" d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/></svg>'
+
+
+def neueste_folge():
+    """Neueste Weltlage-Folge für den Abspielknopf auf der Startseite (gleiche Felder wie sichere() in js/globus.js)."""
+    f = lies("data/serie.json")["episodes"][0]
+    ton = lies("data/folgen/" + f["id"] + ".json")
+    return {"id": f["id"], "atlas": True, "titel": f["title"], "url": "weltlage.html#folge-" + f["id"], "datei": "weltlage-atlas/" + ton["audio"], "dauer": ton["duration"]}
+
+
 def einsetzen(inhalt):
     if "{{weltlage-" not in inhalt:
         return inhalt
@@ -145,7 +156,7 @@ def einsetzen(inhalt):
     serie = lies("data/serie.json")["episodes"]
     liste = "\n".join(
         f'      <li data-folge="{f["id"]}" data-orte="{e(json.dumps(f["map"], ensure_ascii=False, separators=(",", ":")))}"><span>{T("KW")} {int(f["kw"][-2:])}</span> <b>{e(f["title"])}</b> '
-        f'<a href="weltlage-atlas/{lies("data/folgen/" + f["id"] + ".json")["audio"]}" aria-label="{e(f["title"].split(":")[0])}{T(" anhören")}">{T("Anhören, {} Min.").format(round(f["duration"] / 60))}</a>'
+        f'<a href="weltlage-atlas/{lies("data/folgen/" + f["id"] + ".json")["audio"]}" aria-label="{e(f["title"].split(":")[0])}{T(" anhören")}"><i class="sp-play">{PLAY}</i>{T("Anhören, {} Min.").format(round(f["duration"] / 60))}</a>'
         f'<a class="quellen-weg" href="weltlage-atlas/#folge-{f["id"]}--{lies("data/folgen/" + f["id"] + ".json")["scenes"][0]["id"]}--quellen" aria-label="{T("Quellen")}: {e(f["title"].split(":")[0])}">{T("Quellen")}</a></li>' for f in serie)
     mit = [f for f in serie if f["id"] in cfg]
     wahl = "".join(f'<button type="button" data-folge="{f["id"]}" aria-pressed="{"false" if i else "true"}">{e(cfg[f["id"]]["kurz"])}</button>' for i, f in enumerate(mit))
