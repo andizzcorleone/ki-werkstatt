@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de" data-wurzel="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#17312f">
+<meta name="description" content="Datenherkunft verständlich gezeigt: von der Quelle in der Cloud über das semantische Modell bis zur Kachel im Bericht.">
+<title>Lineage in 3D: KI-Werkstatt</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="KI-Werkstatt">
+<meta property="og:title" content="Lineage in 3D: KI-Werkstatt">
+<meta property="og:description" content="Datenherkunft verständlich gezeigt: von der Quelle in der Cloud über das semantische Modell bis zur Kachel im Bericht.">
+<meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/lineage.html">
+<meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KI-Werkstatt: Mit KI gebaut">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+<script src="js/uebergang.js"></script>
+</head>
+<body class="projekt vorlage-anwendung seite-lineage einseitig">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <a class="marke" href="index.html">KI-Werkstatt</a>
+  <nav aria-label="Seiten">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Start</span></a>
+    <a href="projekte.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projekte</span></a>
+    <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
+  </nav>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
+</header>
+<main id="inhalt">
+<section class="buehne buehne-rot">
+<div class="buehne-karte">
+<span class="buehne-bild motiv"><img class="stich" src="bilder/motiv-lineage-stich.webp" width="720" height="576" alt=""><img class="gemalt" src="bilder/motiv-lineage.webp" width="720" height="576" alt=""></span>
+<p class="zurueck"><a href="projekte.html#ausprobieren"><span aria-hidden="true">←</span> Projekte: Ausprobieren</a></p>
+<h1>Lineage in 3D</h1>
+<p class="lead">Lineage zeigt den Weg der Daten: von der Quelle in der Cloud über das Modell bis zur Kachel im Bericht.</p>
+<p class="klein">Das Prinzip gilt für jedes Werkzeug. Die Bäckerei im Beispiel ist erfunden.</p>
+</div>
+
+</section>
+<section class="lineage" aria-label="Lineage erkunden">
+  <div id="li-raum" class="li-raum" hidden>
+    <canvas id="li-bild" tabindex="0" role="img" aria-label="Drei Ebenen übereinander: unten Datenquellen, in der Mitte das semantische Modell, oben zwei Berichtsseiten. Pfeiltasten drehen die Ansicht. Alle Wege gibt es auch über das Feld „Element“ als Text."></canvas>
+    <button type="button" id="li-gerade" class="li-gerade" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.500 10a7.500 7.500 0 1 1-1 5"/></svg></button>
+  </div>
+  <ol id="li-schritte" class="li-schritte">
+    <li><button type="button">Alles auf einmal</button><p><span id="li-anzahl">Viele Elemente und noch mehr Linien</span> auf einer Fläche. Wo eine Zahl herkommt, sieht hier niemand.</p></li>
+    <li><button type="button">Ebenen trennen</button><p>Unten die Quellen, in der Mitte das Modell, oben der Bericht. Daten laufen nur noch nach oben.</p></li>
+    <li><button type="button">Linien bündeln</button><p>Jedes Themengebiet hat eine Farbe. Was zusammengehört, läuft im selben Strang.</p></li>
+    <li><button type="button">Herkunft zeigen</button><p>Wähle eine Kachel im Bericht. Übrig bleibt nur ihr Weg zurück zu den Quellen.</p></li>
+    <li><button type="button">Auswirkung zeigen</button><p>Wähle eine Quelle. Du siehst jede Kachel, die sich mit ihr ändert.</p></li>
+  </ol>
+  <button type="button" id="li-weiter" class="li-weiter haupt" hidden>Weiter</button>
+  <div id="li-leiste" class="li-leiste papier" hidden>
+    <label>Element <select id="li-wahl"><option value="">Alles zeigen</option></select></label>
+    <div id="li-weg" aria-live="polite"></div>
+  </div>
+  <p id="li-ohne">Für die 3D-Ansicht muss JavaScript eingeschaltet sein.</p>
+</section>
+</main>
+<footer class="fuss">
+  <p>Privates Projekt. Texte, Stimmen und Kartenbilder entstehen mit KI-Werkzeugen.</p>
+  <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
+</footer>
+<script src="js/suche.js"></script>
+<script src="js/lineage.js"></script>
+<script src="js/linse.js"></script>
+</body>
+</html>

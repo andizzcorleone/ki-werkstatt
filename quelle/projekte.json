@@ -99,6 +99,23 @@
       "skripte": [
         "obstsalat"
       ]
+    },
+    {
+      "id": "lineage",
+      "titel": "Lineage in 3D",
+      "kategorie": "ausprobieren",
+      "vorlage": "anwendung",
+      "einseitig": true,
+      "motiv": "ebenen",
+      "bild": "motiv-lineage",
+      "karte": "Woher kommt die Zahl im Bericht? Ein Weg in drei Ebenen.",
+      "stand": "Läuft im Browser",
+      "beschreibung": "Datenherkunft verständlich gezeigt: von der Quelle in der Cloud über das semantische Modell bis zur Kachel im Bericht.",
+      "lead": "Lineage zeigt den Weg der Daten: von der Quelle in der Cloud über das Modell bis zur Kachel im Bericht.",
+      "klein": "Das Prinzip gilt für jedes Werkzeug. Die Bäckerei im Beispiel ist erfunden.",
+      "skripte": [
+        "lineage"
+      ]
     }
   ]
 }

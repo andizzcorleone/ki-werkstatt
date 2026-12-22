@@ -1,0 +1,19 @@
+<section class="lineage" aria-label="Lineage erkunden">
+  <div id="li-raum" class="li-raum" hidden>
+    <canvas id="li-bild" tabindex="0" role="img" aria-label="Drei Ebenen übereinander: unten Datenquellen, in der Mitte das semantische Modell, oben zwei Berichtsseiten. Pfeiltasten drehen die Ansicht. Alle Wege gibt es auch über das Feld „Element“ als Text."></canvas>
+    <button type="button" id="li-gerade" class="li-gerade" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.500 10a7.500 7.500 0 1 1-1 5"/></svg></button>
+  </div>
+  <ol id="li-schritte" class="li-schritte">
+    <li><button type="button">Alles auf einmal</button><p><span id="li-anzahl">Viele Elemente und noch mehr Linien</span> auf einer Fläche. Wo eine Zahl herkommt, sieht hier niemand.</p></li>
+    <li><button type="button">Ebenen trennen</button><p>Unten die Quellen, in der Mitte das Modell, oben der Bericht. Daten laufen nur noch nach oben.</p></li>
+    <li><button type="button">Linien bündeln</button><p>Jedes Themengebiet hat eine Farbe. Was zusammengehört, läuft im selben Strang.</p></li>
+    <li><button type="button">Herkunft zeigen</button><p>Wähle eine Kachel im Bericht. Übrig bleibt nur ihr Weg zurück zu den Quellen.</p></li>
+    <li><button type="button">Auswirkung zeigen</button><p>Wähle eine Quelle. Du siehst jede Kachel, die sich mit ihr ändert.</p></li>
+  </ol>
+  <button type="button" id="li-weiter" class="li-weiter haupt" hidden>Weiter</button>
+  <div id="li-leiste" class="li-leiste papier" hidden>
+    <label>Element <select id="li-wahl"><option value="">Alles zeigen</option></select></label>
+    <div id="li-weg" aria-live="polite"></div>
+  </div>
+  <p id="li-ohne">Für die 3D-Ansicht muss JavaScript eingeschaltet sein.</p>
+</section>

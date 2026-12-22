@@ -25,6 +25,12 @@ window.SUCHDATEN = [
 "u": "obstsalat.html"
 },
 {
+"a": "Projekt",
+"t": "Lineage in 3D",
+"x": "Datenherkunft verständlich gezeigt: von der Quelle in der Cloud über das semantische Modell bis zur Kachel im Bericht.",
+"u": "lineage.html"
+},
+{
 "a": "Seite",
 "t": "Projekte",
 "x": "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.",

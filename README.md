@@ -45,6 +45,9 @@ Je Technologie ein `<li>` in `quelle/seiten/ueber-mich.html` und ein Zeichen in 
 ## Obstsalat
 `js/obstsalat.js` ist das ganze Spiel. Mit Webcam vergleicht es je zwei verkleinerte Kamerabilder und wertet Bewegung im Umkreis des Obsts, ohne Bibliothek und ohne Netzwerk. Das Feld `"einseitig": true` in `quelle/projekte.json` hält eine Anwendung am PC auf einem Bildschirm.
 
+## Lineage in 3D
+`js/lineage.js` zeichnet die Ebenen selbst auf Canvas, ohne Bibliothek. Das Beispiel ist erfunden und steht oben in der Datei (`QUELLEN`, `TABELLEN`, `BEZIEHUNGEN`, `KACHELN`). Kommen Elemente dazu, braucht `MISCHUNG` ebenso viele Plätze. Echte Modelle oder Berichte aus Projekten gehören nicht hierher.
+
 ## Weltlage-Atlas
 `weltlage-atlas/` ist eine eigene kleine Anwendung und wird fertig hierher gebaut, nicht von `bauen.py`. Quelle ist das private Weltlage-Projekt (`atlas_web/web_bauen.py`). Dateien hier nicht von Hand ändern. Neue Folgen zusätzlich in `quelle/seiten/weltlage.html` und unter `suche` in `quelle/projekte.json` eintragen.
 
