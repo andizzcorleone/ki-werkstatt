@@ -24,6 +24,10 @@ Die Landkarte der Szene beruht auf Natural Earth (gemeinfrei).
 
 Alle Seiten liegen auf demselben Filz (`body::before`, `bilder/filz.webp`). Die Bühne ist die gewählte Karte in groß, Texte stehen auf Papier. Farben für Filz stehen in `:root`, für Karton und Papier im Block direkt darunter. Der Atlas bekommt dieselben Farben über `atlas_web/web_bauen.py`.
 
+## Technologien auf „Über mich“
+
+Je Technologie ein `<li>` in `quelle/seiten/ueber-mich.html` und ein Zeichen in `bilder/logos/`. Logos unverändert lassen und im Impressum unter „Marken“ nennen.
+
 ## Neues Projekt ergänzen
 1. In `quelle/projekte.json` einen Eintrag anlegen. `id` wird zur Adresse und sollte sich danach nicht mehr ändern.
 2. Motiv als `quelle/motive/<name>.svg` ablegen: Feld 200 x 150, Farbe `currentColor`. Für die Startseite zusätzlich möglich: gemaltes Bild 720 x 576 als `bilder/<name>.webp`, eingetragen als `"bild": "<name>"`. Lange Titel bekommen mit `"trennung": "Karten|generator"` eine Trennstelle.
