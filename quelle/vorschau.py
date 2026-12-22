@@ -3,13 +3,12 @@
 Braucht Playwright und Microsoft Edge. Aufruf:  py -3.14 quelle/vorschau.py
 Nur nötig, wenn sich Motive oder Texte der Bilder ändern.
 """
-import re
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 Q = Path(__file__).resolve().parent
-MOTIVE = re.findall(r"<svg.*?</svg>", (Q / "seiten" / "index.html").read_text(encoding="utf-8"), re.S)
+MOTIVE = [(Q / "motive" / f"{n}.svg").read_text(encoding="utf-8") for n in ("welle", "globus", "karten")]
 CSS = """
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:#eaf0ea;color:#17211f;
 font-family:Bahnschrift,"DIN Alternate","Roboto Condensed",sans-serif;position:relative}
@@ -27,7 +26,7 @@ def karte(motiv, farbe, x, y, breite, hoehe, winkel, oben):
 
 
 BILDER = {
-    "vorschau": ("Drei Projekte,<br>mit KI gebaut", "Podcast, Geopolitik und ein Kartengenerator",
+    "vorschau": ("Mit KI<br>gebaut", "Projekte zum Hören und Ausprobieren",
                  karte(MOTIVE[0], "g", 640, 150, 250, 350, -12, 322) + karte(MOTIVE[2], "r", 900, 150, 250, 350, 12, 322)
                  + karte(MOTIVE[1], "p", 770, 118, 250, 350, 0, 322)),
     "vorschau-power-bi": ("Power BI Update", "Podcast und kurze Artikel zu Power&nbsp;BI und Microsoft Fabric.<br>Mit KI-Stimmen.",

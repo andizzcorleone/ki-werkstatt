@@ -1,34 +1,19 @@
 <section class="tisch" id="tisch">
   <div class="tisch-text">
-    <h1>Drei Projekte, mit KI gebaut</h1>
-    <p class="lead">Ein Podcast über Power BI und Fabric, ein Format über Geopolitik und ein Kartengenerator zum Ausprobieren.</p>
+    <h1>Mit KI gebaut</h1>
+    <p class="lead">Hier zeige ich, was nach Feierabend entsteht. Nimm dir eine Karte.</p>
   </div>
   <div class="hand" id="hand">
-    <a class="karte karte-gelb" href="power-bi.html">
-      <svg viewBox="0 0 200 150" aria-hidden="true"><g fill="currentColor"><rect x="18" y="60" width="12" height="30"/><rect x="38" y="42" width="12" height="66"/><rect x="58" y="52" width="12" height="46"/><rect x="78" y="22" width="12" height="106"/><rect x="98" y="38" width="12" height="74"/><rect x="118" y="12" width="12" height="126"/><rect x="138" y="46" width="12" height="58"/><rect x="158" y="30" width="12" height="90"/><rect x="178" y="62" width="12" height="26"/></g></svg>
-      <span class="karte-text"><strong>Power BI Update</strong><span>Jede Woche eine Folge und ein kurzer Artikel.</span></span>
-    </a>
-    <a class="karte karte-petrol" href="weltlage.html">
-      <svg viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="100" cy="75" r="60"/><ellipse cx="100" cy="75" rx="25" ry="60"/><path d="M40 75h120M48 45h104M48 105h104"/></g><g fill="currentColor"><circle cx="76" cy="45" r="8"/><circle cx="125" cy="105" r="8"/></g></svg>
-      <span class="karte-text"><strong>Weltlage</strong><span>Ein Konflikt, eine Karte, 15 Minuten.</span></span>
-    </a>
-    <a class="karte karte-rot" href="karten.html">
-      <svg viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4"><rect x="42" y="30" width="66" height="94" rx="7" transform="rotate(-14 75 77)"/><rect x="92" y="30" width="66" height="94" rx="7" transform="rotate(14 125 77)"/></g><rect x="67" y="20" width="66" height="94" rx="7" fill="currentColor"/></svg>
-      <span class="karte-text"><strong>Kartengenerator</strong><span>Eigene Spielkarte bauen und als Bild speichern.</span></span>
-    </a>
-    <a class="karte karte-lila" href="ueber-mich.html">
-      <span class="karte-foto"><img src="bilder/andreas.webp" width="546" height="568" alt=""></span>
-      <span class="karte-text"><strong>Über mich</strong><span>Wer hier die Karten mischt.</span></span>
-    </a>
+{{hand}}
   </div>
-  <div class="tisch-leiste" id="leiste" hidden>
-    <button type="button" id="naechste">Nächste Karte</button>
-    <button type="button" id="aufraeumen">Karten neu austeilen</button>
+  <div class="tisch-leiste">
+    <button type="button" id="naechste" hidden>Nächste Karte</button>
+    <button type="button" id="aufraeumen" hidden>Karten neu austeilen</button>
+    <a href="projekte.html">Alle Projekte</a>
     <p id="tisch-hilfe"></p>
   </div>
 </section>
 <section class="neueste">
   <h2 class="gross">Neueste Folge</h2>
 {{neueste}}
-  <p><a class="weiter" href="power-bi.html">Alle {{anzahl}} Folgen und Artikel</a></p>
 </section>

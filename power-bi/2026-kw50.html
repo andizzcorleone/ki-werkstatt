@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de" data-wurzel="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#eaf0ea">
+<meta name="description" content="Der SQL Analytics Endpoint aktualisiert sich selbst, Refreshes laufen minutengenau und leere Datumswerte bekommen einen Platzhalter.">
+<title>Neue Zeilen nach Sekunden: die Metadata Sync ist da: Power BI Update</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="KI-Werkstatt">
+<meta property="og:title" content="Neue Zeilen nach Sekunden: die Metadata Sync ist da: Power BI Update">
+<meta property="og:description" content="Der SQL Analytics Endpoint aktualisiert sich selbst, Refreshes laufen minutengenau und leere Datumswerte bekommen einen Platzhalter.">
+<meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw50.html">
+<meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau-power-bi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Power BI Update: Podcast und kurze Artikel">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/stil.css">
+<script src="../js/uebergang.js"></script>
+</head>
+<body class="folgenseite">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <a class="marke" href="../index.html">KI-Werkstatt</a>
+  <nav aria-label="Seiten">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Start</span></a>
+    <a href="../projekte.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projekte</span></a>
+    <a href="../ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
+  </nav>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
+</header>
+<main id="inhalt">
+<section class="buehne buehne-gelb">
+<div>
+<p class="zurueck"><a href="../power-bi.html"><span aria-hidden="true">←</span> Power BI Update</a></p>
+<h1>Neue Zeilen nach Sekunden: die Metadata Sync ist da</h1>
+<p class="lead">Der SQL Analytics Endpoint aktualisiert sich selbst, Refreshes laufen minutengenau und leere Datumswerte bekommen einen Platzhalter.</p>
+<p class="klein">KW 50, 7. Dezember 2026, 17:10 Minuten</p>
+</div>
+
+</section>
+<article class="text einzelfolge">
+
+<div class="spieler" data-folge="2026-kw50" data-titel="Neue Zeilen nach Sekunden: die Metadata Sync ist da" data-sendung="Daten-Update" data-dauer="1030" data-welle="9bbefddepgbfjf7bjelslwmdgnqidnjdfrksnprztsrzmvopqvpigqtjchdccadioro9dpofhmjfdfjbghhikljfmdfbeehhlaihn8fxhle6889j8i6fingk" data-kapitel="[[0,&quot;Einstieg&quot;],[72,&quot;Power BI&quot;],[300,&quot;Fabric&quot;],[723,&quot;Praxis&quot;],[906,&quot;Tellerrand&quot;],[970,&quot;Ausprobieren&quot;]]">
+<audio controls preload="none" src="../audio/daten-update-2026-kw50.mp3" data-datei="daten-update-2026-kw50.mp3" aria-label="Folge KW 50 anhören"></audio>
+<p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
+<p class="ki">Lena und Max sind KI-Stimmen.</p>
+</div>
+<div class="artikel">
+<h2 id="abschnitt-1">Kein Extra-Aufruf nach dem Laden</h2>
+<p>Der Ladevorgang ist fertig, der Bericht zeigt aber noch alte Zahlen: Dieses Problem soll die neue Metadata Sync für den SQL Analytics Endpoint lösen, die jetzt allgemein verfügbar ist. Daten sind typischerweise nach Sekunden abfragbar. Ist eine Abfrage schneller als der Hintergrundprozess, wird die Tabelle vorher aktualisiert.</p>
+<h2 id="abschnitt-2">Bestehende Endpoints selbst umstellen</h2>
+<p>Neue Endpoints nutzen die neue Sync automatisch, bestehende nicht. Für den Wechsel gibt es drei APIs in der Vorschau, darunter eine Prüfung ohne Änderungen. Beim Ergebnis „Partially Succeeded“ genau hinsehen: Die übrigen Tabellen werden dann nicht automatisch synchronisiert.</p>
+<h2 id="abschnitt-3">Refresh um 8:10 Uhr</h2>
+<p>Mit dem Scheduler in Fabric ist man nicht mehr an das 30-Minuten-Raster gebunden. Oft ist aber die bessere Frage, was den Refresh auslösen soll: die Uhr, ein Ereignis oder ein fertiger Ladevorgang.</p>
+<h2 id="abschnitt-4">Praxis: leere Datumswerte</h2>
+<p>SQLBI empfiehlt für offene Datumswerte einen ganzzahligen Schlüssel mit einem Platzhalter wie −1. Die Nebenwirkung: Die Tabelle lässt sich dann nicht mehr als Datumstabelle markieren. Mit der kalenderbasierten Time Intelligence ist das leichter zu handhaben.</p>
+<h2>Quellen</h2>
+<ul>
+<li><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/New-metadata-sync-on-SQL-analytics-endpoint-Generally-Available/ba-p/5446933" rel="noopener">New metadata sync</a>, Microsoft Fabric Blog</li>
+<li><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Upgrade-existing-SQL-analytics-endpoints-with-the-new-metadata/ba-p/5446936" rel="noopener">Upgrade-APIs</a>, Microsoft Fabric Blog</li>
+<li><a href="https://www.youtube.com/watch?v=JnXxW4nGzz8" rel="noopener">The New Way to Schedule Power BI Refreshes</a>, Guy in a Cube (YouTube)</li>
+<li><a href="https://www.sqlbi.com/articles/handling-blank-dates-in-dax/" rel="noopener">Handling blank dates in DAX</a>, SQLBI</li>
+</ul>
+</div>
+</article>
+<nav class="nachbarn" aria-label="Weitere Folgen"><a class="nachbar" rel="prev" href="2026-kw49.html"><small>Ältere Folge</small><b>Fabric ohne feste Kapazität, mit Kleingedrucktem</b></a><a class="nachbar" rel="next" href="2026-kw51.html"><small>Neuere Folge</small><b>Der eigenständige Power BI Copilot verschwindet</b></a></nav>
+</main>
+<footer class="fuss">
+  <p>Privates Projekt. Texte und Stimmen entstehen mit KI-Werkzeugen.</p>
+  <p><a href="../impressum.html">Impressum</a> <a href="../datenschutz.html">Datenschutz</a></p>
+</footer>
+<script src="../js/suche.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/player.js"></script>
+</body>
+</html>

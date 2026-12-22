@@ -1,0 +1,74 @@
+{
+  "kategorien": [
+    {
+      "id": "hoeren",
+      "titel": "Hören",
+      "text": "Podcasts und Formate, geschrieben und gesprochen von KI.",
+      "farbe": "gelb"
+    },
+    {
+      "id": "ausprobieren",
+      "titel": "Ausprobieren",
+      "text": "Kleine Anwendungen, die direkt im Browser laufen.",
+      "farbe": "rot"
+    },
+    {
+      "id": "werkzeuge",
+      "titel": "Werkzeuge",
+      "text": "Skripte und Helfer zum Nachbauen.",
+      "farbe": "petrol"
+    }
+  ],
+  "projekte": [
+    {
+      "id": "power-bi",
+      "titel": "Power BI Update",
+      "kategorie": "hoeren",
+      "vorlage": "podcast",
+      "motiv": "welle",
+      "startseite": 1,
+      "karte": "Jede Woche eine Folge und ein kurzer Artikel.",
+      "stand": "Wöchentlich neu",
+      "beschreibung": "Wöchentlicher Podcast mit kurzen Artikeln zu Power BI und Microsoft Fabric.",
+      "lead": "Jede Woche die wichtigsten Neuigkeiten zu Power BI und Microsoft Fabric. Zum Hören als Podcast „Daten-Update“ oder als kurzer Artikel zum Lesen.",
+      "klein": "Skript und Stimmen stammen von einer KI. Grundlage sind öffentliche Blogs und Videos, die bei jeder Folge verlinkt sind.",
+      "folgen": "folgen.json",
+      "sendung": "Daten-Update",
+      "stimmen": "Lena und Max sind KI-Stimmen.",
+      "vorschaubild": "vorschau-power-bi"
+    },
+    {
+      "id": "weltlage",
+      "titel": "Weltlage",
+      "kategorie": "hoeren",
+      "vorlage": "beschreibung",
+      "motiv": "globus",
+      "startseite": 2,
+      "karte": "Ein Konflikt, eine Karte, 15 Minuten.",
+      "stand": "Noch ohne Audio",
+      "beschreibung": "Aufbau, Ablauf und Themen des Podcast-Formats Weltlage.",
+      "lead": "Ein Podcast-Format über Geopolitik: ein Schwerpunkt pro Folge, eine ruhige Erzählstimme, etwa 15 Minuten.",
+      "klein": "Die Folgen sind hier noch nicht zu hören. Vorher kläre ich, unter welchen Bedingungen die KI-gestützte Recherche veröffentlicht werden darf.",
+      "skripte": [
+        "globus-daten",
+        "globus"
+      ]
+    },
+    {
+      "id": "karten",
+      "titel": "Kartengenerator",
+      "kategorie": "ausprobieren",
+      "vorlage": "anwendung",
+      "motiv": "karten",
+      "startseite": 3,
+      "karte": "Eigene Spielkarte bauen und als Bild speichern.",
+      "stand": "Läuft im Browser",
+      "beschreibung": "Rahmen, Motiv und Texte wählen und die Karte als Bild speichern.",
+      "lead": "Gestalte eine Spielkarte und speichere sie als Bild. Alles läuft in deinem Browser, nichts wird übertragen.",
+      "skripte": [
+        "karten",
+        "neigen"
+      ]
+    }
+  ]
+}

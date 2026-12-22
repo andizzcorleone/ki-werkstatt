@@ -1,6 +1,8 @@
 // Podcast-Player: Wellenform, Kapitel, Tempo, Mini-Player und Bedienung vom Sperrbildschirm.
 (function () {
   "use strict";
+  var WURZEL = document.documentElement.dataset.wurzel || "", BASIS = window.SEITE.audioBasis;
+  if (!/^(https?:)?\//.test(BASIS)) BASIS = WURZEL + BASIS;
   var TEMPI = [1, 1.25, 1.5, 2], tempo = 1, alle = [], aktiv = null;
   var ICON = { an: '<path d="M7 4.500v15l12-7.500z"/>', aus: '<path d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/>' };
   function el(tag, klasse, text) { var n = document.createElement(tag); if (klasse) n.className = klasse; if (text != null) n.textContent = text; if (tag === "button") n.type = "button"; return n; }
@@ -10,8 +12,8 @@
 
   function baue(box) {
     var a = box.querySelector("audio"), d = box.dataset, kapitel = JSON.parse(d.kapitel || "[]"), wunsch = null;
-    var p = { box: box, a: a, titel: d.titel, kw: d.kw, dauer: +d.dauer, pos: 0 };
-    a.src = window.SEITE.audioBasis + a.dataset.datei;
+    var p = { box: box, a: a, titel: d.titel, id: d.folge, sendung: d.sendung, dauer: +d.dauer, pos: 0 };
+    a.src = BASIS + a.dataset.datei;
     a.controls = false; a.hidden = true;
 
     var reihe = el("div", "sp-reihe"), play = el("button", "sp-play"), spur = el("div", "sp-spur"), flaeche = el("canvas"), regler = el("input");
@@ -74,7 +76,7 @@
   function melde(p) {
     if (!("mediaSession" in navigator)) return;
     var m = navigator.mediaSession;
-    m.metadata = new MediaMetadata({ title: p.titel, artist: "Daten-Update (KI-Stimmen)", album: "KW " + p.kw, artwork: [{ src: "bilder/vorschau-power-bi.png", sizes: "1200x630", type: "image/png" }] });
+    m.metadata = new MediaMetadata({ title: p.titel, artist: p.sendung + " (KI-Stimmen)", artwork: [{ src: WURZEL + "bilder/vorschau-power-bi.png", sizes: "1200x630", type: "image/png" }] });
     [["play", p.spiele], ["pause", function () { p.a.pause(); }], ["seekbackward", function () { p.gehe(p.pos - 15); }], ["seekforward", function () { p.gehe(p.pos + 30); }], ["seekto", function (e) { p.gehe(e.seekTime); }]]
       .forEach(function (x) { try { m.setActionHandler(x[0], x[1]); } catch (e) { /* nicht unterstützt */ } });
   }
@@ -93,7 +95,7 @@
       if (n.hidden) return;
       if (b.dataset.z !== String(aktiv.a.paused)) { b.dataset.z = aktiv.a.paused; symbol(b, !aktiv.a.paused, ""); }
       if (t.textContent !== aktiv.titel) t.textContent = aktiv.titel;
-      t.href = "#kw" + aktiv.kw; u.textContent = zeit(aktiv.pos);
+      t.href = document.getElementById(aktiv.id) ? "#" + aktiv.id : "#inhalt"; u.textContent = zeit(aktiv.pos);
       n.style.setProperty("--stand", aktiv.pos / aktiv.dauer);
     }
     return { zeige: zeige };

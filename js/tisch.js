@@ -4,7 +4,6 @@
   var tisch = document.getElementById("tisch"), hand = document.getElementById("hand");
   var ruhig = matchMedia("(prefers-reduced-motion: reduce)"), schmal = matchMedia("(max-width: 51.99rem)");
   var naechste = document.getElementById("naechste"), neu = document.getElementById("aufraeumen"), hilfe = document.getElementById("tisch-hilfe");
-  var FAECHER = [[0, 10, -5], [0, -4, -1.5], [0, -4, 1.5], [0, 10, 5]];
   var karten = [].map.call(hand.children, function (el, i) {
     return { el: el, i: i, x: 0, y: 0, r: 0, s: 1, kx: 0, ky: 0, vx: 0, vy: 0, vr: 0, z: { x: 0, y: 0, r: 0, s: 1, kx: 0, ky: 0 }, frei: false, warte: 0 };
   });
@@ -12,8 +11,9 @@
 
   function ruhelage(k) {
     var p = schmal.matches ? folge.indexOf(k) : k.i;
-    if (schmal.matches) return { x: p * 5, y: -p * 11, r: [0, 2.5, -2, 3][p], s: 1 - p * 0.045, kx: 0, ky: 0 };
-    var f = FAECHER[k.i]; return { x: f[0], y: f[1], r: f[2], s: 1, kx: 0, ky: 0 };
+    if (schmal.matches) return { x: p * 5, y: -p * 11, r: p ? (p % 2 ? 2.5 : -2) : 0, s: 1 - p * 0.045, kx: 0, ky: 0 };
+    var m = k.i - (karten.length - 1) / 2; // Fächer: außen stärker gedreht und tiefer
+    return { x: 0, y: m * m * 7 - 6, r: m * 3.3, s: 1, kx: 0, ky: 0 };
   }
   function ordne() {
     folge.forEach(function (k, p) {
@@ -65,8 +65,8 @@
     if (ruhig.matches) return;
     folge.forEach(function (k, p) {
       var m = tisch.clientWidth / 2 - hand.offsetLeft - k.el.offsetLeft - k.el.offsetWidth / 2;
-      k.x = schmal.matches ? 0 : m; k.y = tisch.clientHeight; k.r = (k.i - 1.5) * 24; k.vx = k.vy = k.vr = 0;
-      k.warte = (schmal.matches ? 3 - p : p) * 0.09; male(k);
+      k.x = schmal.matches ? 0 : m; k.y = tisch.clientHeight; k.r = (k.i - (karten.length - 1) / 2) * 24; k.vx = k.vy = k.vr = 0;
+      k.warte = (schmal.matches ? karten.length - 1 - p : p) * 0.09; male(k);
     });
     start();
   }
@@ -128,7 +128,6 @@
   neu.addEventListener("click", function () { ebene = 10; austeilen(); });
   schmal.addEventListener("change", ordne);
   var warte; addEventListener("resize", function () { clearTimeout(warte); warte = setTimeout(function () { if (!schmal.matches && !neu.hidden) ordne(); }, 150); });
-  document.getElementById("leiste").hidden = false;
   // Beim Zurückkommen liegen die Karten schon, damit die Seite in ihre Karte zurückklappt
   if (window.ZURUECK) { if (schmal.matches) { var von = navigation.activation.from.url; karten.forEach(function (k) { if (new URL(k.el.href).pathname === new URL(von).pathname) { folge.splice(folge.indexOf(k), 1); folge.unshift(k); } }); } ordne(); karten.forEach(function (k) { Object.assign(k, k.z); male(k); }); }
   else austeilen();

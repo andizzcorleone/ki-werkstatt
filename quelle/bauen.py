@@ -1,18 +1,28 @@
-"""Baut die HTML-Seiten aus quelle/seiten, quelle/folgen.json und quelle/vorlage.html.
+"""Baut die Website aus quelle/projekte.json, quelle/seiten, den Folgen und quelle/vorlage.html.
 
 Aufruf im Hauptordner:  python quelle/bauen.py
+
+Ebenen: Startseite (höchstens vier Karten) > Übersicht "Projekte" > Projektseite > Folge.
+Ein neues Projekt braucht einen Eintrag in projekte.json, ein Motiv und je nach Vorlage eine Inhaltsdatei.
 """
 import html
 import json
 import re
+import sys
+from itertools import groupby
 from pathlib import Path
+from urllib.parse import urlparse
 
 Q = Path(__file__).resolve().parent
 ZIEL = Q.parent
 e = html.escape
 
-# Öffentliche Adresse, nur für die Linkvorschau. Bei einer eigenen Domain hier ändern.
+# Öffentliche Adresse, für Linkvorschau und Fehlerseite. Bei einer eigenen Domain hier ändern.
 ADRESSE = "https://andizzcorleone.github.io/ki-werkstatt/"
+KARTEN_START = 4      # mehr Karten kommen nie auf die Startseite
+FOLGEN_AKTUELL = 5    # so viele Folgen stehen mit Player auf der Projektseite, der Rest im Archiv
+AUDIO_WARNUNG = 500   # MB, ab hier sollte das Audio umziehen (GitHub Pages erlaubt 1 GB)
+VORLAGEN = ("podcast", "anwendung", "beschreibung")
 
 ANGABEN = Q / "angaben.json"  # persönliche Angaben, nicht eingecheckt
 FELDER = {
@@ -21,21 +31,116 @@ FELDER = {
 }
 ENTWURF = '<p class="hinweis">Entwurf mit Platzhaltern. Noch nicht veröffentlichen.</p>\n'
 
-SEITEN = {
-    "index": ("KI-Werkstatt: Podcast, Geopolitik und Karten", "Ein Podcast zu Power BI und Fabric, ein Geopolitik-Format und ein Kartengenerator."),
-    "power-bi": ("Power BI Update: Podcast und Blog", "Wöchentlicher Podcast mit kurzen Artikeln zu Power BI und Microsoft Fabric."),
-    "weltlage": ("Weltlage: So entsteht ein Geopolitik-Podcast", "Aufbau, Ablauf und Themen des Podcast-Formats Weltlage."),
-    "karten": ("Kartengenerator: eigene Spielkarten gestalten", "Rahmen, Motiv und Texte wählen und die Karte als Bild speichern."),
-    "ueber-mich": ("Über mich: Andreas und die KI-Werkstatt", "Wer hinter der KI-Werkstatt steckt: Power BI, Fabric und KI-Projekte nach Feierabend."),
-    "impressum": ("Impressum: KI-Werkstatt", "Impressum"),
-    "datenschutz": ("Datenschutz: KI-Werkstatt", "Datenschutzerklärung"),
-    "404": ("Seite nicht gefunden: KI-Werkstatt", "Seite nicht gefunden"),
+# Feste Seiten: Titel, Beschreibung, Skripte. Projekte stehen in projekte.json.
+FEST = {
+    "index": ("KI-Werkstatt: Projekte zum Hören und Ausprobieren", "Podcasts, kleine Anwendungen und andere Projekte, mit KI gebaut.", ["config", "player", "tisch"]),
+    "projekte": ("Projekte: KI-Werkstatt", "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.", ["neigen"]),
+    "ueber-mich": ("Über mich: Andreas und die KI-Werkstatt", "Wer hinter der KI-Werkstatt steckt: Power BI, Fabric und KI-Projekte nach Feierabend.", ["neigen"]),
+    "impressum": ("Impressum: KI-Werkstatt", "Impressum", []),
+    "datenschutz": ("Datenschutz: KI-Werkstatt", "Datenschutzerklärung", []),
+    "404": ("Seite nicht gefunden: KI-Werkstatt", "Seite nicht gefunden", []),
 }
-SKRIPTE = {
-    "index": ["config", "player", "tisch"], "power-bi": ["config", "player"], "weltlage": ["globus-daten", "globus"],
-    "karten": ["karten", "neigen"], "ueber-mich": ["neigen"],
-}
-THEMENFARBE = {"index": "#17312f"}
+OHNE_VORSCHAU = ("impressum", "datenschutz", "404")
+
+
+def lies(pfad):
+    return json.loads((Q / pfad).read_text(encoding="utf-8"))
+
+
+# ---------- Daten laden und prüfen ----------
+
+def lade():
+    daten = lies("projekte.json")
+    kategorien = {k["id"]: k for k in daten["kategorien"]}
+    projekte, fehler = daten["projekte"], []
+    ids = [p["id"] for p in projekte]
+    for p in projekte:
+        def pruefe(ok, text):
+            if not ok:
+                fehler.append(f"{p['id']}: {text}")
+        pruefe(re.fullmatch(r"[a-z0-9-]+", p["id"]), "id darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten")
+        pruefe(ids.count(p["id"]) == 1 and p["id"] not in FEST, "id ist schon vergeben")
+        for feld in ("titel", "karte", "stand", "beschreibung", "lead"):
+            pruefe(p.get(feld), f"Feld „{feld}“ fehlt")
+        pruefe(p.get("kategorie") in kategorien, f"unbekannte Kategorie „{p.get('kategorie')}“")
+        pruefe(p.get("vorlage") in VORLAGEN, f"Vorlage muss eine von {', '.join(VORLAGEN)} sein")
+        pruefe(len(p.get("titel", "")) <= 24, "Titel ist länger als 24 Zeichen und passt nicht auf die Karte")
+        pruefe(len(p.get("karte", "")) <= 60, "Kartentext ist länger als 60 Zeichen")
+        pruefe((Q / "motive" / f"{p.get('motiv')}.svg").exists(), f"Motiv quelle/motive/{p.get('motiv')}.svg fehlt")
+        if p.get("vorlage") == "podcast":
+            pruefe(p.get("folgen") and (Q / p["folgen"]).exists(), "Datei mit den Folgen fehlt")
+        else:
+            pruefe((Q / "seiten" / f"{p['id']}.html").exists(), f"Inhalt quelle/seiten/{p['id']}.html fehlt")
+    vorn = [p for p in projekte if p.get("startseite")]
+    if len(vorn) > KARTEN_START:
+        fehler.append(f"{len(vorn)} Projekte mit „startseite“, erlaubt sind {KARTEN_START}")
+    if fehler:
+        sys.exit("Bitte in quelle/projekte.json korrigieren:\n  " + "\n  ".join(fehler))
+    for p in projekte:
+        p["farbe"] = kategorien[p["kategorie"]]["farbe"]
+        p["motiv"] = (Q / "motive" / f"{p['motiv']}.svg").read_text(encoding="utf-8").strip()
+        if p["vorlage"] == "podcast":
+            p["liste"] = lies(p["folgen"])
+            for f in p["liste"]:
+                f["jahr"], f["nr"] = map(int, re.search(r"(\d{4})-kw(\d\d)", f["datei"]).groups())
+                f["id"] = f"{f['jahr']}-kw{f['nr']:02}"
+                f["url"] = f"{p['id']}/{f['id']}.html"
+            p["liste"].sort(key=lambda f: (f["jahr"], f["nr"]), reverse=True)
+    return kategorien, projekte
+
+
+# ---------- Bausteine ----------
+
+def karte(p, zusatz=False):
+    stand = f'<small>{e(p["stand"])}</small>' if zusatz else ""
+    return f"""<a class="karte karte-{p["farbe"]}{" neigt" if zusatz else ""}" href="{p["id"]}.html">
+{p["motiv"]}
+<span class="karte-text"><strong>{e(p["titel"])}</strong><span>{e(p["karte"])}</span>{stand}</span>
+</a>"""
+
+
+KARTE_ICH = """<a class="karte karte-lila" href="ueber-mich.html">
+<span class="karte-foto"><img src="bilder/andreas.webp" width="546" height="568" alt=""></span>
+<span class="karte-text"><strong>Über mich</strong><span>Wer hier die Karten mischt.</span></span>
+</a>"""
+
+
+def hand(projekte):
+    """Ausgewählte Projekte. Ist noch Platz, kommt die Karte „Über mich“ dazu."""
+    k = [karte(p) for p in sorted((p for p in projekte if p.get("startseite")), key=lambda p: p["startseite"])]
+    return "\n".join(k + [KARTE_ICH] if len(k) < KARTEN_START else k)
+
+
+def uebersicht(kategorien, projekte):
+    teile = []
+    for k in kategorien.values():
+        karten = [karte(p, True) for p in projekte if p["kategorie"] == k["id"] and not p.get("archiv")]
+        if karten:
+            teile.append(f"""<section class="kategorie" id="{k["id"]}">
+<h2 class="gross">{e(k["titel"])}</h2>
+<p>{e(k["text"])}</p>
+<div class="auslage">
+{chr(10).join(karten)}
+</div>
+</section>""")
+    alt = [p for p in projekte if p.get("archiv")]
+    if alt:
+        zeilen = "\n".join(f'<li><a href="{p["id"]}.html"><b>{e(p["titel"])}</b><small>{e(p["karte"])}</small></a></li>' for p in alt)
+        teile.append(f'<section class="kategorie" id="archiv">\n<h2 class="gross">Archiv</h2>\n<p>Abgeschlossene Projekte, die nicht mehr gepflegt werden.</p>\n<ul class="zeilen">\n{zeilen}\n</ul>\n</section>')
+    return "\n".join(teile)
+
+
+def buehne(farbe, zurueck, titel, lead, klein="", rechts=""):
+    ziel, text = zurueck
+    return f"""<section class="buehne buehne-{farbe}">
+<div>
+<p class="zurueck"><a href="{ziel}"><span aria-hidden="true">←</span> {e(text)}</a></p>
+<h1>{e(titel)}</h1>
+<p class="lead">{e(lead)}</p>
+{f'<p class="klein">{e(klein)}</p>' if klein else ""}
+</div>
+{rechts}
+</section>"""
 
 
 def sekunden(dauer):
@@ -43,68 +148,101 @@ def sekunden(dauer):
     return int(m) * 60 + int(s)
 
 
-def spieler(f):
+def spieler(p, f, w=""):
     """Ohne JavaScript bleibt der Player des Browsers sichtbar."""
     kapitel = e(json.dumps(f.get("kapitel", []), ensure_ascii=False, separators=(",", ":")))
-    return f"""<div class="spieler" data-kw="{f["kw"]}" data-titel="{e(f["titel"])}" data-dauer="{sekunden(f["dauer"])}" data-welle="{f.get("welle", "")}" data-kapitel="{kapitel}">
-<audio controls preload="none" src="audio/{e(f["datei"])}" data-datei="{e(f["datei"])}" aria-label="Folge KW {f["kw"]} anhören"></audio>
+    return f"""<div class="spieler" data-folge="{f["id"]}" data-titel="{e(f["titel"])}" data-sendung="{e(p["sendung"])}" data-dauer="{sekunden(f["dauer"])}" data-welle="{f.get("welle", "")}" data-kapitel="{kapitel}">
+<audio controls preload="none" src="{w}audio/{e(f["datei"])}" data-datei="{e(f["datei"])}" aria-label="Folge KW {f["kw"]} anhören"></audio>
 <p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
-<p class="ki">Lena und Max sind KI-Stimmen.</p>
+<p class="ki">{e(p["stimmen"])}</p>
 </div>"""
 
 
-def folge(f, offen, kurz=False):
-    kw = f["kw"]
-    absaetze = "\n".join(f'<h3 id="kw{kw}-{i}">{e(t)}</h3>\n<p>{e(x)}</p>' for i, (t, x) in enumerate(f["abschnitte"], 1))
-    quellen = "\n".join(
-        f'<li><a href="{e(u)}" rel="noopener">{e(t)}</a>, {e(q)}</li>' for t, q, u in f["quellen"])
-    hinweis = f'<p class="hinweis">{e(f["hinweis"])}</p>' if f.get("hinweis") else ""
-    artikel = f"""<details{" open" if offen else ""}>
-<summary>Artikel lesen</summary>
-<div class="artikel">
-{absaetze}
-<h3>Quellen</h3>
-<ul>
-{quellen}
-</ul>
-</div>
-</details>"""
-    if kurz:
-        artikel = f'<p><a class="weiter" href="power-bi.html#kw{kw}">Artikel dazu lesen</a></p>'
-    return f"""<article class="folge" id="kw{kw}">
+def artikel(f, stufe="h3", anker=""):
+    absaetze = "\n".join(f'<{stufe} id="{anker}abschnitt-{i}">{e(t)}</{stufe}>\n<p>{e(x)}</p>' for i, (t, x) in enumerate(f["abschnitte"], 1))
+    quellen = "\n".join(f'<li><a href="{e(u)}" rel="noopener">{e(t)}</a>, {e(q)}</li>' for t, q, u in f["quellen"])
+    return f'<div class="artikel">\n{absaetze}\n<{stufe}>Quellen</{stufe}>\n<ul>\n{quellen}\n</ul>\n</div>'
+
+
+def hinweis(f):
+    return f'<p class="hinweis">{e(f["hinweis"])}</p>' if f.get("hinweis") else ""
+
+
+def meta(f):
+    return f'{e(f["datum"])}, {e(f["dauer"])} Minuten'
+
+
+def folge(p, f, stufe="h2", offen=False, kurz=False):
+    unten = (f'<p><a class="weiter" href="{f["url"]}">Artikel lesen</a> <a class="weiter" href="{p["id"]}.html">Alle Folgen</a></p>' if kurz else
+             f'<details{" open" if offen else ""}>\n<summary>Artikel lesen</summary>\n{artikel(f, anker=f["id"] + "-")}\n</details>')
+    return f"""<article class="folge" id="{f["id"]}">
 <div class="folge-kopf">
-<p class="kw"><span>KW</span>{kw}</p>
+<p class="kw"><span>KW</span>{f["kw"]}</p>
 <div>
-<{"h3" if kurz else "h2"} class="folge-titel">{e(f["titel"])}</{"h3" if kurz else "h2"}>
-<p class="meta">{e(f["datum"])}, {e(f["dauer"])} Minuten</p>
+<{stufe} class="folge-titel"><a href="{f["url"]}">{e(f["titel"])}</a></{stufe}>
+<p class="meta">{meta(f)}</p>
 </div>
 </div>
 <p>{e(f["kurz"])}</p>
-{hinweis}
-{spieler(f)}
-{artikel}
+{hinweis(f)}
+{spieler(p, f)}
+{unten}
 </article>"""
 
 
-def suchdaten(folgen):
-    """Alles, was die Suche findet: Seiten, Folgen und einzelne Artikelabschnitte."""
-    d = [{"a": "Seite", "t": t.split(":")[0], "x": b, "u": f"{n}.html"} for n, (t, b) in SEITEN.items() if n != "404"]
-    for f in folgen:
-        d.append({"a": f"Folge KW {f['kw']}", "t": f["titel"], "x": f["kurz"], "u": f"power-bi.html#kw{f['kw']}"})
-        d += [{"a": f"Artikel KW {f['kw']}", "t": t, "x": x, "u": f"power-bi.html#kw{f['kw']}-{i}"}
-              for i, (t, x) in enumerate(f["abschnitte"], 1)]
-    return "// Erzeugt von quelle/bauen.py\nwindow.SUCHDATEN = " + json.dumps(d, ensure_ascii=False, indent=0) + ";\n"
-
-
-def linkvorschau(name, titel, beschreibung):
-    if name in ("impressum", "datenschutz", "404"):
+def folgen_archiv(liste):
+    if not liste:
         return ""
-    bild, alt = (("vorschau-power-bi", "Power BI Update: Podcast und kurze Artikel") if name == "power-bi"
-                 else ("vorschau", "KI-Werkstatt: Drei Projekte, mit KI gebaut"))
+    teile = []
+    for i, (jahr, fs) in enumerate(groupby(liste, key=lambda f: f["jahr"])):
+        fs = list(fs)
+        zeilen = "\n".join(f'<li><a href="{f["url"]}"><span>KW {f["kw"]}</span><b>{e(f["titel"])}</b><small>{meta(f)}</small></a></li>' for f in fs)
+        teile.append(f'<details{" open" if i == 0 else ""}>\n<summary>{jahr}, {len(fs)} {"Folge" if len(fs) == 1 else "Folgen"}</summary>\n<ul class="zeilen">\n{zeilen}\n</ul>\n</details>')
+    return '<section class="folgen archiv" id="archiv">\n<h2 class="gross">Ältere Folgen</h2>\n' + "\n".join(teile) + "\n</section>"
+
+
+# ---------- Projektseiten ----------
+
+def projektseite(p, kategorien):
+    zurueck = (f"projekte.html#{p['kategorie']}", "Projekte: " + kategorien[p["kategorie"]]["titel"])
+    rechts = p["motiv"].replace("<svg ", '<svg class="buehne-motiv" ', 1)
+    datei = Q / "seiten" / f"{p['id']}.html"
+    inhalt = datei.read_text(encoding="utf-8").strip() if datei.exists() else ""
+    # Eine Inhaltsdatei kann das Motiv in der Bühne durch etwas Eigenes ersetzen
+    m = re.match(r"<!-- Bühne -->\n(.*?)<!-- Ende Bühne -->\n", inhalt, re.S)
+    if m:
+        rechts, inhalt = m[1].rstrip(), inhalt[m.end():]
+    if p["vorlage"] == "podcast":
+        aktuell, alt = p["liste"][:FOLGEN_AKTUELL], p["liste"][FOLGEN_AKTUELL:]
+        inhalt += '\n<section class="folgen" aria-label="Aktuelle Folgen">\n' + "\n".join(folge(p, f, offen=i == 0) for i, f in enumerate(aktuell)) + "\n</section>\n" + folgen_archiv(alt)
+    elif p["vorlage"] == "beschreibung":
+        inhalt = f'<section class="text">\n{inhalt}\n</section>'
+    klasse = p["farbe"] + (" buehne-breit" if m else "")
+    return buehne(klasse, zurueck, p["titel"], p["lead"], p.get("klein", ""), rechts) + "\n" + inhalt.strip()
+
+
+def folgenseite(p, i):
+    liste, f = p["liste"], p["liste"][i]
+    nachbarn = "".join(
+        f'<a class="nachbar" rel="{rel}" href="{n["id"]}.html"><small>{text}</small><b>{e(n["titel"])}</b></a>'
+        for rel, text, n in (("prev", "Ältere Folge", liste[i + 1] if i + 1 < len(liste) else None), ("next", "Neuere Folge", liste[i - 1] if i else None)) if n)
+    kopf = buehne(p["farbe"], (f"../{p['id']}.html", p["titel"]), f["titel"], f["kurz"], f"KW {f['kw']}, {meta(f)}")
+    return f"""{kopf}
+<article class="text einzelfolge">
+{hinweis(f)}
+{spieler(p, f, "../")}
+{artikel(f, "h2")}
+</article>
+<nav class="nachbarn" aria-label="Weitere Folgen">{nachbarn}</nav>"""
+
+
+# ---------- Seite schreiben ----------
+
+def linkvorschau(pfad, titel, beschreibung, bild="vorschau"):
+    alt = "Power BI Update: Podcast und kurze Artikel" if bild == "vorschau-power-bi" else "KI-Werkstatt: Mit KI gebaut"
     werte = {
         "og:type": "website", "og:locale": "de_DE", "og:site_name": "KI-Werkstatt",
-        "og:title": titel, "og:description": beschreibung,
-        "og:url": ADRESSE + ("" if name == "index" else f"{name}.html"),
+        "og:title": titel, "og:description": beschreibung, "og:url": ADRESSE + ("" if pfad == "index.html" else pfad),
         "og:image": f"{ADRESSE}bilder/{bild}.png", "og:image:width": "1200", "og:image:height": "630", "og:image:alt": alt,
     }
     tags = "".join(f'\n<meta property="{k}" content="{e(v)}">' for k, v in werte.items())
@@ -123,32 +261,67 @@ def angaben_einsetzen(inhalt, angaben):
     return inhalt.replace("{{entwurf}}", "" if fertig else ENTWURF)
 
 
+def schreibe(pfad, titel, beschreibung, inhalt, skripte=(), aktiv="", klasse="", vorschau="", robots=""):
+    # Die Fehlerseite erscheint unter beliebigen Adressen und braucht deshalb absolute Pfade
+    w = urlparse(ADRESSE).path if pfad == "404.html" else "../" * pfad.count("/")
+    s = (Q / "vorlage.html").read_text(encoding="utf-8")
+    for n in ("index", "projekte", "ueber-mich"):
+        s = s.replace(f"{{{{nav_{n}}}}}", ' aria-current="page"' if f"{n}.html" == pfad else ' aria-current="true"' if n == aktiv else "")
+    for k, v in {"titel": e(titel), "beschreibung": e(beschreibung), "klasse": klasse, "linkvorschau": vorschau, "robots": robots,
+                 "themenfarbe": "#17312f" if pfad == "index.html" else "#eaf0ea",
+                 "skripte": "".join(f'<script src="{w}js/{j}.js"></script>\n' for j in skripte), "inhalt": inhalt, "wurzel": w}.items():
+        s = s.replace(f"{{{{{k}}}}}", v)
+    assert "{{" not in s, f"{pfad}: Platzhalter übrig"
+    (ZIEL / pfad).parent.mkdir(exist_ok=True)
+    (ZIEL / pfad).write_text(s, encoding="utf-8", newline="\n")
+
+
+def suchdaten(projekte):
+    """Alles, was die Suche findet: Seiten, Projekte, Folgen und einzelne Artikelabschnitte."""
+    d = [{"a": "Projekt", "t": p["titel"], "x": p["beschreibung"], "u": f"{p['id']}.html"} for p in projekte]
+    d += [{"a": "Seite", "t": t.split(":")[0], "x": b, "u": f"{n}.html"} for n, (t, b, _) in FEST.items() if n not in ("404", "index")]
+    for p in projekte:
+        for f in p.get("liste", []):
+            d.append({"a": f"Folge KW {f['kw']} {f['jahr']}", "t": f["titel"], "x": f["kurz"], "u": f["url"]})
+            d += [{"a": f"Artikel KW {f['kw']} {f['jahr']}", "t": t, "x": x, "u": f"{f['url']}#abschnitt-{i}"} for i, (t, x) in enumerate(f["abschnitte"], 1)]
+    return "// Erzeugt von quelle/bauen.py\nwindow.SUCHDATEN = " + json.dumps(d, ensure_ascii=False, indent=0) + ";\n"
+
+
 def main():
-    angaben = lies_angaben()
-    folgen = json.loads((Q / "folgen.json").read_text(encoding="utf-8"))
-    vorlage = (Q / "vorlage.html").read_text(encoding="utf-8")
-    for name, (titel, beschreibung) in SEITEN.items():
+    kategorien, projekte = lade()
+    angaben, soll = lies_angaben(), set()
+    podcasts = [p for p in projekte if p.get("liste") and not p.get("archiv")]
+    neu = max(((p, p["liste"][0]) for p in podcasts), key=lambda x: (x[1]["jahr"], x[1]["nr"]), default=None)
+    for name, (titel, beschreibung, skripte) in FEST.items():
         inhalt = (Q / "seiten" / f"{name}.html").read_text(encoding="utf-8").strip()
-        inhalt = inhalt.replace("{{anzahl}}", str(len(folgen)))
-        inhalt = inhalt.replace("{{folgen}}", "\n".join(folge(f, i == 0) for i, f in enumerate(folgen)))
-        inhalt = inhalt.replace("{{neueste}}", folge(folgen[0], False, kurz=True))
-        inhalt = angaben_einsetzen(inhalt, angaben)
-        s = vorlage.replace("{{titel}}", e(titel)).replace("{{beschreibung}}", e(beschreibung))
-        s = s.replace("{{linkvorschau}}", linkvorschau(name, titel, beschreibung))
-        s = s.replace("{{themenfarbe}}", THEMENFARBE.get(name, "#eaf0ea"))
-        s = s.replace("{{klasse}}", f"seite-{name}")
-        s = s.replace("{{robots}}", '\n<meta name="robots" content="noindex">' if name in ("impressum", "datenschutz", "404") else "")
-        for n in ("power-bi", "weltlage", "karten", "ueber-mich"):
-            s = s.replace(f"{{{{nav_{n}}}}}", ' aria-current="page"' if n == name else "")
-        s = s.replace("{{skripte}}", "".join(f'<script src="js/{j}.js"></script>\n' for j in SKRIPTE.get(name, [])))
-        s = s.replace("{{inhalt}}", inhalt)
-        assert "{{" not in s, name
-        (ZIEL / f"{name}.html").write_text(s, encoding="utf-8", newline="\n")
-        print("gebaut:", f"{name}.html")
-    (ZIEL / "js" / "suchdaten.js").write_text(suchdaten(folgen), encoding="utf-8", newline="\n")
-    for f in folgen:
-        if not (ZIEL / "audio" / f["datei"]).exists():
-            print("Hinweis: nicht im Repo:", f["datei"])
+        inhalt = inhalt.replace("{{hand}}", hand(projekte)).replace("{{uebersicht}}", uebersicht(kategorien, projekte))
+        inhalt = inhalt.replace("{{neueste}}", folge(*neu, stufe="h3", kurz=True) if neu else "")
+        ohne = name in OHNE_VORSCHAU
+        schreibe(f"{name}.html", titel, beschreibung, angaben_einsetzen(inhalt, angaben), skripte, klasse=f"seite-{name}",
+                 vorschau="" if ohne else linkvorschau(f"{name}.html", titel, beschreibung),
+                 robots='\n<meta name="robots" content="noindex">' if ohne else "")
+    for p in projekte:
+        bild, titel = p.get("vorschaubild", "vorschau"), f"{p['titel']}: KI-Werkstatt"
+        skripte = p.get("skripte", []) + (["config", "player"] if p["vorlage"] == "podcast" else [])
+        schreibe(f"{p['id']}.html", titel, p["beschreibung"], projektseite(p, kategorien), skripte, "projekte",
+                 f"projekt vorlage-{p['vorlage']}", linkvorschau(f"{p['id']}.html", titel, p["beschreibung"], bild))
+        for i, f in enumerate(p.get("liste", [])):
+            soll.add(f["url"])
+            titel = f"{f['titel']}: {p['titel']}"
+            schreibe(f["url"], titel, f["kurz"], folgenseite(p, i), ["config", "player"], "projekte", "folgenseite",
+                     linkvorschau(f["url"], titel, f["kurz"], bild))
+            if not (ZIEL / "audio" / f["datei"]).exists():
+                print("Hinweis: nicht im Repo:", f["datei"])
+    (ZIEL / "js" / "suchdaten.js").write_text(suchdaten(projekte), encoding="utf-8", newline="\n")
+
+    print(f"{len(FEST)} feste Seiten, {len(projekte)} Projekte, {len(soll)} Folgen gebaut.")
+    for p in projekte:
+        for x in (ZIEL / p["id"]).glob("*.html"):
+            if f"{p['id']}/{x.name}" not in soll:
+                print("Hinweis: Seite ohne Folge, bitte prüfen:", f"{p['id']}/{x.name}")
+    mb = sum(x.stat().st_size for x in (ZIEL / "audio").glob("*")) / 1e6
+    if mb > AUDIO_WARNUNG:
+        print(f"Achtung, {mb:.0f} MB Audio im Repo. Zeit für einen anderen Speicher, siehe README.")
     fehlt = [f for f in FELDER if not angaben.get(f)]
     print("Achtung, Impressum unvollständig: " + ", ".join(fehlt) if fehlt else "Impressum und Datenschutz sind ausgefüllt.")
 

@@ -55,9 +55,9 @@ button.haupt { background: var(--gelb); color: #17211f; border-color: var(--gelb
 .tisch { position: relative; overflow: hidden; margin-top: -4.2rem; padding: 5.6rem max(1.25rem, calc(50vw - 35rem)) 1.5rem; background: radial-gradient(120% 90% at 50% 62%, #24504a, var(--filz) 62%); color: var(--creme); }
 .tisch-text { max-width: 46rem; }
 .tisch h1 { margin-bottom: .6rem; }
-.hand { display: grid; grid-template-columns: repeat(4, minmax(0, 15rem)); justify-content: space-between; gap: 1rem; padding: 1.4rem 0 1.2rem; perspective: 1100px; }
+.hand { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 15rem); justify-content: space-between; gap: 1rem; padding: 1.4rem 0 1.2rem; perspective: 1100px; }
 .karte { position: relative; display: flex; flex-direction: column; aspect-ratio: 63 / 88; overflow: hidden; border: 10px solid var(--f); border-radius: 20px; background: var(--creme); color: #17211f; text-decoration: none; box-shadow: 0 10px 22px -8px #0009; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.js .karte { will-change: transform; touch-action: none; cursor: grab; }
+.js .hand .karte { will-change: transform; touch-action: none; cursor: grab; }
 .karte.gezogen { cursor: grabbing; box-shadow: 0 30px 40px -14px #000a; }
 .karte svg, .karte-foto { display: block; width: 100%; flex: 1 1 0; min-height: 0; background: var(--h); color: var(--f); padding: 1.1rem; }
 .karte-foto { padding: .8rem .5rem 0; overflow: hidden; } .karte-foto img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; pointer-events: none; }
@@ -68,7 +68,7 @@ button.haupt { background: var(--gelb); color: #17211f; border-color: var(--gelb
 .karte-gelb { --f: #0b1d1b; --h: #f4bd2a; } .karte-petrol { --f: #1c6a7a; --h: #d6e9ec; } .karte-rot { --f: #b5462f; --h: #f6ddd3; } .karte-lila { --f: #74497c; --h: #eadcec; }
 .tisch-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; min-height: 44px; }
 .tisch-leiste button { background: #ffffff14; border-color: #ffffff4d; } .tisch-leiste button:hover { border-color: var(--creme); }
-.tisch-leiste p { margin: 0; color: #c9d8d1; font-size: .95rem; }
+.tisch-leiste a { color: var(--creme); font-weight: 600; padding: .6rem 0; } .tisch-leiste p { margin: 0; color: #c9d8d1; font-size: .95rem; }
 .neueste { padding-top: 3rem; }
 .neueste .folge { margin-bottom: 1rem; }
 .weiter { display: inline-block; padding: .55rem 0; font-weight: 600; }
@@ -77,7 +77,7 @@ button.haupt { background: var(--gelb); color: #17211f; border-color: var(--gelb
 .buehne { --f: #17312f; position: relative; display: grid; align-items: center; gap: 1rem 3rem; margin-top: .6rem; padding: clamp(1.4rem, 4vw, 3.2rem); border-radius: 28px; view-transition-name: buehne; }
 .buehne p:last-child { margin-bottom: 0; } .klein { font-size: 1rem; max-width: 38rem; }
 .buehne-gelb { background: var(--gelb); color: #17211f; } .buehne-petrol { background: #164b57; color: var(--creme); } .buehne-rot { background: #a23c28; color: var(--creme); } .buehne-lila { background: var(--lila); color: var(--creme); }
-.buehne + section { margin-top: 2rem; }
+.buehne + * { margin-top: 2rem; }
 .auftakt { width: min(100% - 2.5rem, 70rem); margin-inline: auto; padding: 2.5rem 0 1rem; }
 .text > * { max-width: 40rem; } .text h2 { margin-top: 2.4rem; } .buehne + .text h2:first-child { margin-top: 2.6rem; }
 .recht { padding-top: 1.5rem; } .recht h2 { font-size: 1.25rem; margin-top: 2rem; }
@@ -121,14 +121,34 @@ summary { cursor: pointer; font-weight: 600; color: var(--link); padding: .65rem
 .mini-player .sp-uhr { color: #c9d8d1; margin: 0; } .mini-zu { padding: 0; border: 0; background: none; display: grid; place-items: center; }
 @keyframes hoch { from { transform: translateY(150%); } }
 
+/* Übersicht und Listen */
+.uebersicht-kopf, .kategorie, .nachbarn { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+.uebersicht-kopf { padding: clamp(1rem, 4vw, 2.6rem) 0 0; }
+.kategorie { padding-top: 2.4rem; scroll-margin-top: 0; } .kategorie .gross { margin-bottom: .2rem; } .kategorie > p { color: var(--leise); }
+.auslage { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 1.6rem; }
+.auslage .karte { max-width: 17rem; } .karte small { margin-top: auto; padding-top: .3rem; color: #4a5a56; font-size: .92rem; }
+.zeilen { list-style: none; margin: 0; padding: 0; } .zeilen li { border-top: 1px solid var(--linie); }
+.zeilen a { display: grid; grid-template-columns: 4rem 1fr auto; gap: .1rem 1rem; align-items: baseline; padding: .75rem 0; color: inherit; text-decoration: none; } .zeilen a:hover b { text-decoration: underline; text-underline-offset: .2em; }
+.kategorie .zeilen a { grid-template-columns: 14rem 1fr; }
+.zeilen b { font-weight: 600; } .zeilen span, .zeilen small { color: var(--leise); font-size: .95rem; }
+.archiv { padding-top: 1.4rem; }
+.zurueck { margin: 0 0 .8rem; } .zurueck a { display: inline-block; color: inherit; padding: .5rem 0; font-weight: 600; text-decoration-thickness: 1px; }
+.folge-titel a { color: inherit; text-decoration: none; } .folge-titel a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.weiter + .weiter { margin-left: 1.6rem; }
+.folgenseite h1 { font-size: clamp(1.9rem, 1.4rem + 2.4vw, 3.2rem); max-width: 24em; }
+.einzelfolge .spieler { max-width: none; margin-top: 0; } .einzelfolge .hinweis { margin-bottom: 1.6rem; } .einzelfolge .artikel h2 { margin-top: 2.2rem; scroll-margin-top: 1.5rem; }
+.nachbarn { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.nachbar { display: grid; gap: .2rem; padding: 1rem 1.2rem; border-radius: 16px; background: var(--flaeche); color: inherit; text-decoration: none; line-height: 1.35; } .nachbar small { color: var(--leise); font-size: .95rem; } .nachbar[rel="next"] { grid-column: 2; text-align: right; }
+.nachbar:hover b { text-decoration: underline; text-underline-offset: .2em; }
+
 /* Weltlage */
 #globus { display: block; width: 100%; max-width: 27rem; aspect-ratio: 1; margin-inline: auto; cursor: grab; touch-action: pan-y; } #globus:active { cursor: grabbing; }
 .themen-block h2 { margin: .8rem 0 .6rem; }
 .themen { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem 1rem; }
-.themen b { font-weight: 400; } .themen span { flex: 0 0 3.6rem; color: #f4bd2a; font-variant-numeric: tabular-nums; }
+.themen b { font-weight: 400; } .themen span { flex: 0 0 3.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .themen li { display: flex; gap: .6rem; }
 .themen button { display: flex; gap: .6rem; align-items: baseline; width: 100%; text-align: left; line-height: 1.35; padding: .55rem .8rem; border: 0; background: transparent; }
-.themen button[aria-pressed="true"] { background: #ffffff24; } @media (hover: hover) { .themen button:hover { background: #ffffff17; } }
+.themen button[aria-pressed="true"] { background: #17211f; color: var(--creme); } @media (hover: hover) { .themen button:hover { background: #17211f1f; } }
 
 /* Über mich */
 .neigt { position: relative; transform: perspective(900px) rotateX(var(--kx, 0deg)) rotateY(var(--ky, 0deg)); transition: transform .35s ease-out; }
@@ -180,7 +200,7 @@ legend { font-weight: 700; font-size: 1.15rem; padding: 0; margin-bottom: .5rem;
 .mini { border: 0; padding: 0; background: none; } .mini svg { display: block; width: 100%; height: auto; }
 
 @media (min-width: 52rem) {
-  .buehne-gelb, .buehne-rot { grid-template-columns: 1.6fr 1fr; } .buehne-motiv { width: 100%; max-width: 19rem; justify-self: center; } .buehne-petrol { grid-template-columns: 1.1fr 1fr; } .buehne-petrol #globus { grid-column: 2; grid-row: 1 / 3; } .buehne-petrol .themen-block { align-self: start; }
+  .projekt .buehne { grid-template-columns: 1.6fr 1fr; } .buehne-motiv { width: 100%; max-width: 19rem; justify-self: center; } .projekt .buehne-breit { grid-template-columns: 1.1fr 1fr; } .buehne-breit #globus { grid-column: 2; grid-row: 1 / 3; } .buehne-breit .themen-block { align-self: start; }
   .buehne-lila { grid-template-columns: 1.3fr 1fr; }
 }
 @media (max-width: 51.99rem) {
@@ -193,11 +213,15 @@ legend { font-weight: 700; font-size: 1.15rem; padding: 0; margin-bottom: .5rem;
   .suchknopf { padding: 0; justify-content: center; border: 0; } .suchknopf span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .tisch { margin-top: -3.6rem; padding: 4rem 1.25rem 1.2rem; }
   .tisch h1 { font-size: clamp(1.8rem, 8.4vw, 2.6rem); } .tisch .lead { font-size: 1.05rem; margin-bottom: .4rem; }
-  .hand { grid-template-columns: 1fr; justify-items: center; padding: 2.2rem 0 .8rem; }
-  .js .hand { height: min(24rem, 49svh); min-height: 17rem; } .js .karte { grid-area: 1 / 1; height: 100%; touch-action: pan-y; }
-  html:not(.js) .karte { width: min(100%, 16rem); }
+  .hand { grid-auto-flow: row; grid-template-columns: 1fr; grid-auto-columns: auto; justify-items: center; padding: 2.2rem 0 .8rem; }
+  .js .hand { height: min(24rem, 49svh); min-height: 17rem; } .js .hand .karte { grid-area: 1 / 1; height: 100%; touch-action: pan-y; }
+  html:not(.js) .hand .karte { width: min(100%, 16rem); }
   .tisch-leiste { justify-content: center; text-align: center; }
   .buehne-motiv { display: none; }
+  .auslage { grid-template-columns: 1fr; gap: .8rem; } .auslage .karte { flex-direction: row; aspect-ratio: auto; max-width: none; border-width: 7px; border-radius: 16px; min-height: 8rem; }
+  .auslage .karte svg { flex: 0 0 34%; width: 34%; height: auto; padding: .8rem; } .auslage .karte strong { font-size: 1.3rem; } .auslage .karte-text { flex: 1; padding: .7rem .9rem; }
+  .zeilen a { grid-template-columns: 3.6rem 1fr; } .zeilen small { grid-column: 2; } .kategorie .zeilen a { grid-template-columns: 1fr; } .kategorie .zeilen small { grid-column: 1; }
+  .nachbarn { grid-template-columns: 1fr; } .nachbar[rel="next"] { grid-column: 1; text-align: left; }
   .buehne { border-radius: 22px; margin-top: .2rem; }
   .sp-play { width: 52px; height: 52px; } .sp-reihe { gap: .8rem; } .sp-spur { height: 58px; }
   .sp-kapitel { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1.1rem; padding: .2rem 1.1rem; scrollbar-width: none; } .sp-kapitel button { flex: none; }

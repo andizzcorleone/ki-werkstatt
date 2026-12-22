@@ -1,28 +1,28 @@
 // Erzeugt von quelle/bauen.py
 window.SUCHDATEN = [
 {
-"a": "Seite",
-"t": "KI-Werkstatt",
-"x": "Ein Podcast zu Power BI und Fabric, ein Geopolitik-Format und ein Kartengenerator.",
-"u": "index.html"
-},
-{
-"a": "Seite",
+"a": "Projekt",
 "t": "Power BI Update",
 "x": "Wöchentlicher Podcast mit kurzen Artikeln zu Power BI und Microsoft Fabric.",
 "u": "power-bi.html"
 },
 {
-"a": "Seite",
+"a": "Projekt",
 "t": "Weltlage",
 "x": "Aufbau, Ablauf und Themen des Podcast-Formats Weltlage.",
 "u": "weltlage.html"
 },
 {
-"a": "Seite",
+"a": "Projekt",
 "t": "Kartengenerator",
 "x": "Rahmen, Motiv und Texte wählen und die Karte als Bild speichern.",
 "u": "karten.html"
+},
+{
+"a": "Seite",
+"t": "Projekte",
+"x": "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.",
+"u": "projekte.html"
 },
 {
 "a": "Seite",
@@ -43,153 +43,153 @@ window.SUCHDATEN = [
 "u": "datenschutz.html"
 },
 {
-"a": "Folge KW 52",
+"a": "Folge KW 52 2026",
 "t": "R- und Python-Visuals laufen aus, Kataloge rücken zusammen",
 "x": "Eine Frist im Mai 2027, Apps per Chat aus dem semantischen Modell und eine Falle bei leeren Zeilen in Direct Lake.",
-"u": "power-bi.html#kw52"
+"u": "power-bi/2026-kw52.html"
 },
 {
-"a": "Artikel KW 52",
+"a": "Artikel KW 52 2026",
 "t": "Bis Mai 2027 umbauen",
 "x": "Microsoft kündigt R- und Python-Visuals ab, auch R-basierte Custom Visuals. Ab Mai 2027 funktionieren sie in veröffentlichten Berichten nicht mehr, auch nicht in bestehenden. Wer solche Berichte hat, sollte jetzt eine Liste machen. Noch früher endet der Q&A Virtual Analyst in der iOS-App: am 22. Januar 2027.",
-"u": "power-bi.html#kw52-1"
+"u": "power-bi/2026-kw52.html#abschnitt-1"
 },
 {
-"a": "Artikel KW 52",
+"a": "Artikel KW 52 2026",
 "t": "Apps per Beschreibung",
 "x": "Power BI Desktop for Apps ist als Vorschau da. Man wählt ein veröffentlichtes semantisches Modell, beschreibt die gewünschte App, und ein Agent baut die erste Fassung. App-Rechte und Modell-Rechte bleiben getrennt: Wer die App nutzt, braucht auch Leserechte auf jedem verbundenen Modell.",
-"u": "power-bi.html#kw52-2"
+"u": "power-bi/2026-kw52.html#abschnitt-2"
 },
 {
-"a": "Artikel KW 52",
+"a": "Artikel KW 52 2026",
 "t": "Metadaten anbinden statt Daten kopieren",
 "x": "OneLake Catalog Federation ist allgemein verfügbar. Fabric spiegelt dabei die Metadaten fremder Kataloge, zum Beispiel AWS Glue, und liest die Tabellen dort, wo sie liegen. Werden Rechte im Quellkatalog entzogen, greift das beim nächsten Lesen.",
-"u": "power-bi.html#kw52-3"
+"u": "power-bi/2026-kw52.html#abschnitt-3"
 },
 {
-"a": "Artikel KW 52",
+"a": "Artikel KW 52 2026",
 "t": "Praxis: die Leerzeile in Direct Lake",
 "x": "SQLBI zeigt, dass ein Slicer in Direct Lake auf OneLake eine Leerzeile anbieten kann, obwohl alle Schlüssel passen. Die Option „Assume referential integrity“ entfernt sie aus dem Slicer. Echte Datenfehler behebt sie nicht, sie macht sie nur schwerer auswählbar.",
-"u": "power-bi.html#kw52-4"
+"u": "power-bi/2026-kw52.html#abschnitt-4"
 },
 {
-"a": "Folge KW 51",
+"a": "Folge KW 51 2026",
 "t": "Der eigenständige Power BI Copilot verschwindet",
 "x": "Neue Copilot-Standards, Auslastung im Warehouse sichtbar gemacht und eine Einstellung, die DirectQuery beschleunigen kann.",
-"u": "power-bi.html#kw51"
+"u": "power-bi/2026-kw51.html"
 },
 {
-"a": "Artikel KW 51",
+"a": "Artikel KW 51 2026",
 "t": "Copilot: zwei Termine",
 "x": "Der eigenständige Power BI Copilot endet am 15. Januar 2027. Schon ab dem 18. Dezember 2026 ist Microsoft Copilot in Power BI und Fabric standardmäßig an und der alte aus. Haben Admins die Schalter bereits selbst gesetzt, bleibt ihre Wahl bestehen. Der Copilot innerhalb von Berichten ist nicht betroffen.",
-"u": "power-bi.html#kw51-1"
+"u": "power-bi/2026-kw51.html#abschnitt-1"
 },
 {
-"a": "Artikel KW 51",
+"a": "Artikel KW 51 2026",
 "t": "Wie voll war der Pool?",
 "x": "SQL Pool Insights zeigt jetzt die Auslastung in vNodes. Bisher gab es nur die Aussage, ob ein Pool unter Druck stand. Die Sicht lässt sich per T-SQL mit den ausgeführten Abfragen verbinden, so findet man den Verursacher einer Lastspitze. Der Rat dazu: auf Trends achten, nicht auf einzelne Zeilen.",
-"u": "power-bi.html#kw51-2"
+"u": "power-bi/2026-kw51.html#abschnitt-2"
 },
 {
-"a": "Artikel KW 51",
+"a": "Artikel KW 51 2026",
 "t": "Direkt nach VS Code",
 "x": "In Power BI Desktop öffnet eine neue Schaltfläche das Projekt in Visual Studio Code, samt GitHub Copilot und dem Kontext des Berichts. Voraussetzung ist ein Projekt im PBIP-Format.",
-"u": "power-bi.html#kw51-3"
+"u": "power-bi/2026-kw51.html#abschnitt-3"
 },
 {
-"a": "Artikel KW 51",
+"a": "Artikel KW 51 2026",
 "t": "Praxis: weniger SQL-Abfragen",
 "x": "Chris Webb hat die Modelleigenschaft „Value Filter Behavior“ in DirectQuery getestet. Mit „Independent“ statt „Coalesced“ sank die Zahl der SQL-Abfragen in seinem Beispiel von fünf auf vier und die Laufzeit von rund sieben auf fünfeinhalb Sekunden. Vor einer Umstellung unbedingt prüfen, ob die Ergebnisse gleich bleiben.",
-"u": "power-bi.html#kw51-4"
+"u": "power-bi/2026-kw51.html#abschnitt-4"
 },
 {
-"a": "Folge KW 50",
+"a": "Folge KW 50 2026",
 "t": "Neue Zeilen nach Sekunden: die Metadata Sync ist da",
 "x": "Der SQL Analytics Endpoint aktualisiert sich selbst, Refreshes laufen minutengenau und leere Datumswerte bekommen einen Platzhalter.",
-"u": "power-bi.html#kw50"
+"u": "power-bi/2026-kw50.html"
 },
 {
-"a": "Artikel KW 50",
+"a": "Artikel KW 50 2026",
 "t": "Kein Extra-Aufruf nach dem Laden",
 "x": "Der Ladevorgang ist fertig, der Bericht zeigt aber noch alte Zahlen: Dieses Problem soll die neue Metadata Sync für den SQL Analytics Endpoint lösen, die jetzt allgemein verfügbar ist. Daten sind typischerweise nach Sekunden abfragbar. Ist eine Abfrage schneller als der Hintergrundprozess, wird die Tabelle vorher aktualisiert.",
-"u": "power-bi.html#kw50-1"
+"u": "power-bi/2026-kw50.html#abschnitt-1"
 },
 {
-"a": "Artikel KW 50",
+"a": "Artikel KW 50 2026",
 "t": "Bestehende Endpoints selbst umstellen",
 "x": "Neue Endpoints nutzen die neue Sync automatisch, bestehende nicht. Für den Wechsel gibt es drei APIs in der Vorschau, darunter eine Prüfung ohne Änderungen. Beim Ergebnis „Partially Succeeded“ genau hinsehen: Die übrigen Tabellen werden dann nicht automatisch synchronisiert.",
-"u": "power-bi.html#kw50-2"
+"u": "power-bi/2026-kw50.html#abschnitt-2"
 },
 {
-"a": "Artikel KW 50",
+"a": "Artikel KW 50 2026",
 "t": "Refresh um 8:10 Uhr",
 "x": "Mit dem Scheduler in Fabric ist man nicht mehr an das 30-Minuten-Raster gebunden. Oft ist aber die bessere Frage, was den Refresh auslösen soll: die Uhr, ein Ereignis oder ein fertiger Ladevorgang.",
-"u": "power-bi.html#kw50-3"
+"u": "power-bi/2026-kw50.html#abschnitt-3"
 },
 {
-"a": "Artikel KW 50",
+"a": "Artikel KW 50 2026",
 "t": "Praxis: leere Datumswerte",
 "x": "SQLBI empfiehlt für offene Datumswerte einen ganzzahligen Schlüssel mit einem Platzhalter wie −1. Die Nebenwirkung: Die Tabelle lässt sich dann nicht mehr als Datumstabelle markieren. Mit der kalenderbasierten Time Intelligence ist das leichter zu handhaben.",
-"u": "power-bi.html#kw50-4"
+"u": "power-bi/2026-kw50.html#abschnitt-4"
 },
 {
-"a": "Folge KW 49",
+"a": "Folge KW 49 2026",
 "t": "Fabric ohne feste Kapazität, mit Kleingedrucktem",
 "x": "F0 und On-Demand-Abrechnung, Schutz vor ungewolltem Datenabfluss und E-Mails, die trotz Tippfehler ankommen.",
-"u": "power-bi.html#kw49"
+"u": "power-bi/2026-kw49.html"
 },
 {
-"a": "Artikel KW 49",
+"a": "Artikel KW 49 2026",
 "t": "Zahlen nach Verbrauch",
 "x": "Mit F0 gibt es in der Vorschau eine Fabric-Kapazität ohne feste Rechenleistung und ohne Vorabkosten dafür. Ab F2 lassen sich außerdem einzelne Workloads, etwa Data Warehouse, auf On-Demand umstellen, wenn dort Lastspitzen auftreten.",
-"u": "power-bi.html#kw49-1"
+"u": "power-bi/2026-kw49.html#abschnitt-1"
 },
 {
-"a": "Artikel KW 49",
+"a": "Artikel KW 49 2026",
 "t": "Der Haken beim Preis",
 "x": "On-Demand-Verbrauch wird nicht geglättet und kostet je nach Kategorie das Ein- bis Dreifache des regulären Pay-as-you-go-Preises. Speicher kommt extra dazu. Ein Limit über 24 Stunden bremst neue Vorgänge, laufende werden noch beendet.",
-"u": "power-bi.html#kw49-2"
+"u": "power-bi/2026-kw49.html#abschnitt-2"
 },
 {
-"a": "Artikel KW 49",
+"a": "Artikel KW 49 2026",
 "t": "Ausgehende Verbindungen sperren",
 "x": "Outbound Access Protection ist für semantische Modelle und interaktive Berichte allgemein verfügbar. Jeder Workspace setzt seine eigenen Regeln durch. Ein Stolperstein: Auch der Zugriff auf ein Lakehouse im selben Workspace braucht eine Ausnahme. Was der Browser selbst lädt, etwa Bilder per URL, erfasst der Schutz nicht.",
-"u": "power-bi.html#kw49-3"
+"u": "power-bi/2026-kw49.html#abschnitt-3"
 },
 {
-"a": "Artikel KW 49",
+"a": "Artikel KW 49 2026",
 "t": "Praxis: Action.Try",
 "x": "In Dataflows Gen2 kann eine ungültige E-Mail-Adresse den ganzen Versand stoppen. Chris Webb umschließt jede einzelne Aktion mit Action.Try. Dann schlägt nur die fehlerhafte Nachricht fehl, die anderen gehen raus.",
-"u": "power-bi.html#kw49-4"
+"u": "power-bi/2026-kw49.html#abschnitt-4"
 },
 {
-"a": "Folge KW 48",
+"a": "Folge KW 48 2026",
 "t": "Nach der Ignite: Governance zieht in den OneLake-Katalog",
 "x": "Apps im Desktop, serverloses PostgreSQL in Fabric und eine Volltextsuche, die „phone“ nicht mit „headphones“ verwechselt.",
-"u": "power-bi.html#kw48"
+"u": "power-bi/2026-kw48.html"
 },
 {
-"a": "Artikel KW 48",
+"a": "Artikel KW 48 2026",
 "t": "Purview Data Governance läuft aus",
 "x": "Microsoft macht den OneLake-Katalog zum Ort für Daten-Governance und stellt Purview Data Governance ein. Die Bereiche für Sicherheit und Compliance, etwa Information Protection und Data Loss Prevention, bleiben bestehen.",
-"u": "power-bi.html#kw48-1"
+"u": "power-bi/2026-kw48.html#abschnitt-1"
 },
 {
-"a": "Artikel KW 48",
+"a": "Artikel KW 48 2026",
 "t": "Apps und Datenbanken in Fabric",
 "x": "Fabric Apps und das Open-Source-Werkzeug Rayfin sind allgemein verfügbar. Dazu kommt HorizonDB als Vorschau: ein serverloses PostgreSQL, das nach fünf Minuten ohne Aktivität pausiert.",
-"u": "power-bi.html#kw48-2"
+"u": "power-bi/2026-kw48.html#abschnitt-2"
 },
 {
-"a": "Artikel KW 48",
+"a": "Artikel KW 48 2026",
 "t": "Kennzahlen offen beschreiben",
 "x": "Semantic Views starten als Vorschau. Kennzahlen werden einmal zentral definiert, auf Basis des offenen Projekts Apache Ossie, das noch im Incubator-Status ist.",
-"u": "power-bi.html#kw48-3"
+"u": "power-bi/2026-kw48.html#abschnitt-3"
 },
 {
-"a": "Artikel KW 48",
+"a": "Artikel KW 48 2026",
 "t": "Praxis: Volltextsuche in DAX",
 "x": "TEXTCONTAINS prüft, ob ein Begriff vorkommt, TEXTSIMILARITY liefert einen Wert für die Relevanz. Voraussetzung ist ein Volltextindex ab Kompatibilitätsgrad 1708. Er kostet Speicher und verlängert die Aktualisierung, also nur für Spalten nutzen, in denen wirklich gesucht wird.",
-"u": "power-bi.html#kw48-4"
+"u": "power-bi/2026-kw48.html#abschnitt-4"
 }
 ];

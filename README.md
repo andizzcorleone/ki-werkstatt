@@ -2,10 +2,29 @@
 
 Statische Website mit Podcast, Projektseite und Kartengenerator. Keine Abhängigkeiten, keine externen Dienste.
 
+## Struktur
+Vier Ebenen, die beim Wachsen gleich bleiben:
+
+1. **Startseite:** höchstens vier ausgewählte Karten und die neueste Folge.
+2. **Projekte:** alle Projekte nach Kategorie (Hören, Ausprobieren, Werkzeuge). Leere Kategorien erscheinen nicht.
+3. **Projektseite:** eine von drei Vorlagen, `podcast`, `anwendung` oder `beschreibung`.
+4. **Folge:** eigene Seite je Podcast-Folge. Auf der Projektseite stehen die neuesten fünf, ältere im Archiv.
+
+Die Navigation enthält nie einzelne Projekte. Farben gehören zur Kategorie, nicht zum Projekt.
+Aufgenommen wird nur, was man hören, ausprobieren oder nachbauen kann.
+
+## Neues Projekt ergänzen
+1. In `quelle/projekte.json` einen Eintrag anlegen. `id` wird zur Adresse und sollte sich danach nicht mehr ändern.
+2. Motiv als `quelle/motive/<name>.svg` ablegen: Feld 200 x 150, Farbe `currentColor`.
+3. Inhalt als `quelle/seiten/<id>.html` schreiben (bei `podcast` freiwillig).
+4. `python quelle/bauen.py` ausführen. Fehlende oder falsche Angaben werden gemeldet.
+
+`"startseite": 1` bis `4` legt eine Karte auf die Startseite, `"archiv": true` verschiebt ein Projekt ins Archiv. Skripte für eine Anwendung liegen in `js/` und stehen im Feld `skripte`.
+
 ## Neue Folge ergänzen
-1. MP3 nach `audio/` legen, zum Beispiel `daten-update-2027-kw02.mp3`.
-2. In `quelle/folgen.json` oben einen Eintrag ergänzen.
-3. `py -3.14 quelle/wellen.py` berechnet die Wellenform. Kapitel stehen als `[Sekunde, Titel]` unter `kapitel`, sie sind freiwillig.
+1. MP3 nach `audio/` legen, zum Beispiel `daten-update-2027-kw02.mp3`. Jahr und Woche im Dateinamen bestimmen Adresse und Reihenfolge.
+2. In `quelle/folgen.json` einen Eintrag ergänzen. Kapitel stehen als `[Sekunde, Titel]` unter `kapitel`, sie sind freiwillig.
+3. `py -3.14 quelle/wellen.py` berechnet die Wellenform.
 4. `python quelle/bauen.py` ausführen und die geänderten Seiten committen.
 
 ## Impressum ändern

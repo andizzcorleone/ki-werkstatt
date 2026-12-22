@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-wurzel="{{wurzel}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,19 +8,18 @@
 <meta name="theme-color" content="{{themenfarbe}}">
 <meta name="description" content="{{beschreibung}}">{{robots}}
 <title>{{titel}}</title>{{linkvorschau}}
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/stil.css">
-<script src="js/uebergang.js"></script>
+<link rel="icon" href="{{wurzel}}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{wurzel}}css/stil.css">
+<script src="{{wurzel}}js/uebergang.js"></script>
 </head>
 <body class="{{klasse}}">
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 <header class="kopf">
-  <a class="marke" href="index.html">KI-Werkstatt</a>
+  <a class="marke" href="{{wurzel}}index.html">KI-Werkstatt</a>
   <nav aria-label="Seiten">
-    <a href="power-bi.html"{{nav_power-bi}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 3v18M16 8v8M20 10v4"/></svg><span>Power BI</span></a>
-    <a href="weltlage.html"{{nav_weltlage}}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Weltlage</span></a>
-    <a href="karten.html"{{nav_karten}}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Karten</span></a>
-    <a href="ueber-mich.html"{{nav_ueber-mich}}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
+    <a href="{{wurzel}}index.html"{{nav_index}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Start</span></a>
+    <a href="{{wurzel}}projekte.html"{{nav_projekte}}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projekte</span></a>
+    <a href="{{wurzel}}ueber-mich.html"{{nav_ueber-mich}}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
   </nav>
   <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
 </header>
@@ -29,8 +28,8 @@
 </main>
 <footer class="fuss">
   <p>Privates Projekt. Texte und Stimmen entstehen mit KI-Werkzeugen.</p>
-  <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
+  <p><a href="{{wurzel}}impressum.html">Impressum</a> <a href="{{wurzel}}datenschutz.html">Datenschutz</a></p>
 </footer>
-<script src="js/suche.js"></script>
+<script src="{{wurzel}}js/suche.js"></script>
 {{skripte}}</body>
 </html>

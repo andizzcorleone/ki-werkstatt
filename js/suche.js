@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var knopf = document.getElementById("suchknopf"), dialog, feld, liste, stand, treffer = [], wahl = 0;
+  var WURZEL = document.documentElement.dataset.wurzel || "";
   if (!window.HTMLDialogElement) return;
   knopf.hidden = false;
   function ohne(s) { return s.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "s"); }
@@ -33,14 +34,14 @@
   function suche() {
     var worte = ohne(feld.value).split(/\s+/).filter(Boolean);
     treffer = SUCHDATEN.map(function (d) {
-      var t = ohne(d.t), x = ohne(d.x + " " + d.a), p = worte.length ? 0 : (d.a === "Seite" ? 1 : 0);
+      var t = ohne(d.t), x = ohne(d.x + " " + d.a), p = worte.length ? 0 : (d.a === "Projekt" || d.a === "Seite" ? 1 : 0);
       if (worte.every(function (w) { return t.includes(w) || x.includes(w); })) worte.forEach(function (w) { p += t.includes(w) ? 3 : 1; });
       return { d: d, p: p };
     }).filter(function (r) { return r.p > 0; }).sort(function (a, b) { return b.p - a.p; }).slice(0, 12);
     liste.textContent = "";
     treffer.forEach(function (r, i) {
       var li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("span"), b = document.createElement("b"), x = document.createElement("small");
-      li.id = "treffer-" + i; li.setAttribute("role", "option"); a.href = r.d.u; a.tabIndex = -1; s.textContent = r.d.a; hervor(b, r.d.t, worte);
+      li.id = "treffer-" + i; li.setAttribute("role", "option"); a.href = WURZEL + r.d.u; a.tabIndex = -1; s.textContent = r.d.a; hervor(b, r.d.t, worte);
       var ab = 0, k = ohne(r.d.x); worte.forEach(function (w) { var p = k.indexOf(w); if (p > 90 && !ab) ab = r.d.x.lastIndexOf(" ", p - 40) + 1; });
       hervor(x, (ab ? "… " : "") + r.d.x.slice(ab, ab + 130) + (r.d.x.length > ab + 130 ? " …" : ""), worte);
       a.append(s, b, x); li.append(a); liste.append(li);
@@ -54,7 +55,7 @@
     if (!dialog) baue(); if (dialog.open) return;
     function zeige() { dialog.showModal(); feld.value = ""; suche(); feld.focus(); }
     if (window.SUCHDATEN) return zeige();
-    var s = document.createElement("script"); s.src = "js/suchdaten.js"; s.onload = zeige; document.head.append(s);
+    var s = document.createElement("script"); s.src = WURZEL + "js/suchdaten.js"; s.onload = zeige; document.head.append(s);
   }
   knopf.addEventListener("click", oeffne);
   addEventListener("keydown", function (e) {
