@@ -42,6 +42,9 @@ Je Technologie ein `<li>` in `quelle/seiten/ueber-mich.html` und ein Zeichen in 
 3. `py -3.14 quelle/wellen.py` berechnet die Wellenform.
 4. `python quelle/bauen.py` ausführen und die geänderten Seiten committen.
 
+## Obstsalat
+`js/obstsalat.js` ist das ganze Spiel. Mit Webcam vergleicht es je zwei verkleinerte Kamerabilder und wertet Bewegung im Umkreis des Obsts, ohne Bibliothek und ohne Netzwerk. Das Feld `"einseitig": true` in `quelle/projekte.json` hält eine Anwendung am PC auf einem Bildschirm.
+
 ## Weltlage-Atlas
 `weltlage-atlas/` ist eine eigene kleine Anwendung und wird fertig hierher gebaut, nicht von `bauen.py`. Quelle ist das private Weltlage-Projekt (`atlas_web/web_bauen.py`). Dateien hier nicht von Hand ändern. Neue Folgen zusätzlich in `quelle/seiten/weltlage.html` und unter `suche` in `quelle/projekte.json` eintragen.
 

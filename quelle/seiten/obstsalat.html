@@ -1,0 +1,31 @@
+<!-- Bühne -->
+  <ul class="regeln">
+    <li>Zerteile das Obst, bevor es wieder herunterfällt.</li>
+    <li>Lass die Bomben mit dem gelben Kreuz in Ruhe.</li>
+    <li>Schnell hintereinander gibt mehr Punkte.</li>
+    <li>Nach drei Fehlern ist die Runde vorbei.</li>
+  </ul>
+<!-- Ende Bühne -->
+<section class="spiel" aria-label="Spiel">
+  <p id="ohne-skript">Für das Spiel muss JavaScript eingeschaltet sein.</p>
+  <div id="spielfeld" class="spielfeld" data-zustand="bereit" hidden>
+    <video id="kamera" muted playsinline aria-hidden="true"></video>
+    <canvas id="spielbild" aria-hidden="true"></canvas>
+    <div id="stand" class="stand" hidden>
+      <p><span id="punkte">0</span> Punkte <b id="kombo"></b></p>
+      <p id="herzen" role="img" aria-label="3 von 3 Leben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg></p>
+    </div>
+    <p id="zuruf" class="zuruf" aria-hidden="true"></p>
+    <div id="tafel" class="tafel papier">
+      <h2 id="tafel-titel" aria-live="polite">Bereit?</h2>
+      <p id="tafel-text" data-anfang="Zerteile das Obst und lass die Bomben fliegen. Mit Webcam: Stell dich so hin, dass man deine Arme sieht.">Zerteile das Obst und lass die Bomben fliegen. Mit Webcam: Stell dich so hin, dass man deine Arme sieht.</p>
+      <div class="knoepfe">
+        <button type="button" id="mit-kamera" class="haupt">Mit Webcam spielen</button>
+        <button type="button" id="mit-zeiger">Mit Maus oder Finger</button>
+      </div>
+      <p id="spielmeldung" role="status"></p>
+      <p class="privat">Das Kamerabild bleibt auf deinem Gerät. Es wird nicht gespeichert und nicht übertragen.</p>
+    </div>
+    <button type="button" id="kamera-aus" class="kamera-aus" hidden>Kamera aus</button>
+  </div>
+</section>

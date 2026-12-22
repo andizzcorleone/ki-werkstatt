@@ -355,7 +355,7 @@ def main():
         bild, titel = p.get("vorschaubild", "vorschau"), f"{p['titel']}: KI-Werkstatt"
         skripte = p.get("skripte", []) + (["config", "player"] if p["vorlage"] == "podcast" else [])
         schreibe(f"{p['id']}.html", titel, p["beschreibung"], projektseite(p, kategorien), skripte, "projekte",
-                 f"projekt vorlage-{p['vorlage']} seite-{p['id']}" + (" einseitig" if p["vorlage"] == "podcast" else ""), linkvorschau(f"{p['id']}.html", titel, p["beschreibung"], bild))
+                 f"projekt vorlage-{p['vorlage']} seite-{p['id']}" + (" einseitig" if p["vorlage"] == "podcast" or p.get("einseitig") else ""), linkvorschau(f"{p['id']}.html", titel, p["beschreibung"], bild))
         for i, f in enumerate(p.get("liste", [])):
             soll.add(f["url"])
             titel = f"{f['titel']}: {p['titel']}"

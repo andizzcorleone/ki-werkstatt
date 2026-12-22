@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de" data-wurzel="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#17312f">
+<meta name="description" content="Reaktionsspiel für den Browser: fliegendes Obst mit Webcam, Maus oder Finger zerteilen.">
+<title>Obstsalat: KI-Werkstatt</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="KI-Werkstatt">
+<meta property="og:title" content="Obstsalat: KI-Werkstatt">
+<meta property="og:description" content="Reaktionsspiel für den Browser: fliegendes Obst mit Webcam, Maus oder Finger zerteilen.">
+<meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/obstsalat.html">
+<meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KI-Werkstatt: Mit KI gebaut">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+<script src="js/uebergang.js"></script>
+</head>
+<body class="projekt vorlage-anwendung seite-obstsalat einseitig">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <a class="marke" href="index.html">KI-Werkstatt</a>
+  <nav aria-label="Seiten">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Start</span></a>
+    <a href="projekte.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projekte</span></a>
+    <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
+  </nav>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
+</header>
+<main id="inhalt">
+<section class="buehne buehne-rot">
+<div class="buehne-karte">
+<span class="buehne-bild motiv"><img class="stich" src="bilder/motiv-obstsalat-stich.webp" width="720" height="576" alt=""><img class="gemalt" src="bilder/motiv-obstsalat.webp" width="720" height="576" alt=""></span>
+<p class="zurueck"><a href="projekte.html#ausprobieren"><span aria-hidden="true">←</span> Projekte: Ausprobieren</a></p>
+<h1>Obstsalat</h1>
+<p class="lead">Ein Spiel zum Aufstehen: Obst fliegt hoch, du wischst mit den Armen hindurch.</p>
+<p class="klein">Das Original ist ein Python-Programm mit Handerkennung. Diese Fassung achtet nur auf Bewegung und lädt deshalb nichts nach.</p>
+</div>
+  <ul class="regeln">
+    <li>Zerteile das Obst, bevor es wieder herunterfällt.</li>
+    <li>Lass die Bomben mit dem gelben Kreuz in Ruhe.</li>
+    <li>Schnell hintereinander gibt mehr Punkte.</li>
+    <li>Nach drei Fehlern ist die Runde vorbei.</li>
+  </ul>
+</section>
+<section class="spiel" aria-label="Spiel">
+  <p id="ohne-skript">Für das Spiel muss JavaScript eingeschaltet sein.</p>
+  <div id="spielfeld" class="spielfeld" data-zustand="bereit" hidden>
+    <video id="kamera" muted playsinline aria-hidden="true"></video>
+    <canvas id="spielbild" aria-hidden="true"></canvas>
+    <div id="stand" class="stand" hidden>
+      <p><span id="punkte">0</span> Punkte <b id="kombo"></b></p>
+      <p id="herzen" role="img" aria-label="3 von 3 Leben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg></p>
+    </div>
+    <p id="zuruf" class="zuruf" aria-hidden="true"></p>
+    <div id="tafel" class="tafel papier">
+      <h2 id="tafel-titel" aria-live="polite">Bereit?</h2>
+      <p id="tafel-text" data-anfang="Zerteile das Obst und lass die Bomben fliegen. Mit Webcam: Stell dich so hin, dass man deine Arme sieht.">Zerteile das Obst und lass die Bomben fliegen. Mit Webcam: Stell dich so hin, dass man deine Arme sieht.</p>
+      <div class="knoepfe">
+        <button type="button" id="mit-kamera" class="haupt">Mit Webcam spielen</button>
+        <button type="button" id="mit-zeiger">Mit Maus oder Finger</button>
+      </div>
+      <p id="spielmeldung" role="status"></p>
+      <p class="privat">Das Kamerabild bleibt auf deinem Gerät. Es wird nicht gespeichert und nicht übertragen.</p>
+    </div>
+    <button type="button" id="kamera-aus" class="kamera-aus" hidden>Kamera aus</button>
+  </div>
+</section>
+</main>
+<footer class="fuss">
+  <p>Privates Projekt. Texte, Stimmen und Kartenbilder entstehen mit KI-Werkzeugen.</p>
+  <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
+</footer>
+<script src="js/suche.js"></script>
+<script src="js/obstsalat.js"></script>
+<script src="js/linse.js"></script>
+</body>
+</html>

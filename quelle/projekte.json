@@ -82,6 +82,23 @@
         "neigen",
         "szene"
       ]
+    },
+    {
+      "id": "obstsalat",
+      "titel": "Obstsalat",
+      "kategorie": "ausprobieren",
+      "vorlage": "anwendung",
+      "einseitig": true,
+      "motiv": "obst",
+      "bild": "motiv-obstsalat",
+      "karte": "Fliegendes Obst zerteilen, mit Webcam oder Finger.",
+      "stand": "Läuft im Browser",
+      "beschreibung": "Reaktionsspiel für den Browser: fliegendes Obst mit Webcam, Maus oder Finger zerteilen.",
+      "lead": "Ein Spiel zum Aufstehen: Obst fliegt hoch, du wischst mit den Armen hindurch.",
+      "klein": "Das Original ist ein Python-Programm mit Handerkennung. Diese Fassung achtet nur auf Bewegung und lädt deshalb nichts nach.",
+      "skripte": [
+        "obstsalat"
+      ]
     }
   ]
 }

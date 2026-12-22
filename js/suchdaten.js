@@ -19,6 +19,12 @@ window.SUCHDATEN = [
 "u": "karten.html"
 },
 {
+"a": "Projekt",
+"t": "Obstsalat",
+"x": "Reaktionsspiel für den Browser: fliegendes Obst mit Webcam, Maus oder Finger zerteilen.",
+"u": "obstsalat.html"
+},
+{
 "a": "Seite",
 "t": "Projekte",
 "x": "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.",
