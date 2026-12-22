@@ -22,6 +22,6 @@
   addEventListener("pageswap", function (e) { if (e.viewTransition) still(e.viewTransition); if (e.viewTransition && e.activation) verbinde(e.viewTransition, e.activation.entry.url); });
   addEventListener("pagereveal", function (e) {
     var von = window.navigation && navigation.activation && navigation.activation.from;
-    if (e.viewTransition && von && von.url) { window.ZURUECK = true; verbinde(e.viewTransition, von.url); }
+    if (e.viewTransition && von && von.url) verbinde(e.viewTransition, von.url);
   });
 })();

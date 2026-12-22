@@ -168,6 +168,6 @@
   var von = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url;
   var her = von && karten.find(function (a) { return new URL(a.el.href).pathname === new URL(von).pathname; });
   if (her && her.i >= plaetze()) vorn = her.i - plaetze() + 1;
-  // Klappt die Seite dabei in ihre Karte zurück, liegen die Karten schon, sonst werden sie ausgeteilt
-  if (window.ZURUECK) legeHin(); else austeilen();
+  // Die Seite klappt dabei in ihre Karte zurück, also liegen die Karten schon. Sonst werden sie ausgeteilt.
+  if (her) legeHin(); else austeilen();
 })();
