@@ -346,7 +346,7 @@ def linkvorschau(pfad, titel, beschreibung, bild="vorschau"):
     werte = {
         "og:type": "website", "og:locale": T("de_DE"), "og:site_name": "KI-Werkstatt",
         "og:title": titel, "og:description": beschreibung, "og:url": ADRESSE + unter + ("" if pfad == "index.html" else pfad),
-        "og:image": f"{ADRESSE}bilder/{bild}.png", "og:image:width": "1200", "og:image:height": "630", "og:image:alt": alt,
+        "og:image": f"{ADRESSE}bilder/{bild}.jpg", "og:image:width": "1200", "og:image:height": "630", "og:image:alt": alt,
     }
     tags = "".join(f'\n<meta property="{k}" content="{e(v)}">' for k, v in werte.items())
     return tags + '\n<meta name="twitter:card" content="summary_large_image">'

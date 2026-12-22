@@ -79,7 +79,7 @@
   function melde(p) {
     if (!("mediaSession" in navigator)) return;
     var m = navigator.mediaSession;
-    m.metadata = new MediaMetadata({ title: p.titel, artist: p.sendung + " (KI-Stimmen)", artwork: [{ src: WURZEL + "bilder/vorschau-power-bi.png", sizes: "1200x630", type: "image/png" }] });
+    m.metadata = new MediaMetadata({ title: p.titel, artist: p.sendung + " (KI-Stimmen)", artwork: [{ src: WURZEL + "bilder/vorschau-power-bi.jpg", sizes: "1200x630", type: "image/jpeg" }] });
     [["play", p.spiele], ["pause", function () { p.a.pause(); }], ["seekbackward", function () { p.gehe(p.pos - 15); }], ["seekforward", function () { p.gehe(p.pos + 30); }], ["seekto", function (e) { p.gehe(e.seekTime); }]]
       .forEach(function (x) { try { m.setActionHandler(x[0], x[1]); } catch (e) { /* nicht unterstützt */ } });
   }
