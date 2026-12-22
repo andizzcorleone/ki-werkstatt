@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Rahmen, Motiv und Texte wählen und die Karte als Bild speichern.">
+<title>Kartengenerator: eigene Spielkarten gestalten</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body class="seite-karten">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <a class="marke" href="index.html">KI-Werkstatt</a>
+  <nav aria-label="Projekte">
+    <a href="power-bi.html">Power BI</a>
+    <a href="weltlage.html">Weltlage</a>
+    <a href="karten.html" aria-current="page">Karten</a>
+  </nav>
+</header>
+<main id="inhalt">
+<section class="auftakt schmal">
+  <h1>Kartengenerator</h1>
+  <p class="lead">Gestalte eine Spielkarte und speichere sie als Bild. Alles läuft in deinem Browser, nichts wird übertragen.</p>
+</section>
+<section class="werkbank">
+  <div class="vorschau">
+    <div id="karte" role="img" aria-label="Vorschau der Karte"></div>
+    <div class="knoepfe">
+      <button type="button" id="speichern" class="haupt">Als PNG speichern</button>
+      <button type="button" id="merken">Merken</button>
+    </div>
+    <p id="meldung" role="status"></p>
+  </div>
+  <form id="formular" autocomplete="off">
+    <fieldset>
+      <legend>Beispiel laden</legend>
+      <div class="wahl" id="beispiele"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Motiv</legend>
+      <div class="wahl motive" id="motive"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Rahmen</legend>
+      <div class="wahl" id="rahmen"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Farbe</legend>
+      <div class="wahl farben" id="farben"></div>
+    </fieldset>
+    <fieldset class="texte">
+      <legend>Texte und Werte</legend>
+      <label>Name <input id="name" maxlength="24"></label>
+      <label>Art <input id="art" maxlength="18"></label>
+      <label class="breit">Wirkung <textarea id="wirkung" rows="2" maxlength="110"></textarea></label>
+      <label class="breit">Spruch <textarea id="spruch" rows="2" maxlength="80"></textarea></label>
+      <label>Kosten <input id="kosten" type="number" min="0" max="99" inputmode="numeric"></label>
+      <label>Punkte <input id="punkte" type="number" min="0" max="99" inputmode="numeric"></label>
+    </fieldset>
+  </form>
+</section>
+<section class="gemerkt" id="gemerkt" hidden>
+  <h2>Gemerkte Karten</h2>
+  <p>Tippe auf eine Karte, um sie wieder zu bearbeiten. Beim Schließen der Seite gehen sie verloren.</p>
+  <div id="ablage"></div>
+</section>
+<section class="text">
+  <h2>Woher die Idee kommt</h2>
+  <p>Für selbst gestaltete Kartensets habe ich ein Werkzeug gebaut, das Karten druckfertig zusammensetzt. Diese Version ist eine eigenständige kleine Ausgabe davon, mit eigenen Zeichnungen und frei erfundenen Beispielkarten.</p>
+</section>
+</main>
+<footer class="fuss">
+  <p>Privates Projekt. Texte und Stimmen entstehen mit KI-Werkzeugen.</p>
+  <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
+</footer>
+<script src="js/karten.js"></script>
+</body>
+</html>

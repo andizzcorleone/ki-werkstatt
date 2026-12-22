@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="{{beschreibung}}">{{robots}}
+<title>{{titel}}</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body class="{{klasse}}">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <a class="marke" href="index.html">KI-Werkstatt</a>
+  <nav aria-label="Projekte">
+    <a href="power-bi.html"{{nav_power-bi}}>Power BI</a>
+    <a href="weltlage.html"{{nav_weltlage}}>Weltlage</a>
+    <a href="karten.html"{{nav_karten}}>Karten</a>
+  </nav>
+</header>
+<main id="inhalt">
+{{inhalt}}
+</main>
+<footer class="fuss">
+  <p>Privates Projekt. Texte und Stimmen entstehen mit KI-Werkzeugen.</p>
+  <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
+</footer>
+{{skripte}}</body>
+</html>

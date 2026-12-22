@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Wöchentlicher Podcast mit kurzen Artikeln zu Power BI und Microsoft Fabric.">
+<title>Power BI Update: Podcast und Blog</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body class="seite-power-bi">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <a class="marke" href="index.html">KI-Werkstatt</a>
+  <nav aria-label="Projekte">
+    <a href="power-bi.html" aria-current="page">Power BI</a>
+    <a href="weltlage.html">Weltlage</a>
+    <a href="karten.html">Karten</a>
+  </nav>
+</header>
+<main id="inhalt">
+<section class="auftakt">
+  <h1>Power BI Update</h1>
+  <p class="lead">Jede Woche die wichtigsten Neuigkeiten zu Power BI und Microsoft Fabric. Zum Hören als Podcast „Daten-Update“ oder als kurzer Artikel zum Lesen.</p>
+  <p class="hinweis">Skript und Stimmen stammen von einer KI. Grundlage sind öffentliche Blogs und Videos, die bei jeder Folge verlinkt sind.</p>
+</section>
+<section class="folgen" aria-label="Folgen">
+<article class="folge" id="kw52">
+<div class="folge-kopf">
+<p class="kw">KW 52</p>
+<div>
+<h2>R- und Python-Visuals laufen aus, Kataloge rücken zusammen</h2>
+<p class="meta">21. Dezember 2026, 18:01 Minuten</p>
+</div>
+</div>
+<p>Eine Frist im Mai 2027, Apps per Chat aus dem semantischen Modell und eine Falle bei leeren Zeilen in Direct Lake.</p>
+
+<audio controls preload="none" data-datei="daten-update-2026-kw52.mp3" aria-label="Folge KW 52 anhören"></audio>
+<p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
+<p class="ki">Lena und Max sind KI-Stimmen.</p>
+<details open>
+<summary>Artikel lesen</summary>
+<div class="artikel">
+<h3>Bis Mai 2027 umbauen</h3>
+<p>Microsoft kündigt R- und Python-Visuals ab, auch R-basierte Custom Visuals. Ab Mai 2027 funktionieren sie in veröffentlichten Berichten nicht mehr, auch nicht in bestehenden. Wer solche Berichte hat, sollte jetzt eine Liste machen. Noch früher endet der Q&amp;A Virtual Analyst in der iOS-App: am 22. Januar 2027.</p>
+<h3>Apps per Beschreibung</h3>
+<p>Power BI Desktop for Apps ist als Vorschau da. Man wählt ein veröffentlichtes semantisches Modell, beschreibt die gewünschte App, und ein Agent baut die erste Fassung. App-Rechte und Modell-Rechte bleiben getrennt: Wer die App nutzt, braucht auch Leserechte auf jedem verbundenen Modell.</p>
+<h3>Metadaten anbinden statt Daten kopieren</h3>
+<p>OneLake Catalog Federation ist allgemein verfügbar. Fabric spiegelt dabei die Metadaten fremder Kataloge, zum Beispiel AWS Glue, und liest die Tabellen dort, wo sie liegen. Werden Rechte im Quellkatalog entzogen, greift das beim nächsten Lesen.</p>
+<h3>Praxis: die Leerzeile in Direct Lake</h3>
+<p>SQLBI zeigt, dass ein Slicer in Direct Lake auf OneLake eine Leerzeile anbieten kann, obwohl alle Schlüssel passen. Die Option „Assume referential integrity“ entfernt sie aus dem Slicer. Echte Datenfehler behebt sie nicht, sie macht sie nur schwerer auswählbar.</p>
+<h3>Quellen</h3>
+<ul>
+<li><a href="https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Build-apps-from-your-semantic-models-with-Power-BI-Desktop-for/ba-p/5464415" rel="noopener">Power BI Desktop for Apps</a>, Power BI Blog</li>
+<li><a href="https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-December-2026-Feature-Summary/ba-p/5452242" rel="noopener">Power BI Feature Summary Dezember 2026</a>, Power BI Blog</li>
+<li><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Bring-your-catalog-not-your-data-How-we-designed-Catalog/ba-p/5464636" rel="noopener">Catalog Federation</a>, Microsoft Fabric Blog</li>
+<li><a href="https://www.sqlbi.com/articles/blank-rows-and-missing-keys-in-direct-lake/" rel="noopener">Blank rows and missing keys in Direct Lake</a>, SQLBI</li>
+</ul>
+</div>
+</details>
+</article>
+<article class="folge" id="kw51">
+<div class="folge-kopf">
+<p class="kw">KW 51</p>
+<div>
+<h2>Der eigenständige Power BI Copilot verschwindet</h2>
+<p class="meta">14. Dezember 2026, 19:06 Minuten</p>
+</div>
+</div>
+<p>Neue Copilot-Standards, Auslastung im Warehouse sichtbar gemacht und eine Einstellung, die DirectQuery beschleunigen kann.</p>
+
+<audio controls preload="none" data-datei="daten-update-2026-kw51.mp3" aria-label="Folge KW 51 anhören"></audio>
+<p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
+<p class="ki">Lena und Max sind KI-Stimmen.</p>
+<details>
+<summary>Artikel lesen</summary>
+<div class="artikel">
+<h3>Copilot: zwei Termine</h3>
+<p>Der eigenständige Power BI Copilot endet am 15. Januar 2027. Schon ab dem 18. Dezember 2026 ist Microsoft Copilot in Power BI und Fabric standardmäßig an und der alte aus. Haben Admins die Schalter bereits selbst gesetzt, bleibt ihre Wahl bestehen. Der Copilot innerhalb von Berichten ist nicht betroffen.</p>
+<h3>Wie voll war der Pool?</h3>
+<p>SQL Pool Insights zeigt jetzt die Auslastung in vNodes. Bisher gab es nur die Aussage, ob ein Pool unter Druck stand. Die Sicht lässt sich per T-SQL mit den ausgeführten Abfragen verbinden, so findet man den Verursacher einer Lastspitze. Der Rat dazu: auf Trends achten, nicht auf einzelne Zeilen.</p>
+<h3>Direkt nach VS Code</h3>
+<p>In Power BI Desktop öffnet eine neue Schaltfläche das Projekt in Visual Studio Code, samt GitHub Copilot und dem Kontext des Berichts. Voraussetzung ist ein Projekt im PBIP-Format.</p>
+<h3>Praxis: weniger SQL-Abfragen</h3>
+<p>Chris Webb hat die Modelleigenschaft „Value Filter Behavior“ in DirectQuery getestet. Mit „Independent“ statt „Coalesced“ sank die Zahl der SQL-Abfragen in seinem Beispiel von fünf auf vier und die Laufzeit von rund sieben auf fünfeinhalb Sekunden. Vor einer Umstellung unbedingt prüfen, ob die Ergebnisse gleich bleiben.</p>
+<h3>Quellen</h3>
+<ul>
+<li><a href="https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Retiring-standalone-Power-BI-Copilot-in-favor-of-Microsoft/ba-p/5454486" rel="noopener">Retiring standalone Power BI Copilot</a>, Power BI Blog</li>
+<li><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Understand-how-much-compute-your-SQL-pools-use-with-SQL-Pool/ba-p/5449414" rel="noopener">SQL Pool Insights</a>, Microsoft Fabric Blog</li>
+<li><a href="https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Agentic-Analytics-Launcher-from-Power-BI-Desktop-with-VS-Code/ba-p/5438369" rel="noopener">Agentic Analytics Launcher</a>, Power BI Blog</li>
+<li><a href="https://blog.crossjoin.co.uk/2026/12/13/the-impact-of-value-filter-behavior-on-performance-in-power-bi-directquery-semantic-models/" rel="noopener">Value Filter Behavior und DirectQuery</a>, Chris Webb</li>
+</ul>
+</div>
+</details>
+</article>
+<article class="folge" id="kw50">
+<div class="folge-kopf">
+<p class="kw">KW 50</p>
+<div>
+<h2>Neue Zeilen nach Sekunden: die Metadata Sync ist da</h2>
+<p class="meta">7. Dezember 2026, 17:10 Minuten</p>
+</div>
+</div>
+<p>Der SQL Analytics Endpoint aktualisiert sich selbst, Refreshes laufen minutengenau und leere Datumswerte bekommen einen Platzhalter.</p>
+
+<audio controls preload="none" data-datei="daten-update-2026-kw50.mp3" aria-label="Folge KW 50 anhören"></audio>
+<p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
+<p class="ki">Lena und Max sind KI-Stimmen.</p>
+<details>
+<summary>Artikel lesen</summary>
+<div class="artikel">
+<h3>Kein Extra-Aufruf nach dem Laden</h3>
+<p>Der Ladevorgang ist fertig, der Bericht zeigt aber noch alte Zahlen: Dieses Problem soll die neue Metadata Sync für den SQL Analytics Endpoint lösen, die jetzt allgemein verfügbar ist. Daten sind typischerweise nach Sekunden abfragbar. Ist eine Abfrage schneller als der Hintergrundprozess, wird die Tabelle vorher aktualisiert.</p>
+<h3>Bestehende Endpoints selbst umstellen</h3>
+<p>Neue Endpoints nutzen die neue Sync automatisch, bestehende nicht. Für den Wechsel gibt es drei APIs in der Vorschau, darunter eine Prüfung ohne Änderungen. Beim Ergebnis „Partially Succeeded“ genau hinsehen: Die übrigen Tabellen werden dann nicht automatisch synchronisiert.</p>
+<h3>Refresh um 8:10 Uhr</h3>
+<p>Mit dem Scheduler in Fabric ist man nicht mehr an das 30-Minuten-Raster gebunden. Oft ist aber die bessere Frage, was den Refresh auslösen soll: die Uhr, ein Ereignis oder ein fertiger Ladevorgang.</p>
+<h3>Praxis: leere Datumswerte</h3>
+<p>SQLBI empfiehlt für offene Datumswerte einen ganzzahligen Schlüssel mit einem Platzhalter wie −1. Die Nebenwirkung: Die Tabelle lässt sich dann nicht mehr als Datumstabelle markieren. Mit der kalenderbasierten Time Intelligence ist das leichter zu handhaben.</p>
+<h3>Quellen</h3>
+<ul>
+<li><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/New-metadata-sync-on-SQL-analytics-endpoint-Generally-Available/ba-p/5446933" rel="noopener">New metadata sync</a>, Microsoft Fabric Blog</li>
+<li><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Upgrade-existing-SQL-analytics-endpoints-with-the-new-metadata/ba-p/5446936" rel="noopener">Upgrade-APIs</a>, Microsoft Fabric Blog</li>
+<li><a href="https://www.youtube.com/watch?v=JnXxW4nGzz8" rel="noopener">The New Way to Schedule Power BI Refreshes</a>, Guy in a Cube (YouTube)</li>
+<li><a href="https://www.sqlbi.com/articles/handling-blank-dates-in-dax/" rel="noopener">Handling blank dates in DAX</a>, SQLBI</li>
+</ul>
+</div>
+</details>
+</article>
+<article class="folge" id="kw49">
+<div class="folge-kopf">
+<p class="kw">KW 49</p>
+<div>
+<h2>Fabric ohne feste Kapazität, mit Kleingedrucktem</h2>
+<p class="meta">30. November 2026, 19:39 Minuten</p>
+</div>
+</div>
+<p>F0 und On-Demand-Abrechnung, Schutz vor ungewolltem Datenabfluss und E-Mails, die trotz Tippfehler ankommen.</p>
+
+<audio controls preload="none" data-datei="daten-update-2026-kw49.mp3" aria-label="Folge KW 49 anhören"></audio>
+<p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
+<p class="ki">Lena und Max sind KI-Stimmen.</p>
+<details>
+<summary>Artikel lesen</summary>
+<div class="artikel">
+<h3>Zahlen nach Verbrauch</h3>
+<p>Mit F0 gibt es in der Vorschau eine Fabric-Kapazität ohne feste Rechenleistung und ohne Vorabkosten dafür. Ab F2 lassen sich außerdem einzelne Workloads, etwa Data Warehouse, auf On-Demand umstellen, wenn dort Lastspitzen auftreten.</p>
+<h3>Der Haken beim Preis</h3>
+<p>On-Demand-Verbrauch wird nicht geglättet und kostet je nach Kategorie das Ein- bis Dreifache des regulären Pay-as-you-go-Preises. Speicher kommt extra dazu. Ein Limit über 24 Stunden bremst neue Vorgänge, laufende werden noch beendet.</p>
+<h3>Ausgehende Verbindungen sperren</h3>
+<p>Outbound Access Protection ist für semantische Modelle und interaktive Berichte allgemein verfügbar. Jeder Workspace setzt seine eigenen Regeln durch. Ein Stolperstein: Auch der Zugriff auf ein Lakehouse im selben Workspace braucht eine Ausnahme. Was der Browser selbst lädt, etwa Bilder per URL, erfasst der Schutz nicht.</p>
+<h3>Praxis: Action.Try</h3>
+<p>In Dataflows Gen2 kann eine ungültige E-Mail-Adresse den ganzen Versand stoppen. Chris Webb umschließt jede einzelne Aktion mit Action.Try. Dann schlägt nur die fehlerhafte Nachricht fehl, die anderen gehen raus.</p>
+<h3>Quellen</h3>
+<ul>
+<li><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Fabric-on-demand-billing-and-Zero-provisioned-F0-Capacity/ba-p/5377585" rel="noopener">On-Demand Billing und F0</a>, Microsoft Fabric Blog</li>
+<li><a href="https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Workspace-outbound-access-protection-for-Power-BI-semantic/ba-p/5435053" rel="noopener">Outbound Access Protection</a>, Power BI Blog</li>
+<li><a href="https://blog.crossjoin.co.uk/2026/11/29/handling-errors-action-sequences-in-dataflows-gen2/" rel="noopener">Handling errors in action sequences</a>, Chris Webb</li>
+</ul>
+</div>
+</details>
+</article>
+<article class="folge" id="kw48">
+<div class="folge-kopf">
+<p class="kw">KW 48</p>
+<div>
+<h2>Nach der Ignite: Governance zieht in den OneLake-Katalog</h2>
+<p class="meta">23. November 2026, 14:46 Minuten</p>
+</div>
+</div>
+<p>Apps im Desktop, serverloses PostgreSQL in Fabric und eine Volltextsuche, die „phone“ nicht mit „headphones“ verwechselt.</p>
+<p class="hinweis">Für diese erste Folge ist kein Faktencheck dokumentiert. Die im Audio genannten Copilot-Termine sind überholt, die aktuellen stehen bei KW 51.</p>
+<audio controls preload="none" data-datei="daten-update-2026-kw48.mp3" aria-label="Folge KW 48 anhören"></audio>
+<p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
+<p class="ki">Lena und Max sind KI-Stimmen.</p>
+<details>
+<summary>Artikel lesen</summary>
+<div class="artikel">
+<h3>Purview Data Governance läuft aus</h3>
+<p>Microsoft macht den OneLake-Katalog zum Ort für Daten-Governance und stellt Purview Data Governance ein. Die Bereiche für Sicherheit und Compliance, etwa Information Protection und Data Loss Prevention, bleiben bestehen.</p>
+<h3>Apps und Datenbanken in Fabric</h3>
+<p>Fabric Apps und das Open-Source-Werkzeug Rayfin sind allgemein verfügbar. Dazu kommt HorizonDB als Vorschau: ein serverloses PostgreSQL, das nach fünf Minuten ohne Aktivität pausiert.</p>
+<h3>Kennzahlen offen beschreiben</h3>
+<p>Semantic Views starten als Vorschau. Kennzahlen werden einmal zentral definiert, auf Basis des offenen Projekts Apache Ossie, das noch im Incubator-Status ist.</p>
+<h3>Praxis: Volltextsuche in DAX</h3>
+<p>TEXTCONTAINS prüft, ob ein Begriff vorkommt, TEXTSIMILARITY liefert einen Wert für die Relevanz. Voraussetzung ist ein Volltextindex ab Kompatibilitätsgrad 1708. Er kostet Speicher und verlängert die Aktualisierung, also nur für Spalten nutzen, in denen wirklich gesucht wird.</p>
+<h3>Quellen</h3>
+<ul>
+<li><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/OneLake-The-unified-foundation-for-data-context-governance-and/ba-p/5423035" rel="noopener">OneLake als Governance-Zentrum</a>, Microsoft Fabric Blog</li>
+<li><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Build-and-operate-intelligent-apps-with-Microsoft-Fabric-New/ba-p/5423020" rel="noopener">Fabric Apps und HorizonDB</a>, Microsoft Fabric Blog</li>
+<li><a href="https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-at-Ignite-Building-on-the-momentum/ba-p/5422974" rel="noopener">Power BI at Ignite</a>, Power BI Blog</li>
+<li><a href="https://www.sqlbi.com/articles/introducing-full-text-search-for-dax/" rel="noopener">Full-text search for DAX</a>, SQLBI</li>
+</ul>
+</div>
+</details>
+</article>
+</section>
+</main>
+<footer class="fuss">
+  <p>Privates Projekt. Texte und Stimmen entstehen mit KI-Werkzeugen.</p>
+  <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/player.js"></script>
+</body>
+</html>
