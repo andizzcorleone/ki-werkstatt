@@ -64,7 +64,7 @@ Je Technologie ein `<li>` in `quelle/seiten/ueber-mich.html` und ein Zeichen in 
 - `quelle/schichten.py`: baut auf der Weltlage-Seite die Folgenliste und die vier Schichten je Folge aus `weltlage-atlas/data`. Neue Folge: in `quelle/schichten.json` Kartenausschnitt, vier Kurztexte und Orte eintragen (Szenen-IDs aus der Folge), dann `quelle/erde.py` und `quelle/bauen.py` ausführen. Ohne Eintrag erscheint die Folge nur in der Liste und auf dem Globus.
 - `js/uebergang.js`: lässt Karten beim Seitenwechsel aufklappen (Browser ohne View Transitions wechseln normal).
 - `js/karten.js`: Kartengenerator, läuft vollständig im Browser. Karten in der Schachtel stehen in `SET`, gemalte Bilder (880 × 643) und Deckel (720 × 960) in `bilder/karten/`. Nur Bilder verwenden, auf denen niemand außer Andi zu sehen ist, keine Logos oder Texte anderer Spiele.
-- `js/schachtel.js`: 3D-Schachtel mit Deckel, Fächer und eigenen Karten. Neuer Deckel: Bild `deckel-<id>.webp`, Name in `NAMEN`, Auswahl in `quelle/seiten/karten.html`, Tuchfarbe `--tuch` in `css/stil.css`.
+- `js/schachtel.js`: 3D-Schachtel mit Deckel, Fächer und eigenen Karten. Steuerung wie im Kartenprüfstand (ziehen dreht, Mausrad oder zwei Finger zoomen, vier Ansichten). Alle Seiten teilen sich `css/stil.css`: neue Klassennamen vorher suchen, die Wände heißen deshalb `w-vorn` usw. Neuer Deckel: Bild `deckel-<id>.webp`, Name in `NAMEN`, Auswahl in `quelle/seiten/karten.html`, Tuchfarbe `--tuch` in `css/stil.css`.
 
 ## Grenzen von GitHub Pages
 Höchstens 1 GB für die Website, rund 100 GB Abrufe im Monat, 100 MiB je Datei. Ab etwa 500 MB Audio sollte es auf einen anderen Speicher umziehen.

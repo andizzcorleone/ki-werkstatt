@@ -50,10 +50,14 @@
 </section>
 <section class="schachtel" id="schachtel" aria-label="Kartenschachtel">
   <noscript><p class="hinweis">Die Schachtel und der Generator brauchen JavaScript.</p></noscript>
-  <div class="raum" id="raum">
-    <div class="ding boden"><i class="unten"></i><i class="vorn"></i><i class="hinten"></i><i class="links"></i><i class="rechts"></i></div>
+  <div class="raum" id="raum" tabindex="0" role="group" aria-label="Schachtel in 3D. Pfeiltasten drehen, Plus und Minus zoomen, 0 setzt zurück.">
+    <div class="welt">
+    <div class="ding boden"><i class="w-unten"></i><i class="w-vorn"></i><i class="w-hinten"></i><i class="w-links"></i><i class="w-rechts"></i></div>
     <div id="faecher"></div>
-    <div class="ding deckel" id="deckel"><i class="vorn"><b>KI-Werkstatt</b></i><i class="hinten"></i><i class="links"><b></b></i><i class="rechts"></i><i class="oben"><img src="bilder/karten/deckel-werkstatt.webp" width="720" height="960" alt=""><b></b></i></div>
+    <div class="ding deckel" id="deckel"><i class="w-vorn"><b>KI-Werkstatt</b></i><i class="w-hinten"><b>KI-Werkstatt</b></i><i class="w-links"><b></b></i><i class="w-rechts"><b></b></i><i class="innen i-vorn"></i><i class="innen i-hinten"></i><i class="innen i-links"></i><i class="innen i-rechts"></i><i class="innen i-oben"></i><i class="w-oben"><img src="bilder/karten/deckel-werkstatt.webp" width="720" height="960" alt=""><b></b></i></div>
+    </div>
+    <div class="ansichten" id="ansichten" role="group" aria-label="Ansicht"><button type="button" data-ansicht="iso" aria-pressed="true" title="Schräge Ansicht, Zoom zurücksetzen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 4.500v9l-8 4.500-8-4.500V7z"/><path d="M4 7l8 4.500L20 7M12 11.500v9"/></svg>Schräg</button><button type="button" data-ansicht="oben" aria-pressed="false" title="Von oben"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="voll" d="M12 2.500l8 4.500-8 4.500-8-4.500z"/><path d="M12 2.500l8 4.500v9l-8 4.500-8-4.500V7z"/><path d="M4 7l8 4.500L20 7M12 11.500v9"/></svg>Oben</button><button type="button" data-ansicht="vorn" aria-pressed="false" title="Von vorn"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="voll" d="M4 7l8 4.500v9L4 16z"/><path d="M12 2.500l8 4.500v9l-8 4.500-8-4.500V7z"/><path d="M4 7l8 4.500L20 7M12 11.500v9"/></svg>Vorn</button><button type="button" data-ansicht="seite" aria-pressed="false" title="Von der Seite"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="voll" d="M20 7l-8 4.500v9l8-4.500z"/><path d="M12 2.500l8 4.500v9l-8 4.500-8-4.500V7z"/><path d="M4 7l8 4.500L20 7M12 11.500v9"/></svg>Seite</button></div>
+    <p class="griff" id="griff"><span class="maus">Ziehen dreht, Mausrad zoomt</span><span class="finger">Ziehen dreht, zwei Finger zoomen</span></p>
   </div>
   <div class="moment" id="moment" role="status" hidden>
     <small>Der echte Moment</small>
