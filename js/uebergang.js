@@ -4,6 +4,9 @@
   var wurzel = document.documentElement; wurzel.classList.add("js");
   // Ab dieser Größe passt jede Seite auf einen Bildschirm. Die Gestaltung hängt an der Klasse "schirm".
   window.SCHIRM = matchMedia("(min-width: 75rem) and (min-height: 35rem)");
+  // Startseite: einmal je Tab läuft zuerst das Intro (js/intro.js), außer bei reduzierter Bewegung oder Datensparen
+  var sparsam = navigator.connection && navigator.connection.saveData;
+  try { if (/(^|\/)(index\.html)?$/.test(location.pathname) && !wurzel.dataset.wurzel && !location.hash && !sparsam && !matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("intro")) { wurzel.classList.add("intro"); setTimeout(function () { if (!document.querySelector(".intro-buehne")) wurzel.classList.remove("intro"); }, 4000); } } catch (e) {}
   function schalte() { wurzel.classList.toggle("schirm", SCHIRM.matches); }
   SCHIRM.addEventListener("change", schalte); schalte();
   // Die Kopfzeile bleibt beim Scrollen stehen und bekommt erst dann einen Hintergrund
@@ -21,6 +24,7 @@
   function still(v) { ["ready", "finished", "updateCallbackDone"].forEach(function (k) { if (v[k]) v[k].catch(function () {}); }); }
   addEventListener("pageswap", function (e) { if (e.viewTransition) still(e.viewTransition); if (e.viewTransition && e.activation) verbinde(e.viewTransition, e.activation.entry.url); });
   addEventListener("pagereveal", function (e) {
+    if (e.viewTransition && wurzel.classList.contains("intro")) { still(e.viewTransition); e.viewTransition.skipTransition(); return; }
     var von = window.navigation && navigation.activation && navigation.activation.from;
     if (e.viewTransition && von && von.url) verbinde(e.viewTransition, von.url);
   });

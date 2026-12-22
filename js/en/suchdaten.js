@@ -1,0 +1,219 @@
+// Erzeugt von quelle/bauen.py
+window.SUCHDATEN = [
+{
+"a": "Project",
+"t": "Power BI Update",
+"x": "Weekly podcast with short articles on Power BI and Microsoft Fabric.",
+"u": "power-bi.html"
+},
+{
+"a": "Project",
+"t": "Weltlage",
+"x": "A geopolitics podcast with a map, sources and a fact check.",
+"u": "weltlage.html"
+},
+{
+"a": "Project",
+"t": "Card Generator",
+"x": "Choose a frame, a picture and texts, and save the card as an image.",
+"u": "karten.html"
+},
+{
+"a": "Project",
+"t": "Fruit Salad",
+"x": "A reaction game for the browser: slice flying fruit with your webcam, mouse or finger.",
+"u": "obstsalat.html"
+},
+{
+"a": "Project",
+"t": "Lineage in 3D",
+"x": "Data lineage made easy to understand: from the source in the cloud through the semantic model to the tile in the report.",
+"u": "lineage.html"
+},
+{
+"a": "Page",
+"t": "Projects",
+"x": "All KI-Werkstatt projects, sorted by category.",
+"u": "projekte.html"
+},
+{
+"a": "Page",
+"t": "About me",
+"x": "Who is behind the KI-Werkstatt: Power BI, Fabric and after-hours AI projects.",
+"u": "ueber-mich.html"
+},
+{
+"a": "Page",
+"t": "Legal notice",
+"x": "Legal notice",
+"u": "impressum.html"
+},
+{
+"a": "Page",
+"t": "Privacy",
+"x": "Privacy policy",
+"u": "datenschutz.html"
+},
+{
+"a": "Episode, week 52 2026",
+"t": "R and Python visuals are being retired, catalogs move closer together",
+"x": "A deadline in May 2027, apps by chat from the semantic model, and a trap with blank rows in Direct Lake.",
+"u": "power-bi/2026-kw52.html"
+},
+{
+"a": "Article, week 52 2026",
+"t": "Rebuild by May 2027",
+"x": "Microsoft is retiring R and Python visuals, including R-based custom visuals. From May 2027 they will stop working in published reports, existing ones included. If you have such reports, now is the time to make a list. The Q&A virtual analyst in the iOS app ends even earlier, on 22 January 2027.",
+"u": "power-bi/2026-kw52.html#abschnitt-1"
+},
+{
+"a": "Article, week 52 2026",
+"t": "Apps by description",
+"x": "Power BI Desktop for Apps is available in preview. You pick a published semantic model, describe the app you want, and an agent builds the first version. App permissions and model permissions stay separate: anyone using the app also needs read access to every connected model.",
+"u": "power-bi/2026-kw52.html#abschnitt-2"
+},
+{
+"a": "Article, week 52 2026",
+"t": "Connect metadata instead of copying data",
+"x": "OneLake Catalog Federation is generally available. Fabric mirrors the metadata of external catalogs, AWS Glue for example, and reads the tables where they are. If permissions are revoked in the source catalog, this takes effect on the next read.",
+"u": "power-bi/2026-kw52.html#abschnitt-3"
+},
+{
+"a": "Article, week 52 2026",
+"t": "In practice: the blank row in Direct Lake",
+"x": "SQLBI shows that a slicer in Direct Lake on OneLake can offer a blank row even though all keys match. The “Assume referential integrity” option removes it from the slicer. It does not fix real data errors, it only makes them harder to select.",
+"u": "power-bi/2026-kw52.html#abschnitt-4"
+},
+{
+"a": "Episode, week 51 2026",
+"t": "The standalone Power BI Copilot is going away",
+"x": "New Copilot defaults, warehouse utilisation made visible, and a setting that can speed up DirectQuery.",
+"u": "power-bi/2026-kw51.html"
+},
+{
+"a": "Article, week 51 2026",
+"t": "Copilot: two dates",
+"x": "The standalone Power BI Copilot ends on 15 January 2027. From 18 December 2026, Microsoft Copilot is already on by default in Power BI and Fabric and the old one is off. If admins have set the switches themselves, their choice stays. Copilot inside reports is not affected.",
+"u": "power-bi/2026-kw51.html#abschnitt-1"
+},
+{
+"a": "Article, week 51 2026",
+"t": "How full was the pool?",
+"x": "SQL Pool Insights now shows utilisation in vNodes. Until now it only told you whether a pool was under pressure. The view can be joined with the executed queries in T-SQL, which helps you find what caused a load peak. The advice: look at trends, not at single rows.",
+"u": "power-bi/2026-kw51.html#abschnitt-2"
+},
+{
+"a": "Article, week 51 2026",
+"t": "Straight to VS Code",
+"x": "A new button in Power BI Desktop opens the project in Visual Studio Code, including GitHub Copilot and the context of the report. It requires a project in PBIP format.",
+"u": "power-bi/2026-kw51.html#abschnitt-3"
+},
+{
+"a": "Article, week 51 2026",
+"t": "In practice: fewer SQL queries",
+"x": "Chris Webb tested the model property “Value Filter Behavior” in DirectQuery. With “Independent” instead of “Coalesced”, the number of SQL queries in his example dropped from five to four, and the run time from around seven to five and a half seconds. Before you switch, make sure the results stay the same.",
+"u": "power-bi/2026-kw51.html#abschnitt-4"
+},
+{
+"a": "Episode, week 50 2026",
+"t": "New rows within seconds: the new metadata sync is here",
+"x": "The SQL analytics endpoint updates itself, refreshes run to the minute, and blank dates get a placeholder.",
+"u": "power-bi/2026-kw50.html"
+},
+{
+"a": "Article, week 50 2026",
+"t": "No extra call after loading",
+"x": "The load has finished, but the report still shows old numbers: the new metadata sync for the SQL analytics endpoint, now generally available, is meant to solve this. Data can typically be queried within seconds. If a query is faster than the background process, the table is updated first.",
+"u": "power-bi/2026-kw50.html#abschnitt-1"
+},
+{
+"a": "Article, week 50 2026",
+"t": "Switch existing endpoints yourself",
+"x": "New endpoints use the new sync automatically, existing ones do not. There are three preview APIs for the switch, including a check that changes nothing. Look closely if the result is “Partially Succeeded”: the remaining tables are then not synced automatically.",
+"u": "power-bi/2026-kw50.html#abschnitt-2"
+},
+{
+"a": "Article, week 50 2026",
+"t": "Refresh at 8:10",
+"x": "With the scheduler in Fabric you are no longer tied to the 30-minute grid. Often, though, the better question is what should trigger the refresh: the clock, an event or a finished load.",
+"u": "power-bi/2026-kw50.html#abschnitt-3"
+},
+{
+"a": "Article, week 50 2026",
+"t": "In practice: blank dates",
+"x": "For open dates, SQLBI recommends an integer key with a placeholder such as −1. The side effect: the table can then no longer be marked as a date table. Calendar-based time intelligence makes this easier to handle.",
+"u": "power-bi/2026-kw50.html#abschnitt-4"
+},
+{
+"a": "Episode, week 49 2026",
+"t": "Fabric without fixed capacity, with small print",
+"x": "F0 and on-demand billing, protection against unwanted data outflow, and emails that arrive despite a typo.",
+"u": "power-bi/2026-kw49.html"
+},
+{
+"a": "Article, week 49 2026",
+"t": "Pay for what you use",
+"x": "F0 is a preview of a Fabric capacity without fixed compute and without upfront costs for it. From F2 upwards, you can also switch individual workloads, such as Data Warehouse, to on-demand when they have load peaks.",
+"u": "power-bi/2026-kw49.html#abschnitt-1"
+},
+{
+"a": "Article, week 49 2026",
+"t": "The catch in the price",
+"x": "On-demand usage is not smoothed and costs one to three times the regular pay-as-you-go price, depending on the category. Storage comes on top. A limit over 24 hours slows down new operations, running ones are still completed.",
+"u": "power-bi/2026-kw49.html#abschnitt-2"
+},
+{
+"a": "Article, week 49 2026",
+"t": "Block outbound connections",
+"x": "Outbound access protection is generally available for semantic models and interactive reports. Each workspace enforces its own rules. One pitfall: access to a lakehouse in the same workspace needs an exception, too. Anything the browser loads itself, such as images by URL, is not covered.",
+"u": "power-bi/2026-kw49.html#abschnitt-3"
+},
+{
+"a": "Article, week 49 2026",
+"t": "In practice: Action.Try",
+"x": "In Dataflows Gen2, one invalid email address can stop the whole mailing. Chris Webb wraps each action in Action.Try. Then only the faulty message fails and the others go out.",
+"u": "power-bi/2026-kw49.html#abschnitt-4"
+},
+{
+"a": "Episode, week 48 2026",
+"t": "After Ignite: governance moves into the OneLake catalog",
+"x": "Apps in the desktop, serverless PostgreSQL in Fabric, and a full-text search that does not confuse “phone” with “headphones”.",
+"u": "power-bi/2026-kw48.html"
+},
+{
+"a": "Article, week 48 2026",
+"t": "Purview Data Governance is being retired",
+"x": "Microsoft is making the OneLake catalog the place for data governance and is retiring Purview Data Governance. The areas for security and compliance, such as Information Protection and Data Loss Prevention, remain.",
+"u": "power-bi/2026-kw48.html#abschnitt-1"
+},
+{
+"a": "Article, week 48 2026",
+"t": "Apps and databases in Fabric",
+"x": "Fabric Apps and the open-source tool Rayfin are generally available. HorizonDB joins in preview: a serverless PostgreSQL that pauses after five minutes without activity.",
+"u": "power-bi/2026-kw48.html#abschnitt-2"
+},
+{
+"a": "Article, week 48 2026",
+"t": "An open way to describe measures",
+"x": "Semantic Views start in preview. Measures are defined once in a central place, based on the open project Apache Ossie, which still has incubator status.",
+"u": "power-bi/2026-kw48.html#abschnitt-3"
+},
+{
+"a": "Article, week 48 2026",
+"t": "In practice: full-text search in DAX",
+"x": "TEXTCONTAINS checks whether a term occurs, TEXTSIMILARITY returns a relevance score. It needs a full-text index from compatibility level 1708. The index takes up memory and makes refreshes longer, so only use it for columns people really search.",
+"u": "power-bi/2026-kw48.html#abschnitt-4"
+},
+{
+"a": "Episode, week 52 2026",
+"t": "G20 in Miami: a summit at the golf resort",
+"x": "South Africa not invited, Putin by video, not a word on climate.",
+"u": "weltlage-atlas/#folge-2026-kw52-g20"
+},
+{
+"a": "Episode, week 52 2026",
+"t": "The Barič explosion",
+"x": "What is known about the explosions at the Serbian explosives plant.",
+"u": "weltlage-atlas/#folge-2026-kw52-baric"
+}
+];

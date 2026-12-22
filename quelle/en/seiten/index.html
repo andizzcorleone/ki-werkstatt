@@ -1,0 +1,22 @@
+<section class="tisch" id="tisch">
+  <div class="tisch-text">
+    <h1>Built with AI</h1>
+    <p class="lead">This is what I make after hours. Pick a card.</p>
+  </div>
+  <div class="hand" id="hand">
+{{hand}}
+  </div>
+  <div class="tisch-leiste">
+    <button type="button" class="pfeil" id="vorige" aria-label="Previous card" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="tisch-stand" role="status"></span>
+    <button type="button" class="pfeil" id="naechste" aria-label="Next card" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" id="aufraeumen" hidden>Deal the cards again</button>
+    <a href="projekte.html">All projects</a>
+    <p id="tisch-hilfe"></p>
+    <button type="button" id="intro-nochmal" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Intro</button>
+  </div>
+</section>
+<section class="neueste" aria-labelledby="neu-titel">
+  <h2 id="neu-titel">Latest releases</h2>
+{{neueste}}
+</section>

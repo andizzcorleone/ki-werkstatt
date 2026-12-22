@@ -27,8 +27,9 @@ def welle(datei):
 if __name__ == "__main__":
     folgen = json.loads((Q / "folgen.json").read_text(encoding="utf-8"))
     for f in folgen:
-        if f.get("welle"):
-            continue
-        f["welle"], sekunden = welle(Q.parent / "audio" / f["datei"])
-        print(f["kw"], round(sekunden, 1), f["welle"])
+        for x in (f, f.get("en") or {}):          # die englische Vertonung steht im Feld "en"
+            if x.get("welle") or not x.get("datei"):
+                continue
+            x["welle"], sekunden = welle(Q.parent / "audio" / x["datei"])
+            print(f["kw"], x["datei"], round(sekunden, 1), x["welle"])
     (Q / "folgen.json").write_text(json.dumps(folgen, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")

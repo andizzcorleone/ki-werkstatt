@@ -2042,7 +2042,7 @@ const Player = (() => {
 (() => {
   const au = Player.audio; let zuletzt = 0;
   const merke = () => { if (!Player.ep || !(au.currentTime > 0)) return; zuletzt = Date.now();
-    try { sessionStorage.setItem("hoeren", JSON.stringify({ id: Player.id, atlas: true, titel: Player.ep.title, url: "weltlage-atlas/#folge-" + Player.id, datei: "weltlage-atlas/" + Player.ep.audio, pos: au.currentTime, dauer: Player.ep.duration, tempo: au.playbackRate, spielt: !au.paused, zeit: zuletzt })); } catch (e) {} };
+    try { sessionStorage.setItem("hoeren", JSON.stringify({ id: Player.id, atlas: true, sprache: document.documentElement.lang, heim: document.documentElement.lang, titel: Player.ep.title, url: "weltlage-atlas/#folge-" + Player.id, datei: "weltlage-atlas/" + Player.ep.audio, pos: au.currentTime, dauer: Player.ep.duration, tempo: au.playbackRate, spielt: !au.paused, zeit: zuletzt })); } catch (e) {} };
   au.addEventListener("timeupdate", () => { if (!au.paused && Date.now() - zuletzt > 2000) merke(); });
   au.addEventListener("pause", () => { if (!au.ended) merke(); });
   au.addEventListener("ended", () => { try { sessionStorage.removeItem("hoeren"); } catch (e) {} });
@@ -2162,5 +2162,7 @@ Promise.all([...["serie", "tracker", "glossar", "laender", "ebenen", "welt-50m",
   addEventListener("beforeunload", () => { if (Player.id) { store.set("pos-" + Player.id, Player.audio.currentTime); store.set("last", Player.id); } });
 }).catch(err => { $("viewui").innerHTML = `<div class="panelbox" style="position:absolute;left:16px;top:16px;padding:16px;max-width:360px">Die Daten des Atlas konnten nicht geladen werden. Bitte die Seite neu laden.</div>`; console.error(err); });
 })();
+
+document.querySelectorAll("a.sprache").forEach(a => a.addEventListener("click", () => { a.hash = location.hash; }));
 
 document.getElementById("infoBtn").addEventListener("click", () => document.getElementById("infoDlg").showModal());

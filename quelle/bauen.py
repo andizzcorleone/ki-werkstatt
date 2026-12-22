@@ -4,6 +4,9 @@ Aufruf im Hauptordner:  python quelle/bauen.py
 
 Ebenen: Startseite (höchstens vier Karten) > Übersicht "Projekte" > Projektseite > Folge.
 Ein neues Projekt braucht einen Eintrag in projekte.json, ein Motiv und je nach Vorlage eine Inhaltsdatei.
+
+Sprachen: Deutsch liegt im Hauptordner, Englisch unter en/. Die Übersetzungen stehen in quelle/en (feste Texte, Seiten,
+Skripte) und bei Projekten und Folgen im Feld "en". Fehlt eine Übersetzung, bricht der Bau ab.
 """
 import html
 import json
@@ -14,6 +17,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import schichten
+import sprache
+from sprache import T
 
 Q = Path(__file__).resolve().parent
 ZIEL = Q.parent
@@ -35,7 +40,7 @@ ENTWURF = '<p class="hinweis">Entwurf mit Platzhaltern. Noch nicht veröffentlic
 
 # Feste Seiten: Titel, Beschreibung, Skripte. Projekte stehen in projekte.json.
 FEST = {
-    "index": ("KI-Werkstatt: Projekte zum Hören und Ausprobieren", "Podcasts, kleine Anwendungen und andere Projekte, mit KI gebaut.", ["tisch"]),
+    "index": ("KI-Werkstatt: Projekte zum Hören und Ausprobieren", "Podcasts, kleine Anwendungen und andere Projekte, mit KI gebaut.", ["tisch", "intro"]),
     "projekte": ("Projekte: KI-Werkstatt", "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.", ["neigen", "uebersicht"]),
     "ueber-mich": ("Über mich: Andreas und die KI-Werkstatt", "Wer hinter der KI-Werkstatt steckt: Power BI, Fabric und KI-Projekte nach Feierabend.", ["neigen"]),
     "impressum": ("Impressum: KI-Werkstatt", "Impressum", []),
@@ -52,8 +57,24 @@ def lies(pfad):
 
 # ---------- Daten laden und prüfen ----------
 
+def auf_englisch(d, was, felder):
+    """Legt die englischen Felder über die deutschen."""
+    en = d.pop("en", None)
+    if sprache.IST == "de":
+        return d
+    for f in felder:
+        if f in d and not (en or {}).get(f):
+            sys.exit(f"Englische Fassung fehlt: {was}, Feld „{f}“")
+    return {**d, **(en or {})}
+
+
 def lade():
     daten = lies("projekte.json")
+    daten["kategorien"] = [auf_englisch(k, k["id"], ("titel", "text")) for k in daten["kategorien"]]
+    daten["projekte"] = [auf_englisch(p, p["id"], ("titel", "karte", "stand", "beschreibung", "lead", "klein", "stimmen")) for p in daten["projekte"]]
+    for p in daten["projekte"]:
+        if p.get("suche"):
+            p["suche"] = [auf_englisch(s, s["t"], ("a", "t", "x")) for s in p["suche"]]
     kategorien = {k["id"]: k for k in daten["kategorien"]}
     projekte, fehler = daten["projekte"], []
     ids = [p["id"] for p in projekte]
@@ -82,9 +103,16 @@ def lade():
         p["farbe"] = kategorien[p["kategorie"]]["farbe"]
         p["motiv"] = (Q / "motive" / f"{p['motiv']}.svg").read_text(encoding="utf-8").strip()
         if p["vorlage"] == "podcast":
-            p["liste"] = lies(p["folgen"])
+            p["liste"] = []
+            for f in lies(p["folgen"]):
+                ton = "datei" in f.get("en", {})   # gibt es die Folge auch englisch gesprochen?
+                g = auf_englisch(f, f"{p['id']} KW {f['kw']}", ("titel", "kurz", "abschnitte", "hinweis"))
+                g["deutscher_ton"] = sprache.IST == "en" and not ton
+                g["datum"], g["schluessel"] = sprache.datum(g["datum"]), f["datei"]
+                g["kapitel"] = [[s, T(n)] for s, n in g.get("kapitel", [])] if not ton or sprache.IST == "de" else g["kapitel"]
+                p["liste"].append(g)
             for f in p["liste"]:
-                f["jahr"], f["nr"] = map(int, re.search(r"(\d{4})-kw(\d\d)", f["datei"]).groups())
+                f["jahr"], f["nr"] = map(int, re.search(r"(\d{4})-kw(\d\d)", f["schluessel"]).groups())
                 f["id"] = f"{f['jahr']}-kw{f['nr']:02}"
                 f["url"] = f"{p['id']}/{f['id']}.html"
             p["liste"].sort(key=lambda f: (f["jahr"], f["nr"]), reverse=True)
@@ -100,6 +128,17 @@ def motivbild(p, wurzel="", klasse="karte-bild"):
             return f'<img class="{art}" src="{wurzel}bilder/{name}.webp" width="720" height="576" alt="">'
         return f'<span class="{klasse} motiv">{img(p["bild"] + "-stich", "stich")}{img(p["bild"], "gemalt")}</span>'
     return p["motiv"].replace("<svg ", f'<svg class="{klasse}" ', 1)
+
+
+def drehbild(p):
+    """Projektseite: der Gegenstand aus dem Intro zum Drehen (js/drehen.js, Bilder aus quelle/intro/blender/gegenstand.py)."""
+    g = p.get("gegenstand")
+    if not g:
+        return motivbild(p, klasse="buehne-bild")
+    b = f"bilder/dreh-{g}"
+    return (f'<span class="buehne-bild dreh" data-dreh="{g}" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="{T(g.capitalize() + " drehen")}" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0">'
+            f'<img src="{b}-1.webp" width="448" height="448" alt="" draggable="false"><span class="dreh-bild"></span>'
+            '<svg class="dreh-zeichen" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4M12 16l3-3M12 16l3 3"/></svg></span>')
 
 
 def karte(p, zusatz=False, w="", vor=""):
@@ -136,7 +175,7 @@ KARTE_ICH = ("lila", "ueber-mich.html", '<span class="karte-foto motiv"><span cl
 def hand(projekte):
     """Alle laufenden Projekte, zuerst die mit „startseite“. Ist noch Platz, kommt die Karte „Über mich“ dazu."""
     k = [tischkarte(p) for p in sorted((p for p in projekte if not p.get("archiv")), key=lambda p: p.get("startseite", 99))]
-    return "\n".join(k + [spielkarte(*KARTE_ICH)] if len(k) < KARTEN_START else k)
+    return "\n".join(k + [spielkarte(*KARTE_ICH[:3], T(KARTE_ICH[3]), T(KARTE_ICH[4]))] if len(k) < KARTEN_START else k)
 
 
 def uebersicht(kategorien, projekte):
@@ -154,7 +193,7 @@ def uebersicht(kategorien, projekte):
     alt = [p for p in projekte if p.get("archiv")]
     if alt:
         zeilen = "\n".join(f'<li><a href="{p["id"]}.html"><b>{e(p["titel"])}</b><small>{e(p["karte"])}</small></a></li>' for p in alt)
-        teile.append(f'<section class="kategorie" id="archiv">\n<h2 class="gross">Archiv</h2>\n<p>Abgeschlossene Projekte, die nicht mehr gepflegt werden.</p>\n<ul class="zeilen">\n{zeilen}\n</ul>\n</section>')
+        teile.append(f'<section class="kategorie" id="archiv">\n<h2 class="gross">' + T("Archiv") + '</h2>\n<p>' + T("Abgeschlossene Projekte, die nicht mehr gepflegt werden.") + f'</p>\n<ul class="zeilen">\n{zeilen}\n</ul>\n</section>')
     return "\n".join(teile)
 
 
@@ -179,11 +218,11 @@ def naechstes(projekte, p):
     n = laufend[(laufend.index(p) + 1) % len(laufend)] if p in laufend else laufend[0]
     if n is p:
         return ""
-    return f"""<nav class="naechstes" aria-label="Nächstes Projekt">
+    return f"""<nav class="naechstes" aria-label="{T("Nächstes Projekt")}">
 <div class="auslage">
-{karte(n, vor="Nächstes Projekt")}
+{karte(n, vor=T("Nächstes Projekt"))}
 </div>
-<a class="naechstes-knopf" href="{n["id"]}.html">Nächstes Projekt: <b>{e(n["titel"])}</b> <span aria-hidden="true">→</span></a>
+<a class="naechstes-knopf" href="{n["id"]}.html">{T("Nächstes Projekt")}: <b>{e(n["titel"])}</b> <span aria-hidden="true">→</span></a>
 </nav>"""
 
 
@@ -196,16 +235,16 @@ def spieler(p, f, w=""):
     """Ohne JavaScript bleibt der Player des Browsers sichtbar."""
     kapitel = e(json.dumps(f.get("kapitel", []), ensure_ascii=False, separators=(",", ":")))
     return f"""<div class="spieler" data-folge="{f["id"]}" data-titel="{e(f["titel"])}" data-url="{f["url"]}" data-sendung="{e(p["sendung"])}" data-dauer="{sekunden(f["dauer"])}" data-welle="{f.get("welle", "")}" data-kapitel="{kapitel}">
-<audio controls preload="none" src="{w}audio/{e(f["datei"])}" data-datei="{e(f["datei"])}" aria-label="Folge KW {f["kw"]} anhören"></audio>
-<p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
-<p class="ki">{e(p["stimmen"])}</p>
+<audio controls preload="none" src="{w}audio/{e(f["datei"])}" data-datei="{e(f["datei"])}" aria-label="{T("Folge KW {} anhören").format(f["kw"])}"></audio>
+<p class="audio-fehler" hidden>{T("Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.")}</p>
+<p class="ki">{e(p["stimmen"])}{" This episode is in German." if f["deutscher_ton"] else ""}</p>
 </div>"""
 
 
 def artikel(f, stufe="h3", anker=""):
     absaetze = "\n".join(f'<{stufe} id="{anker}abschnitt-{i}">{e(t)}</{stufe}>\n<p>{e(x)}</p>' for i, (t, x) in enumerate(f["abschnitte"], 1))
     quellen = "\n".join(f'<li><a href="{e(u)}" rel="noopener">{e(t)}</a>, {e(q)}</li>' for t, q, u in f["quellen"])
-    return f'<div class="artikel">\n{absaetze}\n<{stufe}>Quellen</{stufe}>\n<ul>\n{quellen}\n</ul>\n</div>'
+    return f'<div class="artikel">\n{absaetze}\n<{stufe}>{T("Quellen")}</{stufe}>\n<ul>\n{quellen}\n</ul>\n</div>'
 
 
 def hinweis(f):
@@ -213,7 +252,7 @@ def hinweis(f):
 
 
 def meta(f):
-    return f'{e(f["datum"])}, {e(f["dauer"])} Minuten'
+    return f'{e(f["datum"])}, {e(f["dauer"])} {T("Minuten")}'
 
 
 def zuletzt(projekte):
@@ -228,10 +267,10 @@ def zuletzt(projekte):
 
 
 def folge(p, f, stufe="h2", offen=False):
-    unten = f'<details{" open" if offen else ""}>\n<summary>Artikel lesen</summary>\n{artikel(f, anker=f["id"] + "-")}\n</details>'
+    unten = f'<details{" open" if offen else ""}>\n<summary>{T("Artikel lesen")}</summary>\n{artikel(f, anker=f["id"] + "-")}\n</details>'
     return f"""<article class="folge" id="{f["id"]}">
 <div class="folge-kopf">
-<p class="kw"><span>KW</span>{f["kw"]}</p>
+<p class="kw"><span>{T("KW")}</span>{f["kw"]}</p>
 <div>
 <{stufe} class="folge-titel"><a href="{f["url"]}">{e(f["titel"])}</a></{stufe}>
 <p class="meta">{meta(f)}</p>
@@ -246,7 +285,7 @@ def folge(p, f, stufe="h2", offen=False):
 
 def folgenliste(liste):
     """Auswahl neben der Folge. Nur am PC sichtbar, schmal stehen die Folgen untereinander."""
-    zeilen = "\n".join(f'<li><a href="{f["url"]}" data-folge="{f["id"]}"><span>KW {f["kw"]}</span><b>{e(f["titel"])}</b></a></li>' for f in liste)
+    zeilen = "\n".join(f'<li><a href="{f["url"]}" data-folge="{f["id"]}"><span>{T("KW")} {f["kw"]}</span><b>{e(f["titel"])}</b></a></li>' for f in liste)
     return f'<ul class="folgenliste" id="folgenliste">\n{zeilen}\n</ul>'
 
 
@@ -256,18 +295,17 @@ def folgen_archiv(liste):
     teile = []
     for i, (jahr, fs) in enumerate(groupby(liste, key=lambda f: f["jahr"])):
         fs = list(fs)
-        zeilen = "\n".join(f'<li><a href="{f["url"]}"><span>KW {f["kw"]}</span><b>{e(f["titel"])}</b><small>{meta(f)}</small></a></li>' for f in fs)
-        teile.append(f'<details{" open" if i == 0 else ""}>\n<summary>{jahr}, {len(fs)} {"Folge" if len(fs) == 1 else "Folgen"}</summary>\n<ul class="zeilen">\n{zeilen}\n</ul>\n</details>')
-    return '<section class="folgen archiv" id="archiv">\n<h2 class="gross">Ältere Folgen</h2>\n' + "\n".join(teile) + "\n</section>"
+        zeilen = "\n".join(f'<li><a href="{f["url"]}"><span>{T("KW")} {f["kw"]}</span><b>{e(f["titel"])}</b><small>{meta(f)}</small></a></li>' for f in fs)
+        teile.append(f'<details{" open" if i == 0 else ""}>\n<summary>{jahr}, {len(fs)} {T("Folge") if len(fs) == 1 else T("Folgen")}</summary>\n<ul class="zeilen">\n{zeilen}\n</ul>\n</details>')
+    return '<section class="folgen archiv" id="archiv">\n<h2 class="gross">' + T("Ältere Folgen") + '</h2>\n' + "\n".join(teile) + "\n</section>"
 
 
 # ---------- Projektseiten ----------
 
 def projektseite(p, kategorien, projekte):
-    zurueck = (f"projekte.html#{p['kategorie']}", "Projekte: " + kategorien[p["kategorie"]]["titel"])
+    zurueck = (f"projekte.html#{p['kategorie']}", T("Projekte") + ": " + kategorien[p["kategorie"]]["titel"])
     rechts = ""
-    datei = Q / "seiten" / f"{p['id']}.html"
-    inhalt = datei.read_text(encoding="utf-8").strip() if datei.exists() else ""
+    inhalt = sprache.seite(p["id"]) if (Q / "seiten" / f"{p['id']}.html").exists() else ""
     # Eine Inhaltsdatei kann das Motiv in der Bühne durch etwas Eigenes ersetzen
     inhalt = schichten.einsetzen(inhalt)
     m = re.match(r"<!-- Bühne -->\n(.*?)<!-- Ende Bühne -->\n", inhalt, re.S)
@@ -276,20 +314,20 @@ def projektseite(p, kategorien, projekte):
     if p["vorlage"] == "podcast":
         aktuell, alt = p["liste"][:FOLGEN_AKTUELL], p["liste"][FOLGEN_AKTUELL:]
         rechts += "\n" + folgenliste(p["liste"])
-        inhalt += '\n<section class="folgen" aria-label="Aktuelle Folgen">\n' + "\n".join(folge(p, f, offen=i == 0) for i, f in enumerate(aktuell)) + "\n</section>\n" + folgen_archiv(alt)
+        inhalt += '\n<section class="folgen" aria-label="' + T("Aktuelle Folgen") + '">\n' + "\n".join(folge(p, f, offen=i == 0) for i, f in enumerate(aktuell)) + "\n</section>\n" + folgen_archiv(alt)
     elif p["vorlage"] == "beschreibung":
         inhalt = inhalt if m else f'<section class="text">\n{inhalt}\n</section>'
     klasse = p["farbe"] + (" buehne-offen" if p["id"] == "weltlage" else "")
-    return buehne(klasse, zurueck, p["titel"], p["lead"], p.get("klein", ""), rechts, motivbild(p, klasse="buehne-bild")) + "\n" + inhalt.strip() + "\n" + naechstes(projekte, p)
+    return buehne(klasse, zurueck, p["titel"], p["lead"], p.get("klein", ""), rechts, drehbild(p)) + "\n" + inhalt.strip() + "\n" + naechstes(projekte, p)
 
 
 def folgenseite(p, i):
     liste, f = p["liste"], p["liste"][i]
     nachbarn = "".join(
         f'<a class="nachbar" rel="{rel}" href="{n["id"]}.html"><small>{text}</small><b>{e(n["titel"])}</b></a>'
-        for rel, text, n in (("prev", "Ältere Folge", liste[i + 1] if i + 1 < len(liste) else None), ("next", "Neuere Folge", liste[i - 1] if i else None)) if n)
-    nachbarn = f'<nav class="nachbarn" aria-label="Weitere Folgen">{nachbarn}</nav>'
-    kopf = buehne(p["farbe"], (f"../{p['id']}.html", p["titel"]), f["titel"], f["kurz"], f"KW {f['kw']}, {meta(f)}", bild=motivbild(p, "../", "buehne-bild"))
+        for rel, text, n in (("prev", T("Ältere Folge"), liste[i + 1] if i + 1 < len(liste) else None), ("next", T("Neuere Folge"), liste[i - 1] if i else None)) if n)
+    nachbarn = f'<nav class="nachbarn" aria-label="{T("Weitere Folgen")}">{nachbarn}</nav>'
+    kopf = buehne(p["farbe"], (f"../{p['id']}.html", p["titel"]), f["titel"], f["kurz"], f"{T('KW')} {f['kw']}, {meta(f)}", bild=motivbild(p, "../", "buehne-bild"))
     return f"""{kopf}
 <article class="text einzelfolge">
 {hinweis(f)}
@@ -302,10 +340,12 @@ def folgenseite(p, i):
 # ---------- Seite schreiben ----------
 
 def linkvorschau(pfad, titel, beschreibung, bild="vorschau"):
-    alt = "Power BI Update: Podcast und kurze Artikel" if bild == "vorschau-power-bi" else "KI-Werkstatt: Mit KI gebaut"
+    alt = T("Power BI Update: Podcast und kurze Artikel") if bild == "vorschau-power-bi" else T("KI-Werkstatt: Mit KI gebaut")
+    unter = "" if sprache.IST == "de" else "en/"
+    bild += "" if sprache.IST == "de" else "-en"
     werte = {
-        "og:type": "website", "og:locale": "de_DE", "og:site_name": "KI-Werkstatt",
-        "og:title": titel, "og:description": beschreibung, "og:url": ADRESSE + ("" if pfad == "index.html" else pfad),
+        "og:type": "website", "og:locale": T("de_DE"), "og:site_name": "KI-Werkstatt",
+        "og:title": titel, "og:description": beschreibung, "og:url": ADRESSE + unter + ("" if pfad == "index.html" else pfad),
         "og:image": f"{ADRESSE}bilder/{bild}.png", "og:image:width": "1200", "og:image:height": "630", "og:image:alt": alt,
     }
     tags = "".join(f'\n<meta property="{k}" content="{e(v)}">' for k, v in werte.items())
@@ -327,35 +367,45 @@ def angaben_einsetzen(inhalt, angaben):
 def schreibe(pfad, titel, beschreibung, inhalt, skripte=(), aktiv="", klasse="", vorschau="", robots=""):
     # Die Fehlerseite erscheint unter beliebigen Adressen und braucht deshalb absolute Pfade
     w = urlparse(ADRESSE).path if pfad == "404.html" else "../" * pfad.count("/")
-    s = (Q / "vorlage.html").read_text(encoding="utf-8")
+    s = sprache.vorlage()
     for n in ("index", "projekte", "ueber-mich"):
         s = s.replace(f"{{{{nav_{n}}}}}", ' aria-current="page"' if f"{n}.html" == pfad else ' aria-current="true"' if n == aktiv else "")
     for k, v in {"titel": e(titel), "beschreibung": e(beschreibung), "klasse": klasse, "linkvorschau": vorschau, "robots": robots,
                  "themenfarbe": "#17312f",
-                 "skripte": "".join(f'<script src="{w}js/{j}.js"></script>\n' for j in [*skripte, *(["linse"] if 'class="gemalt"' in inhalt else [])]), "inhalt": inhalt, "wurzel": w}.items():
+                 "skripte": "".join(f'<script src="{w}js/{j}.js"></script>\n' for j in [*skripte, *(["linse"] if 'class="gemalt"' in inhalt else []), *(["drehen"] if "data-dreh=" in inhalt else [])]), "inhalt": inhalt, "wurzel": w, "sprachen": sprache.umschalter(pfad, w, ADRESSE), "andere": sprache.andere(pfad, ADRESSE)}.items():
         s = s.replace(f"{{{{{k}}}}}", v)
     assert "{{" not in s, f"{pfad}: Platzhalter übrig"
-    (ZIEL / pfad).parent.mkdir(exist_ok=True)
-    (ZIEL / pfad).write_text(s, encoding="utf-8", newline="\n")
+    ziel = sprache.ordner(ZIEL) / pfad
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    ziel.write_text(sprache.pfade(s, ZIEL), encoding="utf-8", newline="\n")
 
 
 def suchdaten(projekte):
     """Alles, was die Suche findet: Seiten, Projekte, Folgen und einzelne Artikelabschnitte."""
-    d = [{"a": "Projekt", "t": p["titel"], "x": p["beschreibung"], "u": f"{p['id']}.html"} for p in projekte]
-    d += [{"a": "Seite", "t": t.split(":")[0], "x": b, "u": f"{n}.html"} for n, (t, b, _) in FEST.items() if n not in ("404", "index")]
+    d = [{"a": T("Projekt"), "t": p["titel"], "x": p["beschreibung"], "u": f"{p['id']}.html"} for p in projekte]
+    d += [{"a": T("Seite"), "t": T(t).split(":")[0], "x": T(b), "u": f"{n}.html"} for n, (t, b, _) in FEST.items() if n not in ("404", "index")]
     for p in projekte:
         d += p.get("suche", [])   # Folgen oder Seiten außerhalb des Bauskripts, z. B. der Weltlage-Atlas
         for f in p.get("liste", []):
-            d.append({"a": f"Folge KW {f['kw']} {f['jahr']}", "t": f["titel"], "x": f["kurz"], "u": f["url"]})
-            d += [{"a": f"Artikel KW {f['kw']} {f['jahr']}", "t": t, "x": x, "u": f"{f['url']}#abschnitt-{i}"} for i, (t, x) in enumerate(f["abschnitte"], 1)]
+            d.append({"a": f"{T('Folge KW')} {f['kw']} {f['jahr']}", "t": f["titel"], "x": f["kurz"], "u": f["url"]})
+            d += [{"a": f"{T('Artikel KW')} {f['kw']} {f['jahr']}", "t": t, "x": x, "u": f"{f['url']}#abschnitt-{i}"} for i, (t, x) in enumerate(f["abschnitte"], 1)]
     return "// Erzeugt von quelle/bauen.py\nwindow.SUCHDATEN = " + json.dumps(d, ensure_ascii=False, indent=0) + ";\n"
 
 
 def main():
+    for s in ("de", "en"):
+        sprache.IST = s
+        baue()
+    sprache.pruefe_unbenutzt()
+
+
+def baue():
     kategorien, projekte = lade()
     angaben, soll = lies_angaben(), set()
     for name, (titel, beschreibung, skripte) in FEST.items():
-        inhalt = (Q / "seiten" / f"{name}.html").read_text(encoding="utf-8").strip()
+        if name == "404" and sprache.IST != "de":
+            continue   # es gibt nur eine Fehlerseite, sie ist zweisprachig
+        titel, beschreibung, inhalt = T(titel), T(beschreibung), sprache.seite(name)
         inhalt = inhalt.replace("{{hand}}", hand(projekte)).replace("{{uebersicht}}", uebersicht(kategorien, projekte))
         inhalt = inhalt.replace("{{neueste}}", zuletzt(projekte))
         if name == "404":
@@ -376,11 +426,12 @@ def main():
                      linkvorschau(f["url"], titel, f["kurz"], bild))
             if not (ZIEL / "audio" / f["datei"]).exists():
                 print("Hinweis: nicht im Repo:", f["datei"])
-    (ZIEL / "js" / "suchdaten.js").write_text(suchdaten(projekte), encoding="utf-8", newline="\n")
+    sprache.skripte(ZIEL)
+    (ZIEL / "js" / ("" if sprache.IST == "de" else "en") / "suchdaten.js").write_text(suchdaten(projekte), encoding="utf-8", newline="\n")
 
-    print(f"{len(FEST)} feste Seiten, {len(projekte)} Projekte, {len(soll)} Folgen gebaut.")
+    print(f"{sprache.IST}: {len(FEST)} feste Seiten, {len(projekte)} Projekte, {len(soll)} Folgen gebaut.")
     for p in projekte:
-        for x in (ZIEL / p["id"]).glob("*.html"):
+        for x in (sprache.ordner(ZIEL) / p["id"]).glob("*.html"):
             if f"{p['id']}/{x.name}" not in soll:
                 print("Hinweis: Seite ohne Folge, bitte prüfen:", f"{p['id']}/{x.name}")
     mb = sum(x.stat().st_size for x in (ZIEL / "audio").glob("*")) / 1e6

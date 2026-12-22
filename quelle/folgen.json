@@ -72,7 +72,80 @@
         "Ausprobieren"
       ]
     ],
-    "welle": "dgdafcegjpoirnsdmlivklfczg98uf9klfhjoipnhjmkjjhhkhheiabfcinmhjb7iag6eac7ccohohdovisorgnqqprsddjehfhjhhhae7blrpinmgag7nhk"
+    "welle": "dgdafcegjpoirnsdmlivklfczg98uf9klfhjoipnhjmkjjhhkhheiabfcinmhjb7iag6eac7ccohohdovisorgnqqprsddjehfhjhhhae7blrpinmgag7nhk",
+    "en": {
+      "titel": "R and Python visuals are being retired, catalogs move closer together",
+      "kurz": "A deadline in May 2027, apps by chat from the semantic model, and a trap with blank rows in Direct Lake.",
+      "abschnitte": [
+        [
+          "Rebuild by May 2027",
+          "Microsoft is retiring R and Python visuals, including R-based custom visuals. From May 2027 they will stop working in published reports, existing ones included. If you have such reports, now is the time to make a list. The Q&A virtual analyst in the iOS app ends even earlier, on 22 January 2027."
+        ],
+        [
+          "Apps by description",
+          "Power BI Desktop for Apps is available in preview. You pick a published semantic model, describe the app you want, and an agent builds the first version. App permissions and model permissions stay separate: anyone using the app also needs read access to every connected model."
+        ],
+        [
+          "Connect metadata instead of copying data",
+          "OneLake Catalog Federation is generally available. Fabric mirrors the metadata of external catalogs, AWS Glue for example, and reads the tables where they are. If permissions are revoked in the source catalog, this takes effect on the next read."
+        ],
+        [
+          "In practice: the blank row in Direct Lake",
+          "SQLBI shows that a slicer in Direct Lake on OneLake can offer a blank row even though all keys match. The “Assume referential integrity” option removes it from the slicer. It does not fix real data errors, it only makes them harder to select."
+        ]
+      ],
+      "quellen": [
+        [
+          "Power BI Desktop for Apps",
+          "Power BI Blog",
+          "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Build-apps-from-your-semantic-models-with-Power-BI-Desktop-for/ba-p/5464415"
+        ],
+        [
+          "Power BI Feature Summary December 2026",
+          "Power BI Blog",
+          "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-December-2026-Feature-Summary/ba-p/5452242"
+        ],
+        [
+          "Catalog Federation",
+          "Microsoft Fabric Blog",
+          "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Bring-your-catalog-not-your-data-How-we-designed-Catalog/ba-p/5464636"
+        ],
+        [
+          "Blank rows and missing keys in Direct Lake",
+          "SQLBI",
+          "https://www.sqlbi.com/articles/blank-rows-and-missing-keys-in-direct-lake/"
+        ]
+      ],
+      "datei": "daten-update-2026-kw52-en.mp3",
+      "dauer": "16:40",
+      "kapitel": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          66,
+          "Power BI"
+        ],
+        [
+          412,
+          "Fabric"
+        ],
+        [
+          795,
+          "In practice"
+        ],
+        [
+          899,
+          "Beyond"
+        ],
+        [
+          940,
+          "Try it"
+        ]
+      ],
+      "welle": "9ekificjk67cm88gjhiqigkncglulukruprqljlqhkjppkmpmszjuootrpmlqhflfbyrphia8fjaojkncahmrwmpkmfjjjmpochidfdgchghsvdpnhplhlgq"
+    }
   },
   {
     "kw": 51,
@@ -147,7 +220,51 @@
         "Ausprobieren"
       ]
     ],
-    "welle": "igpjcjospkji9hf8afbhpsppinptpkoleiiescrkiksptotigrji9eqojckcigneoioskjjokhcefi6cgwzwtlfhfsoqwnnmnixoilgpfiaeilphhlcglnfg"
+    "welle": "igpjcjospkji9hf8afbhpsppinptpkoleiiescrkiksptotigrji9eqojckcigneoioskjjokhcefi6cgwzwtlfhfsoqwnnmnixoilgpfiaeilphhlcglnfg",
+    "en": {
+      "titel": "The standalone Power BI Copilot is going away",
+      "kurz": "New Copilot defaults, warehouse utilisation made visible, and a setting that can speed up DirectQuery.",
+      "abschnitte": [
+        [
+          "Copilot: two dates",
+          "The standalone Power BI Copilot ends on 15 January 2027. From 18 December 2026, Microsoft Copilot is already on by default in Power BI and Fabric and the old one is off. If admins have set the switches themselves, their choice stays. Copilot inside reports is not affected."
+        ],
+        [
+          "How full was the pool?",
+          "SQL Pool Insights now shows utilisation in vNodes. Until now it only told you whether a pool was under pressure. The view can be joined with the executed queries in T-SQL, which helps you find what caused a load peak. The advice: look at trends, not at single rows."
+        ],
+        [
+          "Straight to VS Code",
+          "A new button in Power BI Desktop opens the project in Visual Studio Code, including GitHub Copilot and the context of the report. It requires a project in PBIP format."
+        ],
+        [
+          "In practice: fewer SQL queries",
+          "Chris Webb tested the model property “Value Filter Behavior” in DirectQuery. With “Independent” instead of “Coalesced”, the number of SQL queries in his example dropped from five to four, and the run time from around seven to five and a half seconds. Before you switch, make sure the results stay the same."
+        ]
+      ],
+      "quellen": [
+        [
+          "Retiring standalone Power BI Copilot",
+          "Power BI Blog",
+          "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Retiring-standalone-Power-BI-Copilot-in-favor-of-Microsoft/ba-p/5454486"
+        ],
+        [
+          "SQL Pool Insights",
+          "Microsoft Fabric Blog",
+          "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Understand-how-much-compute-your-SQL-pools-use-with-SQL-Pool/ba-p/5449414"
+        ],
+        [
+          "Agentic Analytics Launcher",
+          "Power BI Blog",
+          "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Agentic-Analytics-Launcher-from-Power-BI-Desktop-with-VS-Code/ba-p/5438369"
+        ],
+        [
+          "Value Filter Behavior and DirectQuery",
+          "Chris Webb",
+          "https://blog.crossjoin.co.uk/2026/12/13/the-impact-of-value-filter-behavior-on-performance-in-power-bi-directquery-semantic-models/"
+        ]
+      ]
+    }
   },
   {
     "kw": 50,
@@ -222,7 +339,51 @@
         "Ausprobieren"
       ]
     ],
-    "welle": "9bbefddepgbfjf7bjelslwmdgnqidnjdfrksnprztsrzmvopqvpigqtjchdccadioro9dpofhmjfdfjbghhikljfmdfbeehhlaihn8fxhle6889j8i6fingk"
+    "welle": "9bbefddepgbfjf7bjelslwmdgnqidnjdfrksnprztsrzmvopqvpigqtjchdccadioro9dpofhmjfdfjbghhikljfmdfbeehhlaihn8fxhle6889j8i6fingk",
+    "en": {
+      "titel": "New rows within seconds: the new metadata sync is here",
+      "kurz": "The SQL analytics endpoint updates itself, refreshes run to the minute, and blank dates get a placeholder.",
+      "abschnitte": [
+        [
+          "No extra call after loading",
+          "The load has finished, but the report still shows old numbers: the new metadata sync for the SQL analytics endpoint, now generally available, is meant to solve this. Data can typically be queried within seconds. If a query is faster than the background process, the table is updated first."
+        ],
+        [
+          "Switch existing endpoints yourself",
+          "New endpoints use the new sync automatically, existing ones do not. There are three preview APIs for the switch, including a check that changes nothing. Look closely if the result is “Partially Succeeded”: the remaining tables are then not synced automatically."
+        ],
+        [
+          "Refresh at 8:10",
+          "With the scheduler in Fabric you are no longer tied to the 30-minute grid. Often, though, the better question is what should trigger the refresh: the clock, an event or a finished load."
+        ],
+        [
+          "In practice: blank dates",
+          "For open dates, SQLBI recommends an integer key with a placeholder such as −1. The side effect: the table can then no longer be marked as a date table. Calendar-based time intelligence makes this easier to handle."
+        ]
+      ],
+      "quellen": [
+        [
+          "New metadata sync",
+          "Microsoft Fabric Blog",
+          "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/New-metadata-sync-on-SQL-analytics-endpoint-Generally-Available/ba-p/5446933"
+        ],
+        [
+          "Upgrade APIs",
+          "Microsoft Fabric Blog",
+          "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Upgrade-existing-SQL-analytics-endpoints-with-the-new-metadata/ba-p/5446936"
+        ],
+        [
+          "The New Way to Schedule Power BI Refreshes",
+          "Guy in a Cube (YouTube)",
+          "https://www.youtube.com/watch?v=JnXxW4nGzz8"
+        ],
+        [
+          "Handling blank dates in DAX",
+          "SQLBI",
+          "https://www.sqlbi.com/articles/handling-blank-dates-in-dax/"
+        ]
+      ]
+    }
   },
   {
     "kw": 49,
@@ -292,7 +453,46 @@
         "Ausprobieren"
       ]
     ],
-    "welle": "lhgighchcnpqsmhcfpglqngipnqtpnkjmnkqpinltmnornhduakcrmhoeslmjmlkkhjmiruuuznifficenlinfmrlmsjrrjmhokeadbofuqmqoklor6mvqmj"
+    "welle": "lhgighchcnpqsmhcfpglqngipnqtpnkjmnkqpinltmnornhduakcrmhoeslmjmlkkhjmiruuuznifficenlinfmrlmsjrrjmhokeadbofuqmqoklor6mvqmj",
+    "en": {
+      "titel": "Fabric without fixed capacity, with small print",
+      "kurz": "F0 and on-demand billing, protection against unwanted data outflow, and emails that arrive despite a typo.",
+      "abschnitte": [
+        [
+          "Pay for what you use",
+          "F0 is a preview of a Fabric capacity without fixed compute and without upfront costs for it. From F2 upwards, you can also switch individual workloads, such as Data Warehouse, to on-demand when they have load peaks."
+        ],
+        [
+          "The catch in the price",
+          "On-demand usage is not smoothed and costs one to three times the regular pay-as-you-go price, depending on the category. Storage comes on top. A limit over 24 hours slows down new operations, running ones are still completed."
+        ],
+        [
+          "Block outbound connections",
+          "Outbound access protection is generally available for semantic models and interactive reports. Each workspace enforces its own rules. One pitfall: access to a lakehouse in the same workspace needs an exception, too. Anything the browser loads itself, such as images by URL, is not covered."
+        ],
+        [
+          "In practice: Action.Try",
+          "In Dataflows Gen2, one invalid email address can stop the whole mailing. Chris Webb wraps each action in Action.Try. Then only the faulty message fails and the others go out."
+        ]
+      ],
+      "quellen": [
+        [
+          "On-demand billing and F0",
+          "Microsoft Fabric Blog",
+          "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Fabric-on-demand-billing-and-Zero-provisioned-F0-Capacity/ba-p/5377585"
+        ],
+        [
+          "Outbound Access Protection",
+          "Power BI Blog",
+          "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Workspace-outbound-access-protection-for-Power-BI-semantic/ba-p/5435053"
+        ],
+        [
+          "Handling errors in action sequences",
+          "Chris Webb",
+          "https://blog.crossjoin.co.uk/2026/11/29/handling-errors-action-sequences-in-dataflows-gen2/"
+        ]
+      ]
+    }
   },
   {
     "kw": 48,
@@ -368,6 +568,51 @@
         "Ausprobieren"
       ]
     ],
-    "welle": "cfd9bbffefmiljjqlie9djhfl9ckfceegjihhhnnkzsqlkfmmjilmngfaiieldsilinponjsmrh9afmaacovxnpijkg6iijbrhrkeeabemhkfcjhhllfigeg"
+    "welle": "cfd9bbffefmiljjqlie9djhfl9ckfceegjihhhnnkzsqlkfmmjilmngfaiieldsilinponjsmrh9afmaacovxnpijkg6iijbrhrkeeabemhkfcjhhllfigeg",
+    "en": {
+      "titel": "After Ignite: governance moves into the OneLake catalog",
+      "kurz": "Apps in the desktop, serverless PostgreSQL in Fabric, and a full-text search that does not confuse “phone” with “headphones”.",
+      "hinweis": "No fact check is documented for this first episode. The Copilot dates mentioned in the audio are outdated, the current ones are in week 51.",
+      "abschnitte": [
+        [
+          "Purview Data Governance is being retired",
+          "Microsoft is making the OneLake catalog the place for data governance and is retiring Purview Data Governance. The areas for security and compliance, such as Information Protection and Data Loss Prevention, remain."
+        ],
+        [
+          "Apps and databases in Fabric",
+          "Fabric Apps and the open-source tool Rayfin are generally available. HorizonDB joins in preview: a serverless PostgreSQL that pauses after five minutes without activity."
+        ],
+        [
+          "An open way to describe measures",
+          "Semantic Views start in preview. Measures are defined once in a central place, based on the open project Apache Ossie, which still has incubator status."
+        ],
+        [
+          "In practice: full-text search in DAX",
+          "TEXTCONTAINS checks whether a term occurs, TEXTSIMILARITY returns a relevance score. It needs a full-text index from compatibility level 1708. The index takes up memory and makes refreshes longer, so only use it for columns people really search."
+        ]
+      ],
+      "quellen": [
+        [
+          "OneLake as the governance centre",
+          "Microsoft Fabric Blog",
+          "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/OneLake-The-unified-foundation-for-data-context-governance-and/ba-p/5423035"
+        ],
+        [
+          "Fabric Apps and HorizonDB",
+          "Microsoft Fabric Blog",
+          "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Build-and-operate-intelligent-apps-with-Microsoft-Fabric-New/ba-p/5423020"
+        ],
+        [
+          "Power BI at Ignite",
+          "Power BI Blog",
+          "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-at-Ignite-Building-on-the-momentum/ba-p/5422974"
+        ],
+        [
+          "Full-text search for DAX",
+          "SQLBI",
+          "https://www.sqlbi.com/articles/introducing-full-text-search-for-dax/"
+        ]
+      ]
+    }
   }
 ]

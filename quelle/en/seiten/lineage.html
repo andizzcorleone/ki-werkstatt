@@ -1,0 +1,19 @@
+<section class="lineage" aria-label="Explore the lineage">
+  <div id="li-raum" class="li-raum" hidden>
+    <canvas id="li-bild" tabindex="0" role="img" aria-label="Three stacked layers: data sources at the bottom, the semantic model in the middle, two report pages on top. Arrow keys rotate the view. All paths are also available as text through the “Element” field."></canvas>
+    <button type="button" id="li-gerade" class="li-gerade" title="Reset view" aria-label="Reset view" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.500 10a7.500 7.500 0 1 1-1 5"/></svg></button>
+  </div>
+  <ol id="li-schritte" class="li-schritte">
+    <li><button type="button">Everything at once</button><p><span id="li-anzahl">Many elements and even more lines</span> on one surface. Nobody can see here where a number comes from.</p></li>
+    <li><button type="button">Separate the layers</button><p>Sources at the bottom, the model in the middle, the report on top. Data only flows upwards now.</p></li>
+    <li><button type="button">Bundle the lines</button><p>Every subject area has a colour. What belongs together runs in the same strand.</p></li>
+    <li><button type="button">Show the origin</button><p>Pick a tile in the report. Only its path back to the sources remains.</p></li>
+    <li><button type="button">Show the impact</button><p>Pick a source. You see every tile that changes with it.</p></li>
+  </ol>
+  <button type="button" id="li-weiter" class="li-weiter haupt" hidden>Next</button>
+  <div id="li-leiste" class="li-leiste papier" hidden>
+    <label>Element <select id="li-wahl"><option value="">Show everything</option></select></label>
+    <div id="li-weg" aria-live="polite"></div>
+  </div>
+  <p id="li-ohne">The 3D view needs JavaScript.</p>
+</section>

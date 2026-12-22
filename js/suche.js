@@ -33,6 +33,7 @@
   }
   function suche() {
     var worte = ohne(feld.value).split(/\s+/).filter(Boolean);
+    if (document.documentElement.lang === "en") worte = worte.map(function (w) { return w.length > 3 ? w.replace(/([^s])s$/, "$1") : w; }); // cards findet auch Card
     treffer = SUCHDATEN.map(function (d) {
       var t = ohne(d.t), x = ohne(d.x + " " + d.a), p = worte.length ? 0 : (d.a === "Projekt" || d.a === "Seite" ? 1 : 0);
       if (worte.every(function (w) { return t.includes(w) || x.includes(w); })) worte.forEach(function (w) { p += t.includes(w) ? 3 : 1; });

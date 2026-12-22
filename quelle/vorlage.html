@@ -7,7 +7,7 @@
 <meta name="referrer" content="same-origin">
 <meta name="theme-color" content="{{themenfarbe}}">
 <meta name="description" content="{{beschreibung}}">{{robots}}
-<title>{{titel}}</title>{{linkvorschau}}
+<title>{{titel}}</title>{{linkvorschau}}{{andere}}
 <link rel="icon" href="{{wurzel}}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{wurzel}}css/stil.css">
 <script src="{{wurzel}}js/uebergang.js"></script>
@@ -21,6 +21,7 @@
     <a href="{{wurzel}}projekte.html"{{nav_projekte}}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projekte</span></a>
     <a href="{{wurzel}}ueber-mich.html"{{nav_ueber-mich}}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
   </nav>
+  {{sprachen}}
   <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
 </header>
 <main id="inhalt">
@@ -32,5 +33,6 @@
 </footer>
 <script src="{{wurzel}}js/suche.js"></script>
 <script src="{{wurzel}}js/weiter.js"></script>
+<script src="{{wurzel}}js/sprache.js"></script>
 {{skripte}}</body>
 </html>

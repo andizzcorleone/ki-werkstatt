@@ -19,6 +19,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KI-Werkstatt: Mit KI gebaut">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://andizzcorleone.github.io/ki-werkstatt/">
+<link rel="alternate" hreflang="en" href="https://andizzcorleone.github.io/ki-werkstatt/en/">
+<link rel="alternate" hreflang="x-default" href="https://andizzcorleone.github.io/ki-werkstatt/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/stil.css">
 <script src="js/uebergang.js"></script>
@@ -32,6 +35,7 @@
     <a href="projekte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projekte</span></a>
     <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
   </nav>
+  <p class="sprachwahl" id="sprachwahl"><b>DE</b><a href="en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a></p>
   <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
 </header>
 <main id="inhalt">
@@ -104,6 +108,7 @@
     <button type="button" id="aufraeumen" hidden>Karten neu austeilen</button>
     <a href="projekte.html">Alle Projekte</a>
     <p id="tisch-hilfe"></p>
+    <button type="button" id="intro-nochmal" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Intro</button>
   </div>
 </section>
 <section class="neueste" aria-labelledby="neu-titel">
@@ -120,7 +125,9 @@
 </footer>
 <script src="js/suche.js"></script>
 <script src="js/weiter.js"></script>
+<script src="js/sprache.js"></script>
 <script src="js/tisch.js"></script>
+<script src="js/intro.js"></script>
 <script src="js/linse.js"></script>
 </body>
 </html>

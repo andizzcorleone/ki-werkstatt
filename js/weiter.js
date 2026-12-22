@@ -1,15 +1,22 @@
 // Weiterhören: merkt sich Folge und Stelle bis zum Schließen des Tabs und bietet sie auf der nächsten Seite an.
 (function () {
   "use strict";
-  var WURZEL = document.documentElement.dataset.wurzel || "", FELD = "hoeren";
+  var WURZEL = document.documentElement.dataset.wurzel || "", FELD = "hoeren", SPRACHE = document.documentElement.lang;
+  // Lief die Folge in der anderen Sprache, bleibt sie dort: Pfade von hier aus, und nicht mit der hiesigen Folge verwechseln
+  function passend(d) {
+    if (!d) return d;
+    d.sprache = d.sprache || "de"; d.heim = d.heim || d.sprache;
+    if (d.sprache !== SPRACHE) { var vor = SPRACHE === "en" ? "../" : "en/"; if (!/^(https?:)?\//.test(d.datei)) d.datei = vor + d.datei; d.url = vor + d.url; d.sprache = SPRACHE; }
+    d.fremd = d.heim !== SPRACHE; return d;
+  }
   window.HOEREN = {
-    lies: function () { try { return JSON.parse(sessionStorage.getItem(FELD)); } catch (e) { return null; } },
-    merke: function (d) { try { d.zeit = Date.now(); sessionStorage.setItem(FELD, JSON.stringify(d)); if (d.atlas) sessionStorage.setItem("wl-pos-" + d.id, JSON.stringify(d.pos)); } catch (e) { /* Speicher gesperrt: dann ohne Merken */ } },
+    lies: function () { try { return passend(JSON.parse(sessionStorage.getItem(FELD))); } catch (e) { return null; } },
+    merke: function (d) { try { d.zeit = Date.now(); d.sprache = d.sprache || SPRACHE; d.heim = d.heim || SPRACHE; sessionStorage.setItem(FELD, JSON.stringify(d)); if (d.atlas) sessionStorage.setItem((d.heim === "en" ? "wl-en-pos-" : "wl-pos-") + d.id, JSON.stringify(d.pos)); } catch (e) { /* Speicher gesperrt: dann ohne Merken */ } },
     vergiss: function () { try { sessionStorage.removeItem(FELD); } catch (e) { /* siehe oben */ } },
     // Lief der Ton beim Verlassen der letzten Seite, geht er hier von selbst weiter, wenn der Browser es erlaubt
     lief: function (d) { return d.spielt && Date.now() - d.zeit < 8000; }
   };
-  var d = HOEREN.lies(); if (!d || !d.datei || document.querySelector('.spieler[data-folge="' + d.id + '"]')) return;
+  var d = HOEREN.lies(); if (!d || !d.datei || !d.fremd && document.querySelector('.spieler[data-folge="' + d.id + '"]')) return;
 
   function el(tag, klasse) { var n = document.createElement(tag); if (klasse) n.className = klasse; if (tag === "button") n.type = "button"; return n; }
   function uhrzeit(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }

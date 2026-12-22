@@ -310,6 +310,7 @@ button:disabled { opacity: .4; cursor: default; }
 .schirm .vorlage-podcast main, .schirm .folgenseite main { display: grid; grid-template-columns: 27rem minmax(0, 1fr); gap: 1.4rem; padding-bottom: .4rem; }
 .schirm .vorlage-podcast .buehne, .schirm .folgenseite .buehne { grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 0; --p: 1.6rem; } .schirm .vorlage-podcast .buehne h1 { font-size: 2.7rem; } .schirm .vorlage-podcast .buehne .lead { font-size: 1.12rem; margin-bottom: .6rem; } .schirm .archiv { display: none; }
 .schirm .folgenliste { display: grid; gap: .15rem; list-style: none; margin: 0 -.7rem; padding: 0; } .folgenliste a { display: grid; grid-template-columns: 3.4rem 1fr; gap: .4rem; align-items: baseline; padding: .5rem .7rem; border-radius: 10px; color: inherit; text-decoration: none; line-height: 1.3; font-size: 1rem; } .folgenliste b { font-weight: 400; } .folgenliste span { font-weight: 600; } .folgenliste a:hover { background: #17211f1f; } .folgenliste a[aria-current] { background: #17211f; color: var(--creme); }
+html[lang="en"] .folgenliste a { grid-template-columns: 4.6rem 1fr; } .folgenliste span, [data-orte] > span { white-space: nowrap; }
 .schirm .folgen-blaettern { display: flex; gap: .6rem; } .folgen-blaettern button { background: none; border-color: #17211f80; }
 .schirm .vorlage-podcast .folgen:not(.archiv) { min-height: 0; } .schirm .vorlage-podcast .folge { display: none; } .schirm .vorlage-podcast .folge.gewaehlt, .schirm .einzelfolge { display: flex; flex-direction: column; height: 100%; min-height: 0; margin: 0; padding: 1.4rem 2rem 1.1rem; background: var(--flaeche); border-radius: 24px; }
 .schirm .vorlage-podcast .folge > *, .schirm .einzelfolge > * { max-width: none; flex: none; } .schirm .folge details { display: none; }
@@ -543,3 +544,47 @@ html:not(.schirm) .seite-karten .werkbank { scroll-margin-top: 1rem; }
 @media (max-width: 85rem) { .schirm .naechstes { left: 63%; } }
 @media (max-height: 610px) { .schirm .seite-ueber-mich main { gap: 1.6rem; } .schirm .seite-ueber-mich .text { padding: 1rem 1.4rem; font-size: .95rem; line-height: 1.45; } .schirm .seite-ueber-mich .text h2 { margin-top: .9rem; font-size: 1.25rem; } .schirm .seite-ueber-mich .buehne { gap: .9rem 1.6rem; } .schirm .seite-ueber-mich .buehne h1 { font-size: 3rem; } .schirm .seite-ueber-mich .ich-karte { width: 19rem; } }
 @media (max-height: 610px) { .schirm .seite-weltlage .buehne-bild { max-height: 6.5rem; } }
+/* Intro: Film über der ganzen Seite, danach landen seine Karten auf dem Tisch */
+html.intro { overflow: hidden; background: #020505; } html.intro body > :not(.intro-buehne) { visibility: hidden; } html.intro body, html.intro body::before { background: #020505; }
+html.landung, html.landung .tisch { overflow: visible; } html.landung body { overflow-x: clip; }
+.sofort .koerper { transition: none; }
+.intro-buehne { outline: 0; position: fixed; inset: 0; z-index: 200; background: #020505; transition: opacity .35s; }
+.intro-buehne video { width: 100%; height: 100%; object-fit: cover; opacity: 0; } .intro-buehne.an video { opacity: 1; }
+.intro-buehne.zu { opacity: 0; pointer-events: none; }
+.intro-weg { position: absolute; right: max(1.2rem, env(safe-area-inset-right, 0px)); bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px)); color: #fffaf0; background: #0f2422b3; border-color: #ffffff40; font-size: 1rem; } .intro-buehne.zu .intro-weg { display: none; }
+html.landung .tisch-text, html.landung .kopf, html.landung .neueste, html.landung .tisch-leiste, html.landung .fuss { animation: intro-auf .8s .45s both; }
+@keyframes intro-auf { from { opacity: 0; } }
+#intro-nochmal { display: inline-flex; align-items: center; gap: .4rem; } #intro-nochmal[hidden] { display: none; } #intro-nochmal svg { width: 16px; height: 16px; fill: currentColor; }
+@media (max-width: 51.99rem) { .tisch > .tisch-leiste { position: static; } #intro-nochmal { position: absolute; right: 1.25rem; top: calc(var(--kopf) + .1rem); padding: .3rem .8rem .3rem .6rem; } }
+
+/* Sprachwahl im Kopf und einmaliger Hinweis auf die englische Fassung */
+.sprachwahl { display: flex; align-items: center; margin: 0; font-size: .95rem; }
+.sprachwahl > * { display: grid; place-items: center; min-width: 2.4rem; min-height: 44px; color: inherit; text-decoration: none; }
+.sprachwahl b { font-weight: 700; box-shadow: inset 0 -3px var(--gelb); min-height: 1.9rem; }
+.sprachwahl a { opacity: .85; } .sprachwahl a:hover { opacity: 1; text-decoration: underline; text-underline-offset: .3em; }
+.sprachhinweis { position: fixed; z-index: 5; left: 1.25rem; bottom: calc(1.25rem + var(--leiste)); display: flex; align-items: center; gap: .4rem; padding: .3rem .4rem .3rem 1.1rem; border-radius: 14px; background: #0b1d1b; border: 1px solid #ffffff40; color: var(--creme); box-shadow: 0 8px 24px #0006; animation: hinweis-auf .5s .6s both; }
+.sprachhinweis a { color: inherit; font-weight: 600; padding: .5rem 0; } .sprachhinweis button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; }
+.sprachhinweis svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.schirm .sprachhinweis { left: 50%; translate: -50% 0; bottom: 3rem; }
+html.intro .sprachhinweis, html.hoert .sprachhinweis { display: none; }
+@keyframes hinweis-auf { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .sprachhinweis { animation: none; } }
+@media (max-width: 51.99rem) { .sprachhinweis { left: .6rem; right: .6rem; bottom: calc(.6rem + var(--leiste)); justify-content: space-between; } .kopf { gap: .5rem; } }
+
+/* Gegenstand auf der Projektseite, drehbar (js/drehen.js) */
+.dreh { position: relative; overflow: hidden; background: radial-gradient(ellipse 60% 90% at 50% 38%, #2f7468, #123330 72%, #0c2422); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.dreh.zieht { cursor: grabbing; } .dreh:focus-visible { outline: 3px solid var(--gelb); outline-offset: -5px; }
+.dreh > img, .dreh-bild { position: absolute; top: 2%; left: 50%; height: 96%; width: auto; aspect-ratio: 1; transform: translateX(-50%); pointer-events: none; filter: drop-shadow(0 .5rem .5rem #0008); }
+.dreh-bild { background-size: 600% 600%; } .dreh[data-dreh*="mikrofon"] > img, .dreh[data-dreh*="mikrofon"] > .dreh-bild { filter: brightness(1.45) drop-shadow(0 .5rem .5rem #0008); } .dreh.bereit > img { visibility: hidden; }
+.dreh-zeichen { position: absolute; right: .5rem; bottom: .4rem; width: 1.5rem; height: 1.5rem; fill: none; stroke: #fffaf0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .75; pointer-events: none; }
+@media (max-width: 51.99rem) {
+  .seite-karten .buehne-bild.dreh, .seite-lineage .buehne-bild.dreh, .seite-obstsalat .buehne-bild.dreh { display: block; position: absolute; top: 12px; right: 12px; z-index: 1; width: 4.6rem; height: 4.3rem; margin: 0; border: 0; border-radius: 0 7px 0 12px; }
+  .seite-karten .buehne h1, .seite-lineage .buehne h1, .seite-obstsalat .buehne h1 { margin-top: .85rem; }
+  .seite-karten .dreh-zeichen, .seite-lineage .dreh-zeichen, .seite-obstsalat .dreh-zeichen { display: none; }
+}
+/* Niedrige Laptop-Bildschirme: klein in der Ecke statt ausgeblendet */
+@media (max-height: 700px) {
+  .schirm .vorlage-podcast .buehne-bild.dreh, .schirm .seite-lineage .buehne-bild.dreh, .schirm .seite-obstsalat .buehne-bild.dreh { display: block; position: absolute; top: 12px; right: 12px; z-index: 1; flex: none; width: 4.8rem; height: 4.3rem; min-height: 0; margin: 0; border: 0; border-radius: 0 7px 0 12px; }
+  .schirm .vorlage-podcast .dreh-zeichen, .schirm .seite-lineage .dreh-zeichen, .schirm .seite-obstsalat .dreh-zeichen { display: none; }
+  .schirm .seite-lineage .buehne h1, .schirm .seite-obstsalat .buehne h1 { margin-top: .9rem; }
+}

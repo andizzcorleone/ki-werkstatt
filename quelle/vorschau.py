@@ -32,6 +32,9 @@ BILDER = {
     "vorschau-power-bi": ("Power BI Update", "Podcast und kurze Artikel zu Power&nbsp;BI und Microsoft Fabric.<br>Mit KI-Stimmen.",
                           karte(MOTIVE[0], "g", 710, 85, 390, 460, 5, 432)),
 }
+# Englische Fassungen, gleiche Motive
+BILDER["vorschau-en"] = ("Built<br>with AI", "Projects to listen to and try out", BILDER["vorschau"][2])
+BILDER["vorschau-power-bi-en"] = ("Power BI Update", "Podcast and short articles on Power&nbsp;BI and Microsoft Fabric.<br>With AI voices.", BILDER["vorschau-power-bi"][2])
 
 with sync_playwright() as w:
     b = w.chromium.launch(channel="msedge")

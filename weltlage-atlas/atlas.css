@@ -889,6 +889,8 @@ main { position: relative; min-height: 0; overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 .infobtn { flex: none; }
+.top .sprache { flex: none; display: grid; place-items: center; min-width: 34px; min-height: 44px; color: inherit; font-weight: 700; text-decoration: none; } .top .sprache:hover { text-decoration: underline; text-underline-offset: .3em; }
+.erde-info .sprache { font-weight: 700; display: inline-block; padding: 4px 2px; }
 .ki { font: 600 11.5px/1 var(--f-body); color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 4px 6px; white-space: nowrap; flex: none; }
 .erde-info { font-size: 13px; color: inherit; opacity: .85; margin: 0; }
 .erde-info a, .infodlg a { color: inherit; }

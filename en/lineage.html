@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-wurzel="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#17312f">
+<meta name="description" content="Data lineage made easy to understand: from the source in the cloud through the semantic model to the tile in the report.">
+<title>Lineage in 3D: KI-Werkstatt</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="KI-Werkstatt">
+<meta property="og:title" content="Lineage in 3D: KI-Werkstatt">
+<meta property="og:description" content="Data lineage made easy to understand: from the source in the cloud through the semantic model to the tile in the report.">
+<meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/en/lineage.html">
+<meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KI-Werkstatt: Built with AI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://andizzcorleone.github.io/ki-werkstatt/lineage.html">
+<link rel="alternate" hreflang="en" href="https://andizzcorleone.github.io/ki-werkstatt/en/lineage.html">
+<link rel="alternate" hreflang="x-default" href="https://andizzcorleone.github.io/ki-werkstatt/lineage.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/stil.css">
+<script src="../js/uebergang.js"></script>
+</head>
+<body class="projekt vorlage-anwendung seite-lineage einseitig">
+<a class="sprung" href="#inhalt">Skip to content</a>
+<header class="kopf">
+  <a class="marke" href="index.html" aria-label="KI-Werkstatt, to the home page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>KI-Werkstatt</span></a>
+  <nav aria-label="Pages">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Home</span></a>
+    <a href="projekte.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projects</span></a>
+    <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>About me</span></a>
+  </nav>
+  <p class="sprachwahl" id="sprachwahl"><a href="../lineage.html" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a><b>EN</b></p>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search</span></button>
+</header>
+<main id="inhalt">
+<section class="buehne buehne-rot">
+<div class="buehne-karte">
+<span class="buehne-bild dreh" data-dreh="regal" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="Turn the shelf" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0"><img src="../bilder/dreh-regal-1.webp" width="448" height="448" alt="" draggable="false"><span class="dreh-bild"></span><svg class="dreh-zeichen" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4M12 16l3-3M12 16l3 3"/></svg></span>
+<p class="zurueck"><a href="projekte.html#ausprobieren"><span aria-hidden="true">←</span> Projects: Try out</a></p>
+<h1>Lineage in 3D</h1>
+<p class="lead">Lineage shows the path of the data: from the source in the cloud through the model to the tile in the report.</p>
+<p class="klein">The principle applies to any tool. The bakery in the example is made up.</p>
+</div>
+
+</section>
+<section class="lineage" aria-label="Explore the lineage">
+  <div id="li-raum" class="li-raum" hidden>
+    <canvas id="li-bild" tabindex="0" role="img" aria-label="Three stacked layers: data sources at the bottom, the semantic model in the middle, two report pages on top. Arrow keys rotate the view. All paths are also available as text through the “Element” field."></canvas>
+    <button type="button" id="li-gerade" class="li-gerade" title="Reset view" aria-label="Reset view" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.500 10a7.500 7.500 0 1 1-1 5"/></svg></button>
+  </div>
+  <ol id="li-schritte" class="li-schritte">
+    <li><button type="button">Everything at once</button><p><span id="li-anzahl">Many elements and even more lines</span> on one surface. Nobody can see here where a number comes from.</p></li>
+    <li><button type="button">Separate the layers</button><p>Sources at the bottom, the model in the middle, the report on top. Data only flows upwards now.</p></li>
+    <li><button type="button">Bundle the lines</button><p>Every subject area has a colour. What belongs together runs in the same strand.</p></li>
+    <li><button type="button">Show the origin</button><p>Pick a tile in the report. Only its path back to the sources remains.</p></li>
+    <li><button type="button">Show the impact</button><p>Pick a source. You see every tile that changes with it.</p></li>
+  </ol>
+  <button type="button" id="li-weiter" class="li-weiter haupt" hidden>Next</button>
+  <div id="li-leiste" class="li-leiste papier" hidden>
+    <label>Element <select id="li-wahl"><option value="">Show everything</option></select></label>
+    <div id="li-weg" aria-live="polite"></div>
+  </div>
+  <p id="li-ohne">The 3D view needs JavaScript.</p>
+</section>
+<nav class="naechstes" aria-label="Next project">
+<div class="auslage">
+<a class="karte karte-gelb" href="power-bi.html">
+<span class="karte-bild motiv"><img class="stich" src="../bilder/motiv-power-bi-stich.webp" width="720" height="576" alt=""><img class="gemalt" src="../bilder/motiv-power-bi.webp" width="720" height="576" alt=""></span>
+<span class="karte-text"><small>Next project</small><strong>Power BI Update</strong><span>A new episode and a short article every week.</span></span>
+</a>
+</div>
+<a class="naechstes-knopf" href="power-bi.html">Next project: <b>Power BI Update</b> <span aria-hidden="true">→</span></a>
+</nav>
+</main>
+<footer class="fuss">
+  <p>A personal project. Texts, voices and card art are made with AI tools.</p>
+  <p><a href="impressum.html">Legal notice</a> <a href="datenschutz.html">Privacy</a></p>
+</footer>
+<script src="../js/en/suche.js"></script>
+<script src="../js/en/weiter.js"></script>
+<script src="../js/sprache.js"></script>
+<script src="../js/en/lineage.js"></script>
+<script src="../js/linse.js"></script>
+<script src="../js/drehen.js"></script>
+</body>
+</html>

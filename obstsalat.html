@@ -19,6 +19,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KI-Werkstatt: Mit KI gebaut">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://andizzcorleone.github.io/ki-werkstatt/obstsalat.html">
+<link rel="alternate" hreflang="en" href="https://andizzcorleone.github.io/ki-werkstatt/en/obstsalat.html">
+<link rel="alternate" hreflang="x-default" href="https://andizzcorleone.github.io/ki-werkstatt/obstsalat.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/stil.css">
 <script src="js/uebergang.js"></script>
@@ -32,12 +35,13 @@
     <a href="projekte.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projekte</span></a>
     <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
   </nav>
+  <p class="sprachwahl" id="sprachwahl"><b>DE</b><a href="en/obstsalat.html" hreflang="en" lang="en" aria-label="English version">EN</a></p>
   <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
 </header>
 <main id="inhalt">
 <section class="buehne buehne-rot">
 <div class="buehne-karte">
-<span class="buehne-bild motiv"><img class="stich" src="bilder/motiv-obstsalat-stich.webp" width="720" height="576" alt=""><img class="gemalt" src="bilder/motiv-obstsalat.webp" width="720" height="576" alt=""></span>
+<span class="buehne-bild dreh" data-dreh="obst" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="Obst drehen" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0"><img src="bilder/dreh-obst-1.webp" width="448" height="448" alt="" draggable="false"><span class="dreh-bild"></span><svg class="dreh-zeichen" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4M12 16l3-3M12 16l3 3"/></svg></span>
 <p class="zurueck"><a href="projekte.html#ausprobieren"><span aria-hidden="true">←</span> Projekte: Ausprobieren</a></p>
 <h1>Obstsalat</h1>
 <p class="lead">Ein Spiel zum Aufstehen: Obst fliegt hoch, du wischst mit den Armen hindurch.</p>
@@ -89,7 +93,9 @@
 </footer>
 <script src="js/suche.js"></script>
 <script src="js/weiter.js"></script>
+<script src="js/sprache.js"></script>
 <script src="js/obstsalat.js"></script>
 <script src="js/linse.js"></script>
+<script src="js/drehen.js"></script>
 </body>
 </html>

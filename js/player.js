@@ -107,7 +107,7 @@
   alle = [].map.call(document.querySelectorAll(".spieler"), baue);
   document.addEventListener("hoert", function (e) { if (e.detail === "weiter") alle.forEach(function (p) { p.a.pause(); }); });
   // Von einer anderen Seite zurück: an der gemerkten Stelle weiter
-  var gemerkt = HOEREN.lies(), wieder = gemerkt && alle.find(function (p) { return p.id === gemerkt.id; });
+  var gemerkt = HOEREN.lies(), wieder = gemerkt && !gemerkt.fremd && alle.find(function (p) { return p.id === gemerkt.id; });
   if (wieder) { if (gemerkt.tempo) { tempo = gemerkt.tempo; alle.forEach(function (x) { x.tempo(); }); } aktiv = wieder; wieder.gehe(gemerkt.pos); if (HOEREN.lief(gemerkt)) wieder.spiele(); }
 
   // Direktlinks öffnen den passenden Artikel, auch bei einem einzelnen Abschnitt

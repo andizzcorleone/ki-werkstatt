@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-wurzel="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#17312f">
+<meta name="description" content="Choose a frame, a picture and texts, and save the card as an image.">
+<title>Card Generator: KI-Werkstatt</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="KI-Werkstatt">
+<meta property="og:title" content="Card Generator: KI-Werkstatt">
+<meta property="og:description" content="Choose a frame, a picture and texts, and save the card as an image.">
+<meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/en/karten.html">
+<meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KI-Werkstatt: Built with AI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://andizzcorleone.github.io/ki-werkstatt/karten.html">
+<link rel="alternate" hreflang="en" href="https://andizzcorleone.github.io/ki-werkstatt/en/karten.html">
+<link rel="alternate" hreflang="x-default" href="https://andizzcorleone.github.io/ki-werkstatt/karten.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/stil.css">
+<script src="../js/uebergang.js"></script>
+</head>
+<body class="projekt vorlage-anwendung seite-karten">
+<a class="sprung" href="#inhalt">Skip to content</a>
+<header class="kopf">
+  <a class="marke" href="index.html" aria-label="KI-Werkstatt, to the home page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>KI-Werkstatt</span></a>
+  <nav aria-label="Pages">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Home</span></a>
+    <a href="projekte.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projects</span></a>
+    <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>About me</span></a>
+  </nav>
+  <p class="sprachwahl" id="sprachwahl"><a href="../karten.html" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a><b>EN</b></p>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search</span></button>
+</header>
+<main id="inhalt">
+<section class="buehne buehne-rot">
+<div class="buehne-karte">
+<span class="buehne-bild dreh" data-dreh="kartenhaus" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="Turn the house of cards" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0"><img src="../bilder/dreh-kartenhaus-1.webp" width="448" height="448" alt="" draggable="false"><span class="dreh-bild"></span><svg class="dreh-zeichen" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4M12 16l3-3M12 16l3 3"/></svg></span>
+<p class="zurueck"><a href="projekte.html#ausprobieren"><span aria-hidden="true">←</span> Projects: Try out</a></p>
+<h1>Card Generator</h1>
+<p class="lead">A real moment becomes a playing card, and cards become a set in their own box. Open it and add your own card.</p>
+
+</div>
+  <div class="karten-start">
+    <a class="hinab" href="#zerlegt">How a card is made <span aria-hidden="true">↓</span></a>
+    <a class="hinab" href="#formular">Build your own card <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<section class="schachtel" id="schachtel" aria-label="Card box">
+  <noscript><p class="hinweis">The box and the generator need JavaScript.</p></noscript>
+  <div class="raum" id="raum" tabindex="0" role="group" aria-label="Box in 3D. Arrow keys rotate, plus and minus zoom, 0 resets.">
+    <div class="welt">
+    <div class="ding boden"><i class="w-unten"></i><i class="w-vorn"></i><i class="w-hinten"></i><i class="w-links"></i><i class="w-rechts"></i></div>
+    <div id="faecher"></div>
+    <div class="ding deckel" id="deckel"><i class="w-vorn"><b>KI-Werkstatt</b></i><i class="w-hinten"><b>KI-Werkstatt</b></i><i class="w-links"><b></b></i><i class="w-rechts"><b></b></i><i class="innen i-vorn"></i><i class="innen i-hinten"></i><i class="innen i-links"></i><i class="innen i-rechts"></i><i class="innen i-oben"></i><i class="w-oben"><img src="../bilder/karten/deckel-werkstatt.webp" width="720" height="960" alt=""><b></b></i></div>
+    </div>
+    <div class="ansichten" id="ansichten" role="group" aria-label="View"><button type="button" data-ansicht="iso" aria-pressed="true" title="Angled view, reset zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 4.500v9l-8 4.500-8-4.500V7z"/><path d="M4 7l8 4.500L20 7M12 11.500v9"/></svg>Angle</button><button type="button" data-ansicht="oben" aria-pressed="false" title="From above"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="voll" d="M12 2.500l8 4.500-8 4.500-8-4.500z"/><path d="M12 2.500l8 4.500v9l-8 4.500-8-4.500V7z"/><path d="M4 7l8 4.500L20 7M12 11.500v9"/></svg>Top</button><button type="button" data-ansicht="vorn" aria-pressed="false" title="From the front"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="voll" d="M4 7l8 4.500v9L4 16z"/><path d="M12 2.500l8 4.500v9l-8 4.500-8-4.500V7z"/><path d="M4 7l8 4.500L20 7M12 11.500v9"/></svg>Front</button><button type="button" data-ansicht="seite" aria-pressed="false" title="From the side"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="voll" d="M20 7l-8 4.500v9l8-4.500z"/><path d="M12 2.500l8 4.500v9l-8 4.500-8-4.500V7z"/><path d="M4 7l8 4.500L20 7M12 11.500v9"/></svg>Side</button></div>
+    <p class="griff" id="griff"><span class="maus">Drag to rotate, scroll to zoom</span><span class="finger">Drag to rotate, pinch to zoom</span></p>
+  </div>
+  <div class="moment" id="moment" role="status" hidden>
+    <small>The real moment</small>
+    <h2></h2>
+    <p></p>
+    <div class="knoepfe"><button type="button" id="m-zerlegen">Take the card apart</button><button type="button" id="m-umbauen">Redesign</button></div>
+  </div>
+  <div class="schachtel-leiste">
+    <button type="button" id="oeffnen" class="haupt" aria-expanded="false">Open the box</button>
+    <fieldset class="deckelwahl"><legend>Lid</legend><div class="wahl"><label><input type="radio" name="deckel" value="werkstatt" checked><span><img src="../bilder/karten/deckel-werkstatt-klein.webp" width="216" height="288" alt=""><b>Workshop</b></span></label><label><input type="radio" name="deckel" value="fernweh"><span><img src="../bilder/karten/deckel-fernweh-klein.webp" width="216" height="288" alt=""><b>Wanderlust</b></span></label><label><input type="radio" name="deckel" value="nachtschicht"><span><img src="../bilder/karten/deckel-nachtschicht-klein.webp" width="216" height="288" alt=""><b>Night shift</b></span></label><label><input type="radio" name="deckel" value="spieleabend"><span><img src="../bilder/karten/deckel-spieleabend-klein.webp" width="216" height="288" alt=""><b>Game night</b></span></label></div></fieldset>
+  </div>
+</section>
+<section class="szene" id="zerlegt" data-schluss="zusammen">
+<div class="szene-bild">
+<div class="szene-text">
+<h2 class="gross">A card in pieces</h2>
+<p>For my own card sets I built a tool that assembles print-ready cards. Here is how it works.</p>
+<ol class="szene-schritte">
+<li><button type="button"><b>Frame</b></button><p>It sets the colour and holds everything together.</p></li>
+<li><button type="button"><b>Picture</b></button><p>An AI paints the moment, the tool crops it to fit.</p></li>
+<li><button type="button"><b>Name and type</b></button><p>Long names are set smaller automatically.</p></li>
+<li><button type="button"><b>Effect and quote</b></button><p>The text wraps by itself and shrinks until it fits.</p></li>
+<li><button type="button"><b>Values</b></button><p>Cost at the top, points at the bottom. The card is done.</p></li>
+</ol>
+</div>
+<div class="szene-raum"><div class="stapel"><div class="schicht" data-schicht="0"></div><div class="schicht" data-schicht="1"></div><div class="schicht" data-schicht="2"></div><div class="schicht" data-schicht="3"></div><div class="schicht" data-schicht="4"></div></div></div>
+</div>
+</section>
+<form id="formular" class="werkbank" autocomplete="off" aria-labelledby="bauen">
+  <h2 class="gross" id="bauen">Build your own card</h2>
+  <div class="vorschau">
+    <div id="karte" class="neigt" role="img" aria-label="Preview of the card"></div>
+    <div class="knoepfe">
+      <button type="button" id="speichern">Save as PNG</button>
+      <button type="button" id="merken" class="haupt">Put it in the box</button>
+      <button type="button" id="zufall">Shuffle</button>
+    </div>
+    <p id="meldung" role="status"></p>
+  </div>
+  <div class="felder">
+    <fieldset>
+      <legend>Picture</legend>
+      <div class="wahl motive" id="motive"></div>
+      <label class="eigen" id="eigen"><input type="file" id="bilddatei" accept="image/*"><span>Choose your own picture</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Frame</legend>
+      <div class="wahl" id="rahmen"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Colour</legend>
+      <div class="wahl farben" id="farben"></div>
+    </fieldset>
+    <fieldset class="texte">
+      <legend>Texts and values</legend>
+      <label>Name <input id="name" maxlength="24"></label>
+      <label>Type <input id="art" maxlength="18"></label>
+      <label class="breit">Effect <textarea id="wirkung" rows="3" maxlength="110"></textarea></label>
+      <label class="breit">Quote <textarea id="spruch" rows="2" maxlength="80"></textarea></label>
+      <label>Cost <input id="kosten" type="number" min="0" max="99" inputmode="numeric"></label>
+      <label>Points <input id="punkte" type="number" min="0" max="99" inputmode="numeric"></label>
+    </fieldset>
+  </div>
+</form>
+<nav class="naechstes" aria-label="Next project">
+<div class="auslage">
+<a class="karte karte-rot" href="obstsalat.html">
+<span class="karte-bild motiv"><img class="stich" src="../bilder/motiv-obstsalat-stich.webp" width="720" height="576" alt=""><img class="gemalt" src="../bilder/motiv-obstsalat.webp" width="720" height="576" alt=""></span>
+<span class="karte-text"><small>Next project</small><strong>Fruit Salad</strong><span>Slice flying fruit with your webcam or finger.</span></span>
+</a>
+</div>
+<a class="naechstes-knopf" href="obstsalat.html">Next project: <b>Fruit Salad</b> <span aria-hidden="true">→</span></a>
+</nav>
+</main>
+<footer class="fuss">
+  <p>A personal project. Texts, voices and card art are made with AI tools.</p>
+  <p><a href="impressum.html">Legal notice</a> <a href="datenschutz.html">Privacy</a></p>
+</footer>
+<script src="../js/en/suche.js"></script>
+<script src="../js/en/weiter.js"></script>
+<script src="../js/sprache.js"></script>
+<script src="../js/en/karten.js"></script>
+<script src="../js/en/schachtel.js"></script>
+<script src="../js/neigen.js"></script>
+<script src="../js/szene.js"></script>
+<script src="../js/linse.js"></script>
+<script src="../js/drehen.js"></script>
+</body>
+</html>

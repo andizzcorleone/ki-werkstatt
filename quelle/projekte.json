@@ -4,19 +4,31 @@
       "id": "hoeren",
       "titel": "Hören",
       "text": "Podcasts und Formate, geschrieben und gesprochen von KI.",
-      "farbe": "gelb"
+      "farbe": "gelb",
+      "en": {
+        "titel": "Listen",
+        "text": "Podcasts and formats, written and spoken by AI."
+      }
     },
     {
       "id": "ausprobieren",
       "titel": "Ausprobieren",
       "text": "Kleine Anwendungen, die direkt im Browser laufen.",
-      "farbe": "rot"
+      "farbe": "rot",
+      "en": {
+        "titel": "Try out",
+        "text": "Small apps that run right in your browser."
+      }
     },
     {
       "id": "werkzeuge",
       "titel": "Werkzeuge",
       "text": "Skripte und Helfer zum Nachbauen.",
-      "farbe": "petrol"
+      "farbe": "petrol",
+      "en": {
+        "titel": "Tools",
+        "text": "Scripts and helpers to rebuild."
+      }
     }
   ],
   "projekte": [
@@ -40,7 +52,18 @@
       "skripte": [
         "blaettern",
         "podcast"
-      ]
+      ],
+      "en": {
+        "titel": "Power BI Update",
+        "karte": "A new episode and a short article every week.",
+        "stand": "New every week",
+        "beschreibung": "Weekly podcast with short articles on Power BI and Microsoft Fabric.",
+        "lead": "The most important Power BI and Microsoft Fabric news every week, to listen to or as a short article.",
+        "klein": "In German, the podcast is called “Daten-Update”. Script and voices come from an AI, sources are linked with every episode.",
+        "stimmen": "Lena and Max are AI voices.",
+        "sendung": "Power BI Update"
+      },
+      "gegenstand": "mikrofon"
     },
     {
       "id": "weltlage",
@@ -60,9 +83,38 @@
         "szene"
       ],
       "suche": [
-        {"a": "Folge KW 52 2026", "t": "G20 in Miami: Gipfel im Golfresort", "x": "Südafrika ausgeladen, Putin per Video, kein Wort zum Klima.", "u": "weltlage-atlas/#folge-2026-kw52-g20"},
-        {"a": "Folge KW 52 2026", "t": "Die Explosion von Barič", "x": "Was über die Explosionen im serbischen Sprengstoffwerk bekannt ist.", "u": "weltlage-atlas/#folge-2026-kw52-baric"}
-      ]
+        {
+          "a": "Folge KW 52 2026",
+          "t": "G20 in Miami: Gipfel im Golfresort",
+          "x": "Südafrika ausgeladen, Putin per Video, kein Wort zum Klima.",
+          "u": "weltlage-atlas/#folge-2026-kw52-g20",
+          "en": {
+            "a": "Episode, week 52 2026",
+            "t": "G20 in Miami: a summit at the golf resort",
+            "x": "South Africa not invited, Putin by video, not a word on climate."
+          }
+        },
+        {
+          "a": "Folge KW 52 2026",
+          "t": "Die Explosion von Barič",
+          "x": "Was über die Explosionen im serbischen Sprengstoffwerk bekannt ist.",
+          "u": "weltlage-atlas/#folge-2026-kw52-baric",
+          "en": {
+            "a": "Episode, week 52 2026",
+            "t": "The Barič explosion",
+            "x": "What is known about the explosions at the Serbian explosives plant."
+          }
+        }
+      ],
+      "en": {
+        "titel": "Weltlage",
+        "karte": "One conflict, one map, twelve minutes.",
+        "stand": "Two episodes with a map",
+        "beschreibung": "A geopolitics podcast with a map, sources and a fact check.",
+        "lead": "A podcast about geopolitics (“Weltlage” means state of the world): one topic per episode, with a map that follows along.",
+        "klein": "Text and voice come from an AI. Sources are linked with every episode, but mistakes are still possible."
+      },
+      "gegenstand": "globus"
     },
     {
       "id": "karten",
@@ -82,7 +134,16 @@
         "schachtel",
         "neigen",
         "szene"
-      ]
+      ],
+      "en": {
+        "titel": "Card Generator",
+        "trennung": "Card Gen|erator",
+        "karte": "Build your own playing card and save it as an image.",
+        "stand": "Runs in your browser",
+        "beschreibung": "Choose a frame, a picture and texts, and save the card as an image.",
+        "lead": "A real moment becomes a playing card, and cards become a set in their own box. Open it and add your own card."
+      },
+      "gegenstand": "kartenhaus"
     },
     {
       "id": "obstsalat",
@@ -99,7 +160,16 @@
       "klein": "Das Original ist ein Python-Programm mit Handerkennung. Diese Fassung achtet nur auf Bewegung und lädt deshalb nichts nach.",
       "skripte": [
         "obstsalat"
-      ]
+      ],
+      "en": {
+        "titel": "Fruit Salad",
+        "karte": "Slice flying fruit with your webcam or finger.",
+        "stand": "Runs in your browser",
+        "beschreibung": "A reaction game for the browser: slice flying fruit with your webcam, mouse or finger.",
+        "lead": "A game that gets you on your feet: fruit flies up, you swipe through it with your arms.",
+        "klein": "The original is a Python program with hand tracking. This version only looks at movement, so it does not need to load anything else."
+      },
+      "gegenstand": "obst"
     },
     {
       "id": "lineage",
@@ -116,7 +186,16 @@
       "klein": "Das Prinzip gilt für jedes Werkzeug. Die Bäckerei im Beispiel ist erfunden.",
       "skripte": [
         "lineage"
-      ]
+      ],
+      "en": {
+        "titel": "Lineage in 3D",
+        "karte": "Where does the number in a report come from?",
+        "stand": "Runs in your browser",
+        "beschreibung": "Data lineage made easy to understand: from the source in the cloud through the semantic model to the tile in the report.",
+        "lead": "Lineage shows the path of the data: from the source in the cloud through the model to the tile in the report.",
+        "klein": "The principle applies to any tool. The bakery in the example is made up."
+      },
+      "gegenstand": "regal"
     }
   ]
 }

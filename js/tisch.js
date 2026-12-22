@@ -169,5 +169,19 @@
   var her = von && karten.find(function (a) { return new URL(a.el.href).pathname === new URL(von).pathname; });
   if (her && her.i >= plaetze()) vorn = her.i - plaetze() + 1;
   // Die Seite klappt dabei in ihre Karte zurück, also liegen die Karten schon. Sonst werden sie ausgeteilt.
-  if (her) legeHin(); else austeilen();
+  if (document.documentElement.classList.contains("intro")) legeHin(); else if (her) legeHin(); else austeilen();
+  // Für das Intro: Karten verdeckt an ihre Stelle im Film legen, von dort federn sie auf ihren Platz und drehen sich um
+  window.TISCH = {
+    austeilen: function () { ebene = 10; vorn = 0; austeilen(); },
+    lande: function (orte) {
+      vorn = 0; ordne(); var r = hand.getBoundingClientRect();
+      hand.classList.add("sofort"); setTimeout(function () { hand.classList.remove("sofort"); }, 200); // schon verdeckt ankommen, nicht erst umdrehen
+      karten.forEach(function (k, i) {
+        var o = orte[i]; if (!o) { Object.assign(k, k.z); male(k); return; }
+        k.x = o.x - r.left - k.el.offsetLeft - k.el.offsetWidth / 2; k.y = o.y - r.top - k.el.offsetTop - k.el.offsetHeight / 2; k.r = o.r; k.s = o.b / k.el.offsetWidth; k.vx = k.vy = k.vr = 0;
+        k.warte = 0.32 + i * 0.07; k.el.style.zIndex = k.seite ? 0 : 20 - i; male(k); umdrehen(k, k.seite ? 1.8 : 0.62 + i * 0.13);
+      });
+      start();
+    }
+  };
 })();

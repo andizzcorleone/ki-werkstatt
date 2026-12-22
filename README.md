@@ -80,3 +80,23 @@ Haus und „KI-Werkstatt“ stehen auf jeder Seite oben links an derselben Stell
 
 ## Nächstes Projekt
 `bauen.py` hängt an jede Projektseite den Weg zum nächsten laufenden Projekt an, in der Reihenfolge von `projekte.json`. Neue Projekte und die Fehlerseite brauchen dafür nichts Eigenes.
+
+## Intro
+Der Film (7,4 s) wird in Blender gerechnet: `quelle/intro/blender/szene.py` baut Werkstatt, Gegenstände und Licht, `ablauf.json` enthält Kamera, Schärfe und Verwandlung je Format. `film/` enthält die fertigen Filme. Freie Oberflächen (Poly Haven, CC0) liegen außerhalb des Repos in `~/tools/polyhaven`.
+1. Probe: `blender -b --factory-startup -P quelle/intro/blender/szene.py -- breit 960x540 48 ORDNER 1.0,2.8,5.9`
+2. Alles: `… -- breit 1920x1080 96 ORDNER film` und `… -- hoch 864x1536 96 ORDNER2 film` (setzt nach Abbruch fort)
+3. Film: `python quelle/intro/schneiden.py ORDNER film/intro-breit.mp4 23`
+
+Ältere Fassung ohne Blender: `szene.glsl` mit `rendern.py`. `rendern.py` gibt am Ende die Lage der fünf Karten aus (Zeile LAGE). Ändert sie sich, die Zahlen in `js/intro.js` übernehmen, sonst springen die Karten beim Übergang. Neue Projekte brauchen nichts: Der Film zeigt die ersten fünf Karten, weitere liegen einfach dahinter bereit.
+Das Intro läuft einmal je Tab (`sessionStorage`, Feld `intro`), nicht bei reduzierter Bewegung oder Datensparen, und weicht nach 3,5 s der Startseite, wenn der Film nicht startet.
+
+## Gegenstand zum Drehen
+Jede Projektseite zeigt im Bildfeld der Karte einen Gegenstand aus dem Intro (`"gegenstand"` in `quelle/projekte.json`, `js/drehen.js`). Es sind 36 Ansichten in einem Bilderbogen `bilder/dreh-<name>.webp`, dazu ein Standbild `-1.webp`. Erzeugen: `quelle/intro/blender/gegenstand.py` (Aufruf steht oben in der Datei), danach `gegenstand_bogen.py`. Ohne `gegenstand` bleibt der Kupferstich.
+
+## Zwei Sprachen
+Deutsch ist die Vorlage, Englisch entsteht beim Bauen unter `en/`. `bauen.py` bricht ab, wenn eine Übersetzung fehlt oder der Aufbau einer Seite abweicht.
+- Seiten: `quelle/en/seiten/<name>.html`, gleicher Aufbau wie das deutsche Gegenstück.
+- Feste Texte: `quelle/en/texte.json`, Texte in Skripten: `quelle/en/skripte.json` (daraus entsteht `js/en/`).
+- Projekte und Folgen: Feld `en` in `projekte.json` und `folgen.json`. Mit `datei`, `dauer` und `kapitel` in `en` bekommt die Folge eigenen englischen Ton (`…-en.mp3`), sonst läuft der deutsche mit Hinweis.
+- `js/sprache.js`: Umschalter DE | EN und ein einmaliger Hinweis für Browser, die nicht auf Deutsch stehen. Es wird nie umgeleitet.
+- Atlas: `en/weltlage-atlas/` kommt fertig aus dem Weltlage-Projekt. Nach neuen Folgen erst dort bauen, dann `bauen.py`.

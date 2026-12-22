@@ -5,15 +5,21 @@ import json
 import math
 from pathlib import Path
 
-A = Path(__file__).resolve().parent.parent / "weltlage-atlas"
+import sprache
+from sprache import T
+
+WURZEL = Path(__file__).resolve().parent.parent
 NAMEN = ("Geografie", "Geschichte", "Akteure", "Szenarien")
-KAPITEL = {"Karte im Kopf": "Geografie"}
+KAPITEL = {"Karte im Kopf": "Geografie", "A map in your head": "Geography"}
 KLEIN = ("Singapore",)  # auf der groben Weltkarte nicht enthalten
 B, H = 600, 467
 e = html.escape
 
 
 def lies(p):
+    """Daten des Atlas. Karten gibt es nur einmal, Texte je Sprache."""
+    A = sprache.ordner(WURZEL) / "weltlage-atlas"
+    A = A if (A / p).exists() else WURZEL / "weltlage-atlas"
     return json.loads((A / p).read_text(encoding="utf-8"))
 
 
@@ -101,9 +107,10 @@ def zeit(t):
 
 def bereiche(folge):
     """Je Schicht Startzeit und Szenen, nach den Kapiteln der Folge."""
-    kapitel = [(KAPITEL.get(n, n), t) for n, t in folge["chapters"]]
+    uebersetzt = lambda n: T(n) if n in sprache.TEXTE else n   # solange die Folge im Atlas nur deutsch vorliegt
+    kapitel = [(uebersetzt(KAPITEL.get(n, n)), t) for n, t in folge["chapters"]]
     start = {s: t for t, s in folge["cues"]}
-    for name in NAMEN:
+    for name in map(T, NAMEN):
         i = [n for n, _ in kapitel].index(name)
         bis = kapitel[i + 1][1] if i + 1 < len(kapitel) else folge["duration"]
         yield name, kapitel[i][1], [s for s in folge["scenes"] if kapitel[i][1] - 1 <= start[s["id"]] < bis - 1]
@@ -112,11 +119,11 @@ def bereiche(folge):
 def einsetzen(inhalt):
     if "{{weltlage-" not in inhalt:
         return inhalt
-    cfg = json.loads((Path(__file__).parent / "schichten.json").read_text(encoding="utf-8"))
+    cfg = json.loads((Path(__file__).parent / ("" if sprache.IST == "de" else "en") / "schichten.json").read_text(encoding="utf-8"))
     serie = lies("data/serie.json")["episodes"]
     liste = "\n".join(
-        f'      <li data-folge="{f["id"]}" data-orte="{e(json.dumps(f["map"], ensure_ascii=False, separators=(",", ":")))}"><span>KW {int(f["kw"][-2:])}</span> <b>{e(f["title"])}</b> '
-        f'<a href="weltlage-atlas/#folge-{f["id"]}" aria-label="{e(f["title"].split(":")[0])} im Atlas öffnen">Öffnen, {round(f["duration"] / 60)} Min.</a></li>' for f in serie)
+        f'      <li data-folge="{f["id"]}" data-orte="{e(json.dumps(f["map"], ensure_ascii=False, separators=(",", ":")))}"><span>{T("KW")} {int(f["kw"][-2:])}</span> <b>{e(f["title"])}</b> '
+        f'<a href="weltlage-atlas/#folge-{f["id"]}" aria-label="{e(f["title"].split(":")[0])}{T(" im Atlas öffnen")}">{T("Öffnen, {} Min.").format(round(f["duration"] / 60))}</a></li>' for f in serie)
     mit = [f for f in serie if f["id"] in cfg]
     wahl = "".join(f'<button type="button" data-folge="{f["id"]}" aria-pressed="{"false" if i else "true"}">{e(cfg[f["id"]]["kurz"])}</button>' for i, f in enumerate(mit))
     schritte = stapel = ""
@@ -126,8 +133,8 @@ def einsetzen(inhalt):
         schritte += f'<ol class="szene-schritte" data-folge="{f["id"]}"{aus}>\n'
         for (name, t, szenen), s in zip(bereiche(d), c["schichten"]):
             links = "".join(f'<li><a href="weltlage-atlas/#folge-{f["id"]}--{x["id"]}">{e(x["title"])}</a></li>' for x in szenen)
-            schritte += (f'<li><button type="button"><b>{name}</b></button><div class="einblick"><p>{e(s["text"])}</p><ul class="szenen-links" aria-label="Szenen zu {name} im Atlas">{links}</ul>'
-                         f'<a class="einblick-start" href="weltlage-atlas/#folge-{f["id"]}--{szenen[0]["id"]}">Im Atlas ab {zeit(t)} Min. öffnen</a></div></li>\n')
+            schritte += (f'<li><button type="button"><b>{name}</b></button><div class="einblick"><p>{e(s["text"])}</p><ul class="szenen-links" aria-label="{T("Szenen zu {} im Atlas").format(name)}">{links}</ul>'
+                         f'<a class="einblick-start" href="weltlage-atlas/#folge-{f["id"]}--{szenen[0]["id"]}">{T("Im Atlas ab {} Min. öffnen").format(zeit(t))}</a></div></li>\n')
         schritte += "</ol>\n"
         stapel += f'<div class="stapel" data-folge="{f["id"]}"{aus}>{karten(c, d)}</div>\n'
     for n, w in (("folgen", liste), ("wahl", wahl), ("schritte", schritte.rstrip()), ("stapel", stapel.rstrip())):

@@ -1,0 +1,32 @@
+{
+  "2026-kw52-g20": {
+    "kurz": "G20 in Miami", "karte": "110m", "ausschnitt": [-128, 152], "mitte": 16,
+    "schichten": [
+      { "text": "Doral lies almost 13,000 kilometres from Pretoria. South Africa is a G20 member, but was not invited.",
+        "fokus": "mitglieder", "weg": ["dor_pre", "12,959 km", "luecken"],
+        "orte": [["doral", "Doral", "t", "ort"], ["pretoria", "Pretoria", "r", "luecken"]] },
+      { "text": "The G20 starts in 1999 as a round of finance ministers. The crisis of 2008 turns it into a leaders' summit.",
+        "orte": [["berlin", "Berlin 1999", "r", "berlin1999"], ["washington", "2008", "l", "washington2008"], ["jakarta", "2022", "b", "sueden"], ["delhi", "2023", "l", "sueden"], ["brasilia", "2024", "l", "sueden"], ["johannesburg", "2025", "r", "sueden"]] },
+      { "text": "Brazil does not back the declaration, Beijing and Washington contradict each other, Putin speaks by video.",
+        "fokus": ["United States of America", "Brazil", "China", "Russia", "South Africa"],
+        "orte": [["brasilia", "Brazil", "l", "brasilien"], ["pretoria", "South Africa", "r", "afrika"], ["peking", "China", "l", "china"], ["moskau", "Putin", "r", "putin"], ["doral", "USA", "l", "deals"]] },
+      { "text": "Will Doral become the model, will the group come back together in Manchester in 2027, or will BRICS go its own way?",
+        "orte": [["doral", "1 Doral model", "r", "szen_vorbild"], ["manchester", "2 Manchester", "r", "szen_manchester"], ["schanghai", "3 BRICS", "l", "szen_brics"]] }
+    ]
+  },
+  "2026-kw52-baric": {
+    "kurz": "The Barič explosion", "karte": "50m", "ausschnitt": [-8, 42], "mitte": 51,
+    "schichten": [
+      { "text": "Serbia is not in NATO, but six of its neighbours are. The EU's most important TNT plant is in Bydgoszcz.",
+        "fokus": "lage", "weg": ["bel_byd", "941 km", "nitrochem"],
+        "orte": [["baric", "Barič", "l", "lage"], ["bydgoszcz", "Bydgoszcz", "t", "nitrochem"]] },
+      { "text": "In 2014, two ammunition depots explode in Vrbětice. Years later, Prague accuses Russia's GRU intelligence service. Moscow denies it.",
+        "orte": [["vrbetice", "Vrbětice 2014", "b", "vrbetice"], ["salisbury", "Salisbury", "b", "einheit"], ["warschau", "Warsaw 2024", "t", "serie"]] },
+      { "text": "NATO and EU officials speak of a campaign, Moscow rejects that. Serbia gets most of its gas from Russia.",
+        "fokus": ["Serbia", "Russia"], "weg": ["turkstream", "TurkStream", "gas"],
+        "orte": [["moskau", "Moscow", "b", "grauzone"], ["bruessel", "NATO and EU", "b", "artikel5"], ["baric", "Serbia", "l", "ruestung"]] },
+      { "text": "Will the cause stay unknown, will other plants be attacked, or will Europe build new factories?",
+        "orte": [["baric", "1 Cause unknown", "l", "szen_offen"], ["bydgoszcz", "2 More attacks", "t", "szen_anschlaege"], ["london", "3 Expansion", "b", "szen_ausbau"]] }
+    ]
+  }
+}

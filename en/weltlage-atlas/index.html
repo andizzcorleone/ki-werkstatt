@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Weltlage Atlas</title>
+<meta name="description" content="Podcast episodes on world politics with a map, sources and scenarios.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../weltlage-atlas/atlas.css">
+<script src="../../weltlage-atlas/lib/d3.min.js" defer></script>
+<script src="../../weltlage-atlas/lib/topojson-client.min.js" defer></script>
+<script src="atlas.js" defer></script>
+</head>
+<body>
+<a class="heim" href="../index.html" aria-label="KI-Werkstatt, to the home page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>KI-Werkstatt</span></a>
+
+
+<div class="app" id="app" data-view="start">
+  <header class="top">
+    <a class="brand" href="#erde" aria-label="Weltlage atlas, back to the intro"><b>Weltlage</b><span>Atlas</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#start" data-nav="start">Atlas</a>
+      <a href="#tracker" data-nav="tracker">What came of it?</a>
+      <a href="#glossar" data-nav="glossar">Countries &amp; glossary</a>
+      <a href="#chronik" data-nav="chronik">Timeline &amp; actors</a>
+    </nav>
+    <div class="search" id="search">
+      <label><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <span class="sr">Search</span><input id="q" type="search" placeholder="Place, country, term or episode" autocomplete="off"></label>
+      <div class="results panelbox" id="results" hidden></div>
+    </div>
+    <button class="btn icon searchbtn" id="searchbtn" type="button" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <a class="sprache" href="../../weltlage-atlas/index.html" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a>
+    <button class="btn icon infobtn" id="infoBtn" type="button" aria-label="About this site, sources, legal notice"><b aria-hidden="true">i</b></button>
+    <button class="btn primary listen" id="listenNew" type="button"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Play latest episode</button>
+  </header>
+
+  <main id="main">
+    <div id="mapview">
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <svg id="map" role="img" aria-label="Map"><path id="sampler" fill="none" stroke="none"></path><g class="ov" id="ov"></g></svg>
+      <svg id="medlayer" class="mmap" aria-label="Media at their head offices" hidden></svg>
+      <div class="mapctl" id="mapctl">
+        <button class="btn icon" id="layersBtn" type="button" aria-label="Map layers" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+        <button class="btn icon legbtn" id="legBtn" type="button" aria-label="Show legend" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+        <button class="btn icon zoom" id="zin" type="button" aria-label="Zoom in">+</button>
+        <button class="btn icon zoom" id="zout" type="button" aria-label="Zoom out">−</button>
+      </div>
+      <div class="scale" aria-hidden="true"><span id="scaleTxt"></span><i id="scaleBar"></i></div>
+      <div class="legend" id="legend" hidden></div>
+      <canvas class="locator" id="locator" aria-hidden="true"></canvas>
+    </div>
+    <div id="viewui"></div>
+    <div id="pageview"></div>
+    <div class="scrim" id="scrim"></div>
+    <div id="drawerHost"></div>
+    <div id="popHost"></div>
+  </main>
+
+  <div class="player" id="player">
+    <button class="pbtn pskip" id="pback" type="button" aria-label="Back 15 seconds">−15</button>
+    <button class="play" id="play" type="button" aria-label="Play"><svg viewBox="0 0 14 14"><path id="picon" d="M3 1.5v11l9-5.5z"/></svg></button>
+    <button class="pbtn pskip" id="pfwd" type="button" aria-label="Forward 15 seconds">+15</button>
+    <div class="pinfo"><b id="ptitle"></b><span id="psub" class="num"></span></div>
+    <div class="track" id="track" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    <span class="ptime num" id="ptime"></span>
+    <span class="ki">AI voice</span>
+    <button class="pbtn" id="prate" type="button" aria-label="Playback speed">1×</button>
+    <label class="follow"><input type="checkbox" id="follow" checked aria-label="Map follows the audio"><span>Map follows the audio</span></label>
+    <a class="btn tomap" id="tomap" href="#start">To the map</a>
+  </div>
+
+  <nav class="tabbar" aria-label="Main navigation">
+    <a href="#start" data-nav="start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Atlas</a>
+    <a href="#folgen" data-nav="folgen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Episodes</a>
+    <a href="#tracker" data-nav="tracker"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Outcome</a>
+    <a href="#glossar" data-nav="glossar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Glossary</a>
+    <a href="#chronik" data-nav="chronik"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.3 7.1l7.4 1.3M7 8.3l1.4 7.3M16.5 11l-5.6 5.3"/></svg>Timeline</a>
+  </nav>
+</div>
+
+<section class="erde" id="erde" role="dialog" aria-labelledby="erdeT" hidden>
+  <div class="erde-globe" id="erdeGlobe"><canvas id="erdeGl" aria-hidden="true"></canvas><canvas id="erdeCv" aria-hidden="true"></canvas><p class="erde-hint" id="erdeHint">Drag to rotate · tap a place</p></div>
+  <div class="erde-side">
+    <div class="erde-head"><span class="eyebrow ev">Geopolitics to listen to and on the map</span>
+      <h1 id="erdeT">Weltlage<span>Atlas</span></h1>
+      <p>Each episode covers one hotspot in world politics, to listen to and on the map.</p><span class="stat num" id="erdeStat"></span></div>
+    <div class="erde-box" id="erdeBox"><ol class="erde-eps plain" id="erdeEps" aria-label="Episodes"></ol></div>
+    <div class="erde-foot"><button class="btn primary" type="button" id="erdeGo">Open the atlas</button>
+      <p class="erde-info"><a class="sprache" href="../../weltlage-atlas/index.html" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a> · Made with AI · <a href="../weltlage.html">Project page</a> · <a href="../impressum.html">Legal notice</a> · <a href="../datenschutz.html">Privacy</a></p>
+      <label class="erde-skip"><input type="checkbox" id="erdeSkip"> Go straight to the atlas next time</label></div>
+  </div>
+</section>
+
+
+<dialog class="infodlg" id="infoDlg" aria-labelledby="infoT"><h2 id="infoT">About Weltlage</h2>
+<p>A personal project. Text and voice are made with AI. The researched facts are backed by sources, the finished text was spot-checked. The English version is an AI translation of the German one. Mistakes are possible.</p>
+<p>Current events come from news reports, background from Wikipedia (CC BY-SA 4.0, linked to a fixed version) and from official websites. All sources are listed for each episode under “Fact check”. “Looked up” means: stated in the linked source, not in a current report.</p>
+<p>Maps: Natural Earth. Indicators: World Bank (CC BY 4.0). Photos: Wikimedia Commons, credits on each image. Map technology: D3 and TopoJSON (ISC). Fonts: Barlow, Source Sans, Source Serif (OFL).</p>
+<p><a href="../weltlage.html#aufbau">The four layers of an episode</a> · <a href="../weltlage.html">Project page</a> · <a href="../impressum.html">Legal notice</a> · <a href="../datenschutz.html">Privacy</a></p>
+<form method="dialog"><button class="btn primary">Close</button></form></dialog>
+</body>
+</html>
