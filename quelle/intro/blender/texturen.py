@@ -11,7 +11,7 @@ def rausch(h, b, stufen):
     return s / g
 def speichere(n, a): Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + .5)).save(Z + n)
 # Globus: alte Messing- und Petroltöne, Küsten geprägt, Grenzen und Gradnetz fein
-q = np.asarray(Image.open(W + "/bilder/erde-hell.webp").convert("RGB").resize((4096, 2048), Image.LANCZOS), np.float32) / 255; h, b = q.shape[:2]
+q = np.asarray(Image.open(W + "/quelle/intro/blender/erde-hell.webp").convert("RGB").resize((4096, 2048), Image.LANCZOS), np.float32) / 255; h, b = q.shape[:2]
 land = np.clip((q[..., 0] - q[..., 2] + .03) / .05, 0, 1); land = np.clip((weich(land, 1.5) - .3) / .4, 0, 1); hell = q.mean(2); grenze = np.clip((hell - weich(hell, 3)) * -9, 0, 1) * np.clip(weich(land, 3) * 1.4 - .4, 0, 1)
 r = rausch(h, b, [(256, 1), (64, .7), (16, .5), (4, .35)]); kueste = np.exp(-((weich(land, 5) - .5) / .28) ** 2) ; flach = np.clip(weich(land, 26) * 2, 0, 1)
 meer = np.array([.03, .27, .29]) * (.65 + .7 * r[..., None]) * (1 + .75 * flach[..., None]); erde = (np.array([.66, .46, .20]) * (1 - r[..., None]) + np.array([.83, .66, .38]) * r[..., None]) * (.8 + .4 * rausch(h, b, [(12, 1), (3, 1)])[..., None])

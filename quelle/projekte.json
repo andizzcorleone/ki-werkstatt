@@ -79,8 +79,8 @@
       "lead": "Ein Podcast über Geopolitik: ein Schwerpunkt pro Folge, dazu eine Karte, die beim Hören mitläuft.",
       "klein": "Text und Stimme stammen von einer KI. Die Quellen sind bei jeder Folge verlinkt, Fehler sind trotzdem möglich.",
       "skripte": [
-        "globus",
-        "szene"
+        "laender",
+        "globus"
       ],
       "suche": [
         {

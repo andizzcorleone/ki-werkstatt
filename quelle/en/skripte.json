@@ -7,7 +7,9 @@
   },
   "config.js": {},
   "globus.js": {
-    "\"Globus mit den Schauplätzen der Folgen\"": "\"Globe with the places covered in the episodes\""
+    "\"Globus mit den Schauplätzen der Folgen\"": "\"Globe with the places covered in the episodes\"",
+    "\"Orte dieser Schicht\"": "\"Places in this layer\"",
+    "\"Foto: \"": "\"Photo: \""
   },
   "intro.js": {
     "\"Überspringen\"": "\"Skip\""

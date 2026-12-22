@@ -25,7 +25,7 @@ window.richte = async function (b, h, ablauf) {
   B = b; H = h; A = ablauf; const c = document.querySelector("canvas"); c.width = b; c.height = h; gl = c.getContext("webgl2", { preserveDrawingBuffer: true, powerPreference: "high-performance", antialias: false }); gl.getExtension("EXT_color_buffer_float"); gl.getExtension("EXT_float_blend"); gl.getExtension("OES_texture_float_linear");
   G.p = prog(await (await fetch("szene.glsl")).text()); G.filter = prog(FILTER); G.teil = prog(TEIL.replace("uniform sampler2D uF;", "uniform sampler2D uF;uniform float uW;")); G.look = prog(LOOK); G.weich = prog(WEICH);
   const m = document.createElement("canvas"); m.width = 5 * 512; m.height = 512; const x = m.getContext("2d"); let i = 0; for (const n of ["power-bi", "weltlage", "karten", "obstsalat", "lineage"]) x.drawImage(await bild("../../bilder/motiv-" + n + ".webp"), 512 * i++, 0, 512, 512);
-  G.tex = [textur(await bild("../../bilder/erde-hell.webp")), textur(await bild("../../bilder/filz.webp")), textur(m), textur(await bild("ruecken.png"))];
+  G.tex = [textur(await bild("blender/erde-hell.webp")), textur(await bild("../../bilder/filz.webp")), textur(m), textur(await bild("ruecken.png"))];
   G.sum = ziel(3, gl.RGBA32F); G.mit = ziel(3, gl.RGBA32F); G.x = ziel(1, gl.RGBA16F); G.y = ziel(1, gl.RGBA16F); G.g1 = ziel(1, gl.RGBA16F); G.g2 = ziel(1, gl.RGBA16F); const e = gl.getExtension("WEBGL_debug_renderer_info"); return gl.getParameter(e.UNMASKED_RENDERER_WEBGL);
 };
 // Kubisch durch Stützpunkte [Zeit, Wert ...], weich und ohne Überschwingen

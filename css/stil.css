@@ -168,7 +168,6 @@ summary { cursor: pointer; font-weight: 600; color: var(--link); padding: .65rem
 .nachbar:hover b { text-decoration: underline; text-underline-offset: .2em; }
 
 /* Weltlage */
-#globus { position: relative; width: 100%; max-width: 27rem; aspect-ratio: 1; margin-inline: auto; } #globus canvas { position: absolute; inset: 0; width: 100%; height: 100%; } #globus canvas:last-child { cursor: grab; touch-action: pan-y; } #globus canvas:last-child.ort { cursor: pointer; } #globus canvas:last-child:active { cursor: grabbing; }
 .themen-block h2 { margin: .8rem 0 .6rem; }
 .themen { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem 1rem; }
 .themen b { font-weight: 400; } .themen span { flex: 0 0 3.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -393,7 +392,6 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
 .recht { max-width: 52rem; margin-block: 1.5rem; margin-left: max(1.25rem, calc(50vw - 35rem)); padding: clamp(1.4rem, 4vw, 3rem); border-radius: 14px; }
 .themen-block { padding: 1.2rem 1.1rem; border-radius: 14px; } .themen-block h2 { margin: 0 .8rem .6rem; }
 .seite-ueber-mich .text { padding: clamp(1.4rem, 4vw, 2.2rem); border-radius: 14px; } .seite-ueber-mich .text h2:first-child { margin-top: 0; }
-#globus { background: radial-gradient(circle at 50% 52%, #000c 62%, #0000 68%); }
 .auslage .karte { padding: 11px; border: 0; border-radius: 15px; background: #fbf7ec; box-shadow: inset 0 0 0 1px #cfc6b0, inset 1px 1px 0 1px #fff, 0 2px 3px #0008, 0 20px 30px -12px #000a; }
 .auslage .karte-text { border: 2px solid var(--f); border-top-width: 4px; border-radius: 0 0 7px 7px; background: #fffdf6; }
 .schirm .seite-weltlage .buehne-karte { grid-column: 1; grid-row: 1; align-self: center; --p: 1.7rem; } .schirm .seite-weltlage .buehne-bild { height: 14rem; } .schirm .seite-weltlage .hinab { grid-row: 2; }
@@ -428,12 +426,6 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
 @media (max-height: 640px) { .schirm .text.recht { padding: 1rem 1.6rem; } .schirm .recht h1 { font-size: var(--g6); margin-bottom: .6rem; } .schirm .recht-text { line-height: 1.36; column-gap: 2.2rem; } .schirm .recht-text h2 { margin-top: .75rem; } .schirm .recht-text p { margin-bottom: .4rem; } }
 
 /* Weltlage: Schichten in den Farben des Atlas, jede führt an ihre Stelle dort */
-.a-meer { fill: #cfdfe8; } .a-land { fill: #f5f3ee; stroke: #8aa2ae; stroke-width: .8; } .a-fokus { fill: #e3d3ae; stroke: #8aa2ae; stroke-width: .8; }
-.schicht:not([data-schicht="0"]) .a-fokus { fill: #c8361b; fill-opacity: .2; stroke: #c8361b; stroke-opacity: .5; }
-.a-ort { fill: #c8361b; stroke: #fffaf0; stroke-width: 3; } .a-ort1 { fill: #0a7a8a; } .a-ort3 { fill: #6b4a8a; }
-.a-weg { fill: none; stroke: #7c2d1c; stroke-width: 3.5; stroke-dasharray: 9 7; stroke-linejoin: round; }
-svg.schicht a text { font: 700 23px var(--titel); fill: #17211f; paint-order: stroke; stroke: #fffaf0; stroke-width: 5px; stroke-linejoin: round; } svg.schicht a .a-mass { font-size: 20px; fill: #7c2d1c; }
-.schicht a { cursor: pointer; } .schicht a:hover text { text-decoration: underline; } .seite-weltlage .aktiv .stapel, .seite-weltlage .aktiv .schicht { pointer-events: none; } .seite-weltlage .aktiv .schicht.dran { pointer-events: auto; }
 [hidden].stapel, [hidden].szene-schritte { display: none !important; }
 .folgen-wahl { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 0; } .folgen-wahl button[aria-pressed="true"] { background: var(--gelb); border-color: var(--gelb); color: #17211f; }
 .szenen-links { list-style: none; margin: .5rem 0 0; padding: 0; } .szenen-links li { margin: 0; } .einblick-start { display: inline-block; padding: .6rem 0; font-weight: 600; }
@@ -441,15 +433,10 @@ svg.schicht a text { font: 700 23px var(--titel); fill: #17211f; paint-order: st
 .schirm .aktiv .einblick { max-height: 0; opacity: 0; overflow: hidden; visibility: hidden; transition: max-height .35s, opacity .3s, visibility .3s; } .schirm .aktiv .dran .einblick { max-height: 19rem; opacity: 1; visibility: visible; }
 .schirm .aktiv .einblick p { max-height: none; opacity: 1; } .schirm .seite-weltlage .aktiv .szene-text { align-self: center; }
 @media (max-width: 74.99rem) { .aktiv .szenen-links { display: none; } .folgen-wahl { margin-top: .3rem; flex-wrap: nowrap; } .folgen-wahl button { min-height: 44px; padding-inline: .7rem; font-size: var(--g2); } .aktiv .einblick-start { min-height: 44px; display: inline-flex; align-items: center; } }
-@media (max-width: 51.99rem) { svg.schicht a text { font-size: 36px; stroke-width: 7px; } svg.schicht a .a-mass { font-size: 30px; } .a-ort { r: 12px; } }
 .folgen-wahl[hidden] { display: none; }
-.schirm .seite-weltlage .aktiv .stapel { width: min(74%, 70vh); }
 @media (max-height: 720px) { .schirm .seite-weltlage .szene-text .gross { font-size: var(--g6); margin-bottom: .5rem; } .schirm .seite-weltlage .aktiv .szene-schritte { margin-top: .9rem; } }
 @media (max-height: 620px) { .schirm .seite-weltlage .szene-text > p { display: none; } .schirm .seite-weltlage .einblick-start { padding: .3rem 0; } }
-@media (max-width: 51.99rem) { .seite-weltlage .aktiv .szene-text > p { display: none; } .seite-weltlage .aktiv .szene-schritte { min-height: 11.5rem; align-content: start; } .seite-weltlage .aktiv .stapel { width: min(82%, 39vh); } }
-/* Ohne JavaScript steht der Stapel fertig aufgefächert da */
-html:not(.js) .seite-weltlage .stapel { transform: rotateX(56deg) rotateZ(-32deg) scale(.75); } html:not(.js) .seite-weltlage .szene-raum { padding: 5rem 0; }
-html:not(.js) .seite-weltlage [data-schicht="0"] { transform: translateZ(-150px); } html:not(.js) .seite-weltlage [data-schicht="1"] { transform: translateZ(-50px); } html:not(.js) .seite-weltlage [data-schicht="2"] { transform: translateZ(50px); } html:not(.js) .seite-weltlage [data-schicht="3"] { transform: translateZ(150px); }
+@media (max-width: 51.99rem) { .seite-weltlage .aktiv .szene-text > p { display: none; } .seite-weltlage .aktiv .szene-schritte { min-height: 11.5rem; align-content: start; } }
 
 /* Obstsalat: links die Karte, rechts das Spielfeld. Das Kamerabild ist gespiegelt und abgedunkelt. */
 .spiel { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
@@ -608,3 +595,24 @@ html.intro .sprachhinweis, html.hoert .sprachhinweis { display: none; }
 .hand.haus { transform-style: preserve-3d; } .hand.haus .karte { cursor: pointer; } .hand.haus .schatten { opacity: 0; } .hand .karte { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
 .hausboden { position: absolute; left: 50%; bottom: .2rem; width: calc(var(--kh, 20rem) * .85); height: calc(var(--kh, 20rem) * .16); transform: translate3d(-50%, 40%, -1px); background: radial-gradient(closest-side, #000b, #0006 55%, #0000); pointer-events: none; opacity: 0; }
 @media (max-height: 690px) { .schirm .text.recht { padding: .8rem 1.6rem .6rem; font-size: 14px; line-height: 1.33; } .schirm .recht h1 { font-size: var(--g6); margin-bottom: .5rem; } .schirm .recht h2 { margin-top: .5rem; } .schirm .recht p { line-height: 1.34; margin-bottom: .3rem; } }
+
+/* Weltlage: Der Globus liegt unter Kopfkarte und Szene und bleibt beim Scrollen stehen (js/globus.js) */
+#globus { width: 100%; max-width: 27rem; aspect-ratio: 1; margin-inline: auto; }
+.seite-weltlage main { position: relative; } .seite-weltlage main > section { position: relative; z-index: 1; }
+.erde-bahn { position: absolute; left: 0; right: 0; z-index: 0; } .erde-buehne { position: sticky; top: var(--klebt); height: calc(100vh - var(--klebt)); height: calc(100svh - var(--klebt)); overflow: hidden; }
+.erde-buehne canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; } .erde-buehne canvas.greif { cursor: grab; } .erde-buehne canvas.greif:active { cursor: grabbing; } .erde-buehne canvas.ort { cursor: pointer; }
+.erde-buehne.tief canvas { -webkit-mask-image: linear-gradient(180deg, #0000 var(--maske), #000 calc(var(--maske) + 2.2rem)); mask-image: linear-gradient(180deg, #0000 var(--maske), #000 calc(var(--maske) + 2.2rem)); }
+.js .seite-weltlage .buehne, .reise, .reise .szene-bild, .reise .szene-raum { pointer-events: none; } .js .seite-weltlage .buehne > :not(#globus), .reise .szene-text, .erde-fuss > * { pointer-events: auto; }
+.reise .szene-raum { background: none; box-shadow: none; perspective: none; } .reise.aktiv { height: calc(100vh * (1 + var(--n))); height: calc(100svh * (1 + var(--n))); } .reise.aktiv .szene-raum { display: flex; align-items: flex-end; }
+.erde-fuss { width: 100%; display: grid; justify-items: center; gap: .3rem; } .halte { display: flex; gap: .2rem; padding: .3rem; border-radius: 2rem; background: #0b1d1be6; }
+.halte button { min-height: 0; padding: .5rem 1rem; border: 0; border-radius: 2rem; background: none; color: #d5e0db; font: 700 var(--g3)/1.1 var(--titel); font-variant-numeric: lining-nums; } .halte button:hover { background: #ffffff1c; } .halte [aria-current] { background: var(--gelb); color: #17211f; }
+.nachweis { box-sizing: border-box; min-height: 1.4rem; padding: 0 .7rem; border-radius: 1rem; background: #0b1d1bcc; font-size: 14px; line-height: 1.4rem; color: #d5e0db; text-decoration: none; white-space: nowrap; } .nachweis:hover { text-decoration: underline; } .nachweis[hidden] { display: block !important; visibility: hidden; }
+.ort-karte { position: absolute; left: 0; top: 0; box-sizing: border-box; width: 14.5rem; padding: .4rem .4rem .6rem; border-radius: 12px; background: #fffaf0; color: #17211f; text-decoration: none; box-shadow: 0 14px 24px -8px #000a; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.ort-karte.da { opacity: 1; visibility: visible; transition: opacity .4s .25s, visibility .4s .25s; } .ort-karte img { display: block; width: 100%; height: auto; border-radius: 8px; } .ort-karte b { display: block; padding: .5rem .5rem .1rem; font: 700 var(--g5)/1.15 var(--titel); } .ort-karte span { display: block; padding: 0 .5rem; font-size: var(--g2); line-height: 1.35; color: #46524e; } .ort-karte:hover b { text-decoration: underline; }
+.ort-karte strong { display: block; padding: .3rem .5rem 0; font: 700 var(--g8)/1 var(--titel); color: var(--ton); } .ort-karte.zahl b { font-size: var(--g4); padding-top: .2rem; }
+.ort-karte.portraet { width: 12.5rem; padding: 0; background: none; box-shadow: none; text-align: center; } .ort-karte.portraet img { width: 7.2rem; margin: 0 auto -.7rem; border-radius: 50%; border: 4px solid #fffaf0; box-sizing: border-box; box-shadow: 0 0 0 3px var(--ton), 0 14px 22px -6px #000b; } .ort-karte.portraet b { position: relative; width: fit-content; margin: 0 auto; padding: .35rem .8rem; border-radius: 8px; background: #fffaf0; } .ort-karte.portraet span { width: fit-content; margin: .25rem auto 0; padding: .2rem .7rem; border-radius: 7px; background: #17211f; color: #fffaf0; }
+.schirm .erde-buehne.tief canvas { -webkit-mask-image: linear-gradient(90deg, #0000 var(--maske), #000 calc(var(--maske) + 9rem)); mask-image: linear-gradient(90deg, #0000 var(--maske), #000 calc(var(--maske) + 9rem)); }
+.schirm .reise.aktiv .szene-raum { height: calc(100vh - 1rem - var(--kopf)); }
+@media (max-width: 74.99rem) { .halte button { min-width: 44px; min-height: 44px; } }
+@media (max-width: 51.99rem) { .halte { gap: 0; padding: 0 .2rem; } .halte button { padding: 0; min-width: 38px; } .halte button:not([aria-current]) span { display: block; width: 9px; height: 9px; margin: auto; border-radius: 50%; background: #d5e0db; overflow: hidden; text-indent: 2rem; white-space: nowrap; } .halte [aria-current] { padding-inline: .9rem; min-height: 34px; align-self: center; } .erde-fuss { gap: 0; } .ort-karte { width: 9.8rem; padding: .3rem .3rem .45rem; } .ort-karte b { font-size: var(--g4); padding: .35rem .35rem .05rem; } .ort-karte span { padding: 0 .35rem; font-size: 14px; line-height: 1.25; } .ort-karte strong { font-size: var(--g7); } .ort-karte.portraet { width: 10rem; } .ort-karte.portraet img { width: 4.8rem; } .reise.aktiv .szene-schritte { min-height: 9.6rem; } }
+@media (max-width: 74.99rem) { .seite-weltlage .hinab, .reise .szene-text { text-shadow: 0 0 5px #0b1d1b, 0 0 9px #0b1d1b, 0 0 14px #0b1d1b; } .reise .folgen-wahl { text-shadow: none; } }

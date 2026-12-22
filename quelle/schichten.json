@@ -1,32 +1,41 @@
 {
-  "2026-kw52-g20": {
-    "kurz": "G20 in Miami", "karte": "110m", "ausschnitt": [-128, 152], "mitte": 16,
-    "schichten": [
-      { "text": "Doral liegt fast 13.000 Kilometer von Pretoria entfernt. Südafrika gehört zur G20, ist aber ausgeladen.",
-        "fokus": "mitglieder", "weg": ["dor_pre", "12.959 km", "luecken"],
-        "orte": [["doral", "Doral", "t", "ort"], ["pretoria", "Pretoria", "r", "luecken"]] },
-      { "text": "1999 beginnt die G20 als Runde der Finanzminister. Erst die Krise 2008 macht sie zum Gipfel der Staatschefs.",
-        "orte": [["berlin", "Berlin 1999", "r", "berlin1999"], ["washington", "2008", "l", "washington2008"], ["jakarta", "2022", "b", "sueden"], ["delhi", "2023", "l", "sueden"], ["brasilia", "2024", "l", "sueden"], ["johannesburg", "2025", "r", "sueden"]] },
-      { "text": "Brasilien trägt die Erklärung nicht mit, Peking und Washington widersprechen sich, Putin spricht per Video.",
-        "fokus": ["United States of America", "Brazil", "China", "Russia", "South Africa"],
-        "orte": [["brasilia", "Brasilien", "l", "brasilien"], ["pretoria", "Südafrika", "r", "afrika"], ["peking", "China", "l", "china"], ["moskau", "Putin", "r", "putin"], ["doral", "USA", "l", "deals"]] },
-      { "text": "Wird Doral zum Vorbild, findet die Runde 2027 in Manchester zusammen oder wächst mit BRICS ein eigener Weg?",
-        "orte": [["doral", "1 Vorbild Doral", "r", "szen_vorbild"], ["manchester", "2 Manchester", "r", "szen_manchester"], ["schanghai", "3 BRICS", "l", "szen_brics"]] }
-    ]
-  },
-  "2026-kw52-baric": {
-    "kurz": "Explosion von Barič", "karte": "50m", "ausschnitt": [-8, 42], "mitte": 51,
-    "schichten": [
-      { "text": "Serbien gehört nicht zur NATO, sechs seiner Nachbarn schon. In Bydgoszcz steht das wichtigste TNT-Werk der EU.",
-        "fokus": "lage", "weg": ["bel_byd", "941 km", "nitrochem"],
-        "orte": [["baric", "Barič", "l", "lage"], ["bydgoszcz", "Bydgoszcz", "t", "nitrochem"]] },
-      { "text": "2014 explodieren zwei Munitionslager in Vrbětice. Jahre später beschuldigt Prag den russischen Geheimdienst GRU, Moskau bestreitet das.",
-        "orte": [["vrbetice", "Vrbětice 2014", "b", "vrbetice"], ["salisbury", "Salisbury", "b", "einheit"], ["warschau", "Warschau 2024", "t", "serie"]] },
-      { "text": "NATO- und EU-Vertreter sprechen von einer Kampagne, Moskau weist das zurück. Serbien bezieht sein Gas überwiegend aus Russland.",
-        "fokus": ["Serbia", "Russia"], "weg": ["turkstream", "TurkStream", "gas"],
-        "orte": [["moskau", "Moskau", "b", "grauzone"], ["bruessel", "NATO und EU", "b", "artikel5"], ["baric", "Serbien", "l", "ruestung"]] },
-      { "text": "Bleibt die Ursache offen, kommt es zu Anschlägen auf weitere Werke oder baut Europa neue Fabriken?",
-        "orte": [["baric", "1 Ursache offen", "l", "szen_offen"], ["bydgoszcz", "2 Weitere Anschläge", "t", "szen_anschlaege"], ["london", "3 Ausbau", "b", "szen_ausbau"]] }
-    ]
-  }
+ "2026-kw52-g20": {"kurz": "G20 in Miami", "schichten": [
+  {"text": "Doral liegt fast 13.000 Kilometer von Pretoria entfernt. Südafrika gehört zur G20, ist aber ausgeladen.", "farbe": "rot", "fokus": {"gold": "mitglieder"}, "halte": [
+    {"marke": "Doral", "titel": "Doral bei Miami", "text": "Gipfel im Golfresort", "ort": "doral", "szene": "ort", "bild": "doral-golf"},
+    {"marke": "Mitglieder", "titel": "Mitglieder", "zahl": "21", "text": "19 Staaten, die EU und die Afrikanische Union", "szene": "mitglieder", "blick": [20, 18, 1]},
+    {"marke": "Pretoria", "titel": "Pretoria", "text": "Mitglied, aber ausgeladen", "ort": "pretoria", "szene": "luecken", "von": "doral", "mass": "12.959 km", "blick": [-24, 1, 1]}]},
+  {"text": "1999 beginnt die G20 als Runde der Finanzminister. Erst die Krise 2008 macht sie zum Gipfel der Staatschefs.", "farbe": "petrol", "halte": [
+    {"marke": "1999", "titel": "Berlin", "text": "Erste Runde der Finanzminister", "ort": "berlin", "szene": "berlin1999"},
+    {"marke": "2008", "titel": "Washington", "text": "Erster Gipfel der Staats- und Regierungschefs", "ort": "washington", "szene": "washington2008", "von": "berlin", "bild": "g20-washington-2008", "nachweis": "Wikimedia Commons"},
+    {"marke": "2022", "titel": "Indonesien", "text": "Vier Jahre im Globalen Süden beginnen", "ort": "jakarta", "szene": "sueden", "von": "washington"},
+    {"marke": "2023", "titel": "Indien", "text": "führt den Vorsitz", "ort": "delhi", "szene": "sueden", "von": "jakarta"},
+    {"marke": "2024", "titel": "Brasilien", "text": "führt den Vorsitz", "ort": "brasilia", "szene": "sueden", "von": "delhi"},
+    {"marke": "2025", "titel": "Johannesburg", "text": "Die USA boykottieren den Gipfel", "ort": "johannesburg", "szene": "pretoria", "von": "brasilia", "bild": "g20-johannesburg", "nachweis": "Dati Bendo / EC Audiovisual Service"}]},
+  {"text": "Brasilien trägt die Erklärung nicht mit, Peking und Washington widersprechen sich, Putin spricht per Video.", "farbe": "rot", "fokus": {"rot": ["United States of America", "Brazil", "China", "Russia"], "grau": ["South Africa"]}, "halte": [
+    {"marke": "USA", "titel": "USA", "text": "Gastgeber des Gipfels", "ort": "washington", "szene": "deals", "kopf": "p-trump", "nachweis": "Daniel Torok, White House", "land": "United States of America"},
+    {"marke": "Südafrika", "titel": "Südafrika", "text": "nicht eingeladen", "ort": "pretoria", "szene": "afrika", "kopf": "p-ramaphosa", "land": "South Africa"},
+    {"marke": "Brasilien", "titel": "Brasilien", "text": "trägt den Text nicht mit", "ort": "brasilia", "szene": "brasilien", "kopf": "p-lula", "nachweis": "Palácio do Planalto", "land": "Brazil"},
+    {"marke": "China", "titel": "China", "text": "Streit um Aussage zu Taiwan", "ort": "peking", "szene": "china", "kopf": "p-xi", "nachweis": "Roman Kubanskiy / kremlin.ru", "land": "China"},
+    {"marke": "Russland", "titel": "Russland", "text": "Putin spricht per Video", "ort": "moskau", "szene": "putin", "kopf": "p-putin", "nachweis": "kremlin.ru", "land": "Russia"}]},
+  {"text": "Wird Doral zum Vorbild, findet die Runde 2027 in Manchester zusammen oder wächst mit BRICS ein eigener Weg?", "farbe": "lila", "halte": [
+    {"marke": "1 Vorbild", "titel": "Doral wird Vorbild", "text": "Gästeliste statt fester Runde", "ort": "doral", "szene": "szen_vorbild", "bild": "g20-miami"},
+    {"marke": "2 Manchester", "titel": "Manchester 2027", "text": "Die Runde repariert sich", "ort": "manchester", "szene": "szen_manchester", "von": "doral", "bild": "g20-uebergabe", "blick": [-38, 40, 1]},
+    {"marke": "3 BRICS", "titel": "BRICS", "text": "Eigene Wege, eigene Bank in Schanghai", "ort": "schanghai", "szene": "szen_brics", "bild": "brics-2025"}]}]},
+ "2026-kw52-baric": {"kurz": "Explosion von Barič", "nah": [-22, 33, 48, 64], "zoom": 3, "schichten": [
+  {"text": "Serbien gehört nicht zur NATO, sechs seiner Nachbarn schon. In Bydgoszcz steht das wichtigste TNT-Werk der EU.", "farbe": "rot", "fokus": {"gold": ["Serbia"]}, "halte": [
+    {"marke": "Barič", "titel": "Barič an der Save", "text": "Sprengstoffwerk bei Belgrad", "ort": "baric", "szene": "prva_iskra", "bild": "baric-sava"},
+    {"marke": "Nachbarn", "titel": "Nachbarn", "zahl": "6", "text": "gehören der NATO an, Serbien nicht", "ort": "belgrad", "szene": "lage", "fokus": {"gold": ["Serbia"], "blau": ["Hungary", "Romania", "Bulgaria", "Macedonia", "Montenegro", "Croatia"]}},
+    {"marke": "Bydgoszcz", "titel": "Bydgoszcz", "text": "Größter TNT-Hersteller der EU", "ort": "bydgoszcz", "szene": "nitrochem", "von": "belgrad", "mass": "941 km", "bild": "nitro-chem", "blick": [20, 50, 2.6]}]},
+  {"text": "2014 explodieren zwei Munitionslager in Vrbětice. Jahre später beschuldigt Prag den russischen Geheimdienst GRU, Moskau bestreitet das.", "farbe": "petrol", "halte": [
+    {"marke": "2014", "titel": "Vrbětice", "text": "Zwei Munitionslager explodieren", "ort": "vrbetice", "szene": "vrbetice", "bild": "vrbetice"},
+    {"marke": "2018", "titel": "Salisbury", "text": "Giftanschlag auf Sergei Skripal", "ort": "salisbury", "szene": "einheit", "bild": "salisbury-maltings"},
+    {"marke": "2024", "titel": "Warschau", "text": "Brand im Einkaufszentrum", "ort": "warschau", "szene": "serie", "bild": "marywilska"}]},
+  {"text": "NATO- und EU-Vertreter sprechen von einer Kampagne, Moskau weist das zurück. Serbien bezieht sein Gas überwiegend aus Russland.", "farbe": "rot", "fokus": {"rot": ["Russia"], "gold": ["Serbia"]}, "halte": [
+    {"marke": "Moskau", "titel": "Moskau", "text": "weist den Verdacht zurück", "ort": "moskau", "szene": "grauzone", "kopf": "p-sacharowa", "nachweis": "council.gov.ru", "land": "Russia"},
+    {"marke": "NATO, EU", "titel": "NATO und EU", "text": "sprechen von einer Kampagne", "ort": "bruessel", "szene": "artikel5", "bild": "europa-gebaeude"},
+    {"marke": "Serbien", "titel": "Gas aus Russland", "zahl": "≈ 90 %", "text": "über TurkStream, Verlauf ungefähr", "ort": "belgrad", "szene": "gas", "land": "Serbia", "linie": "turkstream", "blick": [26, 46, 2.8]}]},
+  {"text": "Bleibt die Ursache offen, kommt es zu Anschlägen auf weitere Werke oder baut Europa neue Fabriken?", "farbe": "lila", "halte": [
+    {"marke": "1 Offen", "titel": "Ursache bleibt offen", "text": "Belgrad legt keinen Bericht vor", "ort": "belgrad", "szene": "szen_offen", "bild": "skupstina"},
+    {"marke": "2 Anschläge", "titel": "Weitere Anschläge", "text": "Werke wie Nitro-Chem im Visier", "ort": "bydgoszcz", "szene": "szen_anschlaege"},
+    {"marke": "3 Ausbau", "titel": "Mehr Werke", "text": "Neues Werk in Großbritannien geplant", "ort": "london", "szene": "szen_ausbau"}]}]}
 }

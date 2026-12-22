@@ -2,26 +2,10 @@
 // Ohne JavaScript oder mit reduzierter Bewegung bleiben Bild und Texte als normale Abschnitte stehen.
 (function () {
   "use strict";
-  // Folgenwahl: tauscht Texte und Karten, der Globus oben geht mit (Ereignis "folge"). Die Wahl überlebt den Rückweg aus dem Atlas.
-  var wahl = [].slice.call(document.querySelectorAll(".folgen-wahl button"));
-  function zeige(id) {
-    if (!wahl.some(function (b) { return b.dataset.folge === id; })) return;
-    wahl.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.folge === id); });
-    [].forEach.call(document.querySelectorAll(".szene [data-folge]:not(button)"), function (el) { el.hidden = el.dataset.folge !== id; });
-    history.replaceState({ folge: id }, "");
-  }
-  function melde(id) { document.dispatchEvent(new CustomEvent("folge", { detail: id })); }
-  if (wahl.length) {
-    wahl[0].parentNode.hidden = false;
-    document.addEventListener("folge", function (e) { zeige(e.detail); });
-    wahl.forEach(function (b) { b.addEventListener("click", function () { melde(b.dataset.folge); }); });
-    if (history.state && history.state.folge) melde(history.state.folge);
-  }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   function weich(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
-  document.querySelectorAll(".szene").forEach(function (szene) {
+  document.querySelectorAll(".szene:not(.reise)").forEach(function (szene) {
     var stapel, schichten, schritte;
-    // Eine Szene kann mehrere Stapel enthalten (Weltlage: einer je Folge), sichtbar ist immer einer
     function nimm() {
       stapel = szene.querySelector(".stapel:not([hidden])"); schichten = [].slice.call(stapel.querySelectorAll(".schicht")); schritte = [].slice.call(szene.querySelector(".szene-schritte:not([hidden])").children);
     }
@@ -55,7 +39,6 @@
         scrollTo({ top: scrollY + b.top - h + weg * (AB + (BIS - AB) * (k + 0.5) / n), behavior: "smooth" });
       });
     }); });
-    document.addEventListener("folge", function () { nimm(); stand = -1; male(); });
     addEventListener("scroll", plane, { passive: true }); addEventListener("resize", plane); male();
   });
 })();
