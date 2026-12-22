@@ -1,7 +1,11 @@
 // Läuft vor dem ersten Bild: meldet JavaScript an und lässt Karten zur Seite aufklappen.
 (function () {
   "use strict";
-  document.documentElement.classList.add("js");
+  var wurzel = document.documentElement; wurzel.classList.add("js");
+  // Ab dieser Größe passt jede Seite auf einen Bildschirm. Die Gestaltung hängt an der Klasse "schirm".
+  window.SCHIRM = matchMedia("(min-width: 75rem) and (min-height: 35rem)");
+  function schalte() { wurzel.classList.toggle("schirm", SCHIRM.matches); }
+  SCHIRM.addEventListener("change", schalte); schalte();
   var datei = function (u) { return new URL(u, location.href).pathname.split("/").pop() || "index.html"; };
   // Gibt der Karte, die zur anderen Seite gehört, denselben Namen wie deren Bühne
   function verbinde(uebergang, ziel) {

@@ -34,12 +34,13 @@ ENTWURF = '<p class="hinweis">Entwurf mit Platzhaltern. Noch nicht veröffentlic
 # Feste Seiten: Titel, Beschreibung, Skripte. Projekte stehen in projekte.json.
 FEST = {
     "index": ("KI-Werkstatt: Projekte zum Hören und Ausprobieren", "Podcasts, kleine Anwendungen und andere Projekte, mit KI gebaut.", ["config", "player", "tisch"]),
-    "projekte": ("Projekte: KI-Werkstatt", "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.", ["neigen"]),
+    "projekte": ("Projekte: KI-Werkstatt", "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.", ["neigen", "uebersicht"]),
     "ueber-mich": ("Über mich: Andreas und die KI-Werkstatt", "Wer hinter der KI-Werkstatt steckt: Power BI, Fabric und KI-Projekte nach Feierabend.", ["neigen"]),
     "impressum": ("Impressum: KI-Werkstatt", "Impressum", []),
     "datenschutz": ("Datenschutz: KI-Werkstatt", "Datenschutzerklärung", []),
     "404": ("Seite nicht gefunden: KI-Werkstatt", "Seite nicht gefunden", []),
 }
+EINSEITIG = ("index", "projekte", "ueber-mich", "404")  # am PC genau ein Bildschirm
 OHNE_VORSCHAU = ("impressum", "datenschutz", "404")
 
 
@@ -190,6 +191,12 @@ def folge(p, f, stufe="h2", offen=False, kurz=False):
 </article>"""
 
 
+def folgenliste(liste):
+    """Auswahl neben der Folge. Nur am PC sichtbar, schmal stehen die Folgen untereinander."""
+    zeilen = "\n".join(f'<li><a href="{f["url"]}" data-folge="{f["id"]}"><span>KW {f["kw"]}</span><b>{e(f["titel"])}</b></a></li>' for f in liste)
+    return f'<ul class="folgenliste" id="folgenliste">\n{zeilen}\n</ul>'
+
+
 def folgen_archiv(liste):
     if not liste:
         return ""
@@ -214,9 +221,10 @@ def projektseite(p, kategorien):
         rechts, inhalt = m[1].rstrip(), inhalt[m.end():]
     if p["vorlage"] == "podcast":
         aktuell, alt = p["liste"][:FOLGEN_AKTUELL], p["liste"][FOLGEN_AKTUELL:]
+        rechts += "\n" + folgenliste(p["liste"])
         inhalt += '\n<section class="folgen" aria-label="Aktuelle Folgen">\n' + "\n".join(folge(p, f, offen=i == 0) for i, f in enumerate(aktuell)) + "\n</section>\n" + folgen_archiv(alt)
     elif p["vorlage"] == "beschreibung":
-        inhalt = f'<section class="text">\n{inhalt}\n</section>'
+        inhalt = inhalt if m else f'<section class="text">\n{inhalt}\n</section>'
     klasse = p["farbe"] + (" buehne-breit" if m else "")
     return buehne(klasse, zurueck, p["titel"], p["lead"], p.get("klein", ""), rechts) + "\n" + inhalt.strip()
 
@@ -226,6 +234,7 @@ def folgenseite(p, i):
     nachbarn = "".join(
         f'<a class="nachbar" rel="{rel}" href="{n["id"]}.html"><small>{text}</small><b>{e(n["titel"])}</b></a>'
         for rel, text, n in (("prev", "Ältere Folge", liste[i + 1] if i + 1 < len(liste) else None), ("next", "Neuere Folge", liste[i - 1] if i else None)) if n)
+    nachbarn = f'<nav class="nachbarn" aria-label="Weitere Folgen">{nachbarn}</nav>'
     kopf = buehne(p["farbe"], (f"../{p['id']}.html", p["titel"]), f["titel"], f["kurz"], f"KW {f['kw']}, {meta(f)}")
     return f"""{kopf}
 <article class="text einzelfolge">
@@ -233,7 +242,7 @@ def folgenseite(p, i):
 {spieler(p, f, "../")}
 {artikel(f, "h2")}
 </article>
-<nav class="nachbarn" aria-label="Weitere Folgen">{nachbarn}</nav>"""
+{nachbarn}"""
 
 
 # ---------- Seite schreiben ----------
@@ -297,18 +306,18 @@ def main():
         inhalt = inhalt.replace("{{hand}}", hand(projekte)).replace("{{uebersicht}}", uebersicht(kategorien, projekte))
         inhalt = inhalt.replace("{{neueste}}", folge(*neu, stufe="h3", kurz=True) if neu else "")
         ohne = name in OHNE_VORSCHAU
-        schreibe(f"{name}.html", titel, beschreibung, angaben_einsetzen(inhalt, angaben), skripte, klasse=f"seite-{name}",
+        schreibe(f"{name}.html", titel, beschreibung, angaben_einsetzen(inhalt, angaben), skripte, klasse=f"seite-{name}" + (" einseitig" if name in EINSEITIG else ""),
                  vorschau="" if ohne else linkvorschau(f"{name}.html", titel, beschreibung),
                  robots='\n<meta name="robots" content="noindex">' if ohne else "")
     for p in projekte:
         bild, titel = p.get("vorschaubild", "vorschau"), f"{p['titel']}: KI-Werkstatt"
         skripte = p.get("skripte", []) + (["config", "player"] if p["vorlage"] == "podcast" else [])
         schreibe(f"{p['id']}.html", titel, p["beschreibung"], projektseite(p, kategorien), skripte, "projekte",
-                 f"projekt vorlage-{p['vorlage']}", linkvorschau(f"{p['id']}.html", titel, p["beschreibung"], bild))
+                 f"projekt vorlage-{p['vorlage']} seite-{p['id']}" + (" einseitig" if p["vorlage"] == "podcast" else ""), linkvorschau(f"{p['id']}.html", titel, p["beschreibung"], bild))
         for i, f in enumerate(p.get("liste", [])):
             soll.add(f["url"])
             titel = f"{f['titel']}: {p['titel']}"
-            schreibe(f["url"], titel, f["kurz"], folgenseite(p, i), ["config", "player"], "projekte", "folgenseite",
+            schreibe(f["url"], titel, f["kurz"], folgenseite(p, i), ["config", "player", "blaettern"], "projekte", "folgenseite einseitig",
                      linkvorschau(f["url"], titel, f["kurz"], bild))
             if not (ZIEL / "audio" / f["datei"]).exists():
                 print("Hinweis: nicht im Repo:", f["datei"])

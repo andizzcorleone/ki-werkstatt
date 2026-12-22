@@ -30,12 +30,16 @@
       "karte": "Jede Woche eine Folge und ein kurzer Artikel.",
       "stand": "Wöchentlich neu",
       "beschreibung": "Wöchentlicher Podcast mit kurzen Artikeln zu Power BI und Microsoft Fabric.",
-      "lead": "Jede Woche die wichtigsten Neuigkeiten zu Power BI und Microsoft Fabric. Zum Hören als Podcast „Daten-Update“ oder als kurzer Artikel zum Lesen.",
-      "klein": "Skript und Stimmen stammen von einer KI. Grundlage sind öffentliche Blogs und Videos, die bei jeder Folge verlinkt sind.",
+      "lead": "Jede Woche die wichtigsten Neuigkeiten zu Power BI und Microsoft Fabric, zum Hören oder als kurzer Artikel.",
+      "klein": "Der Podcast heißt „Daten-Update“. Skript und Stimmen stammen von einer KI, die Quellen sind bei jeder Folge verlinkt.",
       "folgen": "folgen.json",
       "sendung": "Daten-Update",
       "stimmen": "Lena und Max sind KI-Stimmen.",
-      "vorschaubild": "vorschau-power-bi"
+      "vorschaubild": "vorschau-power-bi",
+      "skripte": [
+        "blaettern",
+        "podcast"
+      ]
     },
     {
       "id": "weltlage",
@@ -51,7 +55,8 @@
       "klein": "Die Folgen sind hier noch nicht zu hören. Vorher kläre ich, unter welchen Bedingungen die KI-gestützte Recherche veröffentlicht werden darf.",
       "skripte": [
         "globus-daten",
-        "globus"
+        "globus",
+        "szene"
       ]
     },
     {
@@ -67,7 +72,8 @@
       "lead": "Gestalte eine Spielkarte und speichere sie als Bild. Alles läuft in deinem Browser, nichts wird übertragen.",
       "skripte": [
         "karten",
-        "neigen"
+        "neigen",
+        "szene"
       ]
     }
   ]

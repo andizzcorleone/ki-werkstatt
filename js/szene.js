@@ -1,0 +1,39 @@
+// Scroll-Szenen: Beim Scrollen kippt ein Stapel in den Raum und zieht sich in seine Schichten auseinander.
+// Ohne JavaScript oder mit reduzierter Bewegung bleiben Bild und Texte als normale Abschnitte stehen.
+(function () {
+  "use strict";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function weich(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  document.querySelectorAll(".szene").forEach(function (szene) {
+    var stapel = szene.querySelector(".stapel"), schichten = [].slice.call(szene.querySelectorAll(".schicht")), schritte = [].slice.call(szene.querySelectorAll(".szene-schritte li"));
+    var n = schichten.length, zusammen = szene.dataset.schluss === "zusammen", hebung = schichten.map(function () { return 0; }), stand = -1, wartet = false;
+    var AB = 0.12, BIS = zusammen ? 0.84 : 0.97; // Anteil des Scrollwegs, in dem die Schichten einzeln dran sind
+    szene.classList.add("aktiv"); szene.style.setProperty("--n", n);
+    function male() {
+      wartet = false;
+      var b = szene.getBoundingClientRect(), weg = b.height - innerHeight, p = Math.max(0, Math.min(1, -b.top / weg));
+      var auf = weich(p / AB) * (zusammen ? 1 - weich((p - BIS) / (1 - BIS - 0.03)) : 1), i = Math.max(0, Math.min(n - 1, Math.floor((p - AB) / (BIS - AB) * n)));
+      var hoch = stapel.clientHeight, luecke = hoch * (zusammen ? 0.17 : 0.3) * auf;
+      stapel.style.transform = "rotateX(" + 56 * auf + "deg) rotateZ(" + -32 * auf + "deg) scale(" + (1 - (zusammen ? 0.12 : 0.24) * auf) + ")";
+      schichten.forEach(function (s, k) {
+        // Die aktive Schicht rückt weich nach vorn, die anderen treten zurück
+        var lokal = (p - AB) / (BIS - AB) * n - k, dran = weich((lokal + 0.15) / 0.3) * (k === n - 1 ? 1 : 1 - weich((lokal - 0.85) / 0.3));
+        hebung[k] = dran * auf;
+        s.style.transform = "translate3d(" + -hoch * 0.12 * hebung[k] + "px," + hoch * 0.1 * hebung[k] + "px," + (k - (n - 1) / 2) * luecke + "px)";
+        // Die Spielkarte beginnt vollständig, die Landkarte beginnt allein und die übrigen Ebenen lösen sich aus ihr
+        s.style.opacity = (zusammen || k === 0 ? 1 : auf) * (1 - 0.62 * auf * (1 - dran));
+        if (!zusammen) s.style.setProperty("--schrift", k === 0 ? Math.max(dran, 1 - auf) : dran); // nur die aktive Ebene ist beschriftet
+      });
+      szene.style.setProperty("--p", p.toFixed(3));
+      if (i !== stand) { stand = i; schritte.forEach(function (li, k) { li.classList.toggle("dran", k === i); if (k === i) li.firstElementChild.setAttribute("aria-current", "step"); else li.firstElementChild.removeAttribute("aria-current"); }); }
+    }
+    function plane() { if (!wartet) { wartet = true; requestAnimationFrame(male); } }
+    schritte.forEach(function (li, k) {
+      li.firstElementChild.addEventListener("click", function () {
+        var b = szene.getBoundingClientRect(), weg = b.height - innerHeight;
+        scrollTo({ top: scrollY + b.top + weg * (AB + (BIS - AB) * (k + 0.5) / n), behavior: "smooth" });
+      });
+    });
+    addEventListener("scroll", plane, { passive: true }); addEventListener("resize", plane); male();
+  });
+})();

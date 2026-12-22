@@ -13,6 +13,13 @@ Vier Ebenen, die beim Wachsen gleich bleiben:
 Die Navigation enthält nie einzelne Projekte. Farben gehören zur Kategorie, nicht zum Projekt.
 Aufgenommen wird nur, was man hören, ausprobieren oder nachbauen kann.
 
+## Ein Bildschirm am PC
+Ab 1200 x 560 Pixel passt jede Seite ohne Scrollen auf den Bildschirm (Klasse `schirm`, gesetzt in `js/uebergang.js`). Lange Listen und Artikel werden umgeblättert. Darunter, also auf Handy und Tablet, wird normal gescrollt.
+
+Gescrollt wird am PC nur, wo sich dabei etwas aufbaut: bei Weltlage und Kartengenerator (`js/szene.js`). Impressum und Datenschutz scrollen normal. Neue Seiten vom Typ `beschreibung` und `anwendung` brauchen dafür eine eigene Gestaltung in `css/stil.css`.
+
+Die Landkarte der Szene beruht auf Natural Earth (gemeinfrei).
+
 ## Neues Projekt ergänzen
 1. In `quelle/projekte.json` einen Eintrag anlegen. `id` wird zur Adresse und sollte sich danach nicht mehr ändern.
 2. Motiv als `quelle/motive/<name>.svg` ablegen: Feld 200 x 150, Farbe `currentColor`.

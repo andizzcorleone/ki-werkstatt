@@ -53,38 +53,39 @@
   }
   function zahl(v) { var n = parseInt(v, 10); return isNaN(n) ? 0 : Math.max(0, Math.min(99, n)); }
 
-  function zeichne(k) {
-    var f = FARBEN[k.farbe], dunkel = f[1], hell = f[2], s = [];
+  // Zeichnet die Karte in fünf Schichten: Rahmen, Motiv, Name und Art, Texte, Werte
+  function schichten(k) {
+    var f = FARBEN[k.farbe], dunkel = f[1], hell = f[2], e = [[], [], [], [], []], s = e[0];
     var fenster = {
       klar: "M60 150h510v340H60z",
       kante: "M96 150h438l36 36v268l-36 36H96l-36-36V186z",
       bogen: "M60 490V330C60 210 170 150 315 150s255 60 255 180v160z"
     }[k.rahmen];
-    s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + B + " " + H + '" width="' + B + '" height="' + H + '">');
     s.push('<rect width="630" height="880" rx="34" fill="' + dunkel + '"/><rect x="26" y="26" width="578" height="828" rx="18" fill="#fffaf0"/>');
     if (k.rahmen === "klar") s.push('<rect x="38" y="38" width="554" height="804" rx="10" fill="none" stroke="' + dunkel + '" stroke-width="3"/>');
     if (k.rahmen === "kante") s.push('<path d="M26 76l50-50M554 26l50 50M604 804l-50 50M76 854l-50-50" stroke="' + dunkel + '" stroke-width="10"/>');
-    // Name
+    s = e[2]; // Name
     var ng = 52; while (ng > 24 && breite(k.name, ng, true, SCHRIFT) > 390) ng--;
     s.push('<text x="348" y="' + (92 + ng * 0.34) + '" text-anchor="middle" font-family="' + SCHRIFT + '" font-weight="700" font-size="' + ng + '" fill="' + dunkel + '">' + esc(k.name) + "</text>");
-    // Bildfenster
+    s = e[1]; // Bildfenster
     s.push('<path d="' + fenster + '" fill="' + hell + '" stroke="' + dunkel + '" stroke-width="8"/>');
     s.push('<g transform="translate(180 ' + (k.rahmen === "bogen" ? 202 : 187) + ') scale(1.35)">' + MOTIVE[k.motiv][1](dunkel, hell) + "</g>");
-    // Art
+    s = e[2]; // Art
     var ab = Math.max(150, breite(k.art, 28, true, SCHRIFT) + 56);
     s.push('<rect x="' + (315 - ab / 2) + '" y="466" width="' + ab + '" height="48" rx="24" fill="' + dunkel + '"/><text x="315" y="500" text-anchor="middle" font-family="' + SCHRIFT + '" font-weight="700" font-size="28" fill="#fffaf0">' + esc(k.art) + "</text>");
-    // Wirkung und Spruch
+    s = e[3]; // Wirkung und Spruch
     var w = passend(k.wirkung, 36, 17, 480, 4), y = 574;
     w.z.forEach(function (t) { s.push('<text x="315" y="' + y + '" text-anchor="middle" font-family="' + TEXT + '" font-size="' + w.g + '" fill="#17211f">' + esc(t) + "</text>"); y += w.g * 1.28; });
     var p = passend(k.spruch, 27, 18, 350, 3), py = 796 - (p.z.length - 1) * p.g * 1.25;
     if (p.z.length) s.push('<path d="M265 ' + (py - p.g - 16) + 'h100" stroke="' + dunkel + '" stroke-width="3"/>');
     p.z.forEach(function (t) { s.push('<text x="315" y="' + py + '" text-anchor="middle" font-family="' + TEXT + '" font-style="italic" font-size="' + p.g + '" fill="#4a5653">' + esc(t) + "</text>"); py += p.g * 1.25; });
-    // Werte
+    s = e[4]; // Werte
     s.push('<circle cx="82" cy="88" r="40" fill="#f4bd2a" stroke="' + dunkel + '" stroke-width="6"/><text x="82" y="104" text-anchor="middle" font-family="' + SCHRIFT + '" font-weight="700" font-size="46" fill="#17211f">' + k.kosten + "</text>");
     if (k.punkte > 0) s.push('<path d="M508 740h76v52l-38 34-38-34z" fill="' + dunkel + '"/><text x="546" y="794" text-anchor="middle" font-family="' + SCHRIFT + '" font-weight="700" font-size="44" fill="#fffaf0">' + k.punkte + "</text>");
-    s.push("</svg>");
-    return s.join("");
+    return e.map(function (x) { return x.join(""); });
   }
+  function huelle(inhalt) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + B + " " + H + '" width="' + B + '" height="' + H + '">' + inhalt + "</svg>"; }
+  function zeichne(k) { return huelle(schichten(k).join("")); }
 
   function wahl(ziel, name, eintraege, inhalt) {
     $(ziel).innerHTML = "";
@@ -98,6 +99,8 @@
   }
   function neu() {
     $("karte").innerHTML = zeichne(karte);
+    var teile = schichten(karte);
+    document.querySelectorAll("#zerlegt .schicht").forEach(function (el, i) { el.innerHTML = huelle(teile[i]); });
     $("karte").setAttribute("aria-label", "Vorschau der Karte „" + karte.name + "“");
     $("meldung").textContent = "";
   }

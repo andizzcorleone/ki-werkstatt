@@ -239,3 +239,98 @@ legend { font-weight: 700; font-size: 1.15rem; padding: 0; margin-bottom: .5rem;
   @view-transition { navigation: none; }
   *, ::before, ::after { transition: none !important; animation: none !important; }
 }
+
+/* Scroll-Szenen */
+.szene, .abschluss { width: min(100% - 2.5rem, 70rem); margin-inline: auto; padding-top: 2.5rem; scroll-margin-top: 0; }
+.szene-bild { display: grid; gap: 1.5rem 3rem; align-items: center; }
+.szene-raum { perspective: 1600px; } .stapel { position: relative; width: min(100%, 34rem); margin-inline: auto; aspect-ratio: 600 / 467; transform-style: preserve-3d; }
+.seite-karten .stapel { aspect-ratio: 63 / 88; width: min(70%, 20rem); }
+.schicht { position: absolute; inset: 0; display: block; width: 100%; height: 100%; } .schicht svg { display: block; width: 100%; height: 100%; }
+.szene-schritte { list-style: none; margin: 1.2rem 0 0; padding: 0; } .szene-schritte button { border: 0; background: none; padding: .35rem 0; min-height: 0; text-align: left; font: 700 1.2rem/1.2 var(--titel); }
+.szene-schritte p { max-width: 34rem; }
+.platte { fill: #fffaf0; fill-opacity: .5; stroke: #17312f; stroke-opacity: .35; stroke-width: 2; }
+svg.schicht text { opacity: var(--schrift, 1); font-family: "Segoe UI", system-ui, sans-serif; fill: #17211f; } .k-klein { font-size: 19px; } svg.schicht .k-gross { font: 700 25px var(--titel); } svg.schicht .k-land { font: 700 26px var(--titel); fill: #fffaf0; }
+.k-weg { fill: none; stroke: #1c5a68; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; } .k-land-weg { stroke: #a63d2b; stroke-dasharray: 14 12; }
+.szene.aktiv { height: calc(100vh * (1.4 + var(--n) * .62)); height: calc(100svh * (1.4 + var(--n) * .62)); padding: 0; }
+.aktiv .szene-bild { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; grid-template-rows: auto minmax(0, 1fr); padding: 1rem 0 var(--leiste); }
+.aktiv .szene-raum { order: 2; height: 100%; display: grid; place-items: center; }
+.aktiv .szene-schritte { display: grid; } .aktiv .szene-schritte li { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s, transform .3s, visibility .25s; } .aktiv .szene-schritte li.dran { opacity: 1; visibility: visible; transform: none; }
+.aktiv .szene-text > p { margin-bottom: .4rem; } .aktiv .szene-schritte { margin-top: .8rem; }
+.aktiv .schicht { will-change: transform, opacity; }
+.hinab { display: inline-block; color: inherit; font-weight: 600; padding: .6rem 0; } .hinab span { display: inline-block; animation: wippen 1.8s ease-in-out infinite; } @keyframes wippen { 50% { transform: translateY(5px); } }
+.schritte { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 1.1rem; } .schritte li { counter-increment: s; position: relative; padding-left: 3rem; margin: 0; } .schritte li::before { content: counter(s); position: absolute; left: 0; top: .1rem; width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border-radius: 6px; background: var(--gelb); color: #17211f; font: 700 1.2rem/1 var(--titel); } .schritte strong { display: block; font: 700 1.2rem/1.3 var(--titel); }
+.fund { border-top: 1px solid var(--linie); margin-top: 1.6rem; padding-top: 1.4rem; } .fund p { max-width: 42rem; }
+.folgenliste, .folgen-blaettern, .ueb-leiste, .blatt-leiste { display: none; }
+@media (max-width: 74.99rem) { .karten-start fieldset { margin-bottom: .6rem; } .karten-start .wahl button { background: #ffffff1f; border-color: #ffffff66; } }
+@media (max-width: 51.99rem) { .aktiv .szene-text .gross { font-size: 1.55rem; margin-bottom: .3rem; } .aktiv .szene-text > p { font-size: .98rem; line-height: 1.4; } .aktiv .szene-schritte p { margin: 0; line-height: 1.4; } .aktiv .stapel { width: min(82%, 60vh); } .seite-karten .aktiv .stapel { width: auto; height: min(90%, 42vh); } }
+
+/* PC: jede Seite passt auf einen Bildschirm. Die Schrift wächst mit der Fensterhöhe, dadurch bleibt die Aufteilung gleich. */
+.schirm { font-size: clamp(85%, 1.9vh, 125%); --rand: max(2rem, calc(50vw - 58rem)); }
+.schirm body { min-height: 100vh; }
+.schirm .kopf, .schirm .fuss { width: auto; margin: 0; padding: 0 var(--rand); } .schirm .kopf { height: 3.8rem; min-height: 0; } .schirm .fuss { height: 2.6rem; align-items: center; border: 0; } .schirm .fuss p { margin: 0; } .schirm .fuss a { padding: .2rem 0; margin: 0 0 0 1.5rem; }
+.schirm button { min-height: 2.6rem; }
+.schirm .einseitig { height: 100vh; display: grid; grid-template-rows: 3.8rem minmax(0, 1fr) 2.6rem; }
+.schirm .einseitig main { min-height: 0; min-width: 0; padding: .4rem var(--rand) 0; }
+.schirm main .buehne, .schirm .folgen, .schirm .neueste, .schirm .text, .schirm .werkbank, .schirm .uebersicht-kopf { width: auto; margin: 0; }
+.schirm .buehne { padding: 2rem; border-radius: 24px; gap: 1rem 2.4rem; } .schirm .buehne h1 { font-size: 3.2rem; margin-bottom: .6rem; } .schirm .lead { font-size: 1.2rem; } .schirm .zurueck { margin-bottom: .4rem; } .schirm .zurueck a { padding: .2rem 0; } .schirm .klein { font-size: .98rem; line-height: 1.45; }
+
+/* Start */
+.schirm .seite-index { background: radial-gradient(120% 90% at 50% 62%, #24504a, var(--filz) 62%); color: var(--creme); } .schirm .seite-index .fuss, .schirm .seite-index .fuss a { color: #c9d8d1; }
+.schirm .seite-index main { padding: 0; display: grid; --kh: min(33rem, calc(100vh - 28.4rem)); }
+.schirm .seite-index .tisch, .schirm .seite-index .neueste { grid-area: 1 / 1; }
+.schirm .tisch { margin: -3.8rem 0 -2.6rem; padding: 5rem var(--rand) 3.4rem; background: none; display: grid; grid-template-rows: 14rem auto minmax(0, 1fr); }
+.schirm .tisch-text { max-width: 34rem; } .schirm .tisch h1 { font-size: 5rem; } .schirm .tisch .lead { font-size: 1.35rem; }
+.schirm .hand { grid-auto-columns: calc(var(--kh) * 63 / 88); justify-content: space-evenly; padding: 1.2rem 0 1.4rem; } .schirm .hand .karte { height: var(--kh); }
+.schirm .karte { container-type: inline-size; } .schirm .karte strong { font-size: clamp(1.15rem, 11.4cqw, 2rem); } .schirm .karte-text > span, .schirm .karte small { font-size: clamp(.92rem, 6.8cqw, 1.2rem); }
+.schirm .tisch-leiste { align-self: end; justify-content: center; }
+.schirm .neueste { position: relative; z-index: 1; justify-self: end; align-self: start; width: min(46vw, 50rem); padding: 1rem var(--rand) 0 0; width: calc(min(46vw, 50rem) + var(--rand)); } .schirm .neueste .gross { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.schirm .neueste .folge { margin: 0; padding: 1.1rem 1.4rem .7rem; color: var(--tinte); position: relative; } .schirm .neueste .folge > p:not(:last-child), .schirm .neueste .sp-kapitel { display: none; } .schirm .neueste .folge-titel { font-size: 1.3rem; margin: 0; } .schirm .neueste .kw { width: 3rem; font-size: 1.4rem; padding: .3rem 0 .35rem; } .schirm .neueste .kw span { font-size: .85rem; } .schirm .neueste .meta { margin: 0; } .schirm .neueste .spieler { margin: .6rem 0 0; } .schirm .neueste .ki { margin: .4rem 0 0; } .schirm .neueste .folge > p:last-child { position: absolute; right: 1.4rem; bottom: .55rem; margin: 0; } .schirm .neueste .weiter { padding: 0; } .schirm .neueste .sp-play { width: 3.2rem; height: 3.2rem; } .schirm .neueste .sp-spur { height: 3.2rem; } .schirm .neueste .sp-unten { margin-top: .5rem; }
+
+/* Projekte */
+.schirm .ueb-leiste, .schirm .ueb-filter, .schirm .ueb-blatt { display: flex; align-items: center; gap: .6rem; } .schirm .ueb-leiste { justify-content: space-between; margin-top: 1rem; } .ueb-filter [aria-pressed="true"] { background: var(--filz); color: var(--creme); border-color: var(--filz); } @media (prefers-color-scheme: dark) { .ueb-filter [aria-pressed="true"] { background: var(--gelb); color: #17211f; border-color: var(--gelb); } }
+.schirm .uebersicht-kopf { padding: 0; } .schirm .uebersicht-kopf h1 { font-size: 3.4rem; margin: 0 0 .2rem; } .schirm .uebersicht-kopf .lead { margin: 0; max-width: none; }
+.schirm .seite-projekte main { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 1.6rem; } .schirm .uebersicht-kopf { flex: 0 0 100%; } .schirm .kategorie, .schirm .auslage { display: contents; } .schirm .kategorie > h2, .schirm .kategorie > p, .schirm .kategorie.weg { display: none; }
+.schirm .auslage .karte { height: var(--kh); max-width: none; } .schirm #archiv.kategorie:not(.weg) { display: block; width: 100%; margin: 0; padding: 0; } .schirm #archiv .zeilen { columns: 2; column-gap: 3rem; } .schirm #archiv li { break-inside: avoid; }
+button:disabled { opacity: .4; cursor: default; }
+
+/* Podcast und einzelne Folge */
+.schirm .vorlage-podcast main, .schirm .folgenseite main { display: grid; grid-template-columns: 27rem minmax(0, 1fr); gap: 1.4rem; padding-bottom: .4rem; }
+.schirm .vorlage-podcast .buehne, .schirm .folgenseite .buehne { grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 0; padding: 1.5rem 1.6rem; } .schirm .vorlage-podcast .buehne h1 { font-size: 2.7rem; } .schirm .vorlage-podcast .buehne .lead { font-size: 1.12rem; margin-bottom: .6rem; } .schirm .vorlage-podcast .buehne-motiv, .schirm .archiv { display: none; }
+.schirm .folgenliste { display: grid; gap: .15rem; list-style: none; margin: 0 -.7rem; padding: 0; } .folgenliste a { display: grid; grid-template-columns: 3.4rem 1fr; gap: .4rem; align-items: baseline; padding: .5rem .7rem; border-radius: 10px; color: inherit; text-decoration: none; line-height: 1.3; font-size: 1rem; } .folgenliste b { font-weight: 400; } .folgenliste span { font-weight: 600; } .folgenliste a:hover { background: #17211f1f; } .folgenliste a[aria-current] { background: #17211f; color: var(--creme); }
+.schirm .folgen-blaettern { display: flex; gap: .6rem; } .folgen-blaettern button { background: none; border-color: #17211f80; }
+.schirm .vorlage-podcast .folgen:not(.archiv) { min-height: 0; } .schirm .vorlage-podcast .folge { display: none; } .schirm .vorlage-podcast .folge.gewaehlt, .schirm .einzelfolge { display: flex; flex-direction: column; height: 100%; min-height: 0; margin: 0; padding: 1.4rem 2rem 1.1rem; background: var(--flaeche); border-radius: 24px; }
+.schirm .vorlage-podcast .folge > *, .schirm .einzelfolge > * { max-width: none; flex: none; } .schirm .folge details { display: none; }
+.schirm .vorlage-podcast .folge > p, .schirm .vorlage-podcast .meta { margin-bottom: .5rem; } .schirm .einseitig .hinweis { margin: 0 0 .7rem; line-height: 1.4; font-size: 1rem; } .schirm .vorlage-podcast .spieler, .schirm .folgenseite .spieler { margin: .3rem 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem 1.4rem; align-items: center; } .schirm .vorlage-podcast .sp-reihe, .schirm .folgenseite .sp-reihe { grid-column: 1 / -1; } .schirm .vorlage-podcast .sp-kapitel, .schirm .folgenseite .sp-kapitel { grid-column: 1; grid-row: 2; margin: 0; } .schirm .vorlage-podcast .sp-unten, .schirm .folgenseite .sp-unten { grid-column: 2; grid-row: 2; margin: 0; flex-wrap: nowrap; } .schirm .vorlage-podcast .ki, .schirm .folgenseite .ki, .schirm .einseitig .audio-fehler { grid-column: 1 / -1; margin: 0; }
+.schirm .einseitig .blatt { flex: 1 1 0; min-height: 0; columns: 20rem; column-gap: 2.6rem; column-fill: auto; overflow: hidden; border-top: 1px solid var(--linie); padding-top: .9rem; line-height: 1.5; } .schirm .blatt > :first-child { margin-top: 0 !important; } .schirm .blatt h2, .schirm .blatt h3 { font-size: 1.2rem; margin: 1.1rem 0 .25rem !important; break-after: avoid; } .schirm .blatt li { break-inside: avoid; } .schirm .blatt p { orphans: 2; widows: 2; margin-bottom: .7rem; }
+.schirm .blatt-leiste { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; padding-top: .6rem; } .blatt-leiste span { color: var(--leise); font-variant-numeric: tabular-nums; }
+.schirm .folgenseite main { grid-template-rows: minmax(0, 1fr) auto; } .schirm .folgenseite .buehne { grid-area: 1 / 1; } .schirm .folgenseite .einzelfolge { grid-area: 1 / 2 / 3 / 3; } .schirm .folgenseite .buehne h1 { font-size: 2.1rem; } .schirm .nachbarn { grid-area: 2 / 1; width: auto; margin: 0; grid-template-columns: 1fr; gap: .6rem; } .schirm .nachbar { padding: .7rem 1rem; } .schirm .nachbar[rel="next"] { grid-column: 1; text-align: left; }
+
+.schirm .einseitig .sp-kapitel { gap: .35rem; } .schirm .einseitig .sp-kapitel button { padding: .3rem .6rem; font-size: .92rem; min-height: 2.3rem; }
+
+/* Über mich */
+.schirm .seite-ueber-mich main { display: grid; grid-template-columns: 1.55fr 1fr; gap: 3rem; padding-bottom: .4rem; } .schirm .seite-ueber-mich .text { align-self: center; } .schirm .seite-ueber-mich .text h2:first-child { margin-top: 0; } .schirm .seite-ueber-mich .text h2 { margin-top: 1.6rem; } .schirm .seite-ueber-mich .buehne h1 { font-size: 4rem; } .schirm .ich-karte { width: 23rem; } .schirm .ich-bild { height: 13.4rem; } .schirm .ich-bild img { width: 15rem; } .schirm .ich-karte strong { margin-bottom: 2.8rem; }
+
+/* Weltlage und Kartengenerator: erster Bildschirm, dann die Scroll-Szene */
+.schirm .seite-weltlage main > .buehne, .schirm .seite-karten main > .buehne { margin: .4rem var(--rand) 0; }
+.schirm .seite-weltlage .buehne { height: calc(100vh - 5.2rem); grid-template-columns: 24rem minmax(0, 1fr) 27rem; grid-template-rows: minmax(0, 1fr) auto; } .schirm .seite-weltlage #globus { grid-column: 2; grid-row: 1 / 3; max-width: min(100%, calc(100vh - 11rem)); } .schirm .seite-weltlage .themen-block { grid-column: 3; grid-row: 1 / 3; align-self: center; } .schirm .seite-weltlage .hinab { align-self: end; }
+.schirm .szene { width: 100%; margin: 0; padding: 0 var(--rand); } .schirm .aktiv .szene-bild { grid-template-columns: 30rem minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); padding: 0; } .schirm .aktiv .szene-text .gross { font-size: 2.8rem; } .schirm .aktiv .szene-text > p { font-size: 1.1rem; }
+.schirm .aktiv .szene-schritte { display: block; margin-top: 1.6rem; border-left: 3px solid var(--linie); } .schirm .aktiv .szene-schritte li { opacity: 1; visibility: visible; transform: none; padding: .3rem 0 .3rem 1.3rem; margin-left: -3px; border-left: 3px solid transparent; transition: border-color .3s; } .schirm .aktiv .szene-schritte li.dran { border-color: var(--gelb); } .schirm .szene-schritte button { font-size: 1.35rem; } .schirm .aktiv .szene-schritte button { color: var(--leise); } .schirm .aktiv .szene-schritte .dran button { color: var(--tinte); } .schirm .aktiv .szene-schritte p { margin: 0; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .35s, opacity .3s; } .schirm .aktiv .szene-schritte .dran p { max-height: 6rem; opacity: 1; }
+.schirm .aktiv .stapel { width: min(78%, 76vh); top: -2vh; } .schirm .seite-karten .aktiv .stapel { width: auto; height: min(64vh, 36rem); }
+.schirm .abschluss { width: 100%; margin: 0; padding: 0 var(--rand); min-height: calc(100vh - 2.6rem); display: grid; align-content: center; gap: 3.4rem; } .schirm .abschluss .gross { font-size: 2.8rem; margin-bottom: 2rem; } .schirm .abschluss .schritte { grid-template-columns: repeat(5, 1fr); gap: 2rem; } .schirm .abschluss .schritte li { padding: 3.4rem 0 0; } .schirm .abschluss .schritte li::before { width: 2.7rem; height: 2.7rem; font-size: 1.5rem; } .schirm .fund { margin: 0; padding-top: 2.4rem; display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; } .schirm .fund p { font-size: 1.2rem; margin: 0; max-width: 52rem; }
+.schirm .seite-karten main { display: grid; grid-template-columns: 21rem minmax(0, 1fr); } .schirm .seite-karten main > .buehne { margin-right: 0; grid-template-columns: minmax(0, 1fr); align-content: space-between; height: calc(100vh - 5.2rem); padding: 1.6rem; } .schirm .seite-karten main { grid-template-columns: calc(21rem + var(--rand)) minmax(0, 1fr); } .schirm .seite-karten .buehne h1 { font-size: 2.35rem; } .schirm .seite-karten .szene { grid-column: 1 / -1; }
+.schirm .karten-start .wahl button { background: #ffffff1f; border-color: #ffffff66; } .schirm .karten-start .hinab { margin-top: .4rem; }
+.schirm .werkbank { height: calc(100vh - 5.2rem); padding: 1rem var(--rand) 0 2.4rem; margin: 0; grid-template-columns: auto minmax(0, 1fr); gap: 2.6rem; } .schirm .vorschau { position: static; } .schirm #karte { height: min(calc(100vh - 14rem), 44rem); aspect-ratio: 63 / 88; max-width: none; } .schirm #karte svg { height: 100%; }
+.schirm .felder { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.4rem; align-content: start; } .schirm .felder .texte { grid-column: 2; grid-row: 1 / 4; align-content: start; } .schirm .felder .motive { grid-template-columns: repeat(3, 1fr); } .schirm fieldset { margin-bottom: 1.1rem; } .schirm .texte { gap: .6rem 1rem; } .schirm .texte textarea { resize: none; } .schirm .texte input, .schirm .texte textarea { padding: .4rem .6rem; }
+.schirm .gemerkt { width: auto; margin: 0; grid-column: 1 / -1; } .schirm .gemerkt h2 { font-size: 1.15rem; } .schirm .gemerkt p { display: none; } .schirm #ablage { grid-template-columns: repeat(6, 1fr); gap: .8rem; max-width: 40rem; }
+.gemerkt { width: 100%; margin: 1rem 0 0; }
+@media (prefers-reduced-motion: reduce) { .stapel { transform: rotateX(56deg) rotateZ(-32deg) scale(.75); } .szene-raum { padding: 5rem 0; } .schicht[data-schicht="0"] { transform: translateZ(-150px); } .schicht[data-schicht="1"] { transform: translateZ(-50px); } .schicht[data-schicht="2"] { transform: translateZ(50px); } .schicht[data-schicht="3"] { transform: translateZ(150px); } .schicht[data-schicht="4"] { transform: translateZ(250px); } }
+.schirm .seite-404 .auftakt { width: auto; margin: 0; align-self: center; }
+svg.schicht .k-katar { fill: #17211f; font-size: 21px; }
+/* Niedrige Laptop-Bildschirme, zum Beispiel Full HD mit 150 % Skalierung */
+@media (max-height: 690px) { .schirm .seite-index main { --kh: calc(100vh - 25rem); } .schirm .tisch { grid-template-rows: 11rem auto minmax(0, 1fr); padding-top: 4.4rem; } .schirm .tisch h1 { font-size: 4rem; } .schirm .neueste { padding-top: .3rem; } .schirm .neueste .sp-unten { display: none; } .schirm .neueste .folge { padding-top: .8rem; } }
+@media (max-width: 1400px) { .schirm .einseitig .sp-kapitel span { display: none; } }
+@media (max-height: 690px) { .schirm .vorlage-podcast .buehne { padding-block: 1rem .8rem; gap: .5rem; } .schirm .vorlage-podcast .buehne h1 { font-size: 2.2rem; margin-bottom: .3rem; } }
+/* Am PC sitzt der Mini-Player in der Kopfzeile und verdeckt nichts */
+.schirm .mini-player { top: .35rem; bottom: auto; left: 50%; right: auto; translate: -50% 0; width: min(38rem, 42vw); max-height: 3.2rem; padding-block: .2rem; }
+.schirm .szene:not(.aktiv) .szene-bild { grid-template-columns: 30rem minmax(0, 1fr); min-height: 100vh; }
+@media (max-width: 74.99rem) { .szene-schritte button { min-height: 44px; } .aktiv .szene-schritte { margin-top: .2rem; } .aktiv .szene-text > p { margin-bottom: 0; } }

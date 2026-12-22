@@ -1,4 +1,13 @@
-<section class="werkbank">
+<!-- Bühne -->
+  <div class="karten-start">
+    <fieldset>
+      <legend>Beispiel laden</legend>
+      <div class="wahl" id="beispiele"></div>
+    </fieldset>
+    <a class="hinab" href="#zerlegt">Deine Karte zerlegen <span aria-hidden="true">↓</span></a>
+  </div>
+<!-- Ende Bühne -->
+<form id="formular" class="werkbank" autocomplete="off">
   <div class="vorschau">
     <div id="karte" class="neigt" role="img" aria-label="Vorschau der Karte"></div>
     <div class="knoepfe">
@@ -8,11 +17,7 @@
     </div>
     <p id="meldung" role="status"></p>
   </div>
-  <form id="formular" autocomplete="off">
-    <fieldset>
-      <legend>Beispiel laden</legend>
-      <div class="wahl" id="beispiele"></div>
-    </fieldset>
+  <div class="felder">
     <fieldset>
       <legend>Motiv</legend>
       <div class="wahl motive" id="motive"></div>
@@ -34,14 +39,26 @@
       <label>Kosten <input id="kosten" type="number" min="0" max="99" inputmode="numeric"></label>
       <label>Punkte <input id="punkte" type="number" min="0" max="99" inputmode="numeric"></label>
     </fieldset>
-  </form>
-</section>
 <section class="gemerkt" id="gemerkt" hidden>
   <h2>Gemerkte Karten</h2>
   <p>Tippe auf eine Karte, um sie wieder zu bearbeiten. Beim Schließen der Seite gehen sie verloren.</p>
   <div id="ablage"></div>
 </section>
-<section class="text">
-  <h2>Woher die Idee kommt</h2>
-  <p>Für selbst gestaltete Kartensets habe ich ein Werkzeug gebaut, das Karten druckfertig zusammensetzt. Diese Version ist eine eigenständige kleine Ausgabe davon, mit eigenen Zeichnungen und frei erfundenen Beispielkarten.</p>
+  </div>
+</form>
+<section class="szene" id="zerlegt" data-schluss="zusammen">
+<div class="szene-bild">
+<div class="szene-text">
+<h2 class="gross">Deine Karte, in Einzelteilen</h2>
+<p>Für selbst gestaltete Kartensets habe ich ein Werkzeug gebaut, das Karten druckfertig zusammensetzt. Diese kleine Ausgabe arbeitet genauso, mit eigenen Zeichnungen.</p>
+<ol class="szene-schritte">
+<li><button type="button"><b>Rahmen</b></button><p>Er gibt die Farbe vor und hält alles zusammen.</p></li>
+<li><button type="button"><b>Motiv</b></button><p>Eine einfache Zeichnung, eingefärbt passend zum Rahmen.</p></li>
+<li><button type="button"><b>Name und Art</b></button><p>Lange Namen werden automatisch kleiner gesetzt.</p></li>
+<li><button type="button"><b>Wirkung und Spruch</b></button><p>Der Text bricht selbst um und schrumpft, bis er passt.</p></li>
+<li><button type="button"><b>Werte</b></button><p>Kosten oben, Punkte unten. Fertig ist die Karte.</p></li>
+</ol>
+</div>
+<div class="szene-raum"><div class="stapel"><div class="schicht" data-schicht="0"></div><div class="schicht" data-schicht="1"></div><div class="schicht" data-schicht="2"></div><div class="schicht" data-schicht="3"></div><div class="schicht" data-schicht="4"></div></div></div>
+</div>
 </section>
