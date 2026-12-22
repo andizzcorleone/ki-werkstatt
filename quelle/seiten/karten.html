@@ -1,13 +1,17 @@
-<section class="auftakt schmal">
-  <h1>Kartengenerator</h1>
-  <p class="lead">Gestalte eine Spielkarte und speichere sie als Bild. Alles läuft in deinem Browser, nichts wird übertragen.</p>
+<section class="buehne buehne-rot">
+  <div>
+    <h1>Kartengenerator</h1>
+    <p class="lead">Gestalte eine Spielkarte und speichere sie als Bild. Alles läuft in deinem Browser, nichts wird übertragen.</p>
+  </div>
+  <svg class="buehne-motiv" viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4"><rect x="42" y="30" width="66" height="94" rx="7" transform="rotate(-14 75 77)"/><rect x="92" y="30" width="66" height="94" rx="7" transform="rotate(14 125 77)"/></g><rect x="67" y="20" width="66" height="94" rx="7" fill="currentColor"/></svg>
 </section>
 <section class="werkbank">
   <div class="vorschau">
-    <div id="karte" role="img" aria-label="Vorschau der Karte"></div>
+    <div id="karte" class="neigt" role="img" aria-label="Vorschau der Karte"></div>
     <div class="knoepfe">
       <button type="button" id="speichern" class="haupt">Als PNG speichern</button>
       <button type="button" id="merken">Merken</button>
+      <button type="button" id="zufall">Mischen</button>
     </div>
     <p id="meldung" role="status"></p>
   </div>

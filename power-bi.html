@@ -2,9 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#eaf0ea">
 <meta name="description" content="Wöchentlicher Podcast mit kurzen Artikeln zu Power BI und Microsoft Fabric.">
 <title>Power BI Update: Podcast und Blog</title>
 <meta property="og:type" content="website">
@@ -20,47 +21,55 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/stil.css">
+<script src="js/uebergang.js"></script>
 </head>
 <body class="seite-power-bi">
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 <header class="kopf">
   <a class="marke" href="index.html">KI-Werkstatt</a>
-  <nav aria-label="Projekte">
-    <a href="power-bi.html" aria-current="page">Power BI</a>
-    <a href="weltlage.html">Weltlage</a>
-    <a href="karten.html">Karten</a>
+  <nav aria-label="Seiten">
+    <a href="power-bi.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 3v18M16 8v8M20 10v4"/></svg><span>Power BI</span></a>
+    <a href="weltlage.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Weltlage</span></a>
+    <a href="karten.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Karten</span></a>
+    <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
   </nav>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
 </header>
 <main id="inhalt">
-<section class="auftakt">
-  <h1>Power BI Update</h1>
-  <p class="lead">Jede Woche die wichtigsten Neuigkeiten zu Power BI und Microsoft Fabric. Zum Hören als Podcast „Daten-Update“ oder als kurzer Artikel zum Lesen.</p>
-  <p class="hinweis">Skript und Stimmen stammen von einer KI. Grundlage sind öffentliche Blogs und Videos, die bei jeder Folge verlinkt sind.</p>
+<section class="buehne buehne-gelb">
+  <div>
+    <h1>Power BI Update</h1>
+    <p class="lead">Jede Woche die wichtigsten Neuigkeiten zu Power BI und Microsoft Fabric. Zum Hören als Podcast „Daten-Update“ oder als kurzer Artikel zum Lesen.</p>
+    <p class="klein">Skript und Stimmen stammen von einer KI. Grundlage sind öffentliche Blogs und Videos, die bei jeder Folge verlinkt sind.</p>
+  </div>
+  <svg class="buehne-motiv" viewBox="0 0 200 150" aria-hidden="true"><g fill="currentColor"><rect x="18" y="60" width="12" height="30"/><rect x="38" y="42" width="12" height="66"/><rect x="58" y="52" width="12" height="46"/><rect x="78" y="22" width="12" height="106"/><rect x="98" y="38" width="12" height="74"/><rect x="118" y="12" width="12" height="126"/><rect x="138" y="46" width="12" height="58"/><rect x="158" y="30" width="12" height="90"/><rect x="178" y="62" width="12" height="26"/></g></svg>
 </section>
 <section class="folgen" aria-label="Folgen">
 <article class="folge" id="kw52">
 <div class="folge-kopf">
-<p class="kw">KW 52</p>
+<p class="kw"><span>KW</span>52</p>
 <div>
-<h2>R- und Python-Visuals laufen aus, Kataloge rücken zusammen</h2>
+<h2 class="folge-titel">R- und Python-Visuals laufen aus, Kataloge rücken zusammen</h2>
 <p class="meta">21. Dezember 2026, 18:01 Minuten</p>
 </div>
 </div>
 <p>Eine Frist im Mai 2027, Apps per Chat aus dem semantischen Modell und eine Falle bei leeren Zeilen in Direct Lake.</p>
 
-<audio controls preload="none" data-datei="daten-update-2026-kw52.mp3" aria-label="Folge KW 52 anhören"></audio>
+<div class="spieler" data-kw="52" data-titel="R- und Python-Visuals laufen aus, Kataloge rücken zusammen" data-dauer="1081" data-welle="dgdafcegjpoirnsdmlivklfczg98uf9klfhjoipnhjmkjjhhkhheiabfcinmhjb7iag6eac7ccohohdovisorgnqqprsddjehfhjhhhae7blrpinmgag7nhk" data-kapitel="[[0,&quot;Einstieg&quot;],[74,&quot;Power BI&quot;],[432,&quot;Fabric&quot;],[844,&quot;Praxis&quot;],[974,&quot;Tellerrand&quot;],[1015,&quot;Ausprobieren&quot;]]">
+<audio controls preload="none" src="audio/daten-update-2026-kw52.mp3" data-datei="daten-update-2026-kw52.mp3" aria-label="Folge KW 52 anhören"></audio>
 <p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
 <p class="ki">Lena und Max sind KI-Stimmen.</p>
+</div>
 <details open>
 <summary>Artikel lesen</summary>
 <div class="artikel">
-<h3>Bis Mai 2027 umbauen</h3>
+<h3 id="kw52-1">Bis Mai 2027 umbauen</h3>
 <p>Microsoft kündigt R- und Python-Visuals ab, auch R-basierte Custom Visuals. Ab Mai 2027 funktionieren sie in veröffentlichten Berichten nicht mehr, auch nicht in bestehenden. Wer solche Berichte hat, sollte jetzt eine Liste machen. Noch früher endet der Q&amp;A Virtual Analyst in der iOS-App: am 22. Januar 2027.</p>
-<h3>Apps per Beschreibung</h3>
+<h3 id="kw52-2">Apps per Beschreibung</h3>
 <p>Power BI Desktop for Apps ist als Vorschau da. Man wählt ein veröffentlichtes semantisches Modell, beschreibt die gewünschte App, und ein Agent baut die erste Fassung. App-Rechte und Modell-Rechte bleiben getrennt: Wer die App nutzt, braucht auch Leserechte auf jedem verbundenen Modell.</p>
-<h3>Metadaten anbinden statt Daten kopieren</h3>
+<h3 id="kw52-3">Metadaten anbinden statt Daten kopieren</h3>
 <p>OneLake Catalog Federation ist allgemein verfügbar. Fabric spiegelt dabei die Metadaten fremder Kataloge, zum Beispiel AWS Glue, und liest die Tabellen dort, wo sie liegen. Werden Rechte im Quellkatalog entzogen, greift das beim nächsten Lesen.</p>
-<h3>Praxis: die Leerzeile in Direct Lake</h3>
+<h3 id="kw52-4">Praxis: die Leerzeile in Direct Lake</h3>
 <p>SQLBI zeigt, dass ein Slicer in Direct Lake auf OneLake eine Leerzeile anbieten kann, obwohl alle Schlüssel passen. Die Option „Assume referential integrity“ entfernt sie aus dem Slicer. Echte Datenfehler behebt sie nicht, sie macht sie nur schwerer auswählbar.</p>
 <h3>Quellen</h3>
 <ul>
@@ -74,27 +83,29 @@
 </article>
 <article class="folge" id="kw51">
 <div class="folge-kopf">
-<p class="kw">KW 51</p>
+<p class="kw"><span>KW</span>51</p>
 <div>
-<h2>Der eigenständige Power BI Copilot verschwindet</h2>
+<h2 class="folge-titel">Der eigenständige Power BI Copilot verschwindet</h2>
 <p class="meta">14. Dezember 2026, 19:06 Minuten</p>
 </div>
 </div>
 <p>Neue Copilot-Standards, Auslastung im Warehouse sichtbar gemacht und eine Einstellung, die DirectQuery beschleunigen kann.</p>
 
-<audio controls preload="none" data-datei="daten-update-2026-kw51.mp3" aria-label="Folge KW 51 anhören"></audio>
+<div class="spieler" data-kw="51" data-titel="Der eigenständige Power BI Copilot verschwindet" data-dauer="1146" data-welle="igpjcjospkji9hf8afbhpsppinptpkoleiiescrkiksptotigrji9eqojckcigneoioskjjokhcefi6cgwzwtlfhfsoqwnnmnixoilgpfiaeilphhlcglnfg" data-kapitel="[[0,&quot;Einstieg&quot;],[66,&quot;Power BI&quot;],[345,&quot;Fabric&quot;],[875,&quot;Praxis&quot;],[1040,&quot;Tellerrand&quot;],[1099,&quot;Ausprobieren&quot;]]">
+<audio controls preload="none" src="audio/daten-update-2026-kw51.mp3" data-datei="daten-update-2026-kw51.mp3" aria-label="Folge KW 51 anhören"></audio>
 <p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
 <p class="ki">Lena und Max sind KI-Stimmen.</p>
+</div>
 <details>
 <summary>Artikel lesen</summary>
 <div class="artikel">
-<h3>Copilot: zwei Termine</h3>
+<h3 id="kw51-1">Copilot: zwei Termine</h3>
 <p>Der eigenständige Power BI Copilot endet am 15. Januar 2027. Schon ab dem 18. Dezember 2026 ist Microsoft Copilot in Power BI und Fabric standardmäßig an und der alte aus. Haben Admins die Schalter bereits selbst gesetzt, bleibt ihre Wahl bestehen. Der Copilot innerhalb von Berichten ist nicht betroffen.</p>
-<h3>Wie voll war der Pool?</h3>
+<h3 id="kw51-2">Wie voll war der Pool?</h3>
 <p>SQL Pool Insights zeigt jetzt die Auslastung in vNodes. Bisher gab es nur die Aussage, ob ein Pool unter Druck stand. Die Sicht lässt sich per T-SQL mit den ausgeführten Abfragen verbinden, so findet man den Verursacher einer Lastspitze. Der Rat dazu: auf Trends achten, nicht auf einzelne Zeilen.</p>
-<h3>Direkt nach VS Code</h3>
+<h3 id="kw51-3">Direkt nach VS Code</h3>
 <p>In Power BI Desktop öffnet eine neue Schaltfläche das Projekt in Visual Studio Code, samt GitHub Copilot und dem Kontext des Berichts. Voraussetzung ist ein Projekt im PBIP-Format.</p>
-<h3>Praxis: weniger SQL-Abfragen</h3>
+<h3 id="kw51-4">Praxis: weniger SQL-Abfragen</h3>
 <p>Chris Webb hat die Modelleigenschaft „Value Filter Behavior“ in DirectQuery getestet. Mit „Independent“ statt „Coalesced“ sank die Zahl der SQL-Abfragen in seinem Beispiel von fünf auf vier und die Laufzeit von rund sieben auf fünfeinhalb Sekunden. Vor einer Umstellung unbedingt prüfen, ob die Ergebnisse gleich bleiben.</p>
 <h3>Quellen</h3>
 <ul>
@@ -108,27 +119,29 @@
 </article>
 <article class="folge" id="kw50">
 <div class="folge-kopf">
-<p class="kw">KW 50</p>
+<p class="kw"><span>KW</span>50</p>
 <div>
-<h2>Neue Zeilen nach Sekunden: die Metadata Sync ist da</h2>
+<h2 class="folge-titel">Neue Zeilen nach Sekunden: die Metadata Sync ist da</h2>
 <p class="meta">7. Dezember 2026, 17:10 Minuten</p>
 </div>
 </div>
 <p>Der SQL Analytics Endpoint aktualisiert sich selbst, Refreshes laufen minutengenau und leere Datumswerte bekommen einen Platzhalter.</p>
 
-<audio controls preload="none" data-datei="daten-update-2026-kw50.mp3" aria-label="Folge KW 50 anhören"></audio>
+<div class="spieler" data-kw="50" data-titel="Neue Zeilen nach Sekunden: die Metadata Sync ist da" data-dauer="1030" data-welle="9bbefddepgbfjf7bjelslwmdgnqidnjdfrksnprztsrzmvopqvpigqtjchdccadioro9dpofhmjfdfjbghhikljfmdfbeehhlaihn8fxhle6889j8i6fingk" data-kapitel="[[0,&quot;Einstieg&quot;],[72,&quot;Power BI&quot;],[300,&quot;Fabric&quot;],[723,&quot;Praxis&quot;],[906,&quot;Tellerrand&quot;],[970,&quot;Ausprobieren&quot;]]">
+<audio controls preload="none" src="audio/daten-update-2026-kw50.mp3" data-datei="daten-update-2026-kw50.mp3" aria-label="Folge KW 50 anhören"></audio>
 <p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
 <p class="ki">Lena und Max sind KI-Stimmen.</p>
+</div>
 <details>
 <summary>Artikel lesen</summary>
 <div class="artikel">
-<h3>Kein Extra-Aufruf nach dem Laden</h3>
+<h3 id="kw50-1">Kein Extra-Aufruf nach dem Laden</h3>
 <p>Der Ladevorgang ist fertig, der Bericht zeigt aber noch alte Zahlen: Dieses Problem soll die neue Metadata Sync für den SQL Analytics Endpoint lösen, die jetzt allgemein verfügbar ist. Daten sind typischerweise nach Sekunden abfragbar. Ist eine Abfrage schneller als der Hintergrundprozess, wird die Tabelle vorher aktualisiert.</p>
-<h3>Bestehende Endpoints selbst umstellen</h3>
+<h3 id="kw50-2">Bestehende Endpoints selbst umstellen</h3>
 <p>Neue Endpoints nutzen die neue Sync automatisch, bestehende nicht. Für den Wechsel gibt es drei APIs in der Vorschau, darunter eine Prüfung ohne Änderungen. Beim Ergebnis „Partially Succeeded“ genau hinsehen: Die übrigen Tabellen werden dann nicht automatisch synchronisiert.</p>
-<h3>Refresh um 8:10 Uhr</h3>
+<h3 id="kw50-3">Refresh um 8:10 Uhr</h3>
 <p>Mit dem Scheduler in Fabric ist man nicht mehr an das 30-Minuten-Raster gebunden. Oft ist aber die bessere Frage, was den Refresh auslösen soll: die Uhr, ein Ereignis oder ein fertiger Ladevorgang.</p>
-<h3>Praxis: leere Datumswerte</h3>
+<h3 id="kw50-4">Praxis: leere Datumswerte</h3>
 <p>SQLBI empfiehlt für offene Datumswerte einen ganzzahligen Schlüssel mit einem Platzhalter wie −1. Die Nebenwirkung: Die Tabelle lässt sich dann nicht mehr als Datumstabelle markieren. Mit der kalenderbasierten Time Intelligence ist das leichter zu handhaben.</p>
 <h3>Quellen</h3>
 <ul>
@@ -142,27 +155,29 @@
 </article>
 <article class="folge" id="kw49">
 <div class="folge-kopf">
-<p class="kw">KW 49</p>
+<p class="kw"><span>KW</span>49</p>
 <div>
-<h2>Fabric ohne feste Kapazität, mit Kleingedrucktem</h2>
+<h2 class="folge-titel">Fabric ohne feste Kapazität, mit Kleingedrucktem</h2>
 <p class="meta">30. November 2026, 19:39 Minuten</p>
 </div>
 </div>
 <p>F0 und On-Demand-Abrechnung, Schutz vor ungewolltem Datenabfluss und E-Mails, die trotz Tippfehler ankommen.</p>
 
-<audio controls preload="none" data-datei="daten-update-2026-kw49.mp3" aria-label="Folge KW 49 anhören"></audio>
+<div class="spieler" data-kw="49" data-titel="Fabric ohne feste Kapazität, mit Kleingedrucktem" data-dauer="1179" data-welle="lhgighchcnpqsmhcfpglqngipnqtpnkjmnkqpinltmnornhduakcrmhoeslmjmlkkhjmiruuuznifficenlinfmrlmsjrrjmhokeadbofuqmqoklor6mvqmj" data-kapitel="[[0,&quot;Einstieg&quot;],[102,&quot;Power BI&quot;],[449,&quot;Fabric&quot;],[915,&quot;Praxis&quot;],[1033,&quot;Tellerrand&quot;],[1125,&quot;Ausprobieren&quot;]]">
+<audio controls preload="none" src="audio/daten-update-2026-kw49.mp3" data-datei="daten-update-2026-kw49.mp3" aria-label="Folge KW 49 anhören"></audio>
 <p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
 <p class="ki">Lena und Max sind KI-Stimmen.</p>
+</div>
 <details>
 <summary>Artikel lesen</summary>
 <div class="artikel">
-<h3>Zahlen nach Verbrauch</h3>
+<h3 id="kw49-1">Zahlen nach Verbrauch</h3>
 <p>Mit F0 gibt es in der Vorschau eine Fabric-Kapazität ohne feste Rechenleistung und ohne Vorabkosten dafür. Ab F2 lassen sich außerdem einzelne Workloads, etwa Data Warehouse, auf On-Demand umstellen, wenn dort Lastspitzen auftreten.</p>
-<h3>Der Haken beim Preis</h3>
+<h3 id="kw49-2">Der Haken beim Preis</h3>
 <p>On-Demand-Verbrauch wird nicht geglättet und kostet je nach Kategorie das Ein- bis Dreifache des regulären Pay-as-you-go-Preises. Speicher kommt extra dazu. Ein Limit über 24 Stunden bremst neue Vorgänge, laufende werden noch beendet.</p>
-<h3>Ausgehende Verbindungen sperren</h3>
+<h3 id="kw49-3">Ausgehende Verbindungen sperren</h3>
 <p>Outbound Access Protection ist für semantische Modelle und interaktive Berichte allgemein verfügbar. Jeder Workspace setzt seine eigenen Regeln durch. Ein Stolperstein: Auch der Zugriff auf ein Lakehouse im selben Workspace braucht eine Ausnahme. Was der Browser selbst lädt, etwa Bilder per URL, erfasst der Schutz nicht.</p>
-<h3>Praxis: Action.Try</h3>
+<h3 id="kw49-4">Praxis: Action.Try</h3>
 <p>In Dataflows Gen2 kann eine ungültige E-Mail-Adresse den ganzen Versand stoppen. Chris Webb umschließt jede einzelne Aktion mit Action.Try. Dann schlägt nur die fehlerhafte Nachricht fehl, die anderen gehen raus.</p>
 <h3>Quellen</h3>
 <ul>
@@ -175,27 +190,29 @@
 </article>
 <article class="folge" id="kw48">
 <div class="folge-kopf">
-<p class="kw">KW 48</p>
+<p class="kw"><span>KW</span>48</p>
 <div>
-<h2>Nach der Ignite: Governance zieht in den OneLake-Katalog</h2>
+<h2 class="folge-titel">Nach der Ignite: Governance zieht in den OneLake-Katalog</h2>
 <p class="meta">23. November 2026, 14:46 Minuten</p>
 </div>
 </div>
 <p>Apps im Desktop, serverloses PostgreSQL in Fabric und eine Volltextsuche, die „phone“ nicht mit „headphones“ verwechselt.</p>
 <p class="hinweis">Für diese erste Folge ist kein Faktencheck dokumentiert. Die im Audio genannten Copilot-Termine sind überholt, die aktuellen stehen bei KW 51.</p>
-<audio controls preload="none" data-datei="daten-update-2026-kw48.mp3" aria-label="Folge KW 48 anhören"></audio>
+<div class="spieler" data-kw="48" data-titel="Nach der Ignite: Governance zieht in den OneLake-Katalog" data-dauer="886" data-welle="cfd9bbffefmiljjqlie9djhfl9ckfceegjihhhnnkzsqlkfmmjilmngfaiieldsilinponjsmrh9afmaacovxnpijkg6iijbrhrkeeabemhkfcjhhllfigeg" data-kapitel="[[0,&quot;Einstieg&quot;],[77,&quot;Power BI&quot;],[349,&quot;Fabric&quot;],[633,&quot;Praxis&quot;],[755,&quot;Tellerrand&quot;],[825,&quot;Ausprobieren&quot;]]">
+<audio controls preload="none" src="audio/daten-update-2026-kw48.mp3" data-datei="daten-update-2026-kw48.mp3" aria-label="Folge KW 48 anhören"></audio>
 <p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
 <p class="ki">Lena und Max sind KI-Stimmen.</p>
+</div>
 <details>
 <summary>Artikel lesen</summary>
 <div class="artikel">
-<h3>Purview Data Governance läuft aus</h3>
+<h3 id="kw48-1">Purview Data Governance läuft aus</h3>
 <p>Microsoft macht den OneLake-Katalog zum Ort für Daten-Governance und stellt Purview Data Governance ein. Die Bereiche für Sicherheit und Compliance, etwa Information Protection und Data Loss Prevention, bleiben bestehen.</p>
-<h3>Apps und Datenbanken in Fabric</h3>
+<h3 id="kw48-2">Apps und Datenbanken in Fabric</h3>
 <p>Fabric Apps und das Open-Source-Werkzeug Rayfin sind allgemein verfügbar. Dazu kommt HorizonDB als Vorschau: ein serverloses PostgreSQL, das nach fünf Minuten ohne Aktivität pausiert.</p>
-<h3>Kennzahlen offen beschreiben</h3>
+<h3 id="kw48-3">Kennzahlen offen beschreiben</h3>
 <p>Semantic Views starten als Vorschau. Kennzahlen werden einmal zentral definiert, auf Basis des offenen Projekts Apache Ossie, das noch im Incubator-Status ist.</p>
-<h3>Praxis: Volltextsuche in DAX</h3>
+<h3 id="kw48-4">Praxis: Volltextsuche in DAX</h3>
 <p>TEXTCONTAINS prüft, ob ein Begriff vorkommt, TEXTSIMILARITY liefert einen Wert für die Relevanz. Voraussetzung ist ein Volltextindex ab Kompatibilitätsgrad 1708. Er kostet Speicher und verlängert die Aktualisierung, also nur für Spalten nutzen, in denen wirklich gesucht wird.</p>
 <h3>Quellen</h3>
 <ul>
@@ -213,6 +230,7 @@
   <p>Privates Projekt. Texte und Stimmen entstehen mit KI-Werkzeugen.</p>
   <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
+<script src="js/suche.js"></script>
 <script src="js/config.js"></script>
 <script src="js/player.js"></script>
 </body>

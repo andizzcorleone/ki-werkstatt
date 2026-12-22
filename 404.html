@@ -2,24 +2,28 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#eaf0ea">
 <meta name="description" content="Seite nicht gefunden">
 <meta name="robots" content="noindex">
 <title>Seite nicht gefunden: KI-Werkstatt</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/stil.css">
+<script src="js/uebergang.js"></script>
 </head>
 <body class="seite-404">
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 <header class="kopf">
   <a class="marke" href="index.html">KI-Werkstatt</a>
-  <nav aria-label="Projekte">
-    <a href="power-bi.html">Power BI</a>
-    <a href="weltlage.html">Weltlage</a>
-    <a href="karten.html">Karten</a>
+  <nav aria-label="Seiten">
+    <a href="power-bi.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 3v18M16 8v8M20 10v4"/></svg><span>Power BI</span></a>
+    <a href="weltlage.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Weltlage</span></a>
+    <a href="karten.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Karten</span></a>
+    <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
   </nav>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
 </header>
 <main id="inhalt">
 <section class="auftakt">
@@ -31,5 +35,6 @@
   <p>Privates Projekt. Texte und Stimmen entstehen mit KI-Werkzeugen.</p>
   <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
+<script src="js/suche.js"></script>
 </body>
 </html>

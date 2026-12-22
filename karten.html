@@ -2,9 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#eaf0ea">
 <meta name="description" content="Rahmen, Motiv und Texte wählen und die Karte als Bild speichern.">
 <title>Kartengenerator: eigene Spielkarten gestalten</title>
 <meta property="og:type" content="website">
@@ -20,28 +21,35 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/stil.css">
+<script src="js/uebergang.js"></script>
 </head>
 <body class="seite-karten">
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 <header class="kopf">
   <a class="marke" href="index.html">KI-Werkstatt</a>
-  <nav aria-label="Projekte">
-    <a href="power-bi.html">Power BI</a>
-    <a href="weltlage.html">Weltlage</a>
-    <a href="karten.html" aria-current="page">Karten</a>
+  <nav aria-label="Seiten">
+    <a href="power-bi.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 3v18M16 8v8M20 10v4"/></svg><span>Power BI</span></a>
+    <a href="weltlage.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Weltlage</span></a>
+    <a href="karten.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Karten</span></a>
+    <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
   </nav>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
 </header>
 <main id="inhalt">
-<section class="auftakt schmal">
-  <h1>Kartengenerator</h1>
-  <p class="lead">Gestalte eine Spielkarte und speichere sie als Bild. Alles läuft in deinem Browser, nichts wird übertragen.</p>
+<section class="buehne buehne-rot">
+  <div>
+    <h1>Kartengenerator</h1>
+    <p class="lead">Gestalte eine Spielkarte und speichere sie als Bild. Alles läuft in deinem Browser, nichts wird übertragen.</p>
+  </div>
+  <svg class="buehne-motiv" viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4"><rect x="42" y="30" width="66" height="94" rx="7" transform="rotate(-14 75 77)"/><rect x="92" y="30" width="66" height="94" rx="7" transform="rotate(14 125 77)"/></g><rect x="67" y="20" width="66" height="94" rx="7" fill="currentColor"/></svg>
 </section>
 <section class="werkbank">
   <div class="vorschau">
-    <div id="karte" role="img" aria-label="Vorschau der Karte"></div>
+    <div id="karte" class="neigt" role="img" aria-label="Vorschau der Karte"></div>
     <div class="knoepfe">
       <button type="button" id="speichern" class="haupt">Als PNG speichern</button>
       <button type="button" id="merken">Merken</button>
+      <button type="button" id="zufall">Mischen</button>
     </div>
     <p id="meldung" role="status"></p>
   </div>
@@ -87,6 +95,8 @@
   <p>Privates Projekt. Texte und Stimmen entstehen mit KI-Werkzeugen.</p>
   <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
+<script src="js/suche.js"></script>
 <script src="js/karten.js"></script>
+<script src="js/neigen.js"></script>
 </body>
 </html>

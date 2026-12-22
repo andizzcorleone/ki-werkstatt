@@ -2,9 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#17312f">
 <meta name="description" content="Ein Podcast zu Power BI und Fabric, ein Geopolitik-Format und ein Kartengenerator.">
 <title>KI-Werkstatt: Podcast, Geopolitik und Karten</title>
 <meta property="og:type" content="website">
@@ -20,40 +21,79 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/stil.css">
+<script src="js/uebergang.js"></script>
 </head>
 <body class="seite-index">
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 <header class="kopf">
   <a class="marke" href="index.html">KI-Werkstatt</a>
-  <nav aria-label="Projekte">
-    <a href="power-bi.html">Power BI</a>
-    <a href="weltlage.html">Weltlage</a>
-    <a href="karten.html">Karten</a>
+  <nav aria-label="Seiten">
+    <a href="power-bi.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 3v18M16 8v8M20 10v4"/></svg><span>Power BI</span></a>
+    <a href="weltlage.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Weltlage</span></a>
+    <a href="karten.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Karten</span></a>
+    <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
   </nav>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
 </header>
 <main id="inhalt">
-<section class="auftakt">
-  <h1>Drei Projekte, mit KI gebaut</h1>
-  <p class="lead">Ein Podcast über Power BI und Fabric, ein Format über Geopolitik und ein Kartengenerator zum Ausprobieren.</p>
+<section class="tisch" id="tisch">
+  <div class="tisch-text">
+    <h1>Drei Projekte, mit KI gebaut</h1>
+    <p class="lead">Ein Podcast über Power BI und Fabric, ein Format über Geopolitik und ein Kartengenerator zum Ausprobieren.</p>
+  </div>
+  <div class="hand" id="hand">
+    <a class="karte karte-gelb" href="power-bi.html">
+      <svg viewBox="0 0 200 150" aria-hidden="true"><g fill="currentColor"><rect x="18" y="60" width="12" height="30"/><rect x="38" y="42" width="12" height="66"/><rect x="58" y="52" width="12" height="46"/><rect x="78" y="22" width="12" height="106"/><rect x="98" y="38" width="12" height="74"/><rect x="118" y="12" width="12" height="126"/><rect x="138" y="46" width="12" height="58"/><rect x="158" y="30" width="12" height="90"/><rect x="178" y="62" width="12" height="26"/></g></svg>
+      <span class="karte-text"><strong>Power BI Update</strong><span>Jede Woche eine Folge und ein kurzer Artikel.</span></span>
+    </a>
+    <a class="karte karte-petrol" href="weltlage.html">
+      <svg viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="100" cy="75" r="60"/><ellipse cx="100" cy="75" rx="25" ry="60"/><path d="M40 75h120M48 45h104M48 105h104"/></g><g fill="currentColor"><circle cx="76" cy="45" r="8"/><circle cx="125" cy="105" r="8"/></g></svg>
+      <span class="karte-text"><strong>Weltlage</strong><span>Ein Konflikt, eine Karte, 15 Minuten.</span></span>
+    </a>
+    <a class="karte karte-rot" href="karten.html">
+      <svg viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4"><rect x="42" y="30" width="66" height="94" rx="7" transform="rotate(-14 75 77)"/><rect x="92" y="30" width="66" height="94" rx="7" transform="rotate(14 125 77)"/></g><rect x="67" y="20" width="66" height="94" rx="7" fill="currentColor"/></svg>
+      <span class="karte-text"><strong>Kartengenerator</strong><span>Eigene Spielkarte bauen und als Bild speichern.</span></span>
+    </a>
+    <a class="karte karte-lila" href="ueber-mich.html">
+      <span class="karte-foto"><img src="bilder/andreas.webp" width="546" height="568" alt=""></span>
+      <span class="karte-text"><strong>Über mich</strong><span>Wer hier die Karten mischt.</span></span>
+    </a>
+  </div>
+  <div class="tisch-leiste" id="leiste" hidden>
+    <button type="button" id="naechste">Nächste Karte</button>
+    <button type="button" id="aufraeumen">Karten neu austeilen</button>
+    <p id="tisch-hilfe"></p>
+  </div>
 </section>
-<section class="hand" aria-label="Projekte">
-  <a class="karte karte-gelb" href="power-bi.html">
-    <svg viewBox="0 0 200 150" aria-hidden="true"><g fill="currentColor"><rect x="18" y="60" width="12" height="30"/><rect x="38" y="42" width="12" height="66"/><rect x="58" y="52" width="12" height="46"/><rect x="78" y="22" width="12" height="106"/><rect x="98" y="38" width="12" height="74"/><rect x="118" y="12" width="12" height="126"/><rect x="138" y="46" width="12" height="58"/><rect x="158" y="30" width="12" height="90"/><rect x="178" y="62" width="12" height="26"/></g></svg>
-    <span class="karte-text"><strong>Power BI Update</strong><span>Jede Woche eine Folge und ein kurzer Artikel zu Power BI und Fabric.</span><em>5 Folgen anhören</em></span>
-  </a>
-  <a class="karte karte-petrol" href="weltlage.html">
-    <svg viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="100" cy="75" r="60"/><ellipse cx="100" cy="75" rx="25" ry="60"/><path d="M40 75h120M48 45h104M48 105h104"/></g><g fill="currentColor"><circle cx="76" cy="45" r="8"/><circle cx="125" cy="105" r="8"/></g></svg>
-    <span class="karte-text"><strong>Weltlage</strong><span>Ein Konflikt, eine Karte, 15 Minuten. So entsteht das Format.</span><em>Ablauf ansehen</em></span>
-  </a>
-  <a class="karte karte-rot" href="karten.html">
-    <svg viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4"><rect x="42" y="30" width="66" height="94" rx="7" transform="rotate(-14 75 77)"/><rect x="92" y="30" width="66" height="94" rx="7" transform="rotate(14 125 77)"/></g><rect x="67" y="20" width="66" height="94" rx="7" fill="currentColor"/></svg>
-    <span class="karte-text"><strong>Kartengenerator</strong><span>Rahmen, Motiv und Texte wählen, Karte als Bild speichern.</span><em>Karte bauen</em></span>
-  </a>
+<section class="neueste">
+  <h2 class="gross">Neueste Folge</h2>
+<article class="folge" id="kw52">
+<div class="folge-kopf">
+<p class="kw"><span>KW</span>52</p>
+<div>
+<h3 class="folge-titel">R- und Python-Visuals laufen aus, Kataloge rücken zusammen</h3>
+<p class="meta">21. Dezember 2026, 18:01 Minuten</p>
+</div>
+</div>
+<p>Eine Frist im Mai 2027, Apps per Chat aus dem semantischen Modell und eine Falle bei leeren Zeilen in Direct Lake.</p>
+
+<div class="spieler" data-kw="52" data-titel="R- und Python-Visuals laufen aus, Kataloge rücken zusammen" data-dauer="1081" data-welle="dgdafcegjpoirnsdmlivklfczg98uf9klfhjoipnhjmkjjhhkhheiabfcinmhjb7iag6eac7ccohohdovisorgnqqprsddjehfhjhhhae7blrpinmgag7nhk" data-kapitel="[[0,&quot;Einstieg&quot;],[74,&quot;Power BI&quot;],[432,&quot;Fabric&quot;],[844,&quot;Praxis&quot;],[974,&quot;Tellerrand&quot;],[1015,&quot;Ausprobieren&quot;]]">
+<audio controls preload="none" src="audio/daten-update-2026-kw52.mp3" data-datei="daten-update-2026-kw52.mp3" aria-label="Folge KW 52 anhören"></audio>
+<p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
+<p class="ki">Lena und Max sind KI-Stimmen.</p>
+</div>
+<p><a class="weiter" href="power-bi.html#kw52">Artikel dazu lesen</a></p>
+</article>
+  <p><a class="weiter" href="power-bi.html">Alle 5 Folgen und Artikel</a></p>
 </section>
 </main>
 <footer class="fuss">
   <p>Privates Projekt. Texte und Stimmen entstehen mit KI-Werkzeugen.</p>
   <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
+<script src="js/suche.js"></script>
+<script src="js/config.js"></script>
+<script src="js/player.js"></script>
+<script src="js/tisch.js"></script>
 </body>
 </html>

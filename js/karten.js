@@ -151,5 +151,10 @@
     if (ablage.length >= 6) { $("meldung").textContent = "Es sind höchstens 6 Karten möglich. Die älteste wurde ersetzt."; ablage.shift(); } else $("meldung").textContent = "Gemerkt, siehe unten.";
     ablage.push(Object.assign({}, karte)); zeigeAblage();
   });
+  $("zufall").addEventListener("click", function () {
+    var aus = function (o) { var k = Object.keys(o); return k[Math.floor(Math.random() * k.length)]; }, b = BEISPIELE[aus(BEISPIELE)], c = BEISPIELE[aus(BEISPIELE)];
+    laden({ motiv: aus(MOTIVE), rahmen: aus(RAHMEN), farbe: aus(FARBEN), name: b.name, art: b.art, wirkung: c.wirkung, spruch: b.spruch, kosten: 1 + Math.floor(Math.random() * 9), punkte: Math.floor(Math.random() * 6) });
+    var k = $("karte"); k.classList.remove("gemischt"); void k.offsetWidth; k.classList.add("gemischt");
+  });
   fuellen();
 })();
