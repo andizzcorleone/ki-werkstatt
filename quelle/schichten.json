@@ -46,7 +46,7 @@
     {"marke": "Barič", "titel": "Barič an der Save", "text": "Sprengstoffwerk bei Belgrad", "ort": "baric", "szene": "prva_iskra", "bild": "baric-sava"},
     {"marke": "Bydgoszcz", "titel": "Bydgoszcz", "text": "Größter TNT-Hersteller der EU", "ort": "bydgoszcz", "szene": "nitrochem", "von": "belgrad", "mass": "941 km", "bild": "nitro-chem", "blick": [20, 50, 2.6]},
     {"marke": "Vrbětice", "titel": "Vrbětice", "text": "Zwei Munitionslager explodierten vor zwölf Jahren", "ort": "vrbetice", "szene": "osten", "von": "baric", "mass": "526 km"},
-    {"marke": "Baltikum", "titel": "Baltische Verteidigungslinie", "text": "Schützt vor Panzern, nicht vor einem Brand im Hinterland", "ort": "estland_grenze", "szene": "osten", "bild": "estland-grenze", "bei": "Und ganz im Nordosten", "fokus": {"gold": ["Serbia"], "blau": ["Estonia", "Latvia", "Lithuania"]}}]},
+    {"marke": "Baltikum", "titel": "Baltische Verteidigungs­linie", "text": "Schützt vor Panzern, nicht vor einem Brand im Hinterland", "ort": "estland_grenze", "szene": "osten", "bild": "estland-grenze", "bei": "Und ganz im Nordosten", "fokus": {"gold": ["Serbia"], "blau": ["Estonia", "Latvia", "Lithuania"]}}]},
   {"text": "2014 explodieren zwei Munitionslager in Vrbětice. Jahre später beschuldigt Prag den russischen Geheimdienst GRU, Moskau bestreitet das.", "farbe": "petrol", "halte": [
     {"marke": "Vrbětice", "titel": "Vrbětice", "text": "2014 explodieren zwei Munitionslager", "ort": "vrbetice", "szene": "vrbetice", "bild": "vrbetice"},
     {"marke": "Prag", "titel": "Prag", "text": "beschuldigt 2021 die GRU, Moskau bestreitet das", "ort": "prag", "szene": "einheit", "von": "vrbetice"},

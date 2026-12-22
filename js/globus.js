@@ -106,7 +106,7 @@
   /* ---------- Zustand ---------- */
   // K: aktuelle Ansicht. ziel: wohin sie will, Tempo je Wert für eine Feder ohne Überschwingen
   var K = { lo: -40, la: 15, z: 1, x: 0, y: 0, R: 1 }, ziel = { lo: -40, la: 15, z: 1 }, schwung = { lo: 0, la: 0, z: 0 }, wahl = null, stand = -1, ton = new Audio(), folgt = false, tonHalt = -1, selbst = 0, misst = false, e = 0, B = 0, H = 0, d = 1, M = null;
-  var basis = 0, laeuft = false, sichtbar = true, zug = null, frei = false, vlo = 0, alt = 0, seit = 0, karte = null, wirk = [0, 0, 0, 0], sb = 1, cb = 1, sl = 0, cl = 1;
+  var basis = 0, unten = null, laeuft = false, sichtbar = true, zug = null, frei = false, vlo = 0, alt = 0, seit = 0, karte = null, wirk = [0, 0, 0, 0], sb = 1, cb = 1, sl = 0, cl = 1;
   function dreh(p, h) { // Punkt auf dem Bildschirm, dritte Zahl > 0: vorne
     var x = p[0] * cl - p[2] * sl, z = p[0] * sl + p[2] * cl, y = p[1] * cb - z * sb, f = (1 + (h || 0)) * K.R; return [K.x + x * f, K.y - y * f, p[1] * sb + z * cb, x, y];
   }
@@ -195,7 +195,7 @@
     schilder.forEach(function (s) { s.male(); });
     if (h.mass && t > 0.45) [[0.5, 0], [0.35, 0], [0.65, 0], [0.5, -64], [0.5, 64], [0.22, 0]].some(function (a) {
       var p = h.bogen[Math.round((h.bogen.length - 1) * a[0])], z = dreh(p, grund + p[3]), s = schild(h.mass, z[0] + a[1], z[1], h.ton, true);
-      if (z[2] < 0 || belegt.some(function (b) { return trifft(s.k, b); })) return false; g.globalAlpha = sicht * weich((t - 0.45) / 0.3); s.male(); return true;
+      if (z[2] < 0 || s.k[3] > A[3] || belegt.some(function (b) { return trifft(s.k, b); })) return false; g.globalAlpha = sicht * weich((t - 0.45) / 0.3); s.male(); return true;
     });
     g.globalAlpha = 1;
   }
@@ -218,7 +218,8 @@
     if (!B || !M) return;
     var w = weich(e); K.R = (M.R0 + (M.R1 - M.R0) * w) * K.z; K.x = M.x0 + (M.x1 - M.x0) * w; K.y = M.y0 + (M.y1 - M.y0) * w;
     cl = Math.cos(K.lo * RAD); sl = Math.sin(K.lo * RAD); cb = Math.cos(K.la * RAD); sb = Math.sin(K.la * RAD);
-    buehne.classList.toggle("tief", K.z > 1.04 && e > 0.3); g.clearRect(0, 0, B, H); maleKugel();
+    buehne.classList.toggle("tief", K.z > 1.04 && e > 0.3);
+    if (M.schmal) { var u = Math.round(H + 24 + (M.feld[3] + 6 - H - 24) * w); if (u !== unten) { unten = u; buehne.style.setProperty("--unten", u + "px"); } } g.clearRect(0, 0, B, H); maleKugel();
     if (wahl.halte.length) { maleLaender(); if (e > 0.6) maleReise(weich((e - 0.6) / 0.35)); else if (karte) karte.classList.remove("da"); }
     maleUebersicht(1 - weich(e / 0.4));
   }
@@ -269,7 +270,7 @@
 
   // Karten der Halte: Links in den Atlas, Fotos erst kurz vor dem Halt
   mit.forEach(function (f) { f.halte.forEach(function (h) {
-    var a = h.el = neu("a", "ort-karte" + (h.kopf ? " portraet" : "") + (h.zahl ? " zahl" : ""), karten); a.href = "weltlage-atlas/#folge-" + f.id + "--" + h.szene + "--belege"; a.tabIndex = -1; a.setAttribute("aria-hidden", "true"); a.style.setProperty("--ton", h.ton);
+    var a = h.el = neu("a", "ort-karte" + (h.kopf ? " portraet" : h.bild ? " foto" : "") + (h.zahl ? " zahl" : ""), karten); a.href = "weltlage-atlas/#folge-" + f.id + "--" + h.szene + "--belege"; a.tabIndex = -1; a.setAttribute("aria-hidden", "true"); a.style.setProperty("--ton", h.ton);
     if (h.bild || h.kopf) { var im = neu("img", "", a); im.alt = ""; im.width = h.kopf ? 240 : 480; im.height = h.kopf ? 240 : 270; h.lade = function () { if (!im.getAttribute("src")) im.src = "bilder/weltlage/" + (h.bild || h.kopf) + ".webp"; }; }
     if (h.zahl) neu("strong", "", a).textContent = h.zahl; h.b = neu("b", "", a); h.b.textContent = h.titel; h.s = neu("span", "", a); h.s.textContent = h.text;
   });
@@ -366,8 +367,8 @@
     bahn.style.top = start + "px"; bahn.style.height = ende - start + "px"; B = buehne.clientWidth; H = buehne.clientHeight;
     var x = r.left - br.left + br.left - buehne.getBoundingClientRect().left, y = r.top - br.top, f = fuss.offsetHeight + 10, h = r.height - f, dm = Math.min(2, devicePixelRatio || 1);
     M = { schmal: schmal, x0: p.left - buehne.getBoundingClientRect().left + p.width / 2, y0: p.top - hr.top - start + p.height / 2, R0: p.width * 0.47, x1: x + r.width / 2, y1: y + h / 2, R1: schmal ? Math.min(r.width * 0.46, h * 0.74) : Math.min(r.width, h) * 0.465, feld: [Math.max(8, x + 4), Math.max(8, y + 4), Math.min(B - 8, x + r.width - 4), y + h] };
-    if (schmal) M.y1 = y + M.R1 + 2; // am Handy größer, der untere Rand läuft hinter die Leiste
-    buehne.style.setProperty("--maske", (schmal ? y - 6 : x - 26) + "px");
+    if (schmal) M.y1 = y + M.R1 + 2; // am Handy größer, unten läuft er weich aus, darunter liegt die Leiste
+    buehne.classList.toggle("schmal", schmal); unten = null; buehne.style.setProperty("--maske", (schmal ? y - 6 : x - 26) + "px");
     if (kugel.width !== Math.round(B * dm) || kugel.height !== Math.round(H * dm) || d !== dm) { d = dm; kugel.width = c.width = Math.round(B * d); kugel.height = c.height = Math.round(H * d); }
     g.setTransform(d, 0, 0, d, 0, 0); var src = "bilder/erde-relief" + (M.R1 * d * Math.PI > 1500 ? "" : "-klein") + ".webp"; if (welt.getAttribute("src") !== src && !/relief\.webp/.test(welt.getAttribute("src") || "")) welt.src = src;
     misst = true; rolle(); misst = false; if (folgt && stand !== tonHalt && !ton.paused) hin(tonHalt, true); zielen(); los();
