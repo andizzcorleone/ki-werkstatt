@@ -671,7 +671,7 @@ function legend(keys, extra) {
     rings: ["lg-ring", "Entfernung, Luftlinie"], ruler: ["lg-ruler", "Luftlinie, Großkreis"],
     medien: ["lg-medien", "Medien nach Region, Zahl: berichtende von allen"] };
   const ks = [...new Set(keys)].filter(k => L[k]);
-  $("legend").innerHTML = ks.map(k => k === "ship" ? `<span><svg class="lg lg-ship" viewBox="-10 -4 20 8" aria-hidden="true"><path d="${HULL.tanker}" fill="currentColor"/></svg>${L[k][1]}</span>` : `<span><i class="${k === "medien" ? "lg" : "lz"} ${L[k][0]}"></i>${L[k][1]}</span>`).join("");
+  $("legend").innerHTML = ks.map(k => k === "ship" ? `<span><svg class="lz lg-ship" viewBox="-10 -4 20 8" aria-hidden="true"><path d="${HULL.tanker}" fill="currentColor"/></svg>${L[k][1]}</span>` : `<span><i class="${k === "medien" ? "lg" : "lz"} ${L[k][0]}"></i>${L[k][1]}</span>`).join("");
   if (extra) $("legend").insertAdjacentHTML("afterbegin", extra);
   $("legend").hidden = !ks.length && !extra;
 }
