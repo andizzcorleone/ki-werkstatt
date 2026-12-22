@@ -34,7 +34,7 @@
     <button class="btn icon searchbtn" id="searchbtn" type="button" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <a class="sprache" href="../../weltlage-atlas/index.html" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a>
     <button class="btn icon infobtn" id="infoBtn" type="button" aria-label="About this site, sources, legal notice"><b aria-hidden="true">i</b></button>
-    <button class="btn primary listen" id="listenNew" type="button"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Play latest episode</button>
+    <a class="btn primary listen" href="../weltlage.html#hoeren"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Play latest episode</a>
   </header>
 
   <main id="main">
@@ -85,7 +85,7 @@
 <section class="erde" id="erde" role="dialog" aria-labelledby="erdeT" hidden>
   <div class="erde-globe" id="erdeGlobe"><canvas id="erdeGl" aria-hidden="true"></canvas><canvas id="erdeCv" aria-hidden="true"></canvas><p class="erde-hint" id="erdeHint">Drag to rotate · tap a place</p></div>
   <div class="erde-side">
-    <div class="erde-head"><span class="eyebrow ev">Geopolitics to listen to and on the map</span>
+    <div class="erde-head"><span class="eyebrow ev">Geopolitics to look things up</span>
       <h1 id="erdeT">Weltlage<span>Atlas</span></h1>
       <p>Each episode covers one hotspot in world politics, to listen to and on the map.</p><span class="stat num" id="erdeStat"></span></div>
     <div class="erde-box" id="erdeBox"><ol class="erde-eps plain" id="erdeEps" aria-label="Episodes"></ol></div>
@@ -97,10 +97,11 @@
 
 
 <dialog class="infodlg" id="infoDlg" aria-labelledby="infoT"><h2 id="infoT">About Weltlage</h2>
+<p>The atlas is for looking things up. Listen to the episodes on the <a href="../weltlage.html">Weltlage page</a>.</p>
 <p>A personal project. Text and voice are made with AI. The researched facts are backed by sources, the finished text was spot-checked. The English version is an AI translation of the German one. Mistakes are possible.</p>
 <p>Current events come from news reports, background from Wikipedia (CC BY-SA 4.0, linked to a fixed version) and from official websites. All sources are listed for each episode under “Fact check”. “Looked up” means: stated in the linked source, not in a current report.</p>
 <p>Maps: Natural Earth. Indicators: World Bank (CC BY 4.0). Photos: Wikimedia Commons, credits on each image. Map technology: D3 and TopoJSON (ISC). Fonts: Barlow, Source Sans, Source Serif (OFL).</p>
-<p><a href="../weltlage.html#aufbau">The four layers of an episode</a> · <a href="../weltlage.html">Project page</a> · <a href="../impressum.html">Legal notice</a> · <a href="../datenschutz.html">Privacy</a></p>
+<p><a href="../impressum.html">Legal notice</a> · <a href="../datenschutz.html">Privacy</a></p>
 <form method="dialog"><button class="btn primary">Close</button></form></dialog>
 </body>
 </html>

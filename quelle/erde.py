@@ -82,14 +82,14 @@ if __name__ == "__main__":
         if "nah" in c:
             karte(f"erde-nah-{id}.webp", 2100, c["nah"], 80)
         tol, sicht = (.05, .15) if "nah" in c else (.18, .9)
-        noetig = {n for s in c["schichten"] for q in [s, *s["halte"]] for g in S.gruppen(q, id).values() for n in g}
+        noetig = {n for s in S.reihen(c) for q in [s, *s["halte"]] for g in S.gruppen(q, id).values() for n in g}
         fehlt = noetig - set(namen)
         assert not fehlt, f"{id}: Länder nicht in der Karte: {fehlt}"
         laender[id] = {}
         for n in sorted(noetig):
             gross = [r for r in namen[n] if max(x for x, _ in r) - min(x for x, _ in r) > sicht or max(y for _, y in r) - min(y for _, y in r) > sicht] or [max(namen[n], key=len)]
             laender[id][n] = [[round(v * 50) for p in vereinfacht(r, tol) for v in p] for r in gross]
-        for h in (h for s in c["schichten"] for h in s["halte"]):
+        for h in (h for s in S.reihen(c) for h in s["halte"]):
             for art, masse in (("bild", (480, 270)), ("kopf", (240, 240))):
                 if art in h:
                     im = Image.open(A / bilder[h[art]]["file"]).convert("RGB")

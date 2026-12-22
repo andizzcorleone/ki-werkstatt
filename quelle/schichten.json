@@ -1,15 +1,25 @@
 {
- "2026-kw52-g20": {"kurz": "G20 in Miami", "schichten": [
+ "2026-kw52-g20": {"kurz": "G20 in Miami",
+ "einstieg": {"text": "Die mächtigsten Staaten der Welt treffen sich in einem Golfresort. Selenskyj und Südafrika sind nicht dabei.", "farbe": "rot", "halte": [
+    {"marke": "Resort", "titel": "Trump National Doral", "text": "Golfresort der Präsidentenfamilie", "ort": "doral", "szene": "doral", "bild": "doral-golf"},
+    {"marke": "Kiew", "titel": "Kiew", "text": "Selenskyj ist nicht eingeladen", "ort": "kiew", "szene": "doral", "bei": "Der ukrainische Präsident"},
+    {"marke": "Erklärung", "titel": "Erklärung von Doral", "text": "Kriege nur allgemein erwähnt, Klima gar nicht", "ort": "doral", "szene": "erklaerung", "bild": "g20-miami", "fokus": {"gold": "mitglieder"}}]},
+ "fazit": {"text": "Die G20 hat keine Satzung, die ein Mitglied vor dem Gastgeber schützt. Sie lebt von ungeschriebenen Regeln.", "farbe": "petrol", "halte": [
+    {"marke": "Bilanz", "titel": "Keine Satzung", "text": "Südafrika blieb draußen, 19 Mitglieder trugen die Erklärung mit", "ort": "pretoria", "szene": "bilanz", "von": "doral", "blick": [-24, 1, 1], "fokus": {"gold": "mitglieder", "grau": ["South Africa"]}},
+    {"marke": "2027", "titel": "Manchester 2027", "text": "Wen lädt London ein?", "ort": "manchester", "szene": "ausblick", "von": "doral", "mass": "6.960 km", "blick": [-38, 40, 1]}]},
+ "schichten": [
   {"text": "Doral liegt fast 13.000 Kilometer von Pretoria entfernt. Südafrika gehört zur G20, ist aber ausgeladen.", "farbe": "rot", "fokus": {"gold": "mitglieder"}, "halte": [
     {"marke": "Doral", "titel": "Doral bei Miami", "text": "Gipfel im Golfresort", "ort": "doral", "szene": "ort", "bild": "doral-golf"},
+    {"marke": "Militär", "titel": "Southern Command", "text": "US-Kommando für Mittel- und Südamerika, auch in Doral", "ort": "doral", "szene": "southcom", "bild": "southcom", "nachweis": "Raymond Sarracino, 2018", "blick": [-66, 14, 1]},
     {"marke": "Mitglieder", "titel": "Mitglieder", "zahl": "21", "text": "19 Staaten, die EU und die Afrikanische Union", "szene": "mitglieder", "blick": [20, 18, 1]},
     {"marke": "Pretoria", "titel": "Pretoria", "text": "Mitglied, aber ausgeladen", "ort": "pretoria", "szene": "luecken", "von": "doral", "mass": "12.959 km", "blick": [-24, 1, 1]}]},
   {"text": "1999 beginnt die G20 als Runde der Finanzminister. Erst die Krise 2008 macht sie zum Gipfel der Staatschefs.", "farbe": "petrol", "halte": [
     {"marke": "1999", "titel": "Berlin", "text": "Erste Runde der Finanzminister", "ort": "berlin", "szene": "berlin1999"},
     {"marke": "2008", "titel": "Washington", "text": "Erster Gipfel der Staats- und Regierungschefs", "ort": "washington", "szene": "washington2008", "von": "berlin", "bild": "g20-washington-2008", "nachweis": "Wikimedia Commons"},
     {"marke": "2022", "titel": "Indonesien", "text": "Vier Jahre im Globalen Süden beginnen", "ort": "jakarta", "szene": "sueden", "von": "washington"},
-    {"marke": "2023", "titel": "Indien", "text": "führt den Vorsitz", "ort": "delhi", "szene": "sueden", "von": "jakarta"},
-    {"marke": "2024", "titel": "Brasilien", "text": "führt den Vorsitz", "ort": "brasilia", "szene": "sueden", "von": "delhi"},
+    {"marke": "2023", "titel": "Indien", "text": "führt den Vorsitz", "ort": "delhi", "szene": "sueden", "von": "jakarta", "bei": "Von 2022 bis 2025"},
+    {"marke": "2024", "titel": "Brasilien", "text": "führt den Vorsitz", "ort": "brasilia", "szene": "sueden", "von": "delhi", "bei": "Zugleich rissen"},
+    {"marke": "Streit", "titel": "Russland bleibt", "text": "China ist 2022 gegen den Ausschluss", "ort": "moskau", "szene": "sueden", "bei": "Nach dem russischen Angriff"},
     {"marke": "2025", "titel": "Johannesburg", "text": "Die USA boykottieren den Gipfel", "ort": "johannesburg", "szene": "pretoria", "von": "brasilia", "bild": "g20-johannesburg", "nachweis": "Dati Bendo / EC Audiovisual Service"}]},
   {"text": "Brasilien trägt die Erklärung nicht mit, Peking und Washington widersprechen sich, Putin spricht per Video.", "farbe": "rot", "fokus": {"rot": ["United States of America", "Brazil", "China", "Russia"], "grau": ["South Africa"]}, "halte": [
     {"marke": "USA", "titel": "USA", "text": "Gastgeber des Gipfels", "ort": "washington", "szene": "deals", "kopf": "p-trump", "nachweis": "Daniel Torok, White House", "land": "United States of America"},
@@ -21,19 +31,35 @@
     {"marke": "1 Vorbild", "titel": "Doral wird Vorbild", "text": "Gästeliste statt fester Runde", "ort": "doral", "szene": "szen_vorbild", "bild": "g20-miami"},
     {"marke": "2 Manchester", "titel": "Manchester 2027", "text": "Die Runde repariert sich", "ort": "manchester", "szene": "szen_manchester", "von": "doral", "bild": "g20-uebergabe", "blick": [-38, 40, 1]},
     {"marke": "3 BRICS", "titel": "BRICS", "text": "Eigene Wege, eigene Bank in Schanghai", "ort": "schanghai", "szene": "szen_brics", "bild": "brics-2025"}]}]},
- "2026-kw52-baric": {"kurz": "Explosion von Barič", "nah": [-22, 33, 48, 64], "zoom": 3, "schichten": [
+ "2026-kw52-baric": {"kurz": "Explosion von Barič", "nah": [-22, 33, 48, 64], "zoom": 3,
+ "einstieg": {"text": "Bei Belgrad explodiert ein Sprengstoffwerk. Die Ursache ist offiziell ungeklärt.", "farbe": "rot", "fokus": {"gold": ["Serbia"]}, "halte": [
+    {"marke": "Barič", "titel": "Werk Prva Iskra", "text": "Mehr als zehn Explosionen in einer Viertelstunde", "ort": "baric", "szene": "baric", "bild": "prva-iskra-2015", "nachweis": "Bjoertvedt, 2015"},
+    {"marke": "Folgen", "titel": "Tote", "zahl": "20", "text": "über 1.700 Verletzte, rund 6.000 Evakuierte", "ort": "baric", "szene": "folgen"},
+    {"marke": "Verdacht", "titel": "Moskau", "text": "Verdacht gegen den Geheimdienst GRU, kein öffentlicher Beweis", "ort": "moskau", "szene": "verdacht", "fokus": {"rot": ["Russia"], "gold": ["Serbia"]}},
+    {"marke": "Eurojust", "titel": "Den Haag", "text": "Eurojust soll den Ermittlern helfen", "ort": "den_haag", "szene": "verdacht", "bild": "eurojust", "bei": "Ein Team der europäischen"}]},
+ "fazit": {"text": "Ob Sabotage oder Unfall, ist öffentlich nicht belegt. Europas Munition hängt an wenigen Werken.", "farbe": "petrol", "fokus": {"gold": ["Serbia", "Poland"]}, "halte": [
+    {"marke": "Bilanz", "titel": "Wenige Werke", "text": "Jedes einzelne ist ein Risiko", "ort": "baric", "szene": "bilanz", "blick": [20, 50, 2.6]},
+    {"marke": "Ausblick", "titel": "Den Haag und Belgrad", "text": "Was ergeben die Ermittlungen?", "ort": "den_haag", "szene": "ausblick", "bild": "eurojust", "fokus": {"gold": ["Serbia"]}}]},
+ "schichten": [
   {"text": "Serbien gehört nicht zur NATO, sechs seiner Nachbarn schon. In Bydgoszcz steht das wichtigste TNT-Werk der EU.", "farbe": "rot", "fokus": {"gold": ["Serbia"]}, "halte": [
-    {"marke": "Barič", "titel": "Barič an der Save", "text": "Sprengstoffwerk bei Belgrad", "ort": "baric", "szene": "prva_iskra", "bild": "baric-sava"},
     {"marke": "Nachbarn", "titel": "Nachbarn", "zahl": "6", "text": "gehören der NATO an, Serbien nicht", "ort": "belgrad", "szene": "lage", "fokus": {"gold": ["Serbia"], "blau": ["Hungary", "Romania", "Bulgaria", "Macedonia", "Montenegro", "Croatia"]}},
-    {"marke": "Bydgoszcz", "titel": "Bydgoszcz", "text": "Größter TNT-Hersteller der EU", "ort": "bydgoszcz", "szene": "nitrochem", "von": "belgrad", "mass": "941 km", "bild": "nitro-chem", "blick": [20, 50, 2.6]}]},
+    {"marke": "Barič", "titel": "Barič an der Save", "text": "Sprengstoffwerk bei Belgrad", "ort": "baric", "szene": "prva_iskra", "bild": "baric-sava"},
+    {"marke": "Bydgoszcz", "titel": "Bydgoszcz", "text": "Größter TNT-Hersteller der EU", "ort": "bydgoszcz", "szene": "nitrochem", "von": "belgrad", "mass": "941 km", "bild": "nitro-chem", "blick": [20, 50, 2.6]},
+    {"marke": "Vrbětice", "titel": "Vrbětice", "text": "Zwei Munitionslager explodierten vor zwölf Jahren", "ort": "vrbetice", "szene": "osten", "von": "baric", "mass": "526 km"},
+    {"marke": "Baltikum", "titel": "Baltische Verteidigungslinie", "text": "Schützt vor Panzern, nicht vor einem Brand im Hinterland", "ort": "estland_grenze", "szene": "osten", "bild": "estland-grenze", "bei": "Und ganz im Nordosten", "fokus": {"gold": ["Serbia"], "blau": ["Estonia", "Latvia", "Lithuania"]}}]},
   {"text": "2014 explodieren zwei Munitionslager in Vrbětice. Jahre später beschuldigt Prag den russischen Geheimdienst GRU, Moskau bestreitet das.", "farbe": "petrol", "halte": [
-    {"marke": "2014", "titel": "Vrbětice", "text": "Zwei Munitionslager explodieren", "ort": "vrbetice", "szene": "vrbetice", "bild": "vrbetice"},
-    {"marke": "2018", "titel": "Salisbury", "text": "Giftanschlag auf Sergei Skripal", "ort": "salisbury", "szene": "einheit", "bild": "salisbury-maltings"},
-    {"marke": "2024", "titel": "Warschau", "text": "Brand im Einkaufszentrum", "ort": "warschau", "szene": "serie", "bild": "marywilska"}]},
+    {"marke": "Vrbětice", "titel": "Vrbětice", "text": "2014 explodieren zwei Munitionslager", "ort": "vrbetice", "szene": "vrbetice", "bild": "vrbetice"},
+    {"marke": "Prag", "titel": "Prag", "text": "beschuldigt 2021 die GRU, Moskau bestreitet das", "ort": "prag", "szene": "einheit", "von": "vrbetice"},
+    {"marke": "Salisbury", "titel": "Salisbury", "text": "Giftanschlag auf Sergei Skripal, 2018", "ort": "salisbury", "szene": "einheit", "bild": "salisbury-maltings", "bei": "Zwei der Verdächtigen"},
+    {"marke": "London", "titel": "Sabotageakte", "zahl": "> 50", "text": "in Europa, wahrscheinlich russisch, zählt das Institut IISS", "ort": "london", "szene": "serie"},
+    {"marke": "Warschau", "titel": "Warschau", "text": "Brand im Einkaufszentrum, Mai 2024", "ort": "warschau", "szene": "serie", "bild": "marywilska", "bei": "Im Mai 2024"},
+    {"marke": "Treibmittel", "titel": "Nitrocellulose", "text": "Treibmittel für Granaten, brennt sogar unter Wasser", "ort": [2.35, 48.86], "szene": "treibmittel", "bild": "scranton-granaten", "nachweis": "Symbolbild, President of Ukraine"}]},
   {"text": "NATO- und EU-Vertreter sprechen von einer Kampagne, Moskau weist das zurück. Serbien bezieht sein Gas überwiegend aus Russland.", "farbe": "rot", "fokus": {"rot": ["Russia"], "gold": ["Serbia"]}, "halte": [
     {"marke": "Moskau", "titel": "Moskau", "text": "weist den Verdacht zurück", "ort": "moskau", "szene": "grauzone", "kopf": "p-sacharowa", "nachweis": "council.gov.ru", "land": "Russia"},
-    {"marke": "NATO, EU", "titel": "NATO und EU", "text": "sprechen von einer Kampagne", "ort": "bruessel", "szene": "artikel5", "bild": "europa-gebaeude"},
-    {"marke": "Serbien", "titel": "Gas aus Russland", "zahl": "≈ 90 %", "text": "über TurkStream, Verlauf ungefähr", "ort": "belgrad", "szene": "gas", "land": "Serbia", "linie": "turkstream", "blick": [26, 46, 2.8]}]},
+    {"marke": "Methode", "titel": "Angeworben vor Ort", "text": "Laut Ermittlern selten eigene Agenten, oft Kryptowährung", "szene": "grauzone", "bei": "Auch die Methode", "blick": [15, 50, 2.4]},
+    {"marke": "Munition", "titel": "Munition auf Umwegen", "text": "Moskaus Vorwurf von 2025, Vučić bestreitet ihn", "ort": "belgrad", "szene": "ruestung", "land": "Serbia"},
+    {"marke": "Gas", "titel": "Gas aus Russland", "zahl": "≈ 90 %", "text": "über TurkStream, Verlauf ungefähr", "ort": "belgrad", "szene": "gas", "land": "Serbia", "linie": "turkstream", "blick": [26, 46, 2.8]},
+    {"marke": "NATO, EU", "titel": "NATO und EU", "text": "sprechen von einer Kampagne", "ort": "bruessel", "szene": "artikel5", "bild": "europa-gebaeude"}]},
   {"text": "Bleibt die Ursache offen, kommt es zu Anschlägen auf weitere Werke oder baut Europa neue Fabriken?", "farbe": "lila", "halte": [
     {"marke": "1 Offen", "titel": "Ursache bleibt offen", "text": "Belgrad legt keinen Bericht vor", "ort": "belgrad", "szene": "szen_offen", "bild": "skupstina"},
     {"marke": "2 Anschläge", "titel": "Weitere Anschläge", "text": "Werke wie Nitro-Chem im Visier", "ort": "bydgoszcz", "szene": "szen_anschlaege"},

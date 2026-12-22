@@ -428,11 +428,10 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
 /* Weltlage: Schichten in den Farben des Atlas, jede führt an ihre Stelle dort */
 [hidden].stapel, [hidden].szene-schritte { display: none !important; }
 .folgen-wahl { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 0; } .folgen-wahl button[aria-pressed="true"] { background: var(--gelb); border-color: var(--gelb); color: #17211f; }
-.szenen-links { list-style: none; margin: .5rem 0 0; padding: 0; } .szenen-links li { margin: 0; } .einblick-start { display: inline-block; padding: .6rem 0; font-weight: 600; }
-.schirm .aktiv .szene-schritte .szenen-links li { padding: .12rem 0; margin: 0; border: 0; } .schirm .szenen-links a { font-size: var(--g2); }
+.einblick-start { display: inline-block; padding: .6rem 0; font-weight: 600; }
 .schirm .aktiv .einblick { max-height: 0; opacity: 0; overflow: hidden; visibility: hidden; transition: max-height .35s, opacity .3s, visibility .3s; } .schirm .aktiv .dran .einblick { max-height: 19rem; opacity: 1; visibility: visible; }
 .schirm .aktiv .einblick p { max-height: none; opacity: 1; } .schirm .seite-weltlage .aktiv .szene-text { align-self: center; }
-@media (max-width: 74.99rem) { .aktiv .szenen-links { display: none; } .folgen-wahl { margin-top: .3rem; flex-wrap: nowrap; } .folgen-wahl button { min-height: 44px; padding-inline: .7rem; font-size: var(--g2); } .aktiv .einblick-start { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 74.99rem) { .folgen-wahl { margin-top: .3rem; flex-wrap: nowrap; } .folgen-wahl button { min-height: 44px; padding-inline: .7rem; font-size: var(--g2); } .aktiv .einblick-start { min-height: 44px; display: inline-flex; align-items: center; } }
 .folgen-wahl[hidden] { display: none; }
 @media (max-height: 720px) { .schirm .seite-weltlage .szene-text .gross { font-size: var(--g6); margin-bottom: .5rem; } .schirm .seite-weltlage .aktiv .szene-schritte { margin-top: .9rem; } }
 @media (max-height: 620px) { .schirm .seite-weltlage .szene-text > p { display: none; } .schirm .seite-weltlage .einblick-start { padding: .3rem 0; } }
@@ -616,3 +615,13 @@ html.intro .sprachhinweis, html.hoert .sprachhinweis { display: none; }
 @media (max-width: 74.99rem) { .halte button { min-width: 44px; min-height: 44px; } }
 @media (max-width: 51.99rem) { .halte { gap: 0; padding: 0 .2rem; } .halte button { padding: 0; min-width: 38px; } .halte button:not([aria-current]) span { display: block; width: 9px; height: 9px; margin: auto; border-radius: 50%; background: #d5e0db; overflow: hidden; text-indent: 2rem; white-space: nowrap; } .halte [aria-current] { padding-inline: .9rem; min-height: 34px; align-self: center; } .erde-fuss { gap: 0; } .ort-karte { width: 9.8rem; padding: .3rem .3rem .45rem; } .ort-karte b { font-size: var(--g4); padding: .35rem .35rem .05rem; } .ort-karte span { padding: 0 .35rem; font-size: 14px; line-height: 1.25; } .ort-karte strong { font-size: var(--g7); } .ort-karte.portraet { width: 10rem; } .ort-karte.portraet img { width: 4.8rem; } .reise.aktiv .szene-schritte { min-height: 9.6rem; } }
 @media (max-width: 74.99rem) { .seite-weltlage .hinab, .reise .szene-text { text-shadow: 0 0 5px #0b1d1b, 0 0 9px #0b1d1b, 0 0 14px #0b1d1b; } .reise .folgen-wahl { text-shadow: none; } }
+/* Ton der Weltlage: Leiste in der Szene, die Seite scrollt mit dem Ton mit (js/globus.js) */
+.ton { display: flex; align-items: center; gap: .7rem; margin: 1rem 0 0; height: 48px; } .ton .sp-play { width: 48px; height: 48px; } .ton .sp-play svg { width: 24px; height: 24px; }
+.ton-spur { position: relative; flex: 1; min-width: 3rem; height: 44px; } .ton-spur::before, .ton-spur::after { content: ""; position: absolute; left: 0; top: 20px; height: 5px; width: 100%; border-radius: 3px; background: #ffffff38; } .ton-spur::after { background: var(--gelb); width: calc(100% * var(--stand, 0)); }
+.ton-marken { position: absolute; inset: 0; z-index: 1; pointer-events: none; } .ton-marken i { position: absolute; top: 17px; width: 3px; height: 11px; margin-left: -1px; background: #17312f; }
+.ton-spur input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; } .ton-spur:focus-within { outline: 3px solid var(--gelb); outline-offset: 2px; border-radius: 6px; }
+.ton .sp-uhr { margin: 0; white-space: nowrap; font-size: var(--g2); font-variant-numeric: tabular-nums; } .ton button:not(.sp-play) { flex: none; min-width: 48px; min-height: 44px; padding: 0 .6rem; font-size: var(--g2); } .ton .ton-her { background: var(--gelb); border-color: var(--gelb); color: #17211f; font-weight: 600; white-space: nowrap; } .ton-her[hidden] { display: none; }
+.ort-karte.takt b { color: var(--ton); }
+.schirm .reise .szene-text { padding-right: 1rem; } .schirm .aktiv .szene-schritte { margin-top: 1.1rem; }
+@media (max-width: 74.99rem) { .ton { margin-top: .4rem; } .ton.weit .ton-tempo { display: none; } .reise.aktiv .szene-schritte li { position: relative; } .reise.aktiv .einblick-start { position: absolute; right: 0; top: 0; padding: 0; } }
+@media (max-width: 51.99rem) { .reise.aktiv .szene-text .gross { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; } .ton { gap: .5rem; } .ton .sp-uhr { font-size: 14px; } .reise .folgen-wahl { margin-top: 0; } .reise.aktiv .szene-schritte { margin-top: .3rem; min-height: 7rem; } }

@@ -208,12 +208,12 @@ window.SUCHDATEN = [
 "a": "Folge KW 52 2026",
 "t": "G20 in Miami: Gipfel im Golfresort",
 "x": "Südafrika ausgeladen, Putin per Video, kein Wort zum Klima.",
-"u": "weltlage-atlas/#folge-2026-kw52-g20"
+"u": "weltlage.html#folge-2026-kw52-g20"
 },
 {
 "a": "Folge KW 52 2026",
 "t": "Die Explosion von Barič",
 "x": "Was über die Explosionen im serbischen Sprengstoffwerk bekannt ist.",
-"u": "weltlage-atlas/#folge-2026-kw52-baric"
+"u": "weltlage.html#folge-2026-kw52-baric"
 }
 ];

@@ -9,6 +9,19 @@
   "globus.js": {
     "\"Globus mit den Schauplätzen der Folgen\"": "\"Globe with the places covered in the episodes\"",
     "\"Orte dieser Schicht\"": "\"Places in this layer\"",
+    "\"Zum Ton\"": "\"Go to audio\"",
+    "\"Folge hören\"": "\"Listen to the episode\"",
+    "\"Stelle in der Folge\"": "\"Position in the episode\"",
+    "\"Laufende Folge\"": "\"Now playing\"",
+    "\"Beenden\"": "\"Stop\"",
+    "\"Pause\" : \"Abspielen\"": "\"Pause\" : \"Play\"",
+    "\" Minuten \"": "\" minutes \"",
+    "\" Sekunden\"": "\" seconds\"",
+    "\" von \"": "\" of \"",
+    "\"Weltlage (KI-Stimme)\"": "\"Weltlage (AI voice)\"",
+    "\"Tempo \"": "\"Speed \"",
+    "\"-fach, ändern\"": "\" times, change\"",
+    ".replace(\".\", \",\")": "",
     "\"Foto: \"": "\"Photo: \""
   },
   "intro.js": {

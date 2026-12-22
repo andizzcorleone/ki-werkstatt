@@ -1,203 +1,75 @@
 {
  "2026-kw52-g20": {
   "kurz": "G20 in Miami",
+  "einstieg":
+   {"text": "The most powerful countries in the world meet at a golf resort. Zelensky and South Africa are not there.", "halte": [
+     ["Resort", "Trump National Doral", "Golf resort of the president's family"],
+     ["Kyiv", "Kyiv", "Zelensky is not invited", {"bei": "The Ukrainian president"}],
+     ["Declaration", "Doral Declaration", "Wars mentioned only in general terms, climate not at all"]]},
   "schichten": [
-   {
-    "text": "Doral lies almost 13,000 kilometres from Pretoria. South Africa is a G20 member, but was not invited.",
-    "halte": [
-     [
-      "Doral",
-      "Doral near Miami",
-      "Summit at a golf resort"
-     ],
-     [
-      "Members",
-      "Members",
-      "19 countries, the EU and the African Union"
-     ],
-     [
-      "Pretoria",
-      "Pretoria",
-      "A member, but not invited",
-      {
-       "mass": "12,959 km"
-      }
-     ]
-    ]
-   },
-   {
-    "text": "The G20 starts in 1999 as a round of finance ministers. The crisis of 2008 turns it into a leaders' summit.",
-    "halte": [
-     [
-      "1999",
-      "Berlin",
-      "First round of finance ministers"
-     ],
-     [
-      "2008",
-      "Washington",
-      "First summit of heads of state and government"
-     ],
-     [
-      "2022",
-      "Indonesia",
-      "Four years in the Global South begin"
-     ],
-     [
-      "2023",
-      "India",
-      "holds the presidency"
-     ],
-     [
-      "2024",
-      "Brazil",
-      "holds the presidency"
-     ],
-     [
-      "2025",
-      "Johannesburg",
-      "The US boycotts the summit"
-     ]
-    ]
-   },
-   {
-    "text": "Brazil does not back the declaration, Beijing and Washington contradict each other, Putin speaks by video.",
-    "halte": [
-     [
-      "USA",
-      "USA",
-      "Host of the summit"
-     ],
-     [
-      "South Africa",
-      "South Africa",
-      "not invited"
-     ],
-     [
-      "Brazil",
-      "Brazil",
-      "does not back the text"
-     ],
-     [
-      "China",
-      "China",
-      "Dispute over a remark on Taiwan"
-     ],
-     [
-      "Russia",
-      "Russia",
-      "Putin speaks by video"
-     ]
-    ]
-   },
-   {
-    "text": "Will Doral become the model, will the group come back together in Manchester in 2027, or will BRICS go its own way?",
-    "halte": [
-     [
-      "1 Model",
-      "Doral becomes the model",
-      "A guest list instead of a fixed group"
-     ],
-     [
-      "2 Manchester",
-      "Manchester 2027",
-      "The group repairs itself"
-     ],
-     [
-      "3 BRICS",
-      "BRICS",
-      "Its own path, its own bank in Shanghai"
-     ]
-    ]
-   }
-  ]
+   {"text": "Doral lies almost 13,000 kilometres from Pretoria. South Africa is a G20 member, but was not invited.", "halte": [
+     ["Doral", "Doral near Miami", "Summit at a golf resort"],
+     ["Military", "Southern Command", "US command for Central and South America, also in Doral"],
+     ["Members", "Members", "19 countries, the EU and the African Union"],
+     ["Pretoria", "Pretoria", "A member, but not invited", {"mass": "12,959 km"}]]},
+   {"text": "The G20 starts in 1999 as a round of finance ministers. The crisis of 2008 turns it into a leaders' summit.", "halte": [
+     ["1999", "Berlin", "First round of finance ministers"],
+     ["2008", "Washington", "First summit of heads of state and government"],
+     ["2022", "Indonesia", "Four years in the Global South begin"],
+     ["2023", "India", "holds the presidency", {"bei": "From 2022 to 2025"}],
+     ["2024", "Brazil", "holds the presidency", {"bei": "At the same time"}],
+     ["Dispute", "Russia stays", "China opposes its exclusion in 2022", {"bei": "After Russia's attack"}],
+     ["2025", "Johannesburg", "The US boycotts the summit"]]},
+   {"text": "Brazil does not back the declaration, Beijing and Washington contradict each other, Putin speaks by video.", "halte": [
+     ["USA", "USA", "Host of the summit"],
+     ["South Africa", "South Africa", "not invited"],
+     ["Brazil", "Brazil", "does not back the text"],
+     ["China", "China", "Dispute over a remark on Taiwan"],
+     ["Russia", "Russia", "Putin speaks by video"]]},
+   {"text": "Will Doral become the model, will the group come back together in Manchester in 2027, or will BRICS go its own way?", "halte": [
+     ["1 Model", "Doral becomes the model", "A guest list instead of a fixed group"],
+     ["2 Manchester", "Manchester 2027", "The group repairs itself"],
+     ["3 BRICS", "BRICS", "Its own path, its own bank in Shanghai"]]}],
+  "fazit":
+   {"text": "The G20 has no charter that protects a member from the host. It lives on unwritten rules.", "halte": [
+     ["Takeaway", "No charter", "South Africa stayed out, 19 members backed the declaration"],
+     ["2027", "Manchester 2027", "Who will London invite?", {"mass": "6,960 km"}]]}
  },
  "2026-kw52-baric": {
   "kurz": "The Barič explosion",
+  "einstieg":
+   {"text": "An explosives plant near Belgrade blows up. The cause is officially unknown.", "halte": [
+     ["Barič", "Prva Iskra plant", "More than ten explosions in a quarter of an hour"],
+     ["Impact", "dead", "more than 1,700 injured, around 6,000 evacuated"],
+     ["Suspicion", "Moscow", "Suspicion against the GRU intelligence service, no public proof"],
+     ["Eurojust", "The Hague", "Eurojust is to help the investigators", {"bei": "A team from the European"}]]},
   "schichten": [
-   {
-    "text": "Serbia is not in NATO, but six of its neighbours are. The EU's most important TNT plant is in Bydgoszcz.",
-    "halte": [
-     [
-      "Barič",
-      "Barič on the Sava",
-      "Explosives plant near Belgrade"
-     ],
-     [
-      "Neighbours",
-      "Neighbours",
-      "belong to NATO, Serbia does not"
-     ],
-     [
-      "Bydgoszcz",
-      "Bydgoszcz",
-      "Largest TNT producer in the EU"
-     ]
-    ]
-   },
-   {
-    "text": "In 2014, two ammunition depots explode in Vrbětice. Years later, Prague accuses Russia's GRU intelligence service. Moscow denies it.",
-    "halte": [
-     [
-      "2014",
-      "Vrbětice",
-      "Two ammunition depots explode"
-     ],
-     [
-      "2018",
-      "Salisbury",
-      "Poison attack on Sergei Skripal"
-     ],
-     [
-      "2024",
-      "Warsaw",
-      "Fire at a shopping centre"
-     ]
-    ]
-   },
-   {
-    "text": "NATO and EU officials speak of a campaign, Moscow rejects that. Serbia gets most of its gas from Russia.",
-    "halte": [
-     [
-      "Moscow",
-      "Moscow",
-      "rejects the suspicion"
-     ],
-     [
-      "NATO, EU",
-      "NATO and EU",
-      "speak of a campaign"
-     ],
-     [
-      "Serbia",
-      "Gas from Russia",
-      "via TurkStream, approximate route",
-      {
-       "zahl": "≈ 90%"
-      }
-     ]
-    ]
-   },
-   {
-    "text": "Will the cause stay unknown, will other plants be attacked, or will Europe build new factories?",
-    "halte": [
-     [
-      "1 Open",
-      "Cause stays unclear",
-      "Belgrade presents no report"
-     ],
-     [
-      "2 Attacks",
-      "More attacks",
-      "Plants such as Nitro-Chem targeted"
-     ],
-     [
-      "3 Expansion",
-      "More plants",
-      "New plant planned in the UK"
-     ]
-    ]
-   }
-  ]
+   {"text": "Serbia is not in NATO, but six of its neighbours are. The EU's most important TNT plant is in Bydgoszcz.", "halte": [
+     ["Neighbours", "Neighbours", "belong to NATO, Serbia does not"],
+     ["Barič", "Barič on the Sava", "Explosives plant near Belgrade"],
+     ["Bydgoszcz", "Bydgoszcz", "Largest TNT producer in the EU"],
+     ["Vrbětice", "Vrbětice", "Two ammunition depots exploded twelve years ago"],
+     ["Baltics", "Baltic Defence Line", "Protects against tanks, not against a fire far behind the front", {"bei": "And far to the north-east"}]]},
+   {"text": "In 2014, two ammunition depots explode in Vrbětice. Years later, Prague accuses Russia's GRU intelligence service. Moscow denies it.", "halte": [
+     ["Vrbětice", "Vrbětice", "Two ammunition depots explode in 2014"],
+     ["Prague", "Prague", "accuses the GRU in 2021, Moscow denies it"],
+     ["Salisbury", "Salisbury", "Poison attack on Sergei Skripal, 2018", {"bei": "Two of the suspects"}],
+     ["London", "acts of sabotage", "in Europe, probably Russian, counts the IISS institute"],
+     ["Warsaw", "Warsaw", "Fire at a shopping centre, May 2024", {"bei": "In May 2024"}],
+     ["Propellant", "Nitrocellulose", "Propellant for shells, burns even under water", {"nachweis": "Symbolic image, President of Ukraine"}]]},
+   {"text": "NATO and EU officials speak of a campaign, Moscow rejects that. Serbia gets most of its gas from Russia.", "halte": [
+     ["Moscow", "Moscow", "rejects the suspicion"],
+     ["Method", "Recruited locally", "Investigators: rarely its own agents, often paid in crypto", {"bei": "The method has changed"}],
+     ["Ammunition", "Ammunition by detours", "Moscow's 2025 accusation, Vučić denies it"],
+     ["Gas", "Gas from Russia", "via TurkStream, approximate route", {"zahl": "≈ 90%"}],
+     ["NATO, EU", "NATO and EU", "speak of a campaign"]]},
+   {"text": "Will the cause stay unknown, will other plants be attacked, or will Europe build new factories?", "halte": [
+     ["1 Open", "Cause stays unclear", "Belgrade presents no report"],
+     ["2 Attacks", "More attacks", "Plants such as Nitro-Chem targeted"],
+     ["3 Expansion", "More plants", "New plant planned in the UK"]]}],
+  "fazit":
+   {"text": "Whether it was sabotage or an accident has not been publicly proven. Europe's ammunition depends on a few plants.", "halte": [
+     ["Takeaway", "Few plants", "Every single one is a risk"],
+     ["Outlook", "The Hague and Belgrade", "What will the investigations find?"]]}
  }
 }

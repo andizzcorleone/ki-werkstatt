@@ -16,7 +16,7 @@
     // Lief der Ton beim Verlassen der letzten Seite, geht er hier von selbst weiter, wenn der Browser es erlaubt
     lief: function (d) { return d.spielt && Date.now() - d.zeit < 8000; }
   };
-  var d = HOEREN.lies(); if (!d || !d.datei || !d.fremd && document.querySelector('.spieler[data-folge="' + d.id + '"]')) return;
+  var d = HOEREN.lies(); if (!d || !d.datei || !d.fremd && document.querySelector('.spieler[data-folge="' + d.id + '"], .szene-schritte[data-folge="' + d.id + '"]')) return;
 
   function el(tag, klasse) { var n = document.createElement(tag); if (klasse) n.className = klasse; if (tag === "button") n.type = "button"; return n; }
   function uhrzeit(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }

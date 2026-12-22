@@ -143,7 +143,7 @@ main { position: relative; min-height: 0; overflow: hidden; }
 .scale i { display: block; height: 5px; border: 1.5px solid var(--ink); border-top: 0; }
 .legend { position: absolute; bottom: 12px; right: max(14px, env(safe-area-inset-right, 0px)); display: grid; gap: 4px; font-size: 12px; padding: 7px 9px; background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--rule); border-radius: 5px; pointer-events: none; z-index: 4; }
 .legend span { display: flex; align-items: center; gap: 7px; }
-.lg { display: inline-block; flex: none; }
+.lz { display: inline-block; flex: none; }
 .lg-event { width: 10px; height: 10px; border-radius: 50%; background: var(--event); }
 .lg-past { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
 .lg-research { width: 20px; border-top: 2.4px dashed var(--research); }
@@ -948,4 +948,5 @@ body:has(.erde:not([hidden])) .heim { z-index: 95; }
 @media (max-width: 859px) { .top { height: var(--kopf); padding-left: calc(max(var(--links), env(safe-area-inset-left, 0px)) + 58px); }
   body:has(.search.open) .heim { visibility: hidden; }
   body:has(.app[data-view="folge"]):not(:has(.erde:not([hidden]))) .heim { color: var(--ink); height: 48px; }
+  .app[data-view="folge"] .epbar > .btn { display: none; }
   .app[data-view="folge"] .epbar { padding-left: calc(max(var(--links), env(safe-area-inset-left, 0px)) + 32px); } }

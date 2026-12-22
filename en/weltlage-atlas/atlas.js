@@ -671,7 +671,7 @@ function legend(keys, extra) {
     rings: ["lg-ring", "Distance, as the crow flies"], ruler: ["lg-ruler", "As the crow flies, great circle"],
     medien: ["lg-medien", "Media by region, number: reporting out of all"] };
   const ks = [...new Set(keys)].filter(k => L[k]);
-  $("legend").innerHTML = ks.map(k => k === "ship" ? `<span><svg class="lg lg-ship" viewBox="-10 -4 20 8" aria-hidden="true"><path d="${HULL.tanker}" fill="currentColor"/></svg>${L[k][1]}</span>` : `<span><i class="lg ${L[k][0]}"></i>${L[k][1]}</span>`).join("");
+  $("legend").innerHTML = ks.map(k => k === "ship" ? `<span><svg class="lg lg-ship" viewBox="-10 -4 20 8" aria-hidden="true"><path d="${HULL.tanker}" fill="currentColor"/></svg>${L[k][1]}</span>` : `<span><i class="${k === "medien" ? "lg" : "lz"} ${L[k][0]}"></i>${L[k][1]}</span>`).join("");
   if (extra) $("legend").insertAdjacentHTML("afterbegin", extra);
   $("legend").hidden = !ks.length && !extra;
 }
@@ -693,7 +693,7 @@ function toggleLayers(anchorBtn) {
   host.innerHTML = `<section class="layers panelbox" id="layersPop" aria-label="Map layers">
     <h3>Layers <button class="btn icon" type="button" data-close aria-label="Close">✕</button></h3>
     ${S.view === "start" ? `<label><input type="checkbox" data-l="folgen" ${S.layers.folgen ? "checked" : ""}> Places from the episodes</label>
-    <label><input type="checkbox" data-l="globus" ${S.layers.globus !== false ? "checked" : ""}> Show the globe at the start <a href="#erde" style="margin-left:auto;font-size:13px">jetzt</a></label>` : ""}
+    <label><input type="checkbox" data-l="globus" ${S.layers.globus === true ? "checked" : ""}> Show the globe at the start <a href="#erde" style="margin-left:auto;font-size:13px">jetzt</a></label>` : ""}
     ${S.view === "folge" ? `<label><input type="checkbox" data-l="intro" ${S.layers.intro !== false ? "checked" : ""}> Intro when opening an episode</label>` : ""}
     <label><input type="checkbox" data-l="relief" ${S.layers.relief !== false ? "checked" : ""}> Terrain (relief)</label>
     ${S.view === "folge" || S.view === "start" ? `<label><input type="checkbox" data-l="${S.view === "start" ? "medienStart" : "medien"}" ${medOn() ? "checked" : ""}> Media view: who reports <small>${S.view === "start" ? "latest episode" : "this episode"}</small></label>` : ""}
@@ -791,7 +791,7 @@ $("medlayer").addEventListener("click", e => {
 $("medlayer").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest("[data-mid],[data-reg]")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
 
 // =====================================================================  Start
-const START_BOX = () => wide() ? [-125, -40, 150, 70] : [-22, -2, 128, 66];
+const START_BOX = () => wide() ? [-125, -40, 150, 70] : (() => { const m = D.serie.episodes[0].map, x = m.map(q => q[0]), y = m.map(q => q[1]); return [Math.min(...x) - 14, Math.min(...y) - 14, Math.max(...x) + 14, Math.max(...y) + 22]; })();
 function startView(list) {
   stopHop();
   S.view = "start"; app.dataset.view = "start";
@@ -810,8 +810,8 @@ function startView(list) {
       <p>${esc(newest.teaser)}</p>
       <div class="meta"><span class="num">${fmtTime(newest.duration)} min</span><span>${(D.episodes[newest.id]?.scenes.length) || ""} map scenes</span><span>${newest.corrections} Corrections in the fact check</span></div>
       <div style="display:flex;gap:10px;margin-top:4px">
-        <a class="btn primary" href="#folge-${newest.id}">Open the story map</a>
-        <button class="btn" type="button" data-play="${newest.id}"><svg width="11" height="11" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Listen</button>
+        <a class="btn primary" href="#folge-${newest.id}">Maps and sources</a>
+        <a class="btn" href="../weltlage.html#hoeren-${newest.id}"><svg width="11" height="11" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Listen</a>
       </div>
     </section>
     <section id="folgen" style="display:grid;gap:10px;border-top:1px solid var(--rule);padding-top:16px">
@@ -824,7 +824,6 @@ function startView(list) {
       <small style="color:var(--muted);font-size:13px">${D.tracker.dates.map(d => `${esc(d.label)} in ${esc(d.place)}, ${esc(d.when)}`).join(" · ")}</small></a>
   </aside>`;
   $("viewui").querySelectorAll("[data-region]").forEach(b => b.onclick = () => { S.region = b.dataset.region; startView(); });
-  $("viewui").querySelector("[data-play]").onclick = e => { Player.load(e.currentTarget.dataset.play, true); };
   fitStart(); $("viewui").querySelectorAll(".side img").forEach(im => im.complete || im.addEventListener("load", fitStart, { once: true }));
   drawStartOverlay();
   svg.interrupt(); svg.call(zoom.transform, fit(START_BOX())); scheduleRelief(0);
@@ -855,7 +854,7 @@ async function folgeView(id, sceneId) {
   let ep;
   try { ep = await loadEpisode(id); } catch (e) { location.hash = "#start"; return; }
   const first = S.view !== "folge" || S.epId !== id;
-  S.intro = first && !reduce && S.layers.intro !== false && !S.fromGlobe; S.fromGlobe = false;
+  S.intro = first && !reduce && S.layers.intro !== false && !S.fromGlobe && !sceneId; S.fromGlobe = false;
   S.view = "folge"; app.dataset.view = "folge"; S.epId = id;
   const meta = D.serie.episodes.find(e => e.id === id);
   if (first) {
@@ -870,6 +869,7 @@ async function folgeView(id, sceneId) {
         <a class="btn" href="#start" aria-label="Back to the atlas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="lbl">Atlas</span></a>
         <div class="t"><span class="eyebrow">Weltlage · Week ${esc(ep.week.split("KW")[1])} · ${fmtDate(ep.date)}</span><b>${esc(ep.title)}</b></div>
         <div class="acts">
+          ${Player.id === id ? `<a class="btn" id="globusBtn" href="../weltlage.html" aria-label="Go to the globe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.700 4 5.700 4 9s-1 6.300-4 9c-3-2.700-4-5.700-4-9s1-6.300 4-9z"/></svg><span class="lbl">Globe</span></a>` : `<a class="btn" id="globusBtn" href="../weltlage.html" aria-label="Listen"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.500v11l9-5.500z" fill="currentColor"/></svg><span class="lbl">Listen</span></a>`}
           <button class="btn" type="button" id="textBtn" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h10"/></svg><span class="lbl">Text</span></button>
           <button class="btn" type="button" id="medBtn" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/></svg><span class="lbl">Media</span></button>
           <button class="btn" type="button" id="factBtn" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span class="lbl">Fact check</span></button>
@@ -884,7 +884,7 @@ async function folgeView(id, sceneId) {
     loadMedien(id).then(mb => { if ($("medBtn") && S.epId === id) $("medBtn").hidden = !mb || !D.medien; });
     loadText(id).then(tx => { if ($("textBtn") && S.epId === id) $("textBtn").hidden = !tx; });
     loadTakte(id).then(() => { if (S.epId === id && S.view === "folge") stageBuild(); });
-    if (Player.id !== id && (!Player.id || Player.audio.paused)) { if (sceneId && ep.scenes.some(s => s.id === sceneId)) store.set("pos-" + id, cueOf(ep, sceneId) + .05); Player.load(id, false); }
+    $("globusBtn").onclick = e => { const da = Player.id === id; e.currentTarget.href = `../weltlage.html#${da ? "folge" : "hoeren"}-${id}@${Math.floor(da ? Player.audio.currentTime : cueOf(ep, ep.scenes[S.scene].id))}`; };
   }
   let idx = Math.max(0, ep.scenes.findIndex(s => s.id === sceneId));
   if (!sceneId && first && Player.id === id && S.follow && !Player.audio.paused) idx = sceneIndexAt(ep, Player.audio.currentTime);
@@ -906,10 +906,8 @@ const cueOf = (ep, id) => (ep.cues.find(c => c[1] === id) || [0])[0];
 const lageVon = (ep, sc) => ep.chapters.filter(c => cueOf(ep, sc.id) >= c[1] - 1).pop()[0];
 const lagenHtml = (ep, sc) => { const da = lageVon(ep, sc); return `<nav class="lagen" aria-label="Layers of the episode">${LAGEN.map(n => `<button type="button" data-lage="${n}" ${n === da ? 'aria-current="step"' : ""}>${n}</button>`).join("")}</nav>`; };
 function zurLage(name) {
-  const ep = D.episodes[S.epId], t = ep.chapters.find(c => c[0] === name)[1], i = ep.scenes.findIndex(s => cueOf(ep, s.id) >= t - 1), z = cueOf(ep, ep.scenes[i].id) + .05, au = Player.audio;
-  store.set("pos-" + ep.id, z);
-  if (Player.id === ep.id) { if (au.readyState) au.currentTime = z; else au.addEventListener("loadedmetadata", () => { au.currentTime = z; }, { once: true }); }
-  showScene(i, true);
+  const ep = D.episodes[S.epId], t = ep.chapters.find(c => c[0] === name)[1];
+  manual(ep.scenes.findIndex(s => cueOf(ep, s.id) >= t - 1));
 }
 function showScene(i, fly) {
   const ep = D.episodes[S.epId]; if (!ep) return;
@@ -1203,7 +1201,12 @@ function fitStart() {
   const f = $("folgen"), sd = f?.closest(".side"); if (!f || S.view !== "start") return;
   sd.classList.remove("t0", "t1", "t2", "t3"); if (!wide()) return;
   for (const t of ["t0", "t1", "t2", "t3"]) { if (sd.scrollHeight <= sd.clientHeight + 1) break; sd.classList.add(t); }
+  const im = sd.querySelector(".cover img"); if (im) im.style.height = im.style.aspectRatio = "";
   paginate(f, { pin: "h2, [role=group]" });
+  if (im?.offsetHeight && !f.querySelector(".pgnav")) {
+    const frei = sd.querySelector(".teaser").getBoundingClientRect().top - f.lastElementChild.getBoundingClientRect().bottom - 26;
+    if (frei > 20) { f.style.minHeight = "0"; Object.assign(im.style, { aspectRatio: "auto", height: Math.min(im.offsetWidth * 9 / 16, im.offsetHeight + frei) + "px" }); }
+  }
 }
 function openDrawer(type, html, label, extra) {
   const wasOpen = !!S.drawer;
@@ -1302,7 +1305,7 @@ async function openText() {
     const au = Player.audio, jump = () => { au.currentTime = +s.dataset.t; au.play().catch(() => {}); txUser = 0; txSync(true); };
     // nach dem Laden zuerst die gespeicherte Position setzen lassen, dann springen
     const go = () => au.readyState >= 1 ? jump() : au.addEventListener("loadedmetadata", () => setTimeout(jump), { once: true });
-    if (Player.id !== id) Player.load(id, false).then(go); else go();
+    if (Player.id !== id) location.href = `../weltlage.html#hoeren-${id}@${Math.floor(+s.dataset.t)}`; else go();
   });
   txCur = -1; txSync(true, true);
 }
@@ -1964,7 +1967,7 @@ void main() {
   function show() {
     if (!el.hidden) return;
     back = document.activeElement; el.hidden = false; app.inert = true; app.style.visibility = "hidden";
-    $("erdeSkip").checked = S.layers.globus === false;
+    $("erdeSkip").checked = S.layers.globus !== true;
     glInit(); LEVELS = G ? [2, 1.5, 1, .75] : [1.5, 1, .75];
     dprCap = LEVELS[0]; frames = 0; ema = 16;
     data(); sel = null; selPt = null; list();
@@ -2030,8 +2033,9 @@ const Player = (() => {
   $("play").onclick = () => audio.paused ? audio.play().catch(() => {}) : audio.pause();
   const skip = d => { audio.currentTime = Math.max(0, Math.min((audio.duration || o.ep.duration) - .5, audio.currentTime + d)); tick(); txSync(true); };
   $("pback").onclick = () => skip(-15); $("pfwd").onclick = () => skip(15);
-  const RATES = [1, 1.25, 1.5], setRate = (r, merken) => { audio.defaultPlaybackRate = audio.playbackRate = r; $("prate").textContent = String(r) + "×"; $("prate").setAttribute("aria-label", "Playback speed " + String(r) + "×"); if (merken) store.set("rate", r); };
+  const RATES = [1, 1.25, 1.5, 2], setRate = (r, merken) => { audio.defaultPlaybackRate = audio.playbackRate = r; $("prate").textContent = String(r) + "×"; $("prate").setAttribute("aria-label", "Playback speed " + String(r) + "×"); if (merken) store.set("rate", r); };
   setRate(RATES.includes(store.get("rate", 1)) ? store.get("rate", 1) : 1);
+  o.tempo = r => setRate(RATES.includes(r) ? r : 1);
   $("prate").onclick = () => setRate(RATES[(RATES.indexOf(audio.playbackRate) + 1) % RATES.length] || 1, true);
   audio.addEventListener("loadedmetadata", () => { audio.playbackRate = audio.defaultPlaybackRate; });
   const seekAt = x => { const r = $("track").getBoundingClientRect(); audio.currentTime = Math.max(0, Math.min(1, (x - r.left) / r.width)) * (audio.duration || o.ep.duration); tick(); };
@@ -2042,7 +2046,7 @@ const Player = (() => {
 (() => {
   const au = Player.audio; let zuletzt = 0;
   const merke = () => { if (!Player.ep || !(au.currentTime > 0)) return; zuletzt = Date.now();
-    try { sessionStorage.setItem("hoeren", JSON.stringify({ id: Player.id, atlas: true, sprache: document.documentElement.lang, heim: document.documentElement.lang, titel: Player.ep.title, url: "weltlage-atlas/#folge-" + Player.id, datei: "weltlage-atlas/" + Player.ep.audio, pos: au.currentTime, dauer: Player.ep.duration, tempo: au.playbackRate, spielt: !au.paused, zeit: zuletzt })); } catch (e) {} };
+    try { sessionStorage.setItem("hoeren", JSON.stringify({ id: Player.id, atlas: true, sprache: document.documentElement.lang, heim: document.documentElement.lang, titel: Player.ep.title, url: "weltlage.html#folge-" + Player.id, datei: "weltlage-atlas/" + Player.ep.audio, pos: au.currentTime, dauer: Player.ep.duration, tempo: au.playbackRate, spielt: !au.paused, zeit: zuletzt })); } catch (e) {} };
   au.addEventListener("timeupdate", () => { if (!au.paused && Date.now() - zuletzt > 2000) merke(); });
   au.addEventListener("pause", () => { if (!au.ended) merke(); });
   au.addEventListener("ended", () => { try { sessionStorage.removeItem("hoeren"); } catch (e) {} });
@@ -2051,7 +2055,6 @@ const Player = (() => {
 function setFollow(v) { S.follow = v; $("follow").checked = v; store.set("follow", v); }
 $("follow").checked = S.follow;
 $("follow").onchange = e => { setFollow(e.target.checked); if (S.follow && S.view === "folge" && Player.id === S.epId) { const i = sceneIndexAt(D.episodes[S.epId], Player.audio.currentTime); if (i !== S.scene) showScene(i, true); } };
-$("listenNew").onclick = () => { const id = D.serie.episodes[0].id; Player.load(id, true); location.hash = "#folge-" + id; };
 
 // =====================================================================  Suche
 let index = [];
@@ -2087,7 +2090,7 @@ function route() {
   $("mapview").style.bottom = ""; $("scene") && ($("scene").style.height = "");
   const h = location.hash.slice(1) || "start";
   let m;
-  if ((m = h.match(/^folge-(.+?)(?:--(.+))?$/))) { setNav("start"); folgeView(m[1], m[2]); }
+  if ((m = h.match(/^folge-(.+?)(?:--(.+?))?(--belege)?$/))) { setNav("start"); const belege = m[3]; if (belege) { S.follow = false; $("follow").checked = false; } folgeView(m[1], m[2]).then(() => { if (belege) openFact("szene"); }); }
   else if (h === "tracker") { setNav("tracker"); trackerView(); }
   else if (h === "glossar") { setNav("glossar"); glossarView(); }
   else if ((m = h.match(/^chronik(?:-(.+))?$/))) { setNav("chronik"); chronikView(m[1]); }
@@ -2143,9 +2146,12 @@ Promise.all([...["serie", "tracker", "glossar", "laender", "ebenen", "welt-50m",
     const n = countryAt(e.clientX, e.clientY); if (n) openProfile(n);
   });
   buildIndex();
-  const showErde = S.layers.globus !== false && (!location.hash || location.hash === "#start");
-  const last = store.get("last", null);
-  if (last && !location.hash) { /* letzte Folge im Player bereitstellen */ Player.load(last, false); }
+  const showErde = S.layers.globus === true && (!location.hash || location.hash === "#start");
+  let mit = null; try { mit = JSON.parse(sessionStorage.getItem("hoeren")); } catch (e) {}
+  if (mit && (mit.heim || "de") === document.documentElement.lang && serie.episodes.some(e => e.id === mit.id)) {
+    store.set("pos-" + mit.id, mit.pos); if (mit.tempo) Player.tempo(mit.tempo);
+    await Player.load(mit.id, mit.spielt && Date.now() - mit.zeit < 8000);
+  }
   route();
   if (showErde) Erde.show();
   let rt, lastSize = "";

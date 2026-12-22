@@ -1,12 +1,12 @@
 // Erzeugt von quelle/bauen.py aus js/globus.js
 // Der Globus der Weltlage-Seite. Oben zeigt er die Schauplätze der Folgen, beim Scrollen bleibt er stehen und
-// führt Ort für Ort durch die vier Schichten einer Folge. Die Halte stehen in data-halte (quelle/schichten.py),
-// Karten und Umrisse zeichnet quelle/erde.py. Ohne JavaScript bleiben Folgenliste und Texte als normale Seite stehen.
+// führt Ort für Ort durch eine Folge. Läuft der Ton, scrollt die Seite von Halt zu Halt mit. Die Halte mit ihren Zeiten
+// stehen in data-halte (quelle/schichten.py), Karten und Umrisse zeichnet quelle/erde.py. Ohne JavaScript bleiben Folgenliste und Texte als normale Seite stehen.
 (function () {
   "use strict";
   var $ = function (s, w) { return (w || document).querySelector(s); }, alle = function (s, w) { return [].slice.call((w || document).querySelectorAll(s)); };
   var platz = $("#globus"), szene = $(".reise"), haupt = $("main"), liste = $("#themen"), szenenbild = $(".szene-bild", szene), raum = $(".szene-raum", szene), text = $(".szene-text", szene);
-  var ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches, RAD = Math.PI / 180, HOCH = 0.36;
+  var ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches, RAD = Math.PI / 180, HOCH = 0.27;
   var TON = { rot: "#c8361b", petrol: "#0a7a8a", lila: "#6b4a8a" }, FLAECHE = { gold: ["#8f6a24", "#e6b84e"], rot: ["#8c2a16", "#dd5a3c"], blau: ["#1d5265", "#4a9ab4"], grau: ["#55504a", "#a8a196"] }, CREME = "#fffaf0", TINTE = "#17211f";
   function neu(tag, klasse, in_) { var x = document.createElement(tag); if (klasse) x.className = klasse; if (in_) in_.append(x); return x; }
   function klemme(x, a, b) { return Math.max(a, Math.min(b, x)); }
@@ -32,7 +32,7 @@
     b.type = "button"; while (li.firstChild && li.firstChild.nodeName !== "A") b.append(li.firstChild); li.prepend(b);
     var f = { id: li.dataset.folge, i: i, orte: orte, b: b, boegen: orte.slice(1).map(function (o, k) { return bogen(orte[k].p, o.p); }), halte: [], laender: {} };
     var ol = $('.szene-schritte[data-folge="' + f.id + '"]', szene); if (!ol) return f;
-    var d = JSON.parse(ol.dataset.halte); f.ol = ol; f.nah = d.nah; f.zoom = d.zoom;
+    var d = JSON.parse(ol.dataset.halte); f.ol = ol; f.nah = d.nah; f.zoom = d.zoom; f.titel = d.titel; f.ton = d.ton; f.dauer = d.dauer; f.pos = 0;
     d.schichten.forEach(function (s, k) { s.halte.forEach(function (h, j) {
       h.k = k; h.j = j; h.ton = TON[s.farbe]; h.fokus = h.fokus || s.fokus; h.reihe = s.halte;
       if (h.ort) h.p = punkt(h.ort); if (h.von && winkel(punkt(h.von), h.p) < 2.1) h.bogen = bogen(punkt(h.von), h.p); if (h.linie) h.linie = h.linie.map(punkt);
@@ -42,7 +42,7 @@
     Object.keys(roh).forEach(function (n) { f.laender[n] = { h: 0, farbe: "gold", ringe: roh[n].map(function (r) { var q = []; for (var i = 0; i < r.length; i += 2) q.push(punkt([r[i] / 50, r[i + 1] / 50])); return q; }) }; });
     return f;
   });
-  var mit = folgen.filter(function (f) { return f.halte.length; }), knoepfe = alle(".folgen-wahl button", szene);
+  var WURZEL = document.documentElement.dataset.wurzel || "", mit = folgen.filter(function (f) { return f.halte.length; }), knoepfe = alle(".folgen-wahl button", szene);
 
   /* ---------- Kugel: WebGL, sonst klein gerechnet ---------- */
   var GL = null, daten = null, klein = document.createElement("canvas"), welt = new Image(), nahBilder = {};
@@ -106,12 +106,14 @@
 
   /* ---------- Zustand ---------- */
   // K: aktuelle Ansicht. ziel: wohin sie will, Tempo je Wert für eine Feder ohne Überschwingen
-  var K = { lo: -40, la: 15, z: 1, x: 0, y: 0, R: 1 }, ziel = { lo: -40, la: 15, z: 1 }, tempo = { lo: 0, la: 0, z: 0 }, wahl = null, stand = -1, e = 0, B = 0, H = 0, d = 1, M = null;
-  var laeuft = false, sichtbar = true, zug = null, frei = false, vlo = 0, alt = 0, seit = 0, karte = null, wirk = [0, 0, 0, 0], sb = 1, cb = 1, sl = 0, cl = 1;
+  var K = { lo: -40, la: 15, z: 1, x: 0, y: 0, R: 1 }, ziel = { lo: -40, la: 15, z: 1 }, schwung = { lo: 0, la: 0, z: 0 }, wahl = null, stand = -1, ton = new Audio(), folgt = false, tonHalt = -1, selbst = 0, misst = false, e = 0, B = 0, H = 0, d = 1, M = null;
+  var basis = 0, laeuft = false, sichtbar = true, zug = null, frei = false, vlo = 0, alt = 0, seit = 0, karte = null, wirk = [0, 0, 0, 0], sb = 1, cb = 1, sl = 0, cl = 1;
   function dreh(p, h) { // Punkt auf dem Bildschirm, dritte Zahl > 0: vorne
     var x = p[0] * cl - p[2] * sl, z = p[0] * sl + p[2] * cl, y = p[1] * cb - z * sb, f = (1 + (h || 0)) * K.R; return [K.x + x * f, K.y - y * f, p[1] * sb + z * cb, x, y];
   }
-  function stelleZiel(lo, la, z) { ziel = { lo: K.lo + ((lo - K.lo + 540) % 360 + 360) % 360 - 180, la: klemme(la, -65, 70), z: z }; vlo = 0; frei = false; }
+  function stelleZiel(lo, la, z) { ziel = { lo: K.lo + ((lo - K.lo + 540) % 360 + 360) % 360 - 180, la: klemme(la, -65, 70), z: z }; basis = ziel.lo; vlo = 0; frei = false; }
+  // Beim Hören dreht sich der Globus an einem Halt ganz langsam weiter, damit das Bild nicht stehen bleibt
+  function treibt() { return !ruhig && !ton.paused && folgt && e > 0.9 && stand >= 0; }
   function zielHaltR(z) { return M ? M.R1 * z : 300; }
   function zielen() {
     if (e < 0.55 || stand < 0) {
@@ -224,13 +226,15 @@
 
   /* ---------- Ablauf ---------- */
   function schritt(t) {
+    var treib = treibt(); if (treib && t - alt < 28 && performance.now() - seit > 1300) { requestAnimationFrame(schritt); return; } // beim Treiben reichen 30 Bilder je Sekunde
     var dt = klemme((t - alt) / 1000, 0, 0.04), ruht = true; alt = t;
+    if (treib) { ziel.lo = basis + 4.5 / ziel.z * Math.sin((performance.now() - seit) / 14000); ruht = false; }
     if (!zug) {
       if (frei) { if (Math.abs(vlo) > 0.5) { K.lo += vlo * dt; vlo *= Math.exp(-dt * 2); ruht = false; } }
       else ["lo", "la", "z"].forEach(function (n) {
-        if (ruhig) { K[n] = ziel[n]; tempo[n] = 0; return; }
-        var o = 4.6; tempo[n] += (o * o * (ziel[n] - K[n]) - 2 * o * tempo[n]) * dt; K[n] += tempo[n] * dt;
-        if (Math.abs(ziel[n] - K[n]) > 0.01 || Math.abs(tempo[n]) > 0.02) ruht = false; else { K[n] = ziel[n]; tempo[n] = 0; }
+        if (ruhig) { K[n] = ziel[n]; schwung[n] = 0; return; }
+        var o = 4.6; schwung[n] += (o * o * (ziel[n] - K[n]) - 2 * o * schwung[n]) * dt; K[n] += schwung[n] * dt;
+        if (Math.abs(ziel[n] - K[n]) > 0.01 || Math.abs(schwung[n]) > 0.02) ruht = false; else { K[n] = ziel[n]; schwung[n] = 0; }
       });
     }
     var h = e > 0.7 && stand >= 0 ? wahl.halte[stand] : null;
@@ -248,37 +252,113 @@
     if (!M) return; var b = szene.getBoundingClientRect(), o = oben(), vor = e; e = klemme(1 - (b.top - o) / (H * 0.8), 0, 1);
     var N = wahl.halte.length, i = N ? klemme(Math.floor(klemme((o - b.top) / weg(), 0, 1) * N), 0, N - 1) : -1;
     if (i !== stand) halt(i); else if ((vor < 0.55) !== (e < 0.55)) zielen();
-    if (e > 0) nahLaden(wahl); los();
+    if (e > 0) nahLaden(wahl); if (!misst) pruefeFolgen(); los();
   }
   function halt(i) {
     var vor = wahl.halte[stand]; stand = i; if (karte) { karte.classList.remove("da"); karte.setAttribute("aria-hidden", "true"); karte.tabIndex = -1; } if (i < 0) return;
     var h = wahl.halte[i]; seit = performance.now(); karte = h.el; karte.removeAttribute("aria-hidden"); karte.tabIndex = 0;
     [].forEach.call(wahl.ol.children, function (li, k) { var an = k === h.k; li.classList.toggle("dran", an); if (an) li.firstElementChild.setAttribute("aria-current", "step"); else li.firstElementChild.removeAttribute("aria-current"); });
     if (!vor || vor.reihe !== h.reihe || !leiste.children.length) {
-      leiste.textContent = ""; h.reihe.forEach(function (x, j) { var b = neu("button", "", leiste); b.type = "button"; neu("span", "", b).textContent = x.marke; b.addEventListener("click", function () { hin(i - h.j + j); }); });
+      leiste.textContent = ""; h.reihe.forEach(function (x, j) { var b = neu("button", "", leiste); b.type = "button"; neu("span", "", b).textContent = x.marke; b.addEventListener("click", function () { springe(i - h.j + j); }); });
     }
     [].forEach.call(leiste.children, function (b, j) { if (j === h.j) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    var beleg = $(".dran .einblick-start", wahl.ol); if (beleg) beleg.href = h.el.href; beschrifte(h);
     nachweis.textContent = h.nachweis ? "Photo: " + h.nachweis : ""; nachweis.hidden = !h.nachweis; if (h.quelle) nachweis.href = h.quelle;
     var n = wahl.halte[i + 1]; if (n && n.lade) n.lade(); if (h.lade) h.lade(); zielen(); los();
   }
-  function hin(i) { var N = wahl.halte.length; scrollTo({ top: scrollY + szene.getBoundingClientRect().top - oben() + weg() * (i + 0.5) / N, behavior: ruhig ? "auto" : "smooth" }); }
+  function hin(i, sofort) { var N = wahl.halte.length; selbst = performance.now() + 1600; scrollTo({ top: scrollY + szene.getBoundingClientRect().top - oben() + weg() * (i + 0.5) / N, behavior: ruhig || sofort ? "auto" : "smooth" }); }
 
   // Karten der Halte: Links in den Atlas, Fotos erst kurz vor dem Halt
   mit.forEach(function (f) { f.halte.forEach(function (h) {
-    var a = h.el = neu("a", "ort-karte" + (h.kopf ? " portraet" : "") + (h.zahl ? " zahl" : ""), karten); a.href = "weltlage-atlas/#folge-" + f.id + "--" + h.szene; a.tabIndex = -1; a.setAttribute("aria-hidden", "true"); a.style.setProperty("--ton", h.ton);
+    var a = h.el = neu("a", "ort-karte" + (h.kopf ? " portraet" : "") + (h.zahl ? " zahl" : ""), karten); a.href = "weltlage-atlas/#folge-" + f.id + "--" + h.szene + "--belege"; a.tabIndex = -1; a.setAttribute("aria-hidden", "true"); a.style.setProperty("--ton", h.ton);
     if (h.bild || h.kopf) { var im = neu("img", "", a); im.alt = ""; im.width = h.kopf ? 240 : 480; im.height = h.kopf ? 240 : 270; h.lade = function () { if (!im.getAttribute("src")) im.src = "../bilder/weltlage/" + (h.bild || h.kopf) + ".webp"; }; }
-    if (h.zahl) neu("strong", "", a).textContent = h.zahl; neu("b", "", a).textContent = h.titel; neu("span", "", a).textContent = h.text;
+    if (h.zahl) neu("strong", "", a).textContent = h.zahl; h.b = neu("b", "", a); h.b.textContent = h.titel; h.s = neu("span", "", a); h.s.textContent = h.text;
   });
-    [].forEach.call(f.ol.children, function (li, k) { li.firstElementChild.addEventListener("click", function () { hin(f.halte.findIndex(function (h) { return h.k === k; })); }); });
+    [].forEach.call(f.ol.children, function (li, k) { li.firstElementChild.addEventListener("click", function () { springe(f.halte.findIndex(function (h) { return h.k === k; })); }); });
   });
 
   function waehle(f) {
-    if (f === wahl) return; if (karte) karte.classList.remove("da"); wahl = f; karte = null; stand = -2; leiste.textContent = "";
+    if (f === wahl) return; if (!ton.paused) ton.pause(); if (karte) karte.classList.remove("da"); wahl = f; karte = null; stand = -2; leiste.textContent = "";
     folgen.forEach(function (x) { x.b.setAttribute("aria-pressed", x === f); if (x.ol) x.ol.hidden = x !== f; }); knoepfe.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.folge === f.id); });
-    szene.style.setProperty("--n", (f.halte.length * HOCH).toFixed(2)); history.replaceState(Object.assign({}, history.state, { folge: f.id }), ""); messen(); if (stand === -2) halt(-1); zielen();
+    szene.style.setProperty("--n", (f.halte.length * HOCH).toFixed(2)); history.replaceState(Object.assign({}, history.state, { folge: f.id }), ""); messen(); if (stand === -2) halt(-1); tonHalt = f.pos ? haltBei(f.pos) : -1; folgt = stand === tonHalt && inReise(); bauLeiste(); zielen();
   }
   folgen.forEach(function (f) { f.b.addEventListener("click", function () { waehle(f); zielen(); los(); }); });
-  if (knoepfe.length) { knoepfe[0].parentNode.hidden = false; knoepfe.forEach(function (b) { b.addEventListener("click", function () { var f = folgen.find(function (x) { return x.id === b.dataset.folge; }); if (f === wahl) return; waehle(f); hin(0); }); }); }
+  if (knoepfe.length) { knoepfe[0].parentNode.hidden = false; knoepfe.forEach(function (b) { b.addEventListener("click", function () { var f = folgen.find(function (x) { return x.id === b.dataset.folge; }); if (f === wahl) return; waehle(f); hin(f.pos ? haltBei(f.pos) : 0); }); }); }
+
+  /* ---------- Ton ---------- */
+  // folgt: die Seite scrollt mit. Wer selbst weiterscrollt, löst sich davon, der Ton läuft weiter. „Zum Ton“ holt zurück.
+  // selbst: bis zu diesem Zeitpunkt stammt das Scrollen von hier und nicht vom Nutzer.
+  function haltBei(s) { var i = 0; wahl.halte.forEach(function (h, k) { if (s >= h.t - 0.05) i = k; }); return i; }
+  function uhrzeit(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function gesprochen(s) { s = Math.floor(s); return Math.floor(s / 60) + " minutes " + s % 60 + " seconds"; }
+  function symbol(b, an) { b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (an ? "M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z" : "M7 4.5v15l12-7.500z") + '"/></svg>'; b.setAttribute("aria-label", an ? "Pause" : "Play"); }
+  function knopf(klasse, in_, was) { var b = neu("button", klasse, in_); b.type = "button"; b.addEventListener("click", was); return b; }
+  var geladen = null, wunsch = null, gesichert = 0, zu = false, TEMPI = [1, 1.25, 1.5, 2], tempo = 1; ton.preload = "none";
+  var tonleiste = neu("div", "ton"), start = knopf("sp-play", tonleiste, function () { if (ton.paused) spiele(); else ton.pause(); }), spur = neu("div", "ton-spur", tonleiste), marken = neu("div", "ton-marken", spur), regler = neu("input", "", spur), uhr = neu("span", "sp-uhr", tonleiste);
+  var schnell = knopf("ton-tempo", tonleiste, function () { tempo = TEMPI[(TEMPI.indexOf(tempo) + 1) % TEMPI.length]; zeigeTempo(); }), her = knopf("ton-her", tonleiste, zurStelle); her.textContent = "Go to audio";
+  tonleiste.setAttribute("role", "group"); tonleiste.setAttribute("aria-label", "Listen to the episode"); regler.type = "range"; regler.min = 0; regler.step = 1; regler.setAttribute("aria-label", "Position in the episode"); alle(".szene-schritte", szene)[0].before(tonleiste);
+  var mini = neu("div", "mini-player"), miniStart = knopf("sp-play", mini, function () { start.click(); }), miniTitel = neu("a", "", mini), miniUhr = neu("span", "sp-uhr", mini), miniZu = knopf("mini-zu", mini, function () { zu = true; ton.pause(); HOEREN.vergiss(); zeigeTon(); });
+  mini.hidden = true; mini.setAttribute("role", "region"); mini.setAttribute("aria-label", "Now playing"); miniTitel.href = "#aufbau"; miniTitel.addEventListener("click", function (ev) { ev.preventDefault(); zurStelle(); });
+  miniZu.setAttribute("aria-label", "Stop"); miniZu.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; document.body.append(mini);
+
+  function inReise() { var b = szene.getBoundingClientRect(); return b.top <= oben() + 2 && b.bottom >= innerHeight - 40; }
+  function sichere() { gesichert = Date.now(); if (geladen && geladen.pos > 0) HOEREN.merke({ id: geladen.id, atlas: true, titel: geladen.titel, url: "weltlage.html#folge-" + geladen.id, datei: geladen.ton, pos: geladen.pos, dauer: geladen.dauer, tempo: tempo, spielt: !ton.paused }); }
+  function setze(s) { // Stelle im Ton; vor dem Laden merken, iOS nimmt sie sonst nicht an
+    wahl.pos = klemme(s, 0, wahl.dauer - 1); tonHalt = haltBei(wahl.pos); if (geladen === wahl && ton.readyState > 0) ton.currentTime = wahl.pos; else wunsch = wahl.pos; zeigeTon();
+  }
+  function spiele(anfang) {
+    zu = false; if (geladen !== wahl) { geladen = wahl; wunsch = wahl.pos; ton.src = wahl.ton; }
+    if (!anfang && !wahl.pos && stand > 0 && inReise()) setze(wahl.halte[stand].t); // wer schon vorgescrollt hat, hört ab dort
+    tonHalt = haltBei(wahl.pos); folgt = true; if (stand !== tonHalt || !inReise()) hin(tonHalt);
+    var v = ton.play(); if (v) v.catch(function () { zeigeTon(); });
+  }
+  function zurStelle() { folgt = true; tonHalt = haltBei(wahl.pos); hin(tonHalt); zeigeTon(); }
+  function springe(i) { if (wahl.pos > 0 || !ton.paused) { setze(wahl.halte[i].t); folgt = true; } hin(i); }
+  function pruefeFolgen() { if (!wahl || performance.now() < selbst) return; var f = inReise() && stand === tonHalt; if (f !== folgt || !mini.hidden === inReise()) { folgt = f; zeigeTon(); } }
+  function beschrifte(h) { // Zahlen, die gerade im Ton fallen, stehen kurz auf der Karte
+    var k = h.takt && !ton.paused && wahl.pos >= h.takt[0] && wahl.pos < h.takt[1] ? h.takt : null; if (h.zeigtTakt === !!k) return;
+    h.zeigtTakt = !!k; h.b.textContent = k ? k[2] : h.titel; h.s.textContent = k ? k[3] : h.text; h.el.classList.toggle("takt", !!k); los();
+  }
+  function zeigeTempo() { ton.defaultPlaybackRate = ton.playbackRate = tempo; schnell.textContent = String(tempo) + "×"; schnell.setAttribute("aria-label", "Speed " + String(tempo) + " times, change"); }
+  function zeigeTon() {
+    var an = !ton.paused, p = wahl.pos, weit = !folgt && p > 0; if (start.dataset.an !== String(an)) { start.dataset.an = an; symbol(start, an); symbol(miniStart, an); }
+    regler.value = p; regler.setAttribute("aria-valuetext", gesprochen(p) + " of " + gesprochen(wahl.dauer)); uhr.textContent = uhrzeit(p) + " / " + uhrzeit(wahl.dauer); tonleiste.style.setProperty("--stand", p / wahl.dauer);
+    her.hidden = !weit; tonleiste.classList.toggle("weit", weit); mini.hidden = zu || !p || !geladen || inReise(); document.documentElement.classList.toggle("hoert", !mini.hidden);
+    if (!mini.hidden) { miniTitel.textContent = wahl.titel; miniUhr.textContent = uhrzeit(p); mini.style.setProperty("--stand", p / wahl.dauer); }
+  }
+  function bauLeiste() { // Kapitelstriche der gewählten Folge
+    if (!wahl.dauer) return; marken.textContent = ""; regler.max = Math.floor(wahl.dauer); var k = 0;
+    wahl.halte.forEach(function (h) { if (h.k > k) { k = h.k; neu("i", "", marken).style.left = h.t / wahl.dauer * 100 + "%"; } }); zeigeTon();
+  }
+  regler.addEventListener("input", function () { setze(+regler.value); folgt = true; if (stand !== tonHalt) hin(tonHalt, true); });
+  regler.addEventListener("keydown", function (ev) { var s = { ArrowLeft: -5, ArrowRight: 5, PageDown: -60, PageUp: 60 }[ev.key]; if (!s) return; ev.preventDefault(); setze(wahl.pos + s); folgt = true; if (stand !== tonHalt) hin(tonHalt, true); });
+  ton.addEventListener("loadedmetadata", function () { if (wunsch != null) { ton.currentTime = wunsch; wunsch = null; } ton.playbackRate = tempo; });
+  ton.addEventListener("timeupdate", function () {
+    if (wunsch != null || geladen !== wahl) return; wahl.pos = ton.currentTime; var i = haltBei(wahl.pos);
+    if (i !== tonHalt) { tonHalt = i; if (folgt && !ton.paused && i !== stand) hin(i, Math.abs(i - stand) > 1); else pruefeFolgen(); }
+    if (stand >= 0) beschrifte(wahl.halte[stand]); zeigeTon(); if (Date.now() - gesichert > 2000) sichere();
+  });
+  ton.addEventListener("play", function () { document.dispatchEvent(new CustomEvent("hoert", { detail: wahl.id })); zeigeTon(); melde(); los(); });
+  ton.addEventListener("pause", function () { if (geladen) { zeigeTon(); if (stand >= 0) beschrifte(wahl.halte[stand]); if (!ton.ended && !zu) sichere(); } });
+  ton.addEventListener("ended", function () { setze(0); folgt = false; HOEREN.vergiss(); zeigeTon(); });
+  addEventListener("pagehide", function () { if (!ton.paused) sichere(); });
+  document.addEventListener("hoert", function (ev) { if (ev.detail === "weiter") ton.pause(); });
+  // Mausrad, Finger und Tasten gehen immer vor
+  ["wheel", "touchmove"].forEach(function (n) { addEventListener(n, function () { selbst = 0; }, { passive: true }); });
+  addEventListener("keydown", function (ev) { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(ev.key)) selbst = 0; });
+  function melde() { // Sperrbildschirm und Kopfhörertasten
+    if (!("mediaSession" in navigator)) return; var m = navigator.mediaSession, f = wahl, bild = f.halte.find(function (h) { return h.bild; });
+    m.metadata = new MediaMetadata({ title: f.titel, artist: "Weltlage (AI voice)", artwork: bild ? [{ src: "../bilder/weltlage/" + bild.bild + ".webp", sizes: "480x270", type: "image/webp" }] : [] });
+    [["play", function () { spiele(); }], ["pause", function () { ton.pause(); }], ["seekbackward", function () { setze(f.pos - 15); }], ["seekforward", function () { setze(f.pos + 30); }], ["seekto", function (ev) { setze(ev.seekTime); }]].forEach(function (x) { try { m.setActionHandler(x[0], x[1]); } catch (er) { /* nicht unterstützt */ } });
+  }
+  folgen.forEach(function (f) { var a = $("li[data-folge='" + f.id + "'] a", liste); if (f.ton) a.addEventListener("click", function (ev) { ev.preventDefault(); waehle(f); spiele(true); }); });
+  // Aufruf von anderen Seiten: #hoeren-<ID> spielt ab, #folge-<ID> zeigt die Folge und spielt nur weiter, wenn sie gerade lief.
+  // Dahinter darf @<Sekunde> stehen, ohne ID gilt die neueste Folge.
+  function ausAdresse() {
+    var m = location.hash.match(/^#(folge|hoeren)(?:-([^@]+))?(?:@(\d+))?$/), f = m && (m[2] ? mit.find(function (x) { return x.id === m[2]; }) : mit[0]); if (!f) return false;
+    var d = HOEREN.lies(), lief = d && !d.fremd && d.id === f.id && HOEREN.lief(d);
+    history.replaceState(history.state, "", location.pathname + location.search); waehle(f); if (m[3]) setze(+m[3]); if (m[1] === "hoeren" || lief) spiele(true); else zurStelle(); return true;
+  }
 
   /* ---------- Maße ---------- */
   function messen() {
@@ -291,7 +371,7 @@
     buehne.style.setProperty("--maske", (schmal ? y - 6 : x - 26) + "px");
     if (kugel.width !== Math.round(B * dm) || kugel.height !== Math.round(H * dm) || d !== dm) { d = dm; kugel.width = c.width = Math.round(B * d); kugel.height = c.height = Math.round(H * d); }
     g.setTransform(d, 0, 0, d, 0, 0); var src = "../bilder/erde-relief" + (M.R1 * d * Math.PI > 1500 ? "" : "-klein") + ".webp"; if (welt.getAttribute("src") !== src && !/relief\.webp/.test(welt.getAttribute("src") || "")) welt.src = src;
-    rolle(); zielen(); los();
+    misst = true; rolle(); misst = false; if (folgt && stand !== tonHalt && !ton.paused) hin(tonHalt, true); zielen(); los();
   }
 
   /* ---------- Drehen und Antippen ---------- */
@@ -304,7 +384,7 @@
   c.addEventListener("pointerdown", function (ev) { if (!aufKugel(ev)) return; zug = { x: ev.clientX, y: ev.clientY, t: ev.timeStamp, weg: 0 }; vlo = 0; c.setPointerCapture(ev.pointerId); });
   c.addEventListener("pointermove", function (ev) {
     if (!zug) { c.classList.toggle("greif", aufKugel(ev)); c.classList.toggle("ort", !!treffer(ev)); return; }
-    var f = 58 / K.R, dx = ev.clientX - zug.x, dy = ev.clientY - zug.y; frei = true; tempo = { lo: 0, la: 0, z: 0 }; K.lo -= dx * f; if (ev.pointerType === "mouse") K.la = klemme(K.la + dy * f, -75, 75);
+    var f = 58 / K.R, dx = ev.clientX - zug.x, dy = ev.clientY - zug.y; frei = true; schwung = { lo: 0, la: 0, z: 0 }; K.lo -= dx * f; if (ev.pointerType === "mouse") K.la = klemme(K.la + dy * f, -75, 75);
     vlo = -dx * f / Math.max(0.008, (ev.timeStamp - zug.t) / 1000); zug = { x: ev.clientX, y: ev.clientY, t: ev.timeStamp, weg: zug.weg + Math.hypot(dx, dy) }; los();
   });
   ["pointerup", "pointercancel"].forEach(function (n) { c.addEventListener(n, function (ev) {
@@ -314,5 +394,8 @@
 
   addEventListener("scroll", rolle, { passive: true }); addEventListener("resize", messen); new ResizeObserver(messen).observe(haupt);
   new IntersectionObserver(function (x) { sichtbar = x[x.length - 1].isIntersecting; if (sichtbar) los(); }).observe(bahn); document.addEventListener("visibilitychange", los);
-  var gemerkt = history.state && history.state.folge; waehle(folgen.find(function (f) { return f.id === gemerkt; }) || folgen[0]); K.lo = ziel.lo; K.la = ziel.la; los();
+  var gemerkt = history.state && history.state.folge, hoert = HOEREN.lies(), wieder = hoert && !hoert.fremd && mit.find(function (f) { return f.id === hoert.id; });
+  if (wieder) { wieder.pos = hoert.pos; if (hoert.tempo) tempo = hoert.tempo; }
+  zeigeTempo(); waehle(wieder && HOEREN.lief(hoert) && wieder || folgen.find(function (f) { return f.id === gemerkt; }) || wieder || folgen[0]); K.lo = ziel.lo; K.la = ziel.la; los();
+  if (!ausAdresse() && wieder && HOEREN.lief(hoert)) spiele(); addEventListener("hashchange", ausAdresse);
 })();

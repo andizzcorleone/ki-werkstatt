@@ -76,7 +76,7 @@
       "karte": "Ein Konflikt, eine Karte, zwölf Minuten.",
       "stand": "Zwei Folgen mit Karte",
       "beschreibung": "Podcast über Geopolitik mit Karte, Quellen und Faktencheck.",
-      "lead": "Ein Podcast über Geopolitik: ein Schwerpunkt pro Folge, dazu eine Karte, die beim Hören mitläuft.",
+      "lead": "Ein Podcast über Geopolitik: ein Schwerpunkt pro Folge, dazu ein Globus, der beim Hören mitreist.",
       "klein": "Text und Stimme stammen von einer KI. Die Quellen sind bei jeder Folge verlinkt, Fehler sind trotzdem möglich.",
       "skripte": [
         "laender",
@@ -87,7 +87,7 @@
           "a": "Folge KW 52 2026",
           "t": "G20 in Miami: Gipfel im Golfresort",
           "x": "Südafrika ausgeladen, Putin per Video, kein Wort zum Klima.",
-          "u": "weltlage-atlas/#folge-2026-kw52-g20",
+          "u": "weltlage.html#folge-2026-kw52-g20",
           "en": {
             "a": "Episode, week 52 2026",
             "t": "G20 in Miami: a summit at the golf resort",
@@ -98,7 +98,7 @@
           "a": "Folge KW 52 2026",
           "t": "Die Explosion von Barič",
           "x": "Was über die Explosionen im serbischen Sprengstoffwerk bekannt ist.",
-          "u": "weltlage-atlas/#folge-2026-kw52-baric",
+          "u": "weltlage.html#folge-2026-kw52-baric",
           "en": {
             "a": "Episode, week 52 2026",
             "t": "The Barič explosion",
@@ -111,7 +111,7 @@
         "karte": "One conflict, one map, twelve minutes.",
         "stand": "Two episodes with a map",
         "beschreibung": "A geopolitics podcast with a map, sources and a fact check.",
-        "lead": "A podcast about geopolitics (“Weltlage” means state of the world): one topic per episode, with a map that follows along.",
+        "lead": "A podcast about geopolitics (“Weltlage” means state of the world): one topic per episode, with a globe that travels along as you listen.",
         "klein": "Text and voice come from an AI. Sources are linked with every episode, but mistakes are still possible."
       },
       "gegenstand": "globus"

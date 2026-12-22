@@ -208,12 +208,12 @@ window.SUCHDATEN = [
 "a": "Episode, week 52 2026",
 "t": "G20 in Miami: a summit at the golf resort",
 "x": "South Africa not invited, Putin by video, not a word on climate.",
-"u": "weltlage-atlas/#folge-2026-kw52-g20"
+"u": "weltlage.html#folge-2026-kw52-g20"
 },
 {
 "a": "Episode, week 52 2026",
 "t": "The Barič explosion",
 "x": "What is known about the explosions at the Serbian explosives plant.",
-"u": "weltlage-atlas/#folge-2026-kw52-baric"
+"u": "weltlage.html#folge-2026-kw52-baric"
 }
 ];
