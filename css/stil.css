@@ -484,11 +484,11 @@ html:not(.js) .seite-weltlage [data-schicht="0"] { transform: translateZ(-150px)
 .raum, .ding, .ding i { box-sizing: border-box; }
 .ding { position: absolute; left: 50%; top: 50%; width: 0; height: 0; } .bereit .ding, .bereit .spielkarte { transition: transform .95s cubic-bezier(.3, .85, .25, 1), opacity .4s; }
 .ding i { position: absolute; display: block; font-style: normal; overflow: hidden; }
-.unten, .oben { width: var(--b); height: var(--h); left: calc(var(--b) / -2); top: calc(var(--h) / -2); }
-.vorn, .hinten { width: var(--b); height: var(--t); left: calc(var(--b) / -2); top: calc(var(--t) / -2); } .links, .rechts { width: var(--h); height: var(--t); left: calc(var(--h) / -2); top: calc(var(--t) / -2); }
-.unten { transform: translateZ(calc(var(--t) / -2)); } .oben { transform: translateZ(calc(var(--t) / 2)); }
-.vorn { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); } .hinten { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
-.links { transform: rotateZ(90deg) rotateX(-90deg) translateZ(calc(var(--b) / 2)); } .rechts { transform: rotateZ(-90deg) rotateX(-90deg) translateZ(calc(var(--b) / 2)); }
+.ding > .unten, .ding > .oben { width: var(--b); height: var(--h); left: calc(var(--b) / -2); top: calc(var(--h) / -2); }
+.ding > .vorn, .ding > .hinten { width: var(--b); height: var(--t); left: calc(var(--b) / -2); top: calc(var(--t) / -2); } .ding > .links, .ding > .rechts { width: var(--h); height: var(--t); left: calc(var(--h) / -2); top: calc(var(--t) / -2); }
+.ding > .unten { transform: translateZ(calc(var(--t) / -2)); } .ding > .oben { transform: translateZ(calc(var(--t) / 2)); }
+.ding > .vorn { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); } .ding > .hinten { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+.ding > .links { transform: rotateZ(90deg) rotateX(-90deg) translateZ(calc(var(--b) / 2)); } .ding > .rechts { transform: rotateZ(-90deg) rotateX(-90deg) translateZ(calc(var(--b) / 2)); }
 .boden i { background: #efe6d0; } .boden .unten { background: #cdbf9f; box-shadow: 0 0 calc(var(--k) * .12) #000a; } .boden .vorn { background: #d9cdb0; } .boden .links { background: #c4b691; } .boden .hinten { background: #b9ab88; } .boden .rechts { background: #a99b79; }
 .deckel { cursor: pointer; --tuch: #72180f; } .deckel[data-deckel="fernweh"] { --tuch: #1c5463; } .deckel[data-deckel="nachtschicht"] { --tuch: #2f1c49; } .deckel[data-deckel="spieleabend"] { --tuch: #05261a; }
 .deckel i { background: var(--tuch); display: grid; place-items: center; } .deckel .vorn { background: linear-gradient(#ffffff1f, #0003), var(--tuch); } .deckel .links { background: linear-gradient(#0002, #0006), var(--tuch); } .deckel .hinten, .deckel .rechts { background: linear-gradient(#0005, #0008), var(--tuch); }
