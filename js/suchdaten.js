@@ -37,6 +37,12 @@ window.SUCHDATEN = [
 "u": "fenster-vollbild.html"
 },
 {
+"a": "Projekt",
+"t": "Ordner-Aufräumer",
+"x": "PowerShell-Skript, das einen vollen Downloads-Ordner sortiert: mit Vorschau, ohne zu löschen, mit Rückgängig.",
+"u": "ordner-aufraeumer.html"
+},
+{
 "a": "Seite",
 "t": "Projekte",
 "x": "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.",

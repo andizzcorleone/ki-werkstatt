@@ -37,6 +37,12 @@ window.SUCHDATEN = [
 "u": "fenster-vollbild.html"
 },
 {
+"a": "Project",
+"t": "Folder Tidy",
+"x": "PowerShell script that sorts a crowded Downloads folder: with a preview, without deleting, with undo.",
+"u": "ordner-aufraeumer.html"
+},
+{
 "a": "Page",
 "t": "Projects",
 "x": "All KI-Werkstatt projects, sorted by category.",

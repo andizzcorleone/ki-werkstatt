@@ -224,6 +224,34 @@
         "klein": "It sends and stores nothing. A private project, not a YouTube product."
       },
       "gegenstand": "fernseher"
+    },
+    {
+      "id": "ordner-aufraeumer",
+      "titel": "Ordner-Aufräumer",
+      "kategorie": "werkzeuge",
+      "vorlage": "anwendung",
+      "einseitig": true,
+      "motiv": "ordner",
+      "bild": "motiv-ordner-aufraeumer",
+      "trennung": "Ordner-Aufräumer",
+      "karte": "Volle Downloads, mit einem Klick sortiert.",
+      "stand": "Skript für Windows",
+      "beschreibung": "PowerShell-Skript, das einen vollen Downloads-Ordner sortiert: mit Vorschau, ohne zu löschen, mit Rückgängig.",
+      "lead": "Ein kleines PowerShell-Skript, das einen vollen Downloads-Ordner nach Dateiart sortiert.",
+      "klein": "Die Dateien in der Vorführung sind erfunden. Das Skript läuft nur auf deinem Rechner und sendet nichts.",
+      "skripte": [
+        "aufraeumer"
+      ],
+      "en": {
+        "titel": "Folder Tidy",
+        "trennung": "Folder Tidy",
+        "karte": "A crowded Downloads folder, sorted in one click.",
+        "stand": "Script for Windows",
+        "beschreibung": "PowerShell script that sorts a crowded Downloads folder: with a preview, without deleting, with undo.",
+        "lead": "A small PowerShell script that sorts a crowded Downloads folder by file type.",
+        "klein": "The files in the demo are made up. The script runs only on your computer and sends nothing."
+      },
+      "gegenstand": "schrank"
     }
   ]
 }

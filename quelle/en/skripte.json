@@ -232,5 +232,14 @@
     "\"Kommentare ausblenden\"": "\"Hide comments\"",
     "\"Beispielvideo abspielen\"": "\"Play sample video\"",
     "\"Beispielvideo anhalten\"": "\"Pause sample video\""
+  },
+  "aufraeumer.js": {
+    "\" Datei\"": "\" file\"",
+    "\" Dateien\"": "\" files\"",
+    "\"Vorschau zeigen\"": "\"Show preview\"",
+    "\"Aufräumen\"": "\"Tidy up\"",
+    "\"Rückgängig\"": "\"Undo\"",
+    "\"Noch ist nichts verschoben.\"": "\"Nothing has been moved yet.\"",
+    "\"Fertig. Ein Ordner lässt sich öffnen.\"": "\"Done. You can open a folder.\""
   }
 }

@@ -1,4 +1,4 @@
-"""Die fünf Gegenstände aus dem Intro und der Fernseher einzeln, rundum gerendert mit durchsichtigem Hintergrund (Baupläne aus szene.py).
+"""Die fünf Gegenstände aus dem Intro dazu Fernseher und Karteischrank einzeln, rundum gerendert mit durchsichtigem Hintergrund (Baupläne aus szene.py).
 Aufruf: blender -b --factory-startup -P gegenstand.py -- breit GRÖSSExGRÖSSE PROBEN ZIEL BILDER[:NAME,NAME] [cpu]
 Danach: py -3.14 gegenstand_bogen.py ZIEL  (setzt je Gegenstand einen Bilderbogen für die Website zusammen)"""
 import os, sys
@@ -29,7 +29,24 @@ def fernseher(g):  # kleiner Röhrenfernseher, kommt im Intro nicht vor
         for y in (-1, 1): rohr("Bein", [(x * .60, y * .26, .24), (x * .70, y * .33, .02)], .032, MESSING, g); kugel("Fuß", .04, GUMMI, g, (x * .70, y * .33, .04), 16)
         rohr("Antenne", [(x * .03, .1, 1.36), (x * .52, .14, 2.02)], .011, CHROM, g); kugel("Spitze", .027, CHROM, g, (x * .52, .14, 2.02), 16)
     kugel("Sockel", .12, DUNKEL, g, (0, .1, 1.32), 32)
-for name, f in (("mikrofon", mikrofon), ("globus", globus), ("kartenhaus", kartenhaus), ("obst", obst), ("regal", regal), ("fernseher", fernseher)):
+def schrank(g):  # Karteischränkchen mit neun Schubladen, zwei stehen offen
+    quader("Korpus", (.80, .46, .72), NUSS, g, (0, 0, .84), .035); quader("Deckplatte", (.86, .52, .035), KIRSCH, g, (0, 0, 1.59), .02); quader("Sockel", (.84, .50, .05), KIRSCH, g, (0, 0, .11), .02)
+    for x in (-1, 1):
+        for y in (-1, 1): kugel("Fuß", .062, MESSING, g, (x * .70, y * .38, .055), 24)
+    P = stoff("Karton", (.80, .75, .62), .6)[0]; F = [ROT, PETROL, GELB, P]
+    for r in range(3):
+        for s in range(3):
+            auf = {(2, 0): .40, (1, 2): .58}.get((r, s), 0); q = gruppe("Lade", g); q.location = ((s - 1) * .515, -.47 - auf, .37 + .465 * r)
+            quader("Front", (.238, .022, .208), KIRSCH, q, kante=.012); quader("Schildrahmen", (.105, .008, .052), MESSING, q, (0, -.024, .07), .006); quader("Schild", (.088, .004, .036), P, q, (0, -.032, .07), .002)
+            rohr("Griff", [(-.07, -.02, -.07), (-.055, -.065, -.085), (.055, -.065, -.085), (.07, -.02, -.07)], .011, MESSING, q)
+            if auf:
+                t = auf / 2 + .1
+                for x in (-1, 1): quader("Wange", (.010, t, .15), NUSS, q, (x * .212, t, -.03), .004)
+                quader("Boden", (.21, t, .010), NUSS, q, (0, t, -.18), .004)
+                for i in range(int(auf / .045)): o = quader("Karte", (.185, .004, .165 + .022 * (i % 3)), F[(i * 7 // 3) % 4], q, ((i % 2) * .01, .06 + i * .045, .015 + .022 * (i % 3)), .002); o.rotation_euler[0] = -.10
+    for i, (x, y, w) in enumerate(((-.34, .02, .25), (-.31, .0, -.12), (-.33, -.02, .06))): quader("Blatt", (.27, .20, .006), (P, GELB, P)[i], g, (x, y, 1.632 + .014 * i), .002).rotation_euler[2] = w
+    q = gruppe("Glocke", g); q.location = (.42, -.05, 1.625); dreh("Glocke", [(.17, 0), (.17, .025), (.15, .035), (.15, .05), (.135, .11), (.08, .16), (.02, .175), (.02, .20), (.03, .215), (0, .225)], MESSING, q, .01, 64)
+for name, f in (("mikrofon", mikrofon), ("globus", globus), ("kartenhaus", kartenhaus), ("obst", obst), ("regal", regal), ("fernseher", fernseher), ("schrank", schrank)):
     if nur and name not in nur.split(","): continue
     g = gruppe(name); alt = set(D.objects); f(g)
     for o in list(g.children_recursive):
@@ -42,7 +59,7 @@ for name, f in (("mikrofon", mikrofon), ("globus", globus), ("kartenhaus", karte
     lichter = set(D.objects) - lichter; hebung = math.radians(24 if name == "obst" else 12)
     richtung = Vector((0, -math.cos(hebung), math.sin(hebung))); cam.rotation_euler = (-richtung).to_track_quat("-Z", "Y").to_euler()
     halb = max(weit * 1.02, (hoch * math.cos(hebung) + 2 * weit * math.sin(hebung)) / 2) * 1.05; cam.location = Vector((0, 0, mitte)) + richtung * (halb / math.tan(c.angle / 2) + weit * .6)
-    dreht = D.objects[g["kugel"]] if "kugel" in g else g; start = dreht.rotation_euler[2] + {"kartenhaus": .55, "regal": -.35, "fernseher": -.35, "mikrofon": -.4, "globus": -1.9}.get(name, 0)   # beim Globus dreht sich nur die Kugel
+    dreht = D.objects[g["kugel"]] if "kugel" in g else g; start = dreht.rotation_euler[2] + {"kartenhaus": .55, "regal": -.35, "fernseher": -.35, "schrank": -.42, "mikrofon": -.4, "globus": -1.9}.get(name, 0)   # beim Globus dreht sich nur die Kugel
     for i in range(anzahl):
         ziel = os.path.join(os.path.abspath(ZIEL), f"{name}_{i:02d}.png")
         if os.path.exists(ziel): continue

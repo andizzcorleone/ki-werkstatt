@@ -111,4 +111,7 @@ Deutsch ist die Vorlage, Englisch entsteht beim Bauen unter `en/`. `bauen.py` br
 Karten auf der Startseite rasten aufeinander ein, die Kante leuchtet golden (`stapeln` in `js/tisch.js`). Liegen alle offenen Karten auf einem Stapel, baut `baueHaus` aus fünf Karten ein Kartenhaus, die fehlende kommt aus dem Karussell dazu. Am Handy genügt es, eine Karte knapp eine Sekunde zu halten. Antippen lässt das Haus einstürzen. Mit weniger als fünf Projekten passiert nichts.
 
 ## Browser-Erweiterung „Fenster-Vollbild“
-Quelle in `quelle/erweiterung/` (Texte deutsch und englisch in `_locales/`). Nach Änderungen `python quelle/erweiterung_packen.py` ausführen, das schreibt `downloads/fenster-vollbild.zip`. Die Vorführung auf der Seite steckt in `js/fenster.js` und benutzt den Introfilm.
+Quelle in `quelle/erweiterung/` (Texte deutsch und englisch in `_locales/`). Nach Änderungen `python quelle/packen.py` ausführen, das schreibt `downloads/fenster-vollbild.zip`. Die Vorführung auf der Seite steckt in `js/fenster.js` und benutzt den Introfilm.
+
+## „Ordner-Aufräumer“
+Skript in `quelle/aufraeumer/`, eine allgemeine und vorsichtige Fassung (Vorschau, Rückgängig, löscht nichts). Muss UTF-8 mit BOM bleiben, sonst liest Windows PowerShell die Umlaute falsch. Packen wie oben mit `quelle/packen.py`. Vorführung: `js/aufraeumer.js`, die Dateinamen stehen als JSON in der Seite.

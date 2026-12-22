@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-wurzel="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#17312f">
+<meta name="description" content="PowerShell script that sorts a crowded Downloads folder: with a preview, without deleting, with undo.">
+<title>Folder Tidy: KI-Werkstatt</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="KI-Werkstatt">
+<meta property="og:title" content="Folder Tidy: KI-Werkstatt">
+<meta property="og:description" content="PowerShell script that sorts a crowded Downloads folder: with a preview, without deleting, with undo.">
+<meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/en/ordner-aufraeumer.html">
+<meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KI-Werkstatt: Built with AI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://andizzcorleone.github.io/ki-werkstatt/ordner-aufraeumer.html">
+<link rel="alternate" hreflang="en" href="https://andizzcorleone.github.io/ki-werkstatt/en/ordner-aufraeumer.html">
+<link rel="alternate" hreflang="x-default" href="https://andizzcorleone.github.io/ki-werkstatt/ordner-aufraeumer.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/stil.css?v=24dc7129">
+<script src="../js/uebergang.js?v=61a1a4d6"></script>
+</head>
+<body class="projekt vorlage-anwendung seite-ordner-aufraeumer einseitig">
+<a class="sprung" href="#inhalt">Skip to content</a>
+<header class="kopf">
+  <a class="marke" href="index.html" aria-label="KI-Werkstatt, to the home page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>KI-Werkstatt</span></a>
+  <nav aria-label="Pages">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Home</span></a>
+    <a href="projekte.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projects</span></a>
+    <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>About me</span></a>
+  </nav>
+  <p class="sprachwahl" id="sprachwahl"><a href="../ordner-aufraeumer.html" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a><b>EN</b></p>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search</span></button>
+</header>
+<main id="inhalt">
+<section class="buehne buehne-petrol">
+<div class="buehne-karte">
+<span class="buehne-bild dreh" data-dreh="schrank" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="Rotate the cabinet" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0"><img src="../bilder/dreh-schrank-1.webp" width="448" height="448" alt="" draggable="false"><span class="dreh-bild"></span><svg class="dreh-zeichen" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4M12 16l3-3M12 16l3 3"/></svg></span>
+<p class="zurueck"><a href="projekte.html#werkzeuge"><span aria-hidden="true">←</span> Projects: Tools</a></p>
+<h1>Folder Tidy</h1>
+<p class="lead">A small PowerShell script that sorts a crowded Downloads folder by file type.</p>
+<p class="klein">The files in the demo are made up. The script runs only on your computer and sends nothing.</p>
+</div>
+  <ul class="regeln">
+    <li>Shows a preview first and asks.</li>
+    <li>Never deletes, never overwrites.</li>
+    <li>Undoes the last run if you like.</li>
+  </ul>
+  <p class="laden"><a class="knopf haupt" href="../downloads/ordner-aufraeumer.zip" download>Get the script</a> <small>ZIP, 3 KB, for Windows</small></p>
+</section>
+<section class="vorfuehrung" aria-label="Demo">
+  <div class="fenster ordner-fenster">
+    <p class="fenster-kopf" aria-hidden="true"><i></i><i></i><i></i><span>Downloads</span></p>
+    <div id="ordner" class="ordner" data-stand="chaos" data-anfang="[[&quot;Holiday.jpg&quot;,0],[&quot;Budget.xlsx&quot;,4],[&quot;Invoice (3).pdf&quot;,3],[&quot;Podcast.mp3&quot;,2],[&quot;Talk.pptx&quot;,5],[&quot;Dog.png&quot;,0],[&quot;Photos.zip&quot;,6],[&quot;Birthday.mp4&quot;,1],[&quot;setup.exe&quot;,7],[&quot;Letter.docx&quot;,3],[&quot;Contacts.csv&quot;,4],[&quot;Fonts.7z&quot;,6],[&quot;Demo.wav&quot;,2],[&quot;Timelapse.mov&quot;,1],[&quot;Idea.pptx&quot;,5],[&quot;Printer.msi&quot;,7],[&quot;IMG_4711.jpg&quot;,0],[&quot;Lease.pdf&quot;,3],[&quot;Recipe.pdf&quot;,3],[&quot;Sketch.svg&quot;,0],[&quot;Hours.xlsx&quot;,4],[&quot;Scan 12.png&quot;,0],[&quot;New song.mp3&quot;,2],[&quot;Note.txt&quot;,3]]">
+      <button type="button" class="mappe art-0" disabled><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M3 9a5 5 0 0 1 5-5h15l6 7h27a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path class="klappe" d="M3 19h58l-2 22a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/></svg><b>Images</b><small></small></button>
+      <button type="button" class="mappe art-1" disabled><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M3 9a5 5 0 0 1 5-5h15l6 7h27a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path class="klappe" d="M3 19h58l-2 22a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/></svg><b>Videos</b><small></small></button>
+      <button type="button" class="mappe art-2" disabled><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M3 9a5 5 0 0 1 5-5h15l6 7h27a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path class="klappe" d="M3 19h58l-2 22a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/></svg><b>Audio</b><small></small></button>
+      <button type="button" class="mappe art-3" disabled><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M3 9a5 5 0 0 1 5-5h15l6 7h27a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path class="klappe" d="M3 19h58l-2 22a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/></svg><b>Documents</b><small></small></button>
+      <button type="button" class="mappe art-4" disabled><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M3 9a5 5 0 0 1 5-5h15l6 7h27a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path class="klappe" d="M3 19h58l-2 22a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/></svg><b>Spreadsheets</b><small></small></button>
+      <button type="button" class="mappe art-5" disabled><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M3 9a5 5 0 0 1 5-5h15l6 7h27a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path class="klappe" d="M3 19h58l-2 22a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/></svg><b>Slides</b><small></small></button>
+      <button type="button" class="mappe art-6" disabled><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M3 9a5 5 0 0 1 5-5h15l6 7h27a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path class="klappe" d="M3 19h58l-2 22a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/></svg><b>Archives</b><small></small></button>
+      <button type="button" class="mappe art-7" disabled><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M3 9a5 5 0 0 1 5-5h15l6 7h27a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path class="klappe" d="M3 19h58l-2 22a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/></svg><b>Programs</b><small></small></button>
+      <div id="mappeninhalt" class="mappeninhalt papier" role="dialog" aria-labelledby="mappeninhalt-titel" hidden><h2 id="mappeninhalt-titel"></h2><ul></ul><button type="button" id="mappeninhalt-zu">Close</button></div>
+    </div>
+  </div>
+  <div class="fenster-knoepfe">
+    <button type="button" id="weiter" class="haupt" hidden>Show preview</button>
+    <button type="button" id="mischen" hidden>Shuffle again</button>
+    <p id="ordner-meldung" class="ordner-meldung" role="status"></p>
+  </div>
+  <ol class="einbau">
+    <li><b>Unzip</b> Extract the ZIP to any folder.</li>
+    <li><b>Run</b> Right-click the script, “Run with PowerShell”.</li>
+    <li><b>Confirm</b> Read the preview, then press y. It tidies your Downloads folder.</li>
+  </ol>
+</section>
+<nav class="naechstes" aria-label="Next project">
+<div class="auslage">
+<a class="karte karte-gelb" href="power-bi.html">
+<span class="karte-bild motiv"><img class="stich" src="../bilder/motiv-power-bi-stich.webp" width="720" height="576" alt=""><img class="gemalt" src="../bilder/motiv-power-bi.webp" width="720" height="576" alt=""></span>
+<span class="karte-text"><small>Next project</small><strong>Power BI Update</strong><span>A new episode and a short article every week.</span></span>
+</a>
+</div>
+<a class="naechstes-knopf" href="power-bi.html">Next project: <b>Power BI Update</b> <span aria-hidden="true">→</span></a>
+</nav>
+</main>
+<footer class="fuss">
+  <p>A personal project. Texts, voices and card art are made with AI tools.</p>
+  <p><a href="impressum.html">Legal notice</a> <a href="datenschutz.html">Privacy</a></p>
+</footer>
+<script src="../js/en/suche.js?v=8b289238"></script>
+<script src="../js/en/weiter.js?v=df67d36b"></script>
+<script src="../js/sprache.js?v=80ec21d3"></script>
+<script src="../js/en/aufraeumer.js?v=7f1a2f48"></script>
+<script src="../js/linse.js?v=9faf64ec"></script>
+<script src="../js/drehen.js?v=6d153e45"></script>
+</body>
+</html>
