@@ -588,3 +588,10 @@ html.intro .sprachhinweis, html.hoert .sprachhinweis { display: none; }
   .schirm .vorlage-podcast .dreh-zeichen, .schirm .seite-lineage .dreh-zeichen, .schirm .seite-obstsalat .dreh-zeichen { display: none; }
   .schirm .seite-lineage .buehne h1, .schirm .seite-obstsalat .buehne h1 { margin-top: .9rem; }
 }
+
+/* Startseite: gestapelte Karten leuchten an der Kante, alle zusammen werden zum Kartenhaus (js/tisch.js) */
+.funkelt .schatten { animation: funkeln 1.1s ease-out; }
+@keyframes funkeln { 0%, 100% { box-shadow: 0 1px 2px #000a, 0 5px 9px -2px #0008, 0 0 0 0 #f4bd2a00; } 25% { box-shadow: 0 0 0 3px #ffd866, 0 0 16px 5px #f4bd2acc, 0 0 46px 14px #f4bd2a77; } }
+.hand.haus + .tisch-leiste .pfeil, .hand.haus + .tisch-leiste #tisch-stand { visibility: hidden; }
+.hand.haus { transform-style: preserve-3d; } .hand.haus .karte { cursor: pointer; } .hand.haus .schatten { opacity: 0; } .hand .karte { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.hausboden { position: absolute; left: 50%; bottom: .2rem; width: calc(var(--kh, 20rem) * .85); height: calc(var(--kh, 20rem) * .16); transform: translate3d(-50%, 40%, -1px); background: radial-gradient(closest-side, #000b, #0006 55%, #0000); pointer-events: none; opacity: 0; }

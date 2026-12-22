@@ -100,3 +100,6 @@ Deutsch ist die Vorlage, Englisch entsteht beim Bauen unter `en/`. `bauen.py` br
 - Projekte und Folgen: Feld `en` in `projekte.json` und `folgen.json`. Mit `datei`, `dauer` und `kapitel` in `en` bekommt die Folge eigenen englischen Ton (`…-en.mp3`), sonst läuft der deutsche mit Hinweis.
 - `js/sprache.js`: Umschalter DE | EN und ein einmaliger Hinweis für Browser, die nicht auf Deutsch stehen. Es wird nie umgeleitet.
 - Atlas: `en/weltlage-atlas/` kommt fertig aus dem Weltlage-Projekt. Nach neuen Folgen erst dort bauen, dann `bauen.py`.
+
+## Easter Egg: Kartenhaus
+Karten auf der Startseite rasten aufeinander ein, die Kante leuchtet golden (`stapeln` in `js/tisch.js`). Liegen alle offenen Karten auf einem Stapel, baut `baueHaus` aus fünf Karten ein Kartenhaus, die fehlende kommt aus dem Karussell dazu. Am Handy genügt es, eine Karte knapp eine Sekunde zu halten. Antippen lässt das Haus einstürzen. Mit weniger als fünf Projekten passiert nichts.
