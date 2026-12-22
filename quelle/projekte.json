@@ -196,6 +196,34 @@
         "klein": "The principle applies to any tool. The bakery in the example is made up."
       },
       "gegenstand": "regal"
+    },
+    {
+      "id": "fenster-vollbild",
+      "titel": "Fenster-Vollbild",
+      "kategorie": "werkzeuge",
+      "vorlage": "anwendung",
+      "einseitig": true,
+      "motiv": "bildschirm",
+      "bild": "motiv-fenster-vollbild",
+      "trennung": "Fenster-|Vollbild",
+      "karte": "Videos so groß wie das Browserfenster.",
+      "stand": "Für Chrome und Edge",
+      "beschreibung": "Browser-Erweiterung für YouTube: Das Video füllt das Fenster, die Kommentare stehen daneben.",
+      "lead": "Eine kleine Browser-Erweiterung für YouTube: Das Video füllt das Fenster, die Kommentare stehen daneben.",
+      "klein": "Sie sendet und speichert nichts. Privates Projekt, kein Angebot von YouTube.",
+      "skripte": [
+        "fenster"
+      ],
+      "en": {
+        "titel": "Window Fullscreen",
+        "trennung": "Window |Fullscreen",
+        "karte": "Videos as large as your browser window.",
+        "stand": "For Chrome and Edge",
+        "beschreibung": "Browser extension for YouTube: the video fills the window, with the comments beside it.",
+        "lead": "A small browser extension for YouTube: the video fills the window, with the comments beside it.",
+        "klein": "It sends and stores nothing. A private project, not a YouTube product."
+      },
+      "gegenstand": "fernseher"
     }
   ]
 }

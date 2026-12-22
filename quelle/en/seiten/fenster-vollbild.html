@@ -1,0 +1,41 @@
+<!-- Bühne -->
+  <ul class="regeln tasten">
+    <li><kbd>Alt</kbd> <kbd>W</kbd> <span>Video fills the window</span></li>
+    <li><kbd>Alt</kbd> <kbd>C</kbd> <span>Comments off and on</span></li>
+  </ul>
+  <p class="laden"><a class="knopf haupt" href="downloads/fenster-vollbild.zip" download>Get the extension</a> <small>ZIP, 3 KB, for desktop Chrome and Edge</small></p>
+<!-- Ende Bühne -->
+<section class="vorfuehrung" aria-label="Demo">
+  <div id="fenster" class="fenster" data-ansicht="normal">
+    <p class="fenster-kopf" aria-hidden="true"><i></i><i></i><i></i><span>Sample page</span></p>
+    <div class="fenster-seite">
+      <div class="fenster-leiste" aria-hidden="true"><b></b><i></i><i></i></div>
+      <div class="fenster-video"><video id="fenster-film" muted loop playsinline preload="none" poster="bilder/fenster-vollbild.webp" aria-hidden="true"></video><button type="button" id="fenster-start" class="sp-play" hidden></button></div>
+      <div class="fenster-titel"><b>The workshop at night</b><i></i></div>
+      <div class="fenster-vorschlaege" aria-hidden="true">
+          <span><img src="bilder/motiv-karten.webp" width="720" height="576" alt=""><i></i></span>
+          <span><img src="bilder/motiv-weltlage.webp" width="720" height="576" alt=""><i></i></span>
+          <span><img src="bilder/motiv-obstsalat.webp" width="720" height="576" alt=""><i></i></span>
+          <span><img src="bilder/motiv-lineage.webp" width="720" height="576" alt=""><i></i></span>
+      </div>
+      <div class="fenster-kommentare"><b>Comments</b>
+        <ul>
+          <li><i>M</i><p><b>Mira</b>Now I can finally see what is on the cards.</p></li>
+          <li><i>J</i><p><b>Jonas</b>Alt+W is muscle memory by now.</p></li>
+          <li><i>L</i><p><b>Lea</b>That globe at second three!</p></li>
+          <li><i>T</i><p><b>Tom</b>Reading comments and still seeing everything.</p></li>
+          <li><i>E</i><p><b>Emre</b>Where can I get a lamp like that?</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="fenster-knoepfe">
+    <button type="button" id="fenster-gross" class="haupt" aria-pressed="false" hidden>Window fullscreen</button>
+    <button type="button" id="fenster-still" aria-pressed="false" disabled hidden>Hide comments</button>
+  </div>
+  <ol class="einbau">
+    <li><b>Unzip</b> Extract the ZIP to a folder that can stay there.</li>
+    <li><b>Open</b> <code>chrome://extensions</code> in Chrome or <code>edge://extensions</code> in Edge. Turn on developer mode.</li>
+    <li><b>Load</b> Choose “Load unpacked” and select the folder.</li>
+  </ol>
+</section>

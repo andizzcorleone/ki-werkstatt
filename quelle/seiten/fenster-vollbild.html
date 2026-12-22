@@ -1,0 +1,41 @@
+<!-- Bühne -->
+  <ul class="regeln tasten">
+    <li><kbd>Alt</kbd> <kbd>W</kbd> <span>Video füllt das Fenster</span></li>
+    <li><kbd>Alt</kbd> <kbd>C</kbd> <span>Kommentare aus und an</span></li>
+  </ul>
+  <p class="laden"><a class="knopf haupt" href="downloads/fenster-vollbild.zip" download>Erweiterung laden</a> <small>ZIP, 3 KB, für Chrome und Edge am PC</small></p>
+<!-- Ende Bühne -->
+<section class="vorfuehrung" aria-label="Vorführung">
+  <div id="fenster" class="fenster" data-ansicht="normal">
+    <p class="fenster-kopf" aria-hidden="true"><i></i><i></i><i></i><span>Beispielseite</span></p>
+    <div class="fenster-seite">
+      <div class="fenster-leiste" aria-hidden="true"><b></b><i></i><i></i></div>
+      <div class="fenster-video"><video id="fenster-film" muted loop playsinline preload="none" poster="bilder/fenster-vollbild.webp" aria-hidden="true"></video><button type="button" id="fenster-start" class="sp-play" hidden></button></div>
+      <div class="fenster-titel"><b>Werkstatt bei Nacht</b><i></i></div>
+      <div class="fenster-vorschlaege" aria-hidden="true">
+          <span><img src="bilder/motiv-karten.webp" width="720" height="576" alt=""><i></i></span>
+          <span><img src="bilder/motiv-weltlage.webp" width="720" height="576" alt=""><i></i></span>
+          <span><img src="bilder/motiv-obstsalat.webp" width="720" height="576" alt=""><i></i></span>
+          <span><img src="bilder/motiv-lineage.webp" width="720" height="576" alt=""><i></i></span>
+      </div>
+      <div class="fenster-kommentare"><b>Kommentare</b>
+        <ul>
+          <li><i>M</i><p><b>Mira</b>Endlich sehe ich, was auf den Karten steht.</p></li>
+          <li><i>J</i><p><b>Jonas</b>Alt+W ist jetzt fest in meinen Fingern.</p></li>
+          <li><i>L</i><p><b>Lea</b>Der Globus bei Sekunde drei!</p></li>
+          <li><i>T</i><p><b>Tom</b>Kommentare lesen und trotzdem alles sehen.</p></li>
+          <li><i>E</i><p><b>Emre</b>Wo gibt es so eine Lampe?</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="fenster-knoepfe">
+    <button type="button" id="fenster-gross" class="haupt" aria-pressed="false" hidden>Fenster-Vollbild</button>
+    <button type="button" id="fenster-still" aria-pressed="false" disabled hidden>Kommentare ausblenden</button>
+  </div>
+  <ol class="einbau">
+    <li><b>Entpacken</b> ZIP in einen Ordner entpacken, der dort bleiben kann.</li>
+    <li><b>Öffnen</b> <code>chrome://extensions</code> aufrufen, in Edge <code>edge://extensions</code>. Entwicklermodus einschalten.</li>
+    <li><b>Laden</b> „Entpackte Erweiterung laden“ wählen und den Ordner angeben.</li>
+  </ol>
+</section>

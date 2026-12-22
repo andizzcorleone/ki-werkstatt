@@ -448,11 +448,11 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
 .tafel { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(100% - 2rem, 27rem); padding: 1.4rem 1.5rem; border-radius: 14px; background: var(--flaeche); text-align: center; box-shadow: 0 18px 40px -10px #000c; } .tafel h2 { font-size: var(--g6); } .tafel p { margin-bottom: .9rem; line-height: 1.45; } .tafel .knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 0 0 .9rem; } .tafel .privat { margin: 0; font-size: var(--g1); color: var(--leise); } #spielmeldung:empty { display: none; } #spielmeldung { color: var(--fehler); }
 .kamera-aus { position: absolute; right: .8rem; bottom: .8rem; background: #0f2422d9; color: var(--creme); border-color: #fffaf080; }
 .regeln { margin: .3rem 0 0; padding-left: 1.2rem; } .regeln li { margin-bottom: .3rem; line-height: 1.4; }
-.schirm .seite-obstsalat main { display: grid; grid-template-columns: 21rem minmax(0, 1fr); gap: 1.4rem; padding-bottom: .4rem; } .schirm .spiel { width: auto; margin: 0; min-height: 0; } .schirm .spielfeld { height: 100%; min-height: 0; }
-.schirm .seite-obstsalat .buehne { display: flex; flex-direction: column; align-items: stretch; --p: 1.6rem; } .schirm .seite-obstsalat .buehne-karte { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } .schirm .seite-obstsalat .buehne h1 { font-size: var(--g7); } .schirm .seite-obstsalat .buehne-bild { flex: 1 1 0; height: auto; min-height: 0; max-height: 17rem; }
-@media (max-height: 640px) { .schirm .seite-obstsalat .buehne-bild, .schirm .seite-obstsalat .klein { display: none; } }
+.schirm .seite-obstsalat main , .schirm .seite-fenster-vollbild main { display: grid; grid-template-columns: 21rem minmax(0, 1fr); gap: 1.4rem; padding-bottom: .4rem; } .schirm .spiel { width: auto; margin: 0; min-height: 0; } .schirm .spielfeld { height: 100%; min-height: 0; }
+.schirm .seite-obstsalat .buehne , .schirm .seite-fenster-vollbild .buehne { display: flex; flex-direction: column; align-items: stretch; --p: 1.6rem; } .schirm .seite-obstsalat .buehne-karte , .schirm .seite-fenster-vollbild .buehne-karte { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } .schirm .seite-obstsalat .buehne h1 , .schirm .seite-fenster-vollbild .buehne h1 { font-size: var(--g7); } .schirm .seite-obstsalat .buehne-bild , .schirm .seite-fenster-vollbild .buehne-bild { flex: 1 1 0; height: auto; min-height: 0; max-height: 17rem; }
+@media (max-height: 640px) { .schirm .seite-obstsalat .buehne-bild, .schirm .seite-fenster-vollbild .buehne-bild, .schirm .seite-obstsalat .klein , .schirm .seite-fenster-vollbild .klein { display: none; } }
 /* Am Handy zählt der Platz: Das Spielfeld beginnt auf dem ersten Bildschirm, die Regeln stehen auf der Tafel */
-@media (max-width: 51.99rem) { .seite-obstsalat .buehne-bild, .seite-obstsalat .buehne .klein, .seite-obstsalat .regeln { display: none; } .seite-obstsalat .buehne h1 { margin-bottom: .3rem; } .seite-obstsalat .spiel { margin-top: 1rem; } .tafel { padding: 1.1rem 1rem; } .tafel .knoepfe button { width: 100%; } }
+@media (max-width: 51.99rem) { .seite-obstsalat .buehne-bild, .seite-fenster-vollbild .buehne-bild, .seite-obstsalat .buehne .klein, .seite-fenster-vollbild .buehne .klein, .seite-obstsalat .regeln { display: none; } .seite-obstsalat .buehne h1 , .seite-fenster-vollbild .buehne h1 { margin-bottom: .3rem; } .seite-obstsalat .spiel { margin-top: 1rem; } .tafel { padding: 1.1rem 1rem; } .tafel .knoepfe button { width: 100%; } }
 
 /* Lineage in 3D: Bild auf hellem Grund wie die Schichten der Weltlage, daneben fünf Schritte, darunter der Weg als Text */
 .lineage { width: min(100% - 2.5rem, 70rem); margin-inline: auto; display: grid; gap: .8rem; }
@@ -576,15 +576,15 @@ html.intro .sprachhinweis, html.hoert .sprachhinweis { display: none; }
 .dreh-bild { background-size: 600% 600%; } .dreh[data-dreh*="mikrofon"] > img, .dreh[data-dreh*="mikrofon"] > .dreh-bild { filter: brightness(1.45) drop-shadow(0 .5rem .5rem #0008); } .dreh.bereit > img { visibility: hidden; }
 .dreh-zeichen { position: absolute; right: .5rem; bottom: .4rem; width: 1.5rem; height: 1.5rem; fill: none; stroke: #fffaf0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .75; pointer-events: none; }
 @media (max-width: 51.99rem) {
-  .seite-karten .buehne-bild.dreh, .seite-lineage .buehne-bild.dreh, .seite-obstsalat .buehne-bild.dreh { display: block; position: absolute; top: 12px; right: 12px; z-index: 1; width: 4.6rem; height: 4.3rem; margin: 0; border: 0; border-radius: 0 7px 0 12px; }
-  .seite-karten .buehne h1, .seite-lineage .buehne h1, .seite-obstsalat .buehne h1 { margin-top: .85rem; }
-  .seite-karten .dreh-zeichen, .seite-lineage .dreh-zeichen, .seite-obstsalat .dreh-zeichen { display: none; }
+  .seite-karten .buehne-bild.dreh, .seite-lineage .buehne-bild.dreh, .seite-obstsalat .buehne-bild.dreh , .seite-fenster-vollbild .buehne-bild.dreh { display: block; position: absolute; top: 12px; right: 12px; z-index: 1; width: 4.6rem; height: 4.3rem; margin: 0; border: 0; border-radius: 0 7px 0 12px; }
+  .seite-karten .buehne h1, .seite-lineage .buehne h1, .seite-obstsalat .buehne h1 , .seite-fenster-vollbild .buehne h1 { margin-top: .85rem; }
+  .seite-karten .dreh-zeichen, .seite-lineage .dreh-zeichen, .seite-obstsalat .dreh-zeichen , .seite-fenster-vollbild .dreh-zeichen { display: none; }
 }
 /* Niedrige Laptop-Bildschirme: klein in der Ecke statt ausgeblendet */
 @media (max-height: 700px) {
-  .schirm .vorlage-podcast .buehne-bild.dreh, .schirm .seite-lineage .buehne-bild.dreh, .schirm .seite-obstsalat .buehne-bild.dreh { display: block; position: absolute; top: 12px; right: 12px; z-index: 1; flex: none; width: 4.8rem; height: 4.3rem; min-height: 0; margin: 0; border: 0; border-radius: 0 7px 0 12px; }
-  .schirm .vorlage-podcast .dreh-zeichen, .schirm .seite-lineage .dreh-zeichen, .schirm .seite-obstsalat .dreh-zeichen { display: none; }
-  .schirm .seite-lineage .buehne h1, .schirm .seite-obstsalat .buehne h1 { margin-top: .9rem; }
+  .schirm .vorlage-podcast .buehne-bild.dreh, .schirm .seite-lineage .buehne-bild.dreh, .schirm .seite-obstsalat .buehne-bild.dreh , .schirm .seite-fenster-vollbild .buehne-bild.dreh { display: block; position: absolute; top: 12px; right: 12px; z-index: 1; flex: none; width: 4.8rem; height: 4.3rem; min-height: 0; margin: 0; border: 0; border-radius: 0 7px 0 12px; }
+  .schirm .vorlage-podcast .dreh-zeichen, .schirm .seite-lineage .dreh-zeichen, .schirm .seite-obstsalat .dreh-zeichen , .schirm .seite-fenster-vollbild .dreh-zeichen { display: none; }
+  .schirm .seite-lineage .buehne h1, .schirm .seite-obstsalat .buehne h1 , .schirm .seite-fenster-vollbild .buehne h1 { margin-top: .9rem; }
 }
 
 /* Startseite: gestapelte Karten leuchten an der Kante, alle zusammen werden zum Kartenhaus (js/tisch.js) */
@@ -651,3 +651,40 @@ button.sp-play { min-width: 0; min-height: 0; }
   .js .seite-weltlage .themen-block { margin-top: -16.5rem; } .seite-weltlage .buehne { row-gap: .8rem; }
 }
 .spielfeld { scroll-margin-top: .4rem; }
+
+/* Fenster-Vollbild: Beispielseite im nachgebauten Browserfenster (js/fenster.js) */
+.vorfuehrung { width: min(100% - 2.5rem, 70rem); margin: 1rem auto 0; display: grid; gap: .9rem; }
+.fenster { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); height: min(75vw, 34rem); overflow: hidden; border-radius: 14px; background: #f6f1e4; color: #17211f; box-shadow: 0 0 0 2px #fffaf033, 0 22px 34px -14px #000b; }
+.fenster-kopf { display: flex; align-items: center; gap: .45rem; margin: 0; padding: .5rem .8rem; background: #0b1d1b; color: #d5e0db; font-size: var(--g2); line-height: 1.2; }
+.fenster-kopf i { width: 11px; height: 11px; border-radius: 50%; background: #d8553b; } .fenster-kopf i:nth-child(2) { background: var(--gelb); } .fenster-kopf i:nth-child(3) { background: #5f9f6a; }
+.fenster-kopf span { margin-left: .6rem; padding: .15rem 1rem; border-radius: 1rem; background: #ffffff1a; }
+.fenster-seite { container-type: size; position: relative; overflow: hidden; --f: .55s cubic-bezier(.3, .8, .25, 1); }
+.fenster-seite > * { --vb: min(66cqw, 134cqh); --vh: calc(var(--vb) * .5625); position: absolute; transition: left var(--f), top var(--f), width var(--f), height var(--f), opacity .3s, translate var(--f); }
+.fenster-leiste { left: 0; top: 0; width: 100%; height: 8%; display: flex; align-items: center; justify-content: space-between; padding: 0 2%; background: #fffdf6; border-bottom: 1px solid #17211f1f; }
+.fenster-leiste > * { height: 34%; border-radius: 1rem; background: #17211f26; } .fenster-leiste b { width: 9%; background: #1f6a74; } .fenster-leiste i { width: 34%; } .fenster-leiste i:last-child { width: auto; aspect-ratio: 1; }
+.fenster-video { left: 2cqw; top: 11cqh; width: var(--vb); height: var(--vh); z-index: 2; overflow: hidden; background: #020505; }
+.fenster-video video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fenster-video .sp-play { position: absolute; left: .7rem; bottom: .7rem; width: 48px; height: 48px; } .fenster-video .sp-play.laeuft { opacity: .55; } .fenster-video .sp-play:hover, .fenster-video .sp-play:focus-visible { opacity: 1; }
+.fenster-titel { left: 2cqw; top: calc(var(--vh) + 13cqh); width: var(--vb); height: 9cqh; font: 700 var(--g4)/1.2 var(--titel); } .fenster-titel i { display: block; width: 38%; height: .5rem; margin-top: .4rem; border-radius: 1rem; background: #17211f26; }
+.fenster-vorschlaege { left: calc(var(--vb) + 4cqw); top: 11cqh; width: calc(94cqw - var(--vb)); height: 86cqh; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 3cqh; }
+.fenster-vorschlaege span { display: grid; grid-template: minmax(0, 1fr) / 52% 1fr; gap: 6%; min-height: 0; } .fenster-vorschlaege img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; } .fenster-vorschlaege i { height: 3rem; margin-top: .2rem; background: linear-gradient(#17211f26 0 .5rem, #0000 0 1rem, #17211f26 0 1.5rem, #0000 0 2rem, #17211f1a 0 2.5rem, #0000 0); }
+.fenster-kommentare { left: 2cqw; top: calc(var(--vh) + 25cqh); width: var(--vb); height: 100%; font-size: var(--g2); line-height: 1.35; } .fenster-kommentare > b { font-family: var(--titel); font-size: var(--g3); }
+.fenster-kommentare ul { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; gap: .9rem; } .fenster-kommentare li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .6rem; margin: 0; } .fenster-kommentare p { margin: 0; } .fenster-kommentare p b { display: block; }
+.fenster-kommentare li i { display: grid; place-items: center; height: 2rem; border-radius: 50%; background: #1f6a74; color: #fffaf0; font-style: normal; font-weight: 700; } .fenster-kommentare li:nth-child(2n) i { background: #a63d2a; } .fenster-kommentare li:nth-child(3n) i { background: #6b4a86; }
+.fenster:not([data-ansicht="normal"]) :is(.fenster-leiste, .fenster-titel, .fenster-vorschlaege) { opacity: 0; } .fenster:not([data-ansicht="normal"]) .fenster-leiste { translate: 0 -100%; } .fenster:not([data-ansicht="normal"]) .fenster-vorschlaege { translate: 110% 0; }
+.fenster[data-ansicht="gross"] .fenster-video { left: 0; top: 0; width: 78cqw; height: 100cqh; } .fenster[data-ansicht="allein"] .fenster-video { left: 0; top: 0; width: 100cqw; height: 100cqh; }
+.fenster[data-ansicht="gross"] .fenster-kommentare { left: 78%; top: 0; width: 22%; padding: 1rem .9rem; } .fenster[data-ansicht="allein"] .fenster-kommentare { left: 100%; top: 0; width: 22%; padding: 1rem .9rem; opacity: 0; }
+.fenster-knoepfe { display: flex; flex-wrap: wrap; gap: .7rem; } .fenster-knoepfe button:not(.haupt) { background: #ffffff14; border-color: #ffffff4d; color: var(--creme); }
+.einbau { list-style: none; counter-reset: schritt; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin: 0; padding: 0; color: var(--creme); font-size: var(--g2); line-height: 1.4; }
+.einbau li { counter-increment: schritt; position: relative; margin: 0; padding-left: 2.6rem; } .einbau li::before { content: counter(schritt); position: absolute; left: 0; top: .1rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--gelb); color: #17211f; font: 700 var(--g3)/1 var(--titel); font-variant-numeric: lining-nums; }
+.einbau b { display: block; font: 700 var(--g3)/1.3 var(--titel); } .einbau code { font-family: ui-monospace, Consolas, monospace; font-size: .94em; overflow-wrap: anywhere; }
+.tasten { list-style: none; padding: 0; } .tasten li { display: flex; align-items: center; gap: .35rem; } .tasten kbd { padding: .1rem .5rem; border: 1px solid #17211f66; border-bottom-width: 3px; border-radius: 6px; background: #fffdf6; color: #17211f; font: 600 var(--g2)/1.4 var(--text, inherit); } .tasten span { margin-left: .3rem; }
+.laden { margin: 1rem 0 0; } .laden small { display: block; margin-top: .35rem; } .knopf.haupt { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem 1.1rem; border-radius: 10px; background: var(--gelb); color: #17211f; font-weight: 600; text-decoration: none; }
+.schirm .seite-fenster-vollbild .vorfuehrung { width: auto; margin: 0; min-height: 0; grid-template-rows: minmax(0, 1fr) auto auto; } .schirm .seite-fenster-vollbild .fenster { height: auto; min-height: 0; }
+@media (max-width: 51.99rem) {
+  .seite-fenster-vollbild .tasten { display: none; } .einbau { grid-template-columns: 1fr; gap: 1rem; padding-bottom: 1rem; } .fenster { height: 78vw; } .fenster-knoepfe button { flex: 1 1 100%; }
+  .fenster-titel { font-size: var(--g2); } .fenster-titel i, .fenster-kommentare > b { display: none; } .fenster-kommentare ul { margin: 0; gap: .5rem; } .fenster-kommentare li { grid-template-columns: 1.4rem 1fr; gap: .35rem; } .fenster-kommentare li i { height: 1.4rem; font-size: .75rem; }
+  .fenster-kommentare p { height: 1.4rem; background: linear-gradient(#17211f33 0 .35rem, #0000 0 .75rem, #17211f26 0 1.1rem, #0000 0); font-size: 0; } .fenster-vorschlaege i { height: 1.6rem; background: linear-gradient(#17211f26 0 .35rem, #0000 0 .75rem, #17211f26 0 1.1rem, #0000 0); }
+  .fenster[data-ansicht="gross"] .fenster-kommentare, .fenster[data-ansicht="allein"] .fenster-kommentare { padding: .6rem .5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .fenster-seite > * { transition: none; } }

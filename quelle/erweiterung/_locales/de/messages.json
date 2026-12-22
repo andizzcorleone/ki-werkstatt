@@ -1,0 +1,5 @@
+{
+  "name": { "message": "Fenster-Vollbild für YouTube" },
+  "beschreibung": { "message": "Alt+W vergrößert das Video auf das Browserfenster, daneben die Kommentare. Alt+C blendet sie aus. Kein Angebot von YouTube." },
+  "griff": { "message": "Kommentare ein- oder ausblenden (Alt+C)" }
+}

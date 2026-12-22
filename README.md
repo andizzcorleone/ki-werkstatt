@@ -97,7 +97,7 @@ Der Film (7,4 s) wird in Blender gerechnet: `quelle/intro/blender/szene.py` baut
 Das Intro läuft einmal je Tab (`sessionStorage`, Feld `intro`), nicht bei reduzierter Bewegung oder Datensparen, und weicht nach 3,5 s der Startseite, wenn der Film nicht startet.
 
 ## Gegenstand zum Drehen
-Jede Projektseite zeigt im Bildfeld der Karte einen Gegenstand aus dem Intro (`"gegenstand"` in `quelle/projekte.json`, `js/drehen.js`). Es sind 36 Ansichten in einem Bilderbogen `bilder/dreh-<name>.webp`, dazu ein Standbild `-1.webp`. Erzeugen: `quelle/intro/blender/gegenstand.py` (Aufruf steht oben in der Datei), danach `gegenstand_bogen.py`. Ohne `gegenstand` bleibt der Kupferstich.
+Jede Projektseite zeigt im Bildfeld der Karte einen Gegenstand aus dem Intro (`"gegenstand"` in `quelle/projekte.json`, `js/drehen.js`), dazu ein eigens gebauter Fernseher für „Fenster-Vollbild“. Es sind 36 Ansichten in einem Bilderbogen `bilder/dreh-<name>.webp`, dazu ein Standbild `-1.webp`. Erzeugen: `quelle/intro/blender/gegenstand.py` (Aufruf steht oben in der Datei), danach `gegenstand_bogen.py`. Ohne `gegenstand` bleibt der Kupferstich.
 
 ## Zwei Sprachen
 Deutsch ist die Vorlage, Englisch entsteht beim Bauen unter `en/`. `bauen.py` bricht ab, wenn eine Übersetzung fehlt oder der Aufbau einer Seite abweicht.
@@ -109,3 +109,6 @@ Deutsch ist die Vorlage, Englisch entsteht beim Bauen unter `en/`. `bauen.py` br
 
 ## Easter Egg: Kartenhaus
 Karten auf der Startseite rasten aufeinander ein, die Kante leuchtet golden (`stapeln` in `js/tisch.js`). Liegen alle offenen Karten auf einem Stapel, baut `baueHaus` aus fünf Karten ein Kartenhaus, die fehlende kommt aus dem Karussell dazu. Am Handy genügt es, eine Karte knapp eine Sekunde zu halten. Antippen lässt das Haus einstürzen. Mit weniger als fünf Projekten passiert nichts.
+
+## Browser-Erweiterung „Fenster-Vollbild“
+Quelle in `quelle/erweiterung/` (Texte deutsch und englisch in `_locales/`). Nach Änderungen `python quelle/erweiterung_packen.py` ausführen, das schreibt `downloads/fenster-vollbild.zip`. Die Vorführung auf der Seite steckt in `js/fenster.js` und benutzt den Introfilm.

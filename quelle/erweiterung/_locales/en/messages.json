@@ -1,0 +1,5 @@
+{
+  "name": { "message": "Window Fullscreen for YouTube" },
+  "beschreibung": { "message": "Alt+W enlarges the video to fill the browser window, with comments beside it. Alt+C hides them. Not a YouTube product." },
+  "griff": { "message": "Show or hide comments (Alt+C)" }
+}

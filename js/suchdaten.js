@@ -31,6 +31,12 @@ window.SUCHDATEN = [
 "u": "lineage.html"
 },
 {
+"a": "Projekt",
+"t": "Fenster-Vollbild",
+"x": "Browser-Erweiterung für YouTube: Das Video füllt das Fenster, die Kommentare stehen daneben.",
+"u": "fenster-vollbild.html"
+},
+{
 "a": "Seite",
 "t": "Projekte",
 "x": "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.",

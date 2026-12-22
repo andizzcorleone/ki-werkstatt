@@ -1,0 +1,23 @@
+/* Fenster-Vollbild: Video links über 80 % der Breite, rechts die Kommentare */
+#fvb-seite, #fvb-griff { display: none; }
+html.fvb-an, html.fvb-an body { overflow: hidden !important; }
+html.fvb-an #movie_player {
+  position: fixed !important; inset: 0 auto auto 0 !important; z-index: 99999 !important;
+  width: 80vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; border-radius: 0 !important;
+}
+html.fvb-an.fvb-zu #movie_player { width: 100vw !important; }
+html.fvb-an :is(#masthead-container, #guide, tp-yt-app-drawer, ytd-mini-guide-renderer, #secondary, #below, #chat) { display: none !important; }
+html.fvb-an #fvb-seite {
+  display: block; position: fixed; top: 0; right: 0; z-index: 99998; width: 20vw; height: 100vh; margin: 0; padding: 12px;
+  box-sizing: border-box; overflow-y: auto; background: #fff;
+}
+html[dark].fvb-an #fvb-seite { background: #0f0f0f; }
+html.fvb-an #fvb-seite ytd-comments { display: block; width: 100%; max-width: none; margin: 0; }
+html.fvb-an.fvb-zu #fvb-seite { display: none; }
+html.fvb-an #fvb-griff {
+  display: block; position: fixed; top: 50%; right: 20vw; z-index: 100000; width: 16px; height: 64px; padding: 0; translate: 0 -50%;
+  border: 0; border-radius: 8px 0 0 8px; background: #80808080; cursor: pointer;
+}
+html.fvb-an #fvb-griff::before { content: "›"; color: #fff; font: 20px/64px sans-serif; }
+html.fvb-an.fvb-zu #fvb-griff { right: 0; } html.fvb-an.fvb-zu #fvb-griff::before { content: "‹"; }
+html.fvb-an #fvb-griff:hover, html.fvb-an #fvb-griff:focus-visible { background: #808080cc; }

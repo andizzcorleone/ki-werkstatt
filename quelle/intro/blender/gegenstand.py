@@ -1,4 +1,4 @@
-"""Die fünf Gegenstände aus dem Intro einzeln, rundum gerendert mit durchsichtigem Hintergrund (Baupläne aus szene.py).
+"""Die fünf Gegenstände aus dem Intro und der Fernseher einzeln, rundum gerendert mit durchsichtigem Hintergrund (Baupläne aus szene.py).
 Aufruf: blender -b --factory-startup -P gegenstand.py -- breit GRÖSSExGRÖSSE PROBEN ZIEL BILDER[:NAME,NAME] [cpu]
 Danach: py -3.14 gegenstand_bogen.py ZIEL  (setzt je Gegenstand einen Bilderbogen für die Website zusammen)"""
 import os, sys
@@ -13,7 +13,23 @@ w = D.worlds.new("Welt"); S.world = w; w.use_nodes = True; t = w.node_tree; h = 
 def flaeche(ort, ziel, kraft, farbe, gr):
     l = D.lights.new("Licht", "AREA"); l.energy = kraft; l.color = farbe; l.size = gr; o = D.objects.new("Licht", l); o.location = ort; o.rotation_euler = (Vector(ziel) - Vector(ort)).to_track_quat("-Z", "Y").to_euler(); S.collection.objects.link(o)
 c = D.cameras.new("Kamera"); cam = D.objects.new("Kamera", c); S.collection.objects.link(cam); S.camera = cam; c.angle = math.radians(24)
-for name, f in (("mikrofon", mikrofon), ("globus", globus), ("kartenhaus", kartenhaus), ("obst", obst), ("regal", regal)):
+def fernseher(g):  # kleiner Röhrenfernseher, kommt im Intro nicht vor
+    quader("Gehäuse", (.80, .40, .56), KIRSCH, g, (0, 0, .78), .10); quader("Rücken", (.56, .16, .40), DUNKEL, g, (0, .50, .78), .09)
+    quader("Blende", (.735, .02, .495), PETROL, g, (0, -.40, .78), .018); quader("Rahmen", (.505, .03, .43), DUNKEL, g, (-.20, -.415, .78), .028)
+    n, m, p, u = 25, 33, [], []   # gewölbte Bildröhre mit runden Ecken
+    for i in range(n):
+        for j in range(m):
+            a, b = 2 * j / (m - 1) - 1, 2 * i / (n - 1) - 1; p.append((-.20 + .455 * a * math.sqrt(1 - .13 * b * b), -.448 - .055 * (1 - a * a) * (1 - b * b) ** .5 if abs(b) < 1 else -.448, .78 + .385 * b * math.sqrt(1 - .13 * a * a))); u.append(((a + 1) / 2, (b + 1) / 2))
+    s, t, b = stoff("Bildschirm", rau=.08, Coat_Weight=1., Coat_Roughness=.03); f = bild(t, os.path.join(hier, "..", "..", "..", "bilder", "motiv-weltlage.webp"), True, kn(t, "ShaderNodeTexCoord").outputs["UV"]); t.links.new(f.outputs[0], b.inputs["Base Color"]); t.links.new(f.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 1.1
+    ding("Bildschirm", p, gitterflaechen(n, m, False), s, True, g, u)
+    for z, r in ((1.08, .10), (.83, .075)):
+        q = gruppe("Knopf", g); q.location = (.52, -.415, z); q.rotation_euler = (math.pi / 2, 0, 0); dreh("Knopf", [(r * 1.18, 0), (r * 1.18, .022), (r, .03), (r * .92, .085), (r * .8, .095), (0, .095)], MESSING, q, .008, 64); quader("Kerbe", (.007, r * .36, .005), DUNKEL, q, (0, r * .48, .097), .002)
+    for i in range(6): quader("Schlitz", (.135, .008, .011), DUNKEL, g, (.52, -.42, .42 + .046 * i), .004)
+    for x in (-1, 1):
+        for y in (-1, 1): rohr("Bein", [(x * .60, y * .26, .24), (x * .70, y * .33, .02)], .032, MESSING, g); kugel("Fuß", .04, GUMMI, g, (x * .70, y * .33, .04), 16)
+        rohr("Antenne", [(x * .03, .1, 1.36), (x * .52, .14, 2.02)], .011, CHROM, g); kugel("Spitze", .027, CHROM, g, (x * .52, .14, 2.02), 16)
+    kugel("Sockel", .12, DUNKEL, g, (0, .1, 1.32), 32)
+for name, f in (("mikrofon", mikrofon), ("globus", globus), ("kartenhaus", kartenhaus), ("obst", obst), ("regal", regal), ("fernseher", fernseher)):
     if nur and name not in nur.split(","): continue
     g = gruppe(name); alt = set(D.objects); f(g)
     for o in list(g.children_recursive):
@@ -26,7 +42,7 @@ for name, f in (("mikrofon", mikrofon), ("globus", globus), ("kartenhaus", karte
     lichter = set(D.objects) - lichter; hebung = math.radians(24 if name == "obst" else 12)
     richtung = Vector((0, -math.cos(hebung), math.sin(hebung))); cam.rotation_euler = (-richtung).to_track_quat("-Z", "Y").to_euler()
     halb = max(weit * 1.02, (hoch * math.cos(hebung) + 2 * weit * math.sin(hebung)) / 2) * 1.05; cam.location = Vector((0, 0, mitte)) + richtung * (halb / math.tan(c.angle / 2) + weit * .6)
-    dreht = D.objects[g["kugel"]] if "kugel" in g else g; start = dreht.rotation_euler[2] + {"kartenhaus": .55, "regal": -.35, "mikrofon": -.4, "globus": -1.9}.get(name, 0)   # beim Globus dreht sich nur die Kugel
+    dreht = D.objects[g["kugel"]] if "kugel" in g else g; start = dreht.rotation_euler[2] + {"kartenhaus": .55, "regal": -.35, "fernseher": -.35, "mikrofon": -.4, "globus": -1.9}.get(name, 0)   # beim Globus dreht sich nur die Kugel
     for i in range(anzahl):
         ziel = os.path.join(os.path.abspath(ZIEL), f"{name}_{i:02d}.png")
         if os.path.exists(ziel): continue

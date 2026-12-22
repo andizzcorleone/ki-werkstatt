@@ -224,5 +224,13 @@
     "\"Weiterhören\"": "\"Keep listening\"",
     "\"Beenden\"": "\"Close\"",
     "\"Weiterhören ab \"": "\"Resume at \""
+  },
+  "fenster.js": {
+    "\"Zurück zur Seite\"": "\"Back to the page\"",
+    "\"Fenster-Vollbild\"": "\"Window fullscreen\"",
+    "\"Kommentare einblenden\"": "\"Show comments\"",
+    "\"Kommentare ausblenden\"": "\"Hide comments\"",
+    "\"Beispielvideo abspielen\"": "\"Play sample video\"",
+    "\"Beispielvideo anhalten\"": "\"Pause sample video\""
   }
 }

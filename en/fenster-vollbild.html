@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-wurzel="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#17312f">
+<meta name="description" content="Browser extension for YouTube: the video fills the window, with the comments beside it.">
+<title>Window Fullscreen: KI-Werkstatt</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="KI-Werkstatt">
+<meta property="og:title" content="Window Fullscreen: KI-Werkstatt">
+<meta property="og:description" content="Browser extension for YouTube: the video fills the window, with the comments beside it.">
+<meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/en/fenster-vollbild.html">
+<meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KI-Werkstatt: Built with AI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://andizzcorleone.github.io/ki-werkstatt/fenster-vollbild.html">
+<link rel="alternate" hreflang="en" href="https://andizzcorleone.github.io/ki-werkstatt/en/fenster-vollbild.html">
+<link rel="alternate" hreflang="x-default" href="https://andizzcorleone.github.io/ki-werkstatt/fenster-vollbild.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/stil.css?v=40f0adee">
+<script src="../js/uebergang.js?v=61a1a4d6"></script>
+</head>
+<body class="projekt vorlage-anwendung seite-fenster-vollbild einseitig">
+<a class="sprung" href="#inhalt">Skip to content</a>
+<header class="kopf">
+  <a class="marke" href="index.html" aria-label="KI-Werkstatt, to the home page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>KI-Werkstatt</span></a>
+  <nav aria-label="Pages">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Home</span></a>
+    <a href="projekte.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projects</span></a>
+    <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>About me</span></a>
+  </nav>
+  <p class="sprachwahl" id="sprachwahl"><a href="../fenster-vollbild.html" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a><b>EN</b></p>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search</span></button>
+</header>
+<main id="inhalt">
+<section class="buehne buehne-petrol">
+<div class="buehne-karte">
+<span class="buehne-bild dreh" data-dreh="fernseher" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="Rotate the television" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0"><img src="../bilder/dreh-fernseher-1.webp" width="448" height="448" alt="" draggable="false"><span class="dreh-bild"></span><svg class="dreh-zeichen" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4M12 16l3-3M12 16l3 3"/></svg></span>
+<p class="zurueck"><a href="projekte.html#werkzeuge"><span aria-hidden="true">←</span> Projects: Tools</a></p>
+<h1>Window Fullscreen</h1>
+<p class="lead">A small browser extension for YouTube: the video fills the window, with the comments beside it.</p>
+<p class="klein">It sends and stores nothing. A private project, not a YouTube product.</p>
+</div>
+  <ul class="regeln tasten">
+    <li><kbd>Alt</kbd> <kbd>W</kbd> <span>Video fills the window</span></li>
+    <li><kbd>Alt</kbd> <kbd>C</kbd> <span>Comments off and on</span></li>
+  </ul>
+  <p class="laden"><a class="knopf haupt" href="../downloads/fenster-vollbild.zip" download>Get the extension</a> <small>ZIP, 3 KB, for desktop Chrome and Edge</small></p>
+</section>
+<section class="vorfuehrung" aria-label="Demo">
+  <div id="fenster" class="fenster" data-ansicht="normal">
+    <p class="fenster-kopf" aria-hidden="true"><i></i><i></i><i></i><span>Sample page</span></p>
+    <div class="fenster-seite">
+      <div class="fenster-leiste" aria-hidden="true"><b></b><i></i><i></i></div>
+      <div class="fenster-video"><video id="fenster-film" muted loop playsinline preload="none" poster="../bilder/fenster-vollbild.webp" aria-hidden="true"></video><button type="button" id="fenster-start" class="sp-play" hidden></button></div>
+      <div class="fenster-titel"><b>The workshop at night</b><i></i></div>
+      <div class="fenster-vorschlaege" aria-hidden="true">
+          <span><img src="../bilder/motiv-karten.webp" width="720" height="576" alt=""><i></i></span>
+          <span><img src="../bilder/motiv-weltlage.webp" width="720" height="576" alt=""><i></i></span>
+          <span><img src="../bilder/motiv-obstsalat.webp" width="720" height="576" alt=""><i></i></span>
+          <span><img src="../bilder/motiv-lineage.webp" width="720" height="576" alt=""><i></i></span>
+      </div>
+      <div class="fenster-kommentare"><b>Comments</b>
+        <ul>
+          <li><i>M</i><p><b>Mira</b>Now I can finally see what is on the cards.</p></li>
+          <li><i>J</i><p><b>Jonas</b>Alt+W is muscle memory by now.</p></li>
+          <li><i>L</i><p><b>Lea</b>That globe at second three!</p></li>
+          <li><i>T</i><p><b>Tom</b>Reading comments and still seeing everything.</p></li>
+          <li><i>E</i><p><b>Emre</b>Where can I get a lamp like that?</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="fenster-knoepfe">
+    <button type="button" id="fenster-gross" class="haupt" aria-pressed="false" hidden>Window fullscreen</button>
+    <button type="button" id="fenster-still" aria-pressed="false" disabled hidden>Hide comments</button>
+  </div>
+  <ol class="einbau">
+    <li><b>Unzip</b> Extract the ZIP to a folder that can stay there.</li>
+    <li><b>Open</b> <code>chrome://extensions</code> in Chrome or <code>edge://extensions</code> in Edge. Turn on developer mode.</li>
+    <li><b>Load</b> Choose “Load unpacked” and select the folder.</li>
+  </ol>
+</section>
+<nav class="naechstes" aria-label="Next project">
+<div class="auslage">
+<a class="karte karte-gelb" href="power-bi.html">
+<span class="karte-bild motiv"><img class="stich" src="../bilder/motiv-power-bi-stich.webp" width="720" height="576" alt=""><img class="gemalt" src="../bilder/motiv-power-bi.webp" width="720" height="576" alt=""></span>
+<span class="karte-text"><small>Next project</small><strong>Power BI Update</strong><span>A new episode and a short article every week.</span></span>
+</a>
+</div>
+<a class="naechstes-knopf" href="power-bi.html">Next project: <b>Power BI Update</b> <span aria-hidden="true">→</span></a>
+</nav>
+</main>
+<footer class="fuss">
+  <p>A personal project. Texts, voices and card art are made with AI tools.</p>
+  <p><a href="impressum.html">Legal notice</a> <a href="datenschutz.html">Privacy</a></p>
+</footer>
+<script src="../js/en/suche.js?v=8b289238"></script>
+<script src="../js/en/weiter.js?v=df67d36b"></script>
+<script src="../js/sprache.js?v=80ec21d3"></script>
+<script src="../js/en/fenster.js?v=a6a3317e"></script>
+<script src="../js/linse.js?v=9faf64ec"></script>
+<script src="../js/drehen.js?v=6d153e45"></script>
+</body>
+</html>
