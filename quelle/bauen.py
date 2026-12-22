@@ -40,7 +40,7 @@ FEST = {
     "datenschutz": ("Datenschutz: KI-Werkstatt", "Datenschutzerklärung", []),
     "404": ("Seite nicht gefunden: KI-Werkstatt", "Seite nicht gefunden", []),
 }
-EINSEITIG = ("index", "projekte", "ueber-mich", "404")  # am PC genau ein Bildschirm
+EINSEITIG = ("index", "projekte", "ueber-mich", "impressum", "datenschutz", "404")  # am PC genau ein Bildschirm
 OHNE_VORSCHAU = ("impressum", "datenschutz", "404")
 
 

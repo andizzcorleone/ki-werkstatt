@@ -372,7 +372,7 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
 
 /* Unterseiten: Papier und Karton auf demselben Filz */
 .papier, .folge, .einzelfolge, .nachbar, .recht, .themen-block, .seite-ueber-mich .text { background-color: var(--flaeche); box-shadow: inset 0 0 0 1px var(--linie), 0 2px 3px #0006, 0 18px 28px -14px #000a; }
-.recht { max-width: 52rem; margin-block: 1.5rem; margin-left: max(1.25rem, calc(50vw - 35rem)); padding: clamp(1.4rem, 4vw, 3rem); border-radius: 14px; } .schirm .text.recht { margin: 1.5rem var(--rand); width: 52rem; }
+.recht { max-width: 52rem; margin-block: 1.5rem; margin-left: max(1.25rem, calc(50vw - 35rem)); padding: clamp(1.4rem, 4vw, 3rem); border-radius: 14px; }
 .themen-block { padding: 1.2rem 1.1rem; border-radius: 14px; } .themen-block h2 { margin: 0 .8rem .6rem; }
 .seite-ueber-mich .text { padding: clamp(1.4rem, 4vw, 2.2rem); border-radius: 14px; } .seite-ueber-mich .text h2:first-child { margin-top: 0; }
 #globus { background: radial-gradient(circle at 50% 52%, #000c 62%, #0000 68%); }
@@ -401,3 +401,10 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
 .motiv > .stich, .motiv > .gemalt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; } .buehne-bild > img { object-position: 50% 42%; }
 .motiv > .gemalt { -webkit-mask: radial-gradient(circle var(--linse) at var(--mx, 50%) var(--my, 50%), #000 38%, #000b 62%, #0000 100%); mask: radial-gradient(circle var(--linse) at var(--mx, 50%) var(--my, 50%), #000 38%, #000b 62%, #0000 100%); }
 @media (max-width: 51.99rem) { .motiv.blick, .buehne-bild.blick { --linse: 5.5rem; } }
+
+/* Impressum und Datenschutz: am PC in Spalten auf einem Bildschirm. Passt es bei starker Vergrößerung nicht, scrollt nur das Blatt. */
+.recht h1 { white-space: nowrap; font-size: clamp(1.5rem, 7.2vw, 3.4rem); } .text.recht > .recht-text, .recht-text > * { max-width: none; } .recht-text > h2:first-child { margin-top: 0; }
+.schirm .text.recht { margin: 0; width: auto; max-width: none; max-height: calc(100% - .6rem); overflow-y: auto; padding: 1.6rem 2.2rem; } .schirm .recht h1 { font-size: 2.6rem; margin-bottom: 1rem; }
+.schirm .recht-text { columns: 3; column-gap: 2.8rem; font-size: 1rem; line-height: 1.45; } .schirm .recht-text > * { max-width: none; } .schirm .recht-text h2 { font-size: 1.15rem; margin: 1.1rem 0 .25rem; break-after: avoid; } .schirm .recht-text > h2:first-child { margin-top: 0; } .schirm .recht-text p { margin-bottom: .55rem; orphans: 2; widows: 2; }
+.schirm .seite-impressum .text.recht { width: 74rem; max-width: 100%; } .schirm .seite-impressum .recht-text { columns: 2; }
+@media (max-height: 640px) { .schirm .text.recht { padding: 1rem 1.6rem; } .schirm .recht h1 { font-size: 2rem; margin-bottom: .6rem; } .schirm .recht-text { line-height: 1.36; column-gap: 2.2rem; } .schirm .recht-text h2 { margin-top: .75rem; } .schirm .recht-text p { margin-bottom: .4rem; } }
