@@ -13,6 +13,8 @@ from itertools import groupby
 from pathlib import Path
 from urllib.parse import urlparse
 
+import schichten
+
 Q = Path(__file__).resolve().parent
 ZIEL = Q.parent
 e = html.escape
@@ -256,6 +258,7 @@ def projektseite(p, kategorien):
     datei = Q / "seiten" / f"{p['id']}.html"
     inhalt = datei.read_text(encoding="utf-8").strip() if datei.exists() else ""
     # Eine Inhaltsdatei kann das Motiv in der Bühne durch etwas Eigenes ersetzen
+    inhalt = schichten.einsetzen(inhalt)
     m = re.match(r"<!-- Bühne -->\n(.*?)<!-- Ende Bühne -->\n", inhalt, re.S)
     if m:
         rechts, inhalt = m[1].rstrip(), inhalt[m.end():]

@@ -152,7 +152,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--link); padding: .65rem
 .nachbar:hover b { text-decoration: underline; text-underline-offset: .2em; }
 
 /* Weltlage */
-#globus { display: block; width: 100%; max-width: 27rem; aspect-ratio: 1; margin-inline: auto; cursor: grab; touch-action: pan-y; } #globus:active { cursor: grabbing; }
+#globus { position: relative; width: 100%; max-width: 27rem; aspect-ratio: 1; margin-inline: auto; } #globus canvas { position: absolute; inset: 0; width: 100%; height: 100%; } #globus canvas:last-child { cursor: grab; touch-action: pan-y; } #globus canvas:last-child.ort { cursor: pointer; } #globus canvas:last-child:active { cursor: grabbing; }
 .themen-block h2 { margin: .8rem 0 .6rem; }
 .themen { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem 1rem; }
 .themen b { font-weight: 400; } .themen span { flex: 0 0 3.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -408,3 +408,27 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
 .schirm .recht-text { columns: 3; column-gap: 2.8rem; font-size: 1rem; line-height: 1.45; } .schirm .recht-text > * { max-width: none; } .schirm .recht-text h2 { font-size: 1.15rem; margin: 1.1rem 0 .25rem; break-after: avoid; } .schirm .recht-text > h2:first-child { margin-top: 0; } .schirm .recht-text p { margin-bottom: .55rem; orphans: 2; widows: 2; }
 .schirm .seite-impressum .text.recht { width: 74rem; max-width: 100%; } .schirm .seite-impressum .recht-text { columns: 2; }
 @media (max-height: 640px) { .schirm .text.recht { padding: 1rem 1.6rem; } .schirm .recht h1 { font-size: 2rem; margin-bottom: .6rem; } .schirm .recht-text { line-height: 1.36; column-gap: 2.2rem; } .schirm .recht-text h2 { margin-top: .75rem; } .schirm .recht-text p { margin-bottom: .4rem; } }
+
+/* Weltlage: Schichten in den Farben des Atlas, jede führt an ihre Stelle dort */
+.a-meer { fill: #cfdfe8; } .a-land { fill: #f5f3ee; stroke: #8aa2ae; stroke-width: .8; } .a-fokus { fill: #e3d3ae; stroke: #8aa2ae; stroke-width: .8; }
+.schicht:not([data-schicht="0"]) .a-fokus { fill: #c8361b; fill-opacity: .2; stroke: #c8361b; stroke-opacity: .5; }
+.a-ort { fill: #c8361b; stroke: #fffaf0; stroke-width: 3; } .a-ort1 { fill: #0a7a8a; } .a-ort3 { fill: #6b4a8a; }
+.a-weg { fill: none; stroke: #7c2d1c; stroke-width: 3.5; stroke-dasharray: 9 7; stroke-linejoin: round; }
+svg.schicht a text { font: 700 23px var(--titel); fill: #17211f; paint-order: stroke; stroke: #fffaf0; stroke-width: 5px; stroke-linejoin: round; } svg.schicht a .a-mass { font-size: 20px; fill: #7c2d1c; }
+.schicht a { cursor: pointer; } .schicht a:hover text { text-decoration: underline; } .seite-weltlage .aktiv .stapel, .seite-weltlage .aktiv .schicht { pointer-events: none; } .seite-weltlage .aktiv .schicht.dran { pointer-events: auto; }
+[hidden].stapel, [hidden].szene-schritte { display: none !important; }
+.folgen-wahl { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 0; } .folgen-wahl button[aria-pressed="true"] { background: var(--gelb); border-color: var(--gelb); color: #17211f; }
+.szenen-links { list-style: none; margin: .5rem 0 0; padding: 0; } .szenen-links li { margin: 0; } .einblick-start { display: inline-block; padding: .6rem 0; font-weight: 600; }
+.schirm .aktiv .szene-schritte .szenen-links li { padding: .12rem 0; margin: 0; border: 0; } .schirm .szenen-links a { font-size: 1rem; }
+.schirm .aktiv .einblick { max-height: 0; opacity: 0; overflow: hidden; visibility: hidden; transition: max-height .35s, opacity .3s, visibility .3s; } .schirm .aktiv .dran .einblick { max-height: 19rem; opacity: 1; visibility: visible; }
+.schirm .aktiv .einblick p { max-height: none; opacity: 1; } .schirm .seite-weltlage .aktiv .szene-text { align-self: center; }
+@media (max-width: 74.99rem) { .aktiv .szenen-links { display: none; } .folgen-wahl { margin-top: .3rem; flex-wrap: nowrap; } .folgen-wahl button { min-height: 44px; padding-inline: .7rem; font-size: .95rem; } .aktiv .einblick-start { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 51.99rem) { svg.schicht a text { font-size: 36px; stroke-width: 7px; } svg.schicht a .a-mass { font-size: 30px; } .a-ort { r: 12px; } }
+.folgen-wahl[hidden] { display: none; }
+.schirm .seite-weltlage .aktiv .stapel { width: min(74%, 70vh); }
+@media (max-height: 720px) { .schirm .seite-weltlage .szene-text .gross { font-size: 2rem; margin-bottom: .5rem; } .schirm .seite-weltlage .aktiv .szene-schritte { margin-top: .9rem; } }
+@media (max-height: 620px) { .schirm .seite-weltlage .szene-text > p { display: none; } .schirm .seite-weltlage .einblick-start { padding: .3rem 0; } }
+@media (max-width: 51.99rem) { .seite-weltlage .aktiv .szene-text > p { display: none; } .seite-weltlage .aktiv .szene-schritte { min-height: 11.5rem; align-content: start; } .seite-weltlage .aktiv .stapel { width: min(82%, 39vh); } }
+/* Ohne JavaScript steht der Stapel fertig aufgefächert da */
+html:not(.js) .seite-weltlage .stapel { transform: rotateX(56deg) rotateZ(-32deg) scale(.75); } html:not(.js) .seite-weltlage .szene-raum { padding: 5rem 0; }
+html:not(.js) .seite-weltlage [data-schicht="0"] { transform: translateZ(-150px); } html:not(.js) .seite-weltlage [data-schicht="1"] { transform: translateZ(-50px); } html:not(.js) .seite-weltlage [data-schicht="2"] { transform: translateZ(50px); } html:not(.js) .seite-weltlage [data-schicht="3"] { transform: translateZ(150px); }

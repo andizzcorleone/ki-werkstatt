@@ -896,6 +896,10 @@ main { position: relative; min-height: 0; overflow: hidden; }
 .infodlg::backdrop { background: rgba(10, 20, 26, .55); }
 .infodlg h2 { font: 700 26px/1.1 var(--f-head); margin: 0 0 10px; } .infodlg p { margin: 0 0 10px; line-height: 1.45; }
 .infodlg form { margin: 14px 0 0; }
+.lagen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; flex: none; }
+.lagen button { font: 600 12.5px/1.2 var(--f-body); color: var(--muted); background: none; border: 0; border-top: 3px solid var(--rule); padding: 6px 0 4px; min-height: 30px; text-align: left; cursor: pointer; }
+.lagen button:hover { color: var(--ink); } .lagen button[aria-current] { color: var(--ink); border-top-color: #f4bd2a; font-weight: 700; }
+.eyebrow .lage { background: #f4bd2a; color: #17211f; border-radius: 3px; padding: 1px 5px; letter-spacing: .06em; }
 @media (max-width: 899px) { .ki { display: none; } }
 /* Farben und Material der KI-Werkstatt: Filz, Karton, Gelb. Die Karte selbst bleibt unverändert. */
 :root { --bg: #f1ebdc; --panel: #fbf7ec; --ink: #17211f; --muted: #55635e; --rule: #d6ccb4; --chip: #ece4d1; --shadow: 0 2px 4px rgba(0, 0, 0, .25), 0 14px 26px -10px rgba(0, 0, 0, .45); --f-marke: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif; }

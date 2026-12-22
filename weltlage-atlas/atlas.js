@@ -884,7 +884,7 @@ async function folgeView(id, sceneId) {
     loadMedien(id).then(mb => { if ($("medBtn") && S.epId === id) $("medBtn").hidden = !mb || !D.medien; });
     loadText(id).then(tx => { if ($("textBtn") && S.epId === id) $("textBtn").hidden = !tx; });
     loadTakte(id).then(() => { if (S.epId === id && S.view === "folge") stageBuild(); });
-    if (Player.id !== id && (!Player.id || Player.audio.paused)) Player.load(id, false);
+    if (Player.id !== id && (!Player.id || Player.audio.paused)) { if (sceneId && ep.scenes.some(s => s.id === sceneId)) store.set("pos-" + id, cueOf(ep, sceneId) + .05); Player.load(id, false); }
   }
   let idx = Math.max(0, ep.scenes.findIndex(s => s.id === sceneId));
   if (!sceneId && first && Player.id === id && S.follow && !Player.audio.paused) idx = sceneIndexAt(ep, Player.audio.currentTime);
@@ -900,6 +900,16 @@ function sceneIndexAt(ep, t) {
   let sid = ep.cues?.[0]?.[1];
   for (const [ct, s] of ep.cues || []) { if (t >= ct) sid = s; else break; }
   return Math.max(0, ep.scenes.findIndex(s => s.id === sid));
+}
+const LAGEN = ["Geografie", "Geschichte", "Akteure", "Szenarien"];
+const cueOf = (ep, id) => (ep.cues.find(c => c[1] === id) || [0])[0];
+const lageVon = (ep, sc) => ep.chapters.filter(c => cueOf(ep, sc.id) >= c[1] - 1).pop()[0];
+const lagenHtml = (ep, sc) => { const da = lageVon(ep, sc); return `<nav class="lagen" aria-label="Schichten der Folge">${LAGEN.map(n => `<button type="button" data-lage="${n}" ${n === da ? 'aria-current="step"' : ""}>${n}</button>`).join("")}</nav>`; };
+function zurLage(name) {
+  const ep = D.episodes[S.epId], t = ep.chapters.find(c => c[0] === name)[1], i = ep.scenes.findIndex(s => cueOf(ep, s.id) >= t - 1), z = cueOf(ep, ep.scenes[i].id) + .05, au = Player.audio;
+  store.set("pos-" + ep.id, z);
+  if (Player.id === ep.id) { if (au.readyState) au.currentTime = z; else au.addEventListener("loadedmetadata", () => { au.currentTime = z; }, { once: true }); }
+  showScene(i, true);
 }
 function showScene(i, fly) {
   const ep = D.episodes[S.epId]; if (!ep) return;
@@ -930,7 +940,7 @@ function showScene(i, fly) {
   clearTimeout(ST.timer);
   $("scene").innerHTML = `
     ${im ? `<button type="button" class="ph" data-img="${sc.image}"${gal.length > 1 ? ` data-gal="${gal.join(",")}"` : ""} aria-label="Bild vergrößern${gal.length > 1 ? `, ${gal.length} Fotos` : ""}: ${esc(im.caption)}"><img src="${im.file}" alt="${esc(im.caption)}">${gal.length > 1 ? `<span class="gc num">${gal.length} Fotos</span>` : ""}<span>Foto: ${esc(im.credit)}</span></button>` : ""}
-    <div class="eyebrow ev">${esc(sc.kicker)}<span style="float:right;color:var(--muted)" class="num">${i + 1} / ${n}</span></div>
+    ${lagenHtml(ep, sc)}<div class="eyebrow ev">${esc(sc.kicker)}<span style="float:right;color:var(--muted)" class="num">${i + 1} / ${n}</span></div>
     <h2>${esc(sc.title)}</h2>
     <div class="sbody"><p>${gloss(sc.text)}</p>
       ${sc.fig ? `<div class="fig"><b>${counter(sc.fig[0])}<span>${sc.fig[1] ? " " + esc(sc.fig[1]) : ""}</span></b><em>${esc(sc.fig[2])}</em></div>` : ""}
@@ -944,6 +954,7 @@ function showScene(i, fly) {
     </nav>`;
   $("prev").onclick = () => manual(i - 1); $("next").onclick = () => manual(i + 1);
   $("scene").querySelectorAll("[data-j]").forEach(b => b.onclick = () => manual(+b.dataset.j));
+  $("scene").querySelectorAll("[data-lage]").forEach(b => b.onclick = () => { const n = b.dataset.lage; zurLage(n); $("scene").querySelector(`[data-lage="${n}"]`)?.focus({ preventScroll: true }); });
   $("factLine")?.addEventListener("click", () => openFact("szene"));
   history.replaceState(null, "", `#folge-${ep.id}--${sc.id}`);
   setFocus(sc.focus, fly, sc.choro);
@@ -1030,7 +1041,7 @@ function stageHtml(ep, sc, i, n) {
     <span class="credit"></span><div class="sd"></div>
     <div class="tafel" hidden aria-live="polite"></div>
     <div class="cap">
-      <div class="eyebrow ev">${esc(sc.kicker)}</div>
+      <div class="eyebrow ev">${LAGEN.includes(lageVon(ep, sc)) ? `<b class="lage">${lageVon(ep, sc)}</b> ` : ""}${esc(sc.kicker)}</div>
       <h2><button type="button" id="stTitle" aria-label="${esc(sc.title)}: Szenentext zeigen">${esc(sc.title)}</button></h2>
       <div class="cfoot">
         <button type="button" class="cchip" id="stText" aria-label="Szenentext zeigen">Text</button>
@@ -2000,7 +2011,7 @@ const Player = (() => {
     $("pfill").style.width = p + "%"; $("pknob").style.left = p + "%";
     $("track").setAttribute("aria-valuenow", Math.round(p)); $("track").setAttribute("aria-valuetext", fmtTime(t));
     $("ptime").textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
-    let ci = 0; ep.chapters.forEach(([, ct], i) => { if (t >= ct) ci = i; });
+    let ci = 0; ep.chapters.forEach(([, ct], i) => { if (t >= ct - .6) ci = i; });
     $("psub").textContent = ep.chapters[ci][0] + " · " + fmtTime(t);
     $("track").querySelectorAll(".cl").forEach(c => c.classList.toggle("on", +c.dataset.c === ci));
   }

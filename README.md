@@ -54,7 +54,8 @@ Je Technologie ein `<li>` in `quelle/seiten/ueber-mich.html` und ein Zeichen in 
 ## Aufbau
 - `quelle/`: Inhalte, Vorlage und Bauskript. Die HTML-Dateien im Hauptordner werden daraus erzeugt.
 - `js/config.js`: Basis-Adresse für alle Audiodateien. Bei einem Umzug auch `media-src` in `quelle/vorlage.html` anpassen.
-- `js/tisch.js`: Kartentisch der Startseite. `js/player.js`: Podcast-Player. `js/suche.js`: Schnellsuche. `js/globus.js`: Globus, Landpunkte aus Natural Earth (gemeinfrei).
+- `js/tisch.js`: Kartentisch der Startseite. `js/player.js`: Podcast-Player. `js/suche.js`: Schnellsuche. `js/globus.js`: der Globus aus dem Weltlage-Atlas. Seine Karten `bilder/erde-*.webp` zeichnet `py -3.14 quelle/erde.py` aus den Atlasdaten (Natural Earth, gemeinfrei).
+- `quelle/schichten.py`: baut auf der Weltlage-Seite die Folgenliste und die vier Schichten je Folge aus `weltlage-atlas/data`. Neue Folge: in `quelle/schichten.json` Kartenausschnitt, vier Kurztexte und Orte eintragen (Szenen-IDs aus der Folge), dann `quelle/erde.py` und `quelle/bauen.py` ausführen. Ohne Eintrag erscheint die Folge nur in der Liste und auf dem Globus.
 - `js/uebergang.js`: lässt Karten beim Seitenwechsel aufklappen (Browser ohne View Transitions wechseln normal).
 - `js/karten.js`: Kartengenerator, läuft vollständig im Browser.
 
