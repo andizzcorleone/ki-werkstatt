@@ -10,6 +10,9 @@ Statische Website mit Podcast, Projektseite und Kartengenerator. Keine Abhängig
 ## Impressum ändern
 `python quelle/angaben.py` fragt alle Angaben ab und baut die Seiten neu. Die Eingaben stehen in `quelle/angaben.json`, die nicht eingecheckt wird.
 
+## Linkvorschau
+`quelle/vorschau.py` erzeugt die Bilder in `bilder/`. Bei einer neuen Domain `ADRESSE` in `quelle/bauen.py` ändern.
+
 ## Aufbau
 - `quelle/`: Inhalte, Vorlage und Bauskript. Die HTML-Dateien im Hauptordner werden daraus erzeugt.
 - `js/config.js`: Basis-Adresse für alle Audiodateien. Bei einem Umzug auch `media-src` in `quelle/vorlage.html` anpassen.

@@ -11,6 +11,9 @@ Q = Path(__file__).resolve().parent
 ZIEL = Q.parent
 e = html.escape
 
+# Öffentliche Adresse, nur für die Linkvorschau. Bei einer eigenen Domain hier ändern.
+ADRESSE = "https://andizzcorleone.github.io/ki-werkstatt/"
+
 ANGABEN = Q / "angaben.json"  # persönliche Angaben, nicht eingecheckt
 FELDER = {
     "name": "[Vorname Nachname]", "strasse": "[Straße und Hausnummer]", "ort": "[PLZ und Ort]",
@@ -62,6 +65,21 @@ def folge(f, offen):
 </article>"""
 
 
+def linkvorschau(name, titel, beschreibung):
+    if name in ("impressum", "datenschutz", "404"):
+        return ""
+    bild, alt = (("vorschau-power-bi", "Power BI Update: Podcast und kurze Artikel") if name == "power-bi"
+                 else ("vorschau", "KI-Werkstatt: Drei Projekte, mit KI gebaut"))
+    werte = {
+        "og:type": "website", "og:locale": "de_DE", "og:site_name": "KI-Werkstatt",
+        "og:title": titel, "og:description": beschreibung,
+        "og:url": ADRESSE + ("" if name == "index" else f"{name}.html"),
+        "og:image": f"{ADRESSE}bilder/{bild}.png", "og:image:width": "1200", "og:image:height": "630", "og:image:alt": alt,
+    }
+    tags = "".join(f'\n<meta property="{k}" content="{e(v)}">' for k, v in werte.items())
+    return tags + '\n<meta name="twitter:card" content="summary_large_image">'
+
+
 def lies_angaben():
     return json.loads(ANGABEN.read_text(encoding="utf-8")) if ANGABEN.exists() else {}
 
@@ -84,6 +102,7 @@ def main():
         inhalt = inhalt.replace("{{folgen}}", "\n".join(folge(f, i == 0) for i, f in enumerate(folgen)))
         inhalt = angaben_einsetzen(inhalt, angaben)
         s = vorlage.replace("{{titel}}", e(titel)).replace("{{beschreibung}}", e(beschreibung))
+        s = s.replace("{{linkvorschau}}", linkvorschau(name, titel, beschreibung))
         s = s.replace("{{klasse}}", f"seite-{name}")
         s = s.replace("{{robots}}", '\n<meta name="robots" content="noindex">' if name in ("impressum", "datenschutz", "404") else "")
         for n in ("power-bi", "weltlage", "karten"):
