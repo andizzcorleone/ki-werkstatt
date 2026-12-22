@@ -4,11 +4,19 @@ Aufruf im Hauptordner:  python quelle/bauen.py
 """
 import html
 import json
+import re
 from pathlib import Path
 
 Q = Path(__file__).resolve().parent
 ZIEL = Q.parent
 e = html.escape
+
+ANGABEN = Q / "angaben.json"  # persönliche Angaben, nicht eingecheckt
+FELDER = {
+    "name": "[Vorname Nachname]", "strasse": "[Straße und Hausnummer]", "ort": "[PLZ und Ort]",
+    "telefon": "[Telefonnummer]", "email": "[E-Mail-Adresse]", "mailanbieter": "[E-Mail-Anbieter]",
+}
+ENTWURF = '<p class="hinweis">Entwurf mit Platzhaltern. Noch nicht veröffentlichen.</p>\n'
 
 SEITEN = {
     "index": ("KI-Werkstatt: Podcast, Geopolitik und Karten", "Ein Podcast zu Power BI und Fabric, ein Geopolitik-Format und ein Kartengenerator."),
@@ -54,13 +62,27 @@ def folge(f, offen):
 </article>"""
 
 
+def lies_angaben():
+    return json.loads(ANGABEN.read_text(encoding="utf-8")) if ANGABEN.exists() else {}
+
+
+def angaben_einsetzen(inhalt, angaben):
+    fertig = all(angaben.get(f) for f in FELDER)
+    for f, platzhalter in FELDER.items():
+        inhalt = inhalt.replace(f"{{{{{f}}}}}", e(angaben.get(f) or platzhalter))
+    inhalt = inhalt.replace("{{tel}}", re.sub(r"[^+\d]", "", angaben.get("telefon", "").replace("(0)", "")))
+    return inhalt.replace("{{entwurf}}", "" if fertig else ENTWURF)
+
+
 def main():
+    angaben = lies_angaben()
     folgen = json.loads((Q / "folgen.json").read_text(encoding="utf-8"))
     vorlage = (Q / "vorlage.html").read_text(encoding="utf-8")
     for name, (titel, beschreibung) in SEITEN.items():
         inhalt = (Q / "seiten" / f"{name}.html").read_text(encoding="utf-8").strip()
         inhalt = inhalt.replace("{{anzahl}}", str(len(folgen)))
         inhalt = inhalt.replace("{{folgen}}", "\n".join(folge(f, i == 0) for i, f in enumerate(folgen)))
+        inhalt = angaben_einsetzen(inhalt, angaben)
         s = vorlage.replace("{{titel}}", e(titel)).replace("{{beschreibung}}", e(beschreibung))
         s = s.replace("{{klasse}}", f"seite-{name}")
         s = s.replace("{{robots}}", '\n<meta name="robots" content="noindex">' if name in ("impressum", "datenschutz", "404") else "")
@@ -74,6 +96,8 @@ def main():
     for f in folgen:
         if not (ZIEL / "audio" / f["datei"]).exists():
             print("Hinweis: nicht im Repo:", f["datei"])
+    fehlt = [f for f in FELDER if not angaben.get(f)]
+    print("Achtung, Impressum unvollständig: " + ", ".join(fehlt) if fehlt else "Impressum und Datenschutz sind ausgefüllt.")
 
 
 if __name__ == "__main__":
