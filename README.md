@@ -30,7 +30,7 @@ Je Technologie ein `<li>` in `quelle/seiten/ueber-mich.html` und ein Zeichen in 
 
 ## Neues Projekt ergänzen
 1. In `quelle/projekte.json` einen Eintrag anlegen. `id` wird zur Adresse und sollte sich danach nicht mehr ändern.
-2. Motiv als `quelle/motive/<name>.svg` ablegen: Feld 200 x 150, Farbe `currentColor`. Für die Startseite zusätzlich möglich: gemaltes Bild 720 x 576 als `bilder/<name>.webp`, eingetragen als `"bild": "<name>"`. Lange Titel bekommen mit `"trennung": "Karten|generator"` eine Trennstelle.
+2. Motiv als `quelle/motive/<name>.svg` ablegen: Feld 200 x 150, Farbe `currentColor`. Für die Startseite zusätzlich möglich: gemaltes Bild 720 x 576 als `bilder/<name>.webp` und deckungsgleich der Kupferstich als `bilder/<name>-stich.webp` (zu sehen ist der Stich, `js/linse.js` lässt am Mauszeiger das gemalte Bild durchscheinen), eingetragen als `"bild": "<name>"`. Lange Titel bekommen mit `"trennung": "Karten|generator"` eine Trennstelle.
 3. Inhalt als `quelle/seiten/<id>.html` schreiben (bei `podcast` freiwillig).
 4. `python quelle/bauen.py` ausführen. Fehlende oder falsche Angaben werden gemeldet.
 

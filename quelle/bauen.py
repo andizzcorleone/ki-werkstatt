@@ -69,6 +69,7 @@ def lade():
         pruefe(len(p.get("karte", "")) <= 60, "Kartentext ist länger als 60 Zeichen")
         pruefe((Q / "motive" / f"{p.get('motiv')}.svg").exists(), f"Motiv quelle/motive/{p.get('motiv')}.svg fehlt")
         pruefe(not p.get("bild") or (ZIEL / "bilder" / f"{p['bild']}.webp").exists(), f"Bild bilder/{p.get('bild')}.webp fehlt")
+        pruefe(not p.get("bild") or (ZIEL / "bilder" / f"{p['bild']}-stich.webp").exists(), f"Kupferstich bilder/{p.get('bild')}-stich.webp fehlt")
         if p.get("vorlage") == "podcast":
             pruefe(p.get("folgen") and (Q / p["folgen"]).exists(), "Datei mit den Folgen fehlt")
         else:
@@ -94,9 +95,11 @@ def lade():
 # ---------- Bausteine ----------
 
 def motivbild(p, wurzel="", klasse="karte-bild"):
-    """Gemaltes Bild, sonst das einfache Zeichen."""
+    """Kupferstich, darunter die gemalte Fassung für den Röntgenblick (js/linse.js). Ohne Bild das einfache Zeichen."""
     if p.get("bild"):
-        return f'<img class="{klasse}" src="{wurzel}bilder/{p["bild"]}.webp" width="720" height="576" alt="">'
+        def img(name, art):
+            return f'<img class="{art}" src="{wurzel}bilder/{name}.webp" width="720" height="576" alt="">'
+        return f'<span class="{klasse} motiv">{img(p["bild"] + "-stich", "stich")}{img(p["bild"], "gemalt")}</span>'
     return p["motiv"].replace("<svg ", f'<svg class="{klasse}" ', 1)
 
 
@@ -127,7 +130,7 @@ def tischkarte(p):
     return spielkarte(p["farbe"], f"{p['id']}.html", motivbild(p), p.get("trennung", p["titel"]).replace("|", "\u00ad"), p["karte"])
 
 
-KARTE_ICH = ("lila", "ueber-mich.html", '<span class="karte-foto"><img src="bilder/andreas.webp" width="546" height="568" alt=""></span>',
+KARTE_ICH = ("lila", "ueber-mich.html", '<span class="karte-foto motiv"><span class="gemalt"></span><img src="bilder/andreas.webp" width="546" height="568" alt=""></span>',
              "Über mich", "Wer hier die Karten mischt.")
 
 
@@ -315,7 +318,7 @@ def schreibe(pfad, titel, beschreibung, inhalt, skripte=(), aktiv="", klasse="",
         s = s.replace(f"{{{{nav_{n}}}}}", ' aria-current="page"' if f"{n}.html" == pfad else ' aria-current="true"' if n == aktiv else "")
     for k, v in {"titel": e(titel), "beschreibung": e(beschreibung), "klasse": klasse, "linkvorschau": vorschau, "robots": robots,
                  "themenfarbe": "#17312f",
-                 "skripte": "".join(f'<script src="{w}js/{j}.js"></script>\n' for j in skripte), "inhalt": inhalt, "wurzel": w}.items():
+                 "skripte": "".join(f'<script src="{w}js/{j}.js"></script>\n' for j in [*skripte, *(["linse"] if 'class="gemalt"' in inhalt else [])]), "inhalt": inhalt, "wurzel": w}.items():
         s = s.replace(f"{{{{{k}}}}}", v)
     assert "{{" not in s, f"{pfad}: Platzhalter übrig"
     (ZIEL / pfad).parent.mkdir(exist_ok=True)
