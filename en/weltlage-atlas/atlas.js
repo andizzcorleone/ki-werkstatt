@@ -914,7 +914,7 @@ function showScene(i, fly) {
   i = Math.max(0, Math.min(ep.scenes.length - 1, i)); S.scene = i;
   const sc = ep.scenes[i], n = ep.scenes.length;
   const cnt = {}; (sc.facts || []).forEach(f => cnt[f.status] = (cnt[f.status] || 0) + 1);
-  const lbl = { gemeldet: ["report", "reports"], recherche: ["looked up", "looked up"], berechnet: ["berechnet", "berechnet"], hintergrund: ["Background", "Background"], einschaetzung: ["Assessment", "assessments"] };
+  const lbl = { gemeldet: ["report", "reports"], recherche: ["looked up", "looked up"], berechnet: ["calculated", "calculated"], hintergrund: ["Background", "Background"], einschaetzung: ["Assessment", "assessments"] };
   const chips = Object.entries(cnt).map(([k, v]) => `<span class="badge b-${k}">${v} ${lbl[k][v === 1 ? 0 : 1]}</span>`).join("");
   const im = sc.image && D.bilder.images[sc.image];
   $("phmini").hidden = !im || !wide();
@@ -1242,7 +1242,7 @@ function openFact(tab, keep) {
     ? `<div class="fig"><b>${ep.corrections.count}</b><em>corrections before recording</em></div>
        <ul class="claims">${ep.corrections.items.map(c => `<li><b style="font-weight:600">${esc(c.what)}</b><small>${esc(c.why)}</small></li>`).join("")}</ul>
        ${ep.corrections.note ? `<p style="margin:0;font-size:14px;line-height:1.4"><span class="badge b-recherche">Addendum</span> ${esc(ep.corrections.note)}</p>` : ""}`
-    : `<ol class="srclist">${ep.sources.map(s => `<li>${s[2] ? `<a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[1])}</a>` : `<span>${esc(s[1])} (no link)</span>`}<br><small>${esc(s[0])}</small></li>`).join("")}</ol>
+    : `<ol class="srclist">${ep.sources.map(s => /^(Hintergrund|Background), /.test(s[1]) ? [s[1], s[0], s[2]] : s).map(s => `<li>${s[2] ? `<a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[1])}</a>` : `<span>${esc(s[1])} (no link)</span>`}<br><small>${esc(s[0])}</small></li>`).join("")}</ol>
        <h3 class="h" style="margin:6px 0 0;font-size:20px">Images</h3>
        <ul class="srclist">${[...new Set(ep.scenes.map(s => s.image).filter(Boolean))].map(k => { const b = D.bilder.images[k]; return b ? `<li>${esc(b.caption)}<br><small>Photo: ${esc(b.credit)} · <a href="${esc(b.page)}" target="_blank" rel="noopener">${esc(b.license)}, Wikimedia Commons</a></small></li>` : ""; }).join("")}</ul>
        ${D.regionen ? `<p style="margin:0;font-size:13px;color:var(--muted)">Regions and administrative borders: ${esc(D.regionen.source)}.</p>` : ""}
@@ -2090,7 +2090,7 @@ function route() {
   $("mapview").style.bottom = ""; $("scene") && ($("scene").style.height = "");
   const h = location.hash.slice(1) || "start";
   let m;
-  if ((m = h.match(/^folge-(.+?)(?:--(.+?))?(--belege)?$/))) { setNav("start"); const belege = m[3]; if (belege) { S.follow = false; $("follow").checked = false; } folgeView(m[1], m[2]).then(() => { if (belege) openFact("szene"); }); }
+  if ((m = h.match(/^folge-(.+?)(?:--(.+?))?(--belege|--quellen)?$/))) { setNav("start"); const belege = m[3]; if (belege) { S.follow = false; $("follow").checked = false; } folgeView(m[1], m[2]).then(() => { if (belege) openFact(belege === "--quellen" ? "quellen" : "szene"); }); }
   else if (h === "tracker") { setNav("tracker"); trackerView(); }
   else if (h === "glossar") { setNav("glossar"); glossarView(); }
   else if ((m = h.match(/^chronik(?:-(.+))?$/))) { setNav("chronik"); chronikView(m[1]); }

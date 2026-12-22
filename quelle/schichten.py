@@ -145,7 +145,8 @@ def einsetzen(inhalt):
     serie = lies("data/serie.json")["episodes"]
     liste = "\n".join(
         f'      <li data-folge="{f["id"]}" data-orte="{e(json.dumps(f["map"], ensure_ascii=False, separators=(",", ":")))}"><span>{T("KW")} {int(f["kw"][-2:])}</span> <b>{e(f["title"])}</b> '
-        f'<a href="weltlage-atlas/{lies("data/folgen/" + f["id"] + ".json")["audio"]}" aria-label="{e(f["title"].split(":")[0])}{T(" anhören")}">{T("Anhören, {} Min.").format(round(f["duration"] / 60))}</a></li>' for f in serie)
+        f'<a href="weltlage-atlas/{lies("data/folgen/" + f["id"] + ".json")["audio"]}" aria-label="{e(f["title"].split(":")[0])}{T(" anhören")}">{T("Anhören, {} Min.").format(round(f["duration"] / 60))}</a>'
+        f'<a class="quellen-weg" href="weltlage-atlas/#folge-{f["id"]}--{lies("data/folgen/" + f["id"] + ".json")["scenes"][0]["id"]}--quellen" aria-label="{T("Quellen")}: {e(f["title"].split(":")[0])}">{T("Quellen")}</a></li>' for f in serie)
     mit = [f for f in serie if f["id"] in cfg]
     wahl = "".join(f'<button type="button" data-folge="{f["id"]}" aria-pressed="{"false" if i else "true"}">{e(cfg[f["id"]]["kurz"])}</button>' for i, f in enumerate(mit))
     schritte = ""
