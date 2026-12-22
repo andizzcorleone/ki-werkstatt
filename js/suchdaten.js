@@ -9,7 +9,7 @@ window.SUCHDATEN = [
 {
 "a": "Projekt",
 "t": "Weltlage",
-"x": "Aufbau, Ablauf und Themen des Podcast-Formats Weltlage.",
+"x": "Podcast über Geopolitik mit Karte, Quellen und Faktencheck.",
 "u": "weltlage.html"
 },
 {
@@ -191,5 +191,17 @@ window.SUCHDATEN = [
 "t": "Praxis: Volltextsuche in DAX",
 "x": "TEXTCONTAINS prüft, ob ein Begriff vorkommt, TEXTSIMILARITY liefert einen Wert für die Relevanz. Voraussetzung ist ein Volltextindex ab Kompatibilitätsgrad 1708. Er kostet Speicher und verlängert die Aktualisierung, also nur für Spalten nutzen, in denen wirklich gesucht wird.",
 "u": "power-bi/2026-kw48.html#abschnitt-4"
+},
+{
+"a": "Folge KW 52 2026",
+"t": "G20 in Miami: Gipfel im Golfresort",
+"x": "Südafrika ausgeladen, Putin per Video, kein Wort zum Klima.",
+"u": "weltlage-atlas/#folge-2026-kw52-g20"
+},
+{
+"a": "Folge KW 52 2026",
+"t": "Die Explosion von Barič",
+"x": "Was über die Explosionen im serbischen Sprengstoffwerk bekannt ist.",
+"u": "weltlage-atlas/#folge-2026-kw52-baric"
 }
 ];

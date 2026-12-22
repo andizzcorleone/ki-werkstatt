@@ -290,6 +290,7 @@ def suchdaten(projekte):
     d = [{"a": "Projekt", "t": p["titel"], "x": p["beschreibung"], "u": f"{p['id']}.html"} for p in projekte]
     d += [{"a": "Seite", "t": t.split(":")[0], "x": b, "u": f"{n}.html"} for n, (t, b, _) in FEST.items() if n not in ("404", "index")]
     for p in projekte:
+        d += p.get("suche", [])   # Folgen oder Seiten außerhalb des Bauskripts, z. B. der Weltlage-Atlas
         for f in p.get("liste", []):
             d.append({"a": f"Folge KW {f['kw']} {f['jahr']}", "t": f["titel"], "x": f["kurz"], "u": f["url"]})
             d += [{"a": f"Artikel KW {f['kw']} {f['jahr']}", "t": t, "x": x, "u": f"{f['url']}#abschnitt-{i}"} for i, (t, x) in enumerate(f["abschnitte"], 1)]

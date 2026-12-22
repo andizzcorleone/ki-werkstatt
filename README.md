@@ -34,6 +34,9 @@ Die Landkarte der Szene beruht auf Natural Earth (gemeinfrei).
 3. `py -3.14 quelle/wellen.py` berechnet die Wellenform.
 4. `python quelle/bauen.py` ausführen und die geänderten Seiten committen.
 
+## Weltlage-Atlas
+`weltlage-atlas/` ist eine eigene kleine Anwendung und wird fertig hierher gebaut, nicht von `bauen.py`. Quelle ist das private Weltlage-Projekt (`atlas_web/web_bauen.py`). Dateien hier nicht von Hand ändern. Neue Folgen zusätzlich in `quelle/seiten/weltlage.html` und unter `suche` in `quelle/projekte.json` eintragen.
+
 ## Impressum ändern
 `python quelle/angaben.py` fragt alle Angaben ab und baut die Seiten neu. Die Eingaben stehen in `quelle/angaben.json`, die nicht eingecheckt wird.
 

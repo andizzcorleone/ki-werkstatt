@@ -8,7 +8,7 @@
   function punkt(lo, la) { return [Math.cos(la * RAD) * Math.sin(lo * RAD), Math.sin(la * RAD), Math.cos(la * RAD) * Math.cos(lo * RAD)]; }
   var orte = [].map.call(liste.children, function (li) {
     var o = li.dataset.ort.split(",").map(Number), b = document.createElement("button");
-    b.type = "button"; while (li.firstChild) b.append(li.firstChild); li.append(b);
+    b.type = "button"; while (li.firstChild && li.firstChild.nodeName !== "A") b.append(li.firstChild); li.prepend(b);
     return { lo: o[0], la: o[1], p: punkt(o[0], o[1]), b: b };
   });
   var lo = -40, la = 15, vlo = 0, ziel = null, wahl = null, groesse = 0, laeuft = false, sichtbar = true, zug = null, puls = 0, alt = 0;
