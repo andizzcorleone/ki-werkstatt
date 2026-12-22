@@ -76,9 +76,10 @@
       "karte": "Eigene Spielkarte bauen und als Bild speichern.",
       "stand": "Läuft im Browser",
       "beschreibung": "Rahmen, Motiv und Texte wählen und die Karte als Bild speichern.",
-      "lead": "Gestalte eine Spielkarte und speichere sie als Bild. Alles läuft in deinem Browser, nichts wird übertragen.",
+      "lead": "Aus einem echten Moment wird eine Spielkarte, aus Karten ein Set in eigener Schachtel. Öffne sie, und lege deine eigene Karte dazu.",
       "skripte": [
         "karten",
+        "schachtel",
         "neigen",
         "szene"
       ]

@@ -19,6 +19,15 @@
     pilz: ["Pilz", function (f, h) { return '<path d="M80 104h40l8 58a28 14 0 0 1-56 0z" fill="#fffaf0" stroke="' + f + '" stroke-width="6"/><path d="M22 108C26 52 62 28 100 28s74 24 78 80q-78 20-156 0z" fill="' + f + '"/><circle cx="68" cy="76" r="11" fill="' + h + '"/><circle cx="106" cy="58" r="14" fill="' + h + '"/><circle cx="142" cy="84" r="10" fill="' + h + '"/>'; }],
     boot: ["Boot", function (f, h) { return '<path d="M96 24v104H36z" fill="#fffaf0" stroke="' + f + '" stroke-width="6" stroke-linejoin="round"/><path d="M106 44v84h50z" fill="#c4472f"/><path d="M24 136h152l-24 32H48z" fill="' + f + '"/><path d="M14 180q14-12 28 0t28 0 28 0 28 0 28 0 28 0" fill="none" stroke="' + f + '" stroke-width="6"/>'; }]
   };
+  // Gemalte Bilder, 880 x 643. "eigen" ist ein Bild vom Gerät des Besuchers, es bleibt im Browser.
+  var BILDER = { kartenbastler: "Bastler", nachtschicht: "Nachtschicht", planer: "Planer", abfahrt: "Abfahrt" };
+  // Die Karten in der Schachtel: echte Momente, die Spielregeln darauf sind frei erfunden
+  var SET = [
+    { motiv: "kartenbastler", rahmen: "bogen", farbe: "ziegel", name: "Der Kartenbastler", art: "Person", wirkung: "Ziehe zwei Karten. Behalte die schönere.", spruch: "Gebaut mit unfassbar vielen Token.", kosten: 4, punkte: 3, moment: "Ich baue eigene Kartensets, von der Idee bis zur Schachtel. Die Bilder malt eine KI, den Rest setzt mein Werkzeug zusammen." },
+    { motiv: "nachtschicht", rahmen: "klar", farbe: "pflaume", name: "Nachtschicht", art: "Ereignis", wirkung: "Lege eine Karte ab und ziehe drei neue.", spruch: "Schlaf wird überbewertet.", kosten: 2, punkte: 1, moment: "Dezember 2026. Erst Bingo, dann Shirts und Postkarten, und jetzt auch noch Karten." },
+    { motiv: "planer", rahmen: "kante", farbe: "moos", name: "Der Planer", art: "Person", wirkung: "Sieh dir die obersten drei Karten an und sortiere sie neu.", spruch: "Der Plan steht. Plan B auch.", kosten: 5, punkte: 4, moment: "Wenn etwas organisiert werden muss, mache ich zuerst einen Plan. Das wissen inzwischen alle." },
+    { motiv: "abfahrt", rahmen: "bogen", farbe: "petrol", name: "Abfahrt 07:13", art: "Reise", wirkung: "Du beginnst die nächste Runde. Alle anderen gähnen.", spruch: "Kaffee gibt es unterwegs.", kosten: 3, punkte: 2, moment: "Samstag, 07:13 Uhr am Bahnhof. Der Zeitplan war von mir." }
+  ];
   var BEISPIELE = [
     { motiv: "laterne", rahmen: "bogen", farbe: "petrol", name: "Sturmlaterne", art: "Gegenstand", wirkung: "Decke zwei Karten auf. Nimm eine davon auf die Hand.", spruch: "Brennt auch, wenn keiner hinsieht.", kosten: 3, punkte: 1 },
     { motiv: "kanne", rahmen: "klar", farbe: "ziegel", name: "Die letzte Kanne", art: "Pause", wirkung: "Alle ziehen eine Karte. Du ziehst zwei.", spruch: "Es ist immer noch eine Tasse drin.", kosten: 2, punkte: 0 },
@@ -27,8 +36,7 @@
   ];
 
   var $ = function (id) { return document.getElementById(id); };
-  var karte = Object.assign({}, BEISPIELE[0]);
-  var ablage = [];
+  var karte = Object.assign({}, SET[0]), nummer = 0;
   var stift = document.createElement("canvas").getContext("2d");
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
@@ -53,36 +61,44 @@
   }
   function zahl(v) { var n = parseInt(v, 10); return isNaN(n) ? 0 : Math.max(0, Math.min(99, n)); }
 
-  // Zeichnet die Karte in fünf Schichten: Rahmen, Motiv, Name und Art, Texte, Werte
-  function schichten(k) {
-    var f = FARBEN[k.farbe], dunkel = f[1], hell = f[2], e = [[], [], [], [], []], s = e[0];
-    var fenster = {
-      klar: "M60 150h510v340H60z",
-      kante: "M96 150h438l36 36v268l-36 36H96l-36-36V186z",
-      bogen: "M60 490V330C60 210 170 150 315 150s255 60 255 180v160z"
-    }[k.rahmen];
-    s.push('<rect width="630" height="880" rx="34" fill="' + dunkel + '"/><rect x="26" y="26" width="578" height="828" rx="18" fill="#fffaf0"/>');
-    if (k.rahmen === "klar") s.push('<rect x="38" y="38" width="554" height="804" rx="10" fill="none" stroke="' + dunkel + '" stroke-width="3"/>');
-    if (k.rahmen === "kante") s.push('<path d="M26 76l50-50M554 26l50 50M604 804l-50 50M76 854l-50-50" stroke="' + dunkel + '" stroke-width="10"/>');
-    s = e[2]; // Name
-    var ng = 52; while (ng > 24 && breite(k.name, ng, true, SCHRIFT) > 390) ng--;
-    s.push('<text x="348" y="' + (92 + ng * 0.34) + '" text-anchor="middle" font-family="' + SCHRIFT + '" font-weight="700" font-size="' + ng + '" fill="' + dunkel + '">' + esc(k.name) + "</text>");
+  var FENSTER = {
+    klar: "M58 112h514a18 18 0 0 1 18 18v366a18 18 0 0 1-18 18H58a18 18 0 0 1-18-18V130a18 18 0 0 1 18-18z",
+    kante: "M78 112h474l38 38v326l-38 38H78l-38-38V150z",
+    bogen: "M40 514V290C40 176 150 112 315 112s275 64 275 178v224z"
+  };
+  function bildVon(k) { return k.motiv === "eigen" ? k.bild : BILDER[k.motiv] ? "bilder/karten/" + k.motiv + ".webp" : ""; }
+  // Zeichnet die Karte in fünf Schichten: Rahmen, Motiv, Name und Art, Texte, Werte.
+  // Für das PNG bleibt das gemalte Bild außen vor (ohneBild), es kommt dort direkt auf die Zeichenfläche.
+  function schichten(k, ohneBild) {
+    var f = FARBEN[k.farbe], dunkel = f[1], hell = f[2], e = [[], [], [], [], []], s = e[0], n = "k" + (++nummer), gold = "url(#" + n + "g)", fenster = FENSTER[k.rahmen];
+    var defs = '<defs><linearGradient id="' + n + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a6"/><stop offset=".45" stop-color="#d3a548"/><stop offset=".6" stop-color="#f3d88e"/><stop offset="1" stop-color="#a97a2b"/></linearGradient></defs>';
+    s.push(defs + '<defs><radialGradient id="' + n + 'd" cx=".35" cy=".1" r="1.1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient></defs>');
+    s.push('<rect width="630" height="880" rx="34" fill="' + dunkel + '"/><rect width="630" height="880" rx="34" fill="url(#' + n + 'd)"/>');
+    s.push('<rect x="15" y="15" width="600" height="850" rx="23" fill="none" stroke="' + gold + '" stroke-width="3"/><rect x="23" y="23" width="584" height="834" rx="17" fill="none" stroke="' + gold + '" stroke-width="1" opacity=".7"/>');
     s = e[1]; // Bildfenster
-    s.push('<path d="' + fenster + '" fill="' + hell + '" stroke="' + dunkel + '" stroke-width="8"/>');
-    s.push('<g transform="translate(180 ' + (k.rahmen === "bogen" ? 202 : 187) + ') scale(1.35)">' + MOTIVE[k.motiv][1](dunkel, hell) + "</g>");
-    s = e[2]; // Art
-    var ab = Math.max(150, breite(k.art, 28, true, SCHRIFT) + 56);
-    s.push('<rect x="' + (315 - ab / 2) + '" y="466" width="' + ab + '" height="48" rx="24" fill="' + dunkel + '"/><text x="315" y="500" text-anchor="middle" font-family="' + SCHRIFT + '" font-weight="700" font-size="28" fill="#fffaf0">' + esc(k.art) + "</text>");
-    s = e[3]; // Wirkung und Spruch
-    var w = passend(k.wirkung, 36, 17, 480, 4), y = 574;
-    w.z.forEach(function (t) { s.push('<text x="315" y="' + y + '" text-anchor="middle" font-family="' + TEXT + '" font-size="' + w.g + '" fill="#17211f">' + esc(t) + "</text>"); y += w.g * 1.28; });
-    var p = passend(k.spruch, 27, 18, 350, 3), py = 796 - (p.z.length - 1) * p.g * 1.25;
-    if (p.z.length) s.push('<path d="M265 ' + (py - p.g - 16) + 'h100" stroke="' + dunkel + '" stroke-width="3"/>');
-    p.z.forEach(function (t) { s.push('<text x="315" y="' + py + '" text-anchor="middle" font-family="' + TEXT + '" font-style="italic" font-size="' + p.g + '" fill="#4a5653">' + esc(t) + "</text>"); py += p.g * 1.25; });
+    var bild = bildVon(k), innen = '<path d="' + fenster + '" fill="' + hell + '"/>';
+    if (bild && !ohneBild) innen += '<clipPath id="' + n + 'c"><path d="' + fenster + '"/></clipPath><g clip-path="url(#' + n + 'c)"><image href="' + bild + '" x="40" y="112" width="550" height="402" preserveAspectRatio="xMidYMid slice"/></g>';
+    if (!bild) innen += '<g transform="translate(163 ' + (k.rahmen === "bogen" ? 166 : 146) + ') scale(1.52)">' + MOTIVE[k.motiv][1](dunkel, hell) + "</g>";
+    s.push(innen); e.kante = defs + '<path d="' + fenster + '" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="14"/><path d="' + fenster + '" fill="none" stroke="' + gold + '" stroke-width="6"/>'; s.push(e.kante);
+    s = e[2]; // Name und Art
+    var ng = 46; while (ng > 22 && breite(k.name, ng, true, SCHRIFT) > 430) ng--;
+    s.push(defs + '<rect x="70" y="42" width="514" height="60" rx="10" fill="' + dunkel + '"/><rect x="70" y="42" width="514" height="60" rx="10" fill="#000" fill-opacity=".22" stroke="' + gold + '" stroke-width="2.5"/><text x="352" y="' + (72 + ng * 0.35) + '" text-anchor="middle" font-family="' + SCHRIFT + '" font-weight="700" font-size="' + ng + '" fill="#fffaf0">' + esc(k.name) + "</text>");
+    var ab = Math.max(130, breite(k.art, 27, true, SCHRIFT) + 60) / 2;
+    s.push('<path d="M' + (315 - ab - 34) + ' 504h40v40h-40l14-20zM' + (315 + ab + 34) + ' 504h-40v40h40l-14-20z" fill="#8f6420"/><rect x="' + (315 - ab) + '" y="492" width="' + 2 * ab + '" height="46" rx="4" fill="' + gold + '" stroke="#7a5418" stroke-width="1.5"/>');
+    s.push('<text x="315" y="525" text-anchor="middle" font-family="' + SCHRIFT + '" font-weight="700" font-size="27" fill="#2a1c06">' + esc(k.art) + "</text>");
+    s = e[3]; // Pergament mit Wirkung und Spruch
+    s.push(defs + '<defs><linearGradient id="' + n + 'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ecdcb8"/></linearGradient></defs>');
+    s.push('<rect x="40" y="540" width="550" height="304" rx="14" fill="url(#' + n + 'p)" stroke="' + gold + '" stroke-width="4"/><rect x="52" y="552" width="526" height="280" rx="8" fill="none" stroke="' + dunkel + '" stroke-width="1.5" opacity=".45"/>');
+    s.push('<g fill="none" stroke="' + dunkel + '" stroke-width="2" opacity=".6"><path d="M62 806c0 10 6 16 16 16M62 794c2 18 10 26 28 28"/><path d="M62 578c0-10 6-16 16-16M62 590c2-18 10-26 28-28"/><path d="M568 578c0-10-6-16-16-16M568 590c-2-18-10-26-28-28"/></g>');
+    var w = passend(k.wirkung, 34, 17, 470, 3), y = 604;
+    w.z.forEach(function (z) { s.push('<text x="315" y="' + y + '" text-anchor="middle" font-family="' + TEXT + '" font-size="' + w.g + '" fill="#17211f">' + esc(z) + "</text>"); y += w.g * 1.28; });
+    var p = passend(k.spruch, 26, 17, 350, 2), py = 812 - (p.z.length - 1) * p.g * 1.25;
+    if (p.z.length) s.push('<path d="M255 ' + (py - p.g - 16) + 'h50l10-6 10 6h50l-50 0-10 6-10-6z" fill="' + dunkel + '" stroke="' + dunkel + '" stroke-width="2"/>');
+    p.z.forEach(function (z) { s.push('<text x="315" y="' + py + '" text-anchor="middle" font-family="' + TEXT + '" font-style="italic" font-size="' + p.g + '" fill="#4a4030">' + esc(z) + "</text>"); py += p.g * 1.25; });
     s = e[4]; // Werte
-    s.push('<circle cx="82" cy="88" r="40" fill="#f4bd2a" stroke="' + dunkel + '" stroke-width="6"/><text x="82" y="104" text-anchor="middle" font-family="' + SCHRIFT + '" font-weight="700" font-size="46" fill="#17211f">' + k.kosten + "</text>");
-    if (k.punkte > 0) s.push('<path d="M508 740h76v52l-38 34-38-34z" fill="' + dunkel + '"/><text x="546" y="794" text-anchor="middle" font-family="' + SCHRIFT + '" font-weight="700" font-size="44" fill="#fffaf0">' + k.punkte + "</text>");
-    return e.map(function (x) { return x.join(""); });
+    s.push(defs + '<circle cx="78" cy="78" r="45" fill="' + gold + '" stroke="#5b3d0e" stroke-width="2"/><circle cx="78" cy="78" r="35" fill="' + dunkel + '"/><text x="78" y="94" text-anchor="middle" font-family="' + SCHRIFT + '" font-weight="700" font-size="45" fill="#fffaf0">' + k.kosten + "</text>");
+    if (k.punkte > 0) s.push('<path d="M508 738h76v56l-38 36-38-36z" fill="' + dunkel + '" stroke="' + gold + '" stroke-width="5"/><text x="546" y="794" text-anchor="middle" font-family="' + SCHRIFT + '" font-weight="700" font-size="43" fill="#fffaf0">' + k.punkte + "</text>");
+    var kante = e.kante; e = e.map(function (x) { return x.join(""); }); e.kante = kante; return e;
   }
   function huelle(inhalt) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + B + " " + H + '" width="' + B + '" height="' + H + '">' + inhalt + "</svg>"; }
   function zeichne(k) { return huelle(schichten(k).join("")); }
@@ -92,72 +108,71 @@
     Object.keys(eintraege).forEach(function (id) {
       var l = document.createElement("label"), i = document.createElement("input"), sp = document.createElement("span");
       i.type = "radio"; i.name = name; i.value = id;
-      i.addEventListener("change", function () { karte[name] = id; neu(); });
+      i.addEventListener("change", function () { karte[name] = id; $("eigen").classList.toggle("an", karte.motiv === "eigen"); neu(); });
       sp.innerHTML = inhalt(eintraege[id], id);
       l.append(i, sp); $(ziel).append(l);
     });
   }
+  function zerlege(k) { var teile = schichten(k); document.querySelectorAll("#zerlegt .schicht").forEach(function (el, i) { el.innerHTML = huelle(teile[i]); }); }
   function neu() {
-    $("karte").innerHTML = zeichne(karte);
-    var teile = schichten(karte);
-    document.querySelectorAll("#zerlegt .schicht").forEach(function (el, i) { el.innerHTML = huelle(teile[i]); });
+    $("karte").innerHTML = zeichne(karte); zerlege(karte);
     $("karte").setAttribute("aria-label", "Vorschau der Karte „" + karte.name + "“");
     $("meldung").textContent = "";
   }
   function fuellen() {
     ["name", "art", "wirkung", "spruch", "kosten", "punkte"].forEach(function (id) { $(id).value = karte[id]; });
-    ["motiv", "rahmen", "farbe"].forEach(function (n) { document.querySelector('input[name="' + n + '"][value="' + karte[n] + '"]').checked = true; });
+    ["motiv", "rahmen", "farbe"].forEach(function (n) { document.querySelectorAll('input[name="' + n + '"]').forEach(function (i) { i.checked = i.value === karte[n]; }); });
+    $("eigen").classList.toggle("an", karte.motiv === "eigen");
     neu();
   }
   function laden(k) { karte = Object.assign({}, k); fuellen(); }
 
-  function zeigeAblage() {
-    $("gemerkt").hidden = ablage.length === 0;
-    $("ablage").innerHTML = "";
-    ablage.forEach(function (k) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "mini"; b.innerHTML = zeichne(k);
-      b.setAttribute("aria-label", "Karte „" + k.name + "“ bearbeiten");
-      b.addEventListener("click", function () { laden(k); $("karte").scrollIntoView({ block: "center" }); });
-      $("ablage").append(b);
-    });
-  }
+  function lade(url) { return new Promise(function (ok, nein) { var b = new Image(); b.onload = function () { ok(b); }; b.onerror = nein; b.src = url; }); }
+  function alsBild(inhalt) { var u = URL.createObjectURL(new Blob([huelle(inhalt)], { type: "image/svg+xml;charset=utf-8" })); return lade(u).finally(function () { URL.revokeObjectURL(u); }); }
   function speichern() {
-    var url = URL.createObjectURL(new Blob([zeichne(karte)], { type: "image/svg+xml;charset=utf-8" })), bild = new Image();
-    var fehler = function () { URL.revokeObjectURL(url); $("meldung").textContent = "Das Bild konnte nicht erstellt werden. Versuche es in einem anderen Browser."; };
-    bild.onerror = fehler;
-    bild.onload = function () {
-      var c = document.createElement("canvas"); c.width = B * 1.5; c.height = H * 1.5;
-      c.getContext("2d").drawImage(bild, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-      c.toBlob(function (blob) {
-        if (!blob) return fehler();
-        var a = document.createElement("a"), u = URL.createObjectURL(blob);
-        a.href = u; a.download = (karte.name.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "karte") + ".png";
-        document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 10000);
-        $("meldung").textContent = "Gespeichert als " + a.download;
-      }, "image/png");
-    };
-    bild.src = url;
+    var k = Object.assign({}, karte), bild = bildVon(k), t = schichten(k, true), S = 1.5;
+    Promise.all([alsBild(t[0] + t[1]), alsBild(t.kante + t[2] + t[3] + t[4]), bild ? lade(bild) : null]).then(function (b) {
+      var c = document.createElement("canvas"), g = c.getContext("2d"); c.width = B * S; c.height = H * S;
+      g.drawImage(b[0], 0, 0, c.width, c.height);
+      if (b[2]) { // Bild wie in der Vorschau: füllt das Fenster, mittig beschnitten
+        var m = Math.max(550 / b[2].naturalWidth, 402 / b[2].naturalHeight), w = b[2].naturalWidth * m, h = b[2].naturalHeight * m;
+        g.save(); g.scale(S, S); g.clip(new Path2D(FENSTER[k.rahmen])); g.drawImage(b[2], 315 - w / 2, 313 - h / 2, w, h); g.restore();
+      }
+      g.drawImage(b[1], 0, 0, c.width, c.height);
+      return new Promise(function (ok, nein) { c.toBlob(function (x) { if (x) ok(x); else nein(); }, "image/png"); });
+    }).then(function (blob) {
+      var a = document.createElement("a"), u = URL.createObjectURL(blob);
+      a.href = u; a.download = (k.name.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "karte") + ".png";
+      document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 10000);
+      $("meldung").textContent = "Gespeichert als " + a.download;
+    }).catch(function () { $("meldung").textContent = "Das Bild konnte nicht erstellt werden. Versuche es in einem anderen Browser."; });
+  }
+  // Eigenes Bild: verkleinern und nur im Speicher der Seite halten
+  function eigenesBild(datei) {
+    if (!datei) return;
+    var u = URL.createObjectURL(datei);
+    lade(u).then(function (b) {
+      var m = Math.min(1, 1300 / Math.max(b.naturalWidth, b.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(b.naturalWidth * m); c.height = Math.round(b.naturalHeight * m);
+      c.getContext("2d").drawImage(b, 0, 0, c.width, c.height);
+      return new Promise(function (ok, nein) { c.toBlob(function (x) { if (x) ok(x); else nein(); }, "image/jpeg", .88); });
+    }).then(function (x) { karte.motiv = "eigen"; karte.bild = URL.createObjectURL(x); fuellen(); })
+      .catch(function () { $("meldung").textContent = "Dieses Bild kann der Browser nicht lesen."; }).finally(function () { URL.revokeObjectURL(u); });
   }
 
-  wahl("motive", "motiv", MOTIVE, function (m) { return '<svg viewBox="0 0 200 200" width="44" height="44" aria-hidden="true">' + m[1]("#17312f", "#dcebdd") + "</svg><b>" + m[0] + "</b>"; });
+  wahl("motive", "motiv", Object.assign({}, BILDER, MOTIVE), function (m, id) { if (BILDER[id]) return '<img src="bilder/karten/' + id + '.webp" width="880" height="643" alt=""><b>' + m + "</b>"; return '<svg viewBox="0 0 200 200" width="44" height="44" aria-hidden="true">' + m[1]("#17312f", "#dcebdd") + "</svg><b>" + m[0] + "</b>"; });
   wahl("rahmen", "rahmen", RAHMEN, function (r) { return r; });
   wahl("farben", "farbe", FARBEN, function (f, id) { return '<svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="' + f[1] + '"/></svg>' + f[0]; });
-  BEISPIELE.forEach(function (k) {
-    var b = document.createElement("button"); b.type = "button"; b.textContent = k.name;
-    b.addEventListener("click", function () { laden(k); }); $("beispiele").append(b);
-  });
   ["name", "art", "wirkung", "spruch"].forEach(function (id) { $(id).addEventListener("input", function () { karte[id] = this.value; neu(); }); });
   ["kosten", "punkte"].forEach(function (id) { $(id).addEventListener("input", function () { karte[id] = zahl(this.value); neu(); }); });
   $("formular").addEventListener("submit", function (ev) { ev.preventDefault(); });
   $("speichern").addEventListener("click", speichern);
-  $("merken").addEventListener("click", function () {
-    if (ablage.length >= 6) { $("meldung").textContent = "Es sind höchstens 6 Karten möglich. Die älteste wurde ersetzt."; ablage.shift(); } else $("meldung").textContent = "Gemerkt, siehe unten.";
-    ablage.push(Object.assign({}, karte)); zeigeAblage();
-  });
+  $("bilddatei").addEventListener("change", function () { eigenesBild(this.files[0]); this.value = ""; });
+  $("merken").addEventListener("click", function () { document.dispatchEvent(new CustomEvent("einlegen", { detail: Object.assign({}, karte) })); });
   $("zufall").addEventListener("click", function () {
     var aus = function (o) { var k = Object.keys(o); return k[Math.floor(Math.random() * k.length)]; }, b = BEISPIELE[aus(BEISPIELE)], c = BEISPIELE[aus(BEISPIELE)];
-    laden({ motiv: aus(MOTIVE), rahmen: aus(RAHMEN), farbe: aus(FARBEN), name: b.name, art: b.art, wirkung: c.wirkung, spruch: b.spruch, kosten: 1 + Math.floor(Math.random() * 9), punkte: Math.floor(Math.random() * 6) });
+    laden({ motiv: aus(Object.assign({}, BILDER, MOTIVE)), rahmen: aus(RAHMEN), farbe: aus(FARBEN), name: b.name, art: b.art, wirkung: c.wirkung, spruch: b.spruch, kosten: 1 + Math.floor(Math.random() * 9), punkte: Math.floor(Math.random() * 6) });
     var k = $("karte"); k.classList.remove("gemischt"); void k.offsetWidth; k.classList.add("gemischt");
   });
+  window.KARTEN = { set: SET, zeichne: zeichne, laden: laden, zerlege: zerlege };
   fuellen();
 })();

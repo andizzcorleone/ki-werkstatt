@@ -1,26 +1,59 @@
 <!-- Bühne -->
   <div class="karten-start">
-    <fieldset>
-      <legend>Beispiel laden</legend>
-      <div class="wahl" id="beispiele"></div>
-    </fieldset>
-    <a class="hinab" href="#zerlegt">Deine Karte zerlegen <span aria-hidden="true">↓</span></a>
+    <a class="hinab" href="#zerlegt">So entsteht eine Karte <span aria-hidden="true">↓</span></a>
+    <a class="hinab" href="#formular">Eigene Karte bauen <span aria-hidden="true">↓</span></a>
   </div>
 <!-- Ende Bühne -->
-<form id="formular" class="werkbank" autocomplete="off">
+<section class="schachtel" id="schachtel" aria-label="Kartenschachtel">
+  <noscript><p class="hinweis">Die Schachtel und der Generator brauchen JavaScript.</p></noscript>
+  <div class="raum" id="raum">
+    <div class="ding boden"><i class="unten"></i><i class="vorn"></i><i class="hinten"></i><i class="links"></i><i class="rechts"></i></div>
+    <div id="faecher"></div>
+    <div class="ding deckel" id="deckel"><i class="vorn"><b>KI-Werkstatt</b></i><i class="hinten"></i><i class="links"><b></b></i><i class="rechts"></i><i class="oben"><img src="bilder/karten/deckel-werkstatt.webp" width="720" height="960" alt=""><b></b></i></div>
+  </div>
+  <div class="moment" id="moment" role="status" hidden>
+    <small>Der echte Moment</small>
+    <h2></h2>
+    <p></p>
+    <div class="knoepfe"><button type="button" id="m-zerlegen">Karte zerlegen</button><button type="button" id="m-umbauen">Umgestalten</button></div>
+  </div>
+  <div class="schachtel-leiste">
+    <button type="button" id="oeffnen" class="haupt" aria-expanded="false">Schachtel öffnen</button>
+    <fieldset class="deckelwahl"><legend>Deckel</legend><div class="wahl"><label><input type="radio" name="deckel" value="werkstatt" checked><span><img src="bilder/karten/deckel-werkstatt.webp" width="720" height="960" alt=""><b>Werkstatt</b></span></label><label><input type="radio" name="deckel" value="fernweh"><span><img src="bilder/karten/deckel-fernweh.webp" width="720" height="960" alt=""><b>Fernweh</b></span></label><label><input type="radio" name="deckel" value="nachtschicht"><span><img src="bilder/karten/deckel-nachtschicht.webp" width="720" height="960" alt=""><b>Nachtschicht</b></span></label><label><input type="radio" name="deckel" value="spieleabend"><span><img src="bilder/karten/deckel-spieleabend.webp" width="720" height="960" alt=""><b>Spieleabend</b></span></label></div></fieldset>
+  </div>
+</section>
+<section class="szene" id="zerlegt" data-schluss="zusammen">
+<div class="szene-bild">
+<div class="szene-text">
+<h2 class="gross">Eine Karte in Einzelteilen</h2>
+<p>Für selbst gestaltete Kartensets habe ich ein Werkzeug gebaut, das Karten druckfertig zusammensetzt. Hier siehst du, wie es arbeitet.</p>
+<ol class="szene-schritte">
+<li><button type="button"><b>Rahmen</b></button><p>Er gibt die Farbe vor und hält alles zusammen.</p></li>
+<li><button type="button"><b>Bild</b></button><p>Eine KI malt den Moment, das Werkzeug schneidet ihn passend zu.</p></li>
+<li><button type="button"><b>Name und Art</b></button><p>Lange Namen werden automatisch kleiner gesetzt.</p></li>
+<li><button type="button"><b>Wirkung und Spruch</b></button><p>Der Text bricht selbst um und schrumpft, bis er passt.</p></li>
+<li><button type="button"><b>Werte</b></button><p>Kosten oben, Punkte unten. Fertig ist die Karte.</p></li>
+</ol>
+</div>
+<div class="szene-raum"><div class="stapel"><div class="schicht" data-schicht="0"></div><div class="schicht" data-schicht="1"></div><div class="schicht" data-schicht="2"></div><div class="schicht" data-schicht="3"></div><div class="schicht" data-schicht="4"></div></div></div>
+</div>
+</section>
+<form id="formular" class="werkbank" autocomplete="off" aria-labelledby="bauen">
+  <h2 class="gross" id="bauen">Baue deine eigene Karte</h2>
   <div class="vorschau">
     <div id="karte" class="neigt" role="img" aria-label="Vorschau der Karte"></div>
     <div class="knoepfe">
-      <button type="button" id="speichern" class="haupt">Als PNG speichern</button>
-      <button type="button" id="merken">Merken</button>
+      <button type="button" id="speichern">Als PNG speichern</button>
+      <button type="button" id="merken" class="haupt">In die Schachtel legen</button>
       <button type="button" id="zufall">Mischen</button>
     </div>
     <p id="meldung" role="status"></p>
   </div>
   <div class="felder">
     <fieldset>
-      <legend>Motiv</legend>
+      <legend>Bild</legend>
       <div class="wahl motive" id="motive"></div>
+      <label class="eigen" id="eigen"><input type="file" id="bilddatei" accept="image/*"><span>Eigenes Bild wählen</span></label>
     </fieldset>
     <fieldset>
       <legend>Rahmen</legend>
@@ -34,31 +67,10 @@
       <legend>Texte und Werte</legend>
       <label>Name <input id="name" maxlength="24"></label>
       <label>Art <input id="art" maxlength="18"></label>
-      <label class="breit">Wirkung <textarea id="wirkung" rows="2" maxlength="110"></textarea></label>
+      <label class="breit">Wirkung <textarea id="wirkung" rows="3" maxlength="110"></textarea></label>
       <label class="breit">Spruch <textarea id="spruch" rows="2" maxlength="80"></textarea></label>
       <label>Kosten <input id="kosten" type="number" min="0" max="99" inputmode="numeric"></label>
       <label>Punkte <input id="punkte" type="number" min="0" max="99" inputmode="numeric"></label>
     </fieldset>
-<section class="gemerkt" id="gemerkt" hidden>
-  <h2>Gemerkte Karten</h2>
-  <p>Tippe auf eine Karte, um sie wieder zu bearbeiten. Beim Schließen der Seite gehen sie verloren.</p>
-  <div id="ablage"></div>
-</section>
   </div>
 </form>
-<section class="szene" id="zerlegt" data-schluss="zusammen">
-<div class="szene-bild">
-<div class="szene-text">
-<h2 class="gross">Deine Karte, in Einzelteilen</h2>
-<p>Für selbst gestaltete Kartensets habe ich ein Werkzeug gebaut, das Karten druckfertig zusammensetzt. Diese kleine Ausgabe arbeitet genauso, mit eigenen Zeichnungen.</p>
-<ol class="szene-schritte">
-<li><button type="button"><b>Rahmen</b></button><p>Er gibt die Farbe vor und hält alles zusammen.</p></li>
-<li><button type="button"><b>Motiv</b></button><p>Eine einfache Zeichnung, eingefärbt passend zum Rahmen.</p></li>
-<li><button type="button"><b>Name und Art</b></button><p>Lange Namen werden automatisch kleiner gesetzt.</p></li>
-<li><button type="button"><b>Wirkung und Spruch</b></button><p>Der Text bricht selbst um und schrumpft, bis er passt.</p></li>
-<li><button type="button"><b>Werte</b></button><p>Kosten oben, Punkte unten. Fertig ist die Karte.</p></li>
-</ol>
-</div>
-<div class="szene-raum"><div class="stapel"><div class="schicht" data-schicht="0"></div><div class="schicht" data-schicht="1"></div><div class="schicht" data-schicht="2"></div><div class="schicht" data-schicht="3"></div><div class="schicht" data-schicht="4"></div></div></div>
-</div>
-</section>
