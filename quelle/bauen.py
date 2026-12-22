@@ -18,6 +18,7 @@ from urllib.parse import urlparse
 
 import schichten
 import sprache
+import stempel
 from sprache import T
 
 Q = Path(__file__).resolve().parent
@@ -405,6 +406,7 @@ def main():
     for s in ("de", "en"):
         sprache.IST = s
         baue()
+    stempel.stemple(urlparse(ADRESSE).path)
     sprache.pruefe_unbenutzt()
 
 

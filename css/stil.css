@@ -635,6 +635,8 @@ html.intro .sprachhinweis, html.hoert .sprachhinweis { display: none; }
 /* Folgenliste: Titel in eigener Zeile, darunter Anhören und Quellen */
 .themen-folgen li { gap: 0 .6rem; } .themen-folgen button { flex-basis: 100%; } .themen-folgen li > .quellen-weg { font-weight: 400; }
 /* Ein Abspielknopf für alles: rund, gelb, in Listen kleiner */
+button.sp-play { min-width: 0; min-height: 0; }
+.schirm button.sp-play { min-height: 0; }
 .sp-play .zu-aus, .sp-play.an .zu-an { display: none; } .sp-play.an .zu-aus { display: inline; }
 .themen-folgen .sp-play, .neueste .sp-play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; } .themen-folgen .sp-play svg, .neueste .sp-play svg { width: 21px; height: 21px; } .themen-folgen a:hover .sp-play, .neueste .sp-play:hover { background: #ffd04a; }
 .themen-folgen li > a:has(.sp-play) { display: flex; align-items: center; gap: .7rem; padding: .35rem .8rem; text-underline-offset: .25em; }
