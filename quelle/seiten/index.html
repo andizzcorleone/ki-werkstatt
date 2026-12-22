@@ -7,7 +7,9 @@
 {{hand}}
   </div>
   <div class="tisch-leiste">
-    <button type="button" id="naechste" hidden>Nächste Karte</button>
+    <button type="button" class="pfeil" id="vorige" aria-label="Vorherige Karte" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="tisch-stand" role="status"></span>
+    <button type="button" class="pfeil" id="naechste" aria-label="Nächste Karte" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button type="button" id="aufraeumen" hidden>Karten neu austeilen</button>
     <a href="projekte.html">Alle Projekte</a>
     <p id="tisch-hilfe"></p>

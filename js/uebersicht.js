@@ -19,8 +19,9 @@
     var rem = parseFloat(getComputedStyle(document.documentElement).fontSize), luecke = 1.6 * rem, stil = getComputedStyle(raum);
     var B = raum.clientWidth - parseFloat(stil.paddingLeft) - parseFloat(stil.paddingRight), H = raum.clientHeight - document.querySelector(".uebersicht-kopf").offsetHeight - 2.6 * rem;
     // größte Karte, bei der alles passt; kleiner als 17rem wird sie nicht, dann wird geblättert
-    var hoch = 17 * rem, reihen = 1, spalten = 1, r, s, h;
-    for (r = 1; r <= 3; r++) { h = Math.min(31 * rem, (H - (r - 1) * luecke) / r); s = Math.floor((B + luecke) / (h * 63 / 88 + luecke)); if (h >= 17 * rem || r === 1) { reihen = r; spalten = s; hoch = h; if (r * s >= da.length) break; } }
+    var hoch = 0, reihen = 1, spalten = 1, r, s, h;
+    for (r = 1; r <= 3; r++) { s = Math.ceil(da.length / r); h = Math.min(31 * rem, (H - (r - 1) * luecke) / r, ((B + luecke) / s - luecke) * 88 / 63 - 1); if (h >= 17 * rem && h > hoch) { reihen = r; spalten = s; hoch = h; } }
+    if (!hoch) for (r = 1; r <= 3; r++) { h = Math.min(31 * rem, (H - (r - 1) * luecke) / r); s = Math.floor((B + luecke) / (h * 63 / 88 + luecke)); if (h >= 17 * rem || r === 1) { reihen = r; spalten = s; hoch = h; if (r * s >= da.length) break; } }
     var pro = Math.max(1, reihen * spalten), n = Math.max(1, Math.ceil(da.length / pro)); seite = Math.max(0, Math.min(n - 1, seite));
     raum.style.setProperty("--kh", hoch + "px");
     karten.forEach(function (k) { var i = da.indexOf(k); k.hidden = i < seite * pro || i >= (seite + 1) * pro; });

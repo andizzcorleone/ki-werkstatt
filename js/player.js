@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var WURZEL = document.documentElement.dataset.wurzel || "", BASIS = window.SEITE.audioBasis;
+  var BASIS_RELATIV = BASIS;
   if (!/^(https?:)?\//.test(BASIS)) BASIS = WURZEL + BASIS;
   var TEMPI = [1, 1.25, 1.5, 2], tempo = 1, alle = [], aktiv = null;
   var ICON = { an: '<path d="M7 4.500v15l12-7.500z"/>', aus: '<path d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/>' };
@@ -12,7 +13,8 @@
 
   function baue(box) {
     var a = box.querySelector("audio"), d = box.dataset, kapitel = JSON.parse(d.kapitel || "[]"), wunsch = null;
-    var p = { box: box, a: a, titel: d.titel, id: d.folge, sendung: d.sendung, dauer: +d.dauer, pos: 0 };
+    var p = { box: box, a: a, titel: d.titel, id: d.folge, sendung: d.sendung, dauer: +d.dauer, pos: 0 }, gesichert = 0;
+    function sichere() { gesichert = Date.now(); if (p.pos > 0) HOEREN.merke({ id: p.id, titel: p.titel, url: d.url, datei: BASIS_RELATIV + a.dataset.datei, pos: p.pos, dauer: p.dauer, tempo: tempo, spielt: !a.paused }); }
     a.src = BASIS + a.dataset.datei;
     a.controls = false; a.hidden = true;
 
@@ -60,10 +62,11 @@
     zurueck.addEventListener("click", function () { p.gehe(p.pos - 15); }); vor.addEventListener("click", function () { p.gehe(p.pos + 30); });
     schnell.addEventListener("click", function () { tempo = TEMPI[(TEMPI.indexOf(tempo) + 1) % TEMPI.length]; alle.forEach(function (x) { x.tempo(); }); });
     a.addEventListener("loadedmetadata", function () { if (wunsch != null) { a.currentTime = wunsch; wunsch = null; } a.playbackRate = tempo; });
-    a.addEventListener("timeupdate", function () { if (wunsch == null) { p.pos = a.currentTime; p.zeige(); } });
-    a.addEventListener("play", function () { alle.forEach(function (x) { if (x !== p) x.a.pause(); }); aktiv = p; symbol(play, true, ""); box.classList.add("spielt"); melde(p); mini.zeige(); });
-    a.addEventListener("pause", function () { symbol(play, false, ""); box.classList.remove("spielt"); mini.zeige(); });
-    a.addEventListener("ended", function () { p.gehe(0); });
+    a.addEventListener("timeupdate", function () { if (wunsch == null) { p.pos = a.currentTime; p.zeige(); if (Date.now() - gesichert > 2000) sichere(); } });
+    addEventListener("pagehide", function () { if (!a.paused) sichere(); });
+    a.addEventListener("play", function () { alle.forEach(function (x) { if (x !== p) x.a.pause(); }); aktiv = p; document.dispatchEvent(new CustomEvent("hoert", { detail: p.id })); symbol(play, true, ""); box.classList.add("spielt"); melde(p); mini.zeige(); });
+    a.addEventListener("pause", function () { symbol(play, false, ""); box.classList.remove("spielt"); mini.zeige(); if (!a.ended) sichere(); });
+    a.addEventListener("ended", function () { p.gehe(0); HOEREN.vergiss(); });
     a.addEventListener("error", function () { box.querySelector(".audio-fehler").hidden = false; });
     new ResizeObserver(p.male).observe(spur);
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", p.male);
@@ -88,7 +91,7 @@
     zu.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; zu.setAttribute("aria-label", "Beenden");
     n.append(b, t, u, zu); document.body.append(n);
     b.addEventListener("click", function () { aktiv.wechsle(); });
-    zu.addEventListener("click", function () { aktiv.a.pause(); weg = true; zeige(); });
+    zu.addEventListener("click", function () { aktiv.a.pause(); HOEREN.vergiss(); weg = true; zeige(); });
     function zeige() {
       if (!aktiv) return; if (!aktiv.a.paused) weg = false;
       n.hidden = aktiv.sichtbar || weg || (aktiv.a.paused && aktiv.pos === 0);
@@ -102,6 +105,10 @@
   })();
 
   alle = [].map.call(document.querySelectorAll(".spieler"), baue);
+  document.addEventListener("hoert", function (e) { if (e.detail === "weiter") alle.forEach(function (p) { p.a.pause(); }); });
+  // Von einer anderen Seite zurück: an der gemerkten Stelle weiter
+  var gemerkt = HOEREN.lies(), wieder = gemerkt && alle.find(function (p) { return p.id === gemerkt.id; });
+  if (wieder) { if (gemerkt.tempo) { tempo = gemerkt.tempo; alle.forEach(function (x) { x.tempo(); }); } aktiv = wieder; wieder.gehe(gemerkt.pos); if (HOEREN.lief(gemerkt)) wieder.spiele(); }
 
   // Direktlinks öffnen den passenden Artikel, auch bei einem einzelnen Abschnitt
   function oeffnen() {

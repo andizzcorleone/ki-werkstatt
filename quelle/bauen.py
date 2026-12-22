@@ -21,7 +21,7 @@ e = html.escape
 
 # Öffentliche Adresse, für Linkvorschau und Fehlerseite. Bei einer eigenen Domain hier ändern.
 ADRESSE = "https://andizzcorleone.github.io/ki-werkstatt/"
-KARTEN_START = 4      # mehr Karten kommen nie auf die Startseite
+KARTEN_START = 4      # so viele Karten liegen am PC gleichzeitig auf der Startseite, weitere laufen im Karussell mit
 FOLGEN_AKTUELL = 5    # so viele Folgen stehen mit Player auf der Projektseite, der Rest im Archiv
 AUDIO_WARNUNG = 500   # MB, ab hier sollte das Audio umziehen (GitHub Pages erlaubt 1 GB)
 VORLAGEN = ("podcast", "anwendung", "beschreibung")
@@ -76,9 +76,6 @@ def lade():
             pruefe(p.get("folgen") and (Q / p["folgen"]).exists(), "Datei mit den Folgen fehlt")
         else:
             pruefe((Q / "seiten" / f"{p['id']}.html").exists(), f"Inhalt quelle/seiten/{p['id']}.html fehlt")
-    vorn = [p for p in projekte if p.get("startseite")]
-    if len(vorn) > KARTEN_START:
-        fehler.append(f"{len(vorn)} Projekte mit „startseite“, erlaubt sind {KARTEN_START}")
     if fehler:
         sys.exit("Bitte in quelle/projekte.json korrigieren:\n  " + "\n  ".join(fehler))
     for p in projekte:
@@ -105,11 +102,11 @@ def motivbild(p, wurzel="", klasse="karte-bild"):
     return p["motiv"].replace("<svg ", f'<svg class="{klasse}" ', 1)
 
 
-def karte(p, zusatz=False):
+def karte(p, zusatz=False, w="", vor=""):
     stand = f'<small>{e(p["stand"])}</small>' if zusatz else ""
-    return f"""<a class="karte karte-{p["farbe"]}{" neigt" if zusatz else ""}" href="{p["id"]}.html">
-{motivbild(p)}
-<span class="karte-text"><strong>{e(p.get("trennung", p["titel"]).replace("|", "\u00ad"))}</strong><span>{e(p["karte"])}</span>{stand}</span>
+    return f"""<a class="karte karte-{p["farbe"]}{" neigt" if zusatz else ""}" href="{w}{p["id"]}.html">
+{motivbild(p, w)}
+<span class="karte-text">{f"<small>{vor}</small>" if vor else ""}<strong>{e(p.get("trennung", p["titel"]).replace("|", "\u00ad"))}</strong><span>{e(p["karte"])}</span>{stand}</span>
 </a>"""
 
 
@@ -137,8 +134,8 @@ KARTE_ICH = ("lila", "ueber-mich.html", '<span class="karte-foto motiv"><span cl
 
 
 def hand(projekte):
-    """Ausgewählte Projekte. Ist noch Platz, kommt die Karte „Über mich“ dazu."""
-    k = [tischkarte(p) for p in sorted((p for p in projekte if p.get("startseite")), key=lambda p: p["startseite"])]
+    """Alle laufenden Projekte, zuerst die mit „startseite“. Ist noch Platz, kommt die Karte „Über mich“ dazu."""
+    k = [tischkarte(p) for p in sorted((p for p in projekte if not p.get("archiv")), key=lambda p: p.get("startseite", 99))]
     return "\n".join(k + [spielkarte(*KARTE_ICH)] if len(k) < KARTEN_START else k)
 
 
@@ -176,6 +173,20 @@ def buehne(farbe, zurueck, titel, lead, klein="", rechts="", bild=""):
 </section>"""
 
 
+def naechstes(projekte, p):
+    """Am Ende jeder Projektseite: das nächste laufende Projekt, nach dem letzten wieder das erste. Schmal als Karte, am PC als Knopf in der Fußzeile."""
+    laufend = [x for x in projekte if not x.get("archiv")]
+    n = laufend[(laufend.index(p) + 1) % len(laufend)] if p in laufend else laufend[0]
+    if n is p:
+        return ""
+    return f"""<nav class="naechstes" aria-label="Nächstes Projekt">
+<div class="auslage">
+{karte(n, vor="Nächstes Projekt")}
+</div>
+<a class="naechstes-knopf" href="{n["id"]}.html">Nächstes Projekt: <b>{e(n["titel"])}</b> <span aria-hidden="true">→</span></a>
+</nav>"""
+
+
 def sekunden(dauer):
     m, s = dauer.split(":")
     return int(m) * 60 + int(s)
@@ -184,7 +195,7 @@ def sekunden(dauer):
 def spieler(p, f, w=""):
     """Ohne JavaScript bleibt der Player des Browsers sichtbar."""
     kapitel = e(json.dumps(f.get("kapitel", []), ensure_ascii=False, separators=(",", ":")))
-    return f"""<div class="spieler" data-folge="{f["id"]}" data-titel="{e(f["titel"])}" data-sendung="{e(p["sendung"])}" data-dauer="{sekunden(f["dauer"])}" data-welle="{f.get("welle", "")}" data-kapitel="{kapitel}">
+    return f"""<div class="spieler" data-folge="{f["id"]}" data-titel="{e(f["titel"])}" data-url="{f["url"]}" data-sendung="{e(p["sendung"])}" data-dauer="{sekunden(f["dauer"])}" data-welle="{f.get("welle", "")}" data-kapitel="{kapitel}">
 <audio controls preload="none" src="{w}audio/{e(f["datei"])}" data-datei="{e(f["datei"])}" aria-label="Folge KW {f["kw"]} anhören"></audio>
 <p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
 <p class="ki">{e(p["stimmen"])}</p>
@@ -252,7 +263,7 @@ def folgen_archiv(liste):
 
 # ---------- Projektseiten ----------
 
-def projektseite(p, kategorien):
+def projektseite(p, kategorien, projekte):
     zurueck = (f"projekte.html#{p['kategorie']}", "Projekte: " + kategorien[p["kategorie"]]["titel"])
     rechts = ""
     datei = Q / "seiten" / f"{p['id']}.html"
@@ -269,7 +280,7 @@ def projektseite(p, kategorien):
     elif p["vorlage"] == "beschreibung":
         inhalt = inhalt if m else f'<section class="text">\n{inhalt}\n</section>'
     klasse = p["farbe"] + (" buehne-offen" if p["id"] == "weltlage" else "")
-    return buehne(klasse, zurueck, p["titel"], p["lead"], p.get("klein", ""), rechts, motivbild(p, klasse="buehne-bild")) + "\n" + inhalt.strip()
+    return buehne(klasse, zurueck, p["titel"], p["lead"], p.get("klein", ""), rechts, motivbild(p, klasse="buehne-bild")) + "\n" + inhalt.strip() + "\n" + naechstes(projekte, p)
 
 
 def folgenseite(p, i):
@@ -347,6 +358,8 @@ def main():
         inhalt = (Q / "seiten" / f"{name}.html").read_text(encoding="utf-8").strip()
         inhalt = inhalt.replace("{{hand}}", hand(projekte)).replace("{{uebersicht}}", uebersicht(kategorien, projekte))
         inhalt = inhalt.replace("{{neueste}}", zuletzt(projekte))
+        if name == "404":
+            inhalt = inhalt.replace("{{projektkarten}}", "\n".join(karte(p, w=urlparse(ADRESSE).path) for p in projekte if not p.get("archiv")))
         ohne = name in OHNE_VORSCHAU
         schreibe(f"{name}.html", titel, beschreibung, angaben_einsetzen(inhalt, angaben), skripte, klasse=f"seite-{name}" + (" einseitig" if name in EINSEITIG else ""),
                  vorschau="" if ohne else linkvorschau(f"{name}.html", titel, beschreibung),
@@ -354,7 +367,7 @@ def main():
     for p in projekte:
         bild, titel = p.get("vorschaubild", "vorschau"), f"{p['titel']}: KI-Werkstatt"
         skripte = p.get("skripte", []) + (["config", "player"] if p["vorlage"] == "podcast" else [])
-        schreibe(f"{p['id']}.html", titel, p["beschreibung"], projektseite(p, kategorien), skripte, "projekte",
+        schreibe(f"{p['id']}.html", titel, p["beschreibung"], projektseite(p, kategorien, projekte), skripte, "projekte",
                  f"projekt vorlage-{p['vorlage']} seite-{p['id']}" + (" einseitig" if p["vorlage"] == "podcast" or p.get("einseitig") else ""), linkvorschau(f"{p['id']}.html", titel, p["beschreibung"], bild))
         for i, f in enumerate(p.get("liste", [])):
             soll.add(f["url"])

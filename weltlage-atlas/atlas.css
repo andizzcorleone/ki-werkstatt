@@ -914,6 +914,19 @@ main { position: relative; min-height: 0; overflow: hidden; }
 .erde .eyebrow { color: var(--muted); } .erde-hint { color: #d5e2dc; }
 @media (min-width: 860px) { .erde-side { margin: 18px 0 18px 18px; border: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--rule), 0 2px 4px #0008, 0 22px 34px -14px #000b; padding: 30px 28px 20px; } }
 @media (max-width: 859px) { .erde-head h1 { font-size: 32px; } }
+/* Handy: Schrift ab 12 px, Tippflächen ab 44 px. Wo der Platz fehlt, wächst nur die unsichtbare Fläche um den Knopf (::after). */
+@media (max-width: 859px) {
+  .btn { min-height: 44px; } .btn.icon { width: 44px; height: 44px; }
+  .brand span, .tabbar a, .eyebrow, .erde-head .eyebrow, .erde-head h1 span, .app[data-view="folge"] .scene .eyebrow, .stage .cap .eyebrow, .stage .credit, .stage .sd .lv, .stage .mav .av, .stage.tight .tf.tsz li span { font-size: 12px; }
+  .erde-head .eyebrow { letter-spacing: .08em; } .stage .cap .eyebrow { letter-spacing: .05em; } #pageview li > a, #pageview li > button, #pageview .srow a, #pageview .ep a { min-height: 44px; } .app[data-view="folge"] .legend, .choro .ct, .choro small, .chart small, .ph .credit, .pcount { font-size: 12px; }
+  .l-country, .l-region, .l-ring, .note.nsm .nt, .note.nsm .nx, .ov text.lsm, .lchart .ax { font-size: 12px !important; }
+  .chip, .brand, .stage .cchip, .stage .sbtn, .stage .mav button, .pgnav .btn, .mpn .btn, .mb .mpn .btn, .tabs button, .seg a, .track, .pbtn, .erde-skip, .epbar > .btn, .layers label { position: relative; }
+  .chip::after, .brand::after, .stage .cchip::after, .stage .sbtn::after, .stage .mav button::after, .pgnav .btn::after, .mpn .btn::after, .tabs button::after, .seg a::after, .track::after, .pbtn::after, .erde-skip::after, .epbar > .btn::after, .layers label::after { content: ""; position: absolute; inset: var(--t, -5px) var(--s, 0px); }
+  .brand { --t: -10px; } .stage .cchip { --t: -8px; } .stage .sbtn { --t: -5px; --s: -5px; } .stage .mav button { --t: -7px; } .pgnav .btn, .mpn .btn, .mb .mpn .btn { --t: -7px; --s: -7px; } .track { --t: -8px; } .pbtn { --t: -4px; min-width: 44px; } .erde-skip { --t: -11px; } .epbar > .btn::after { inset: -1px -8px -1px 0; } .layers label { --t: -6px; }
+  .filters .chip { overflow: visible; height: 34px; } .filters .row { row-gap: 10px; }
+  .stage .mav { padding-left: 0; } .stage .mav button { margin-left: 0; } .stage .mav .av { width: 30px; height: 30px; } .stage .cfoot { gap: 4px; }
+  .follow { min-width: 44px; min-height: 44px; justify-content: center; } .clist a, .timeline li.ep a, .srow a:only-child { display: flex; align-items: center; min-height: 44px; } .clist a { justify-content: space-between; }
+}
 /* Weg zur Startseite: Maße wie die Kopfzeile der Website (stil.css, .kopf und .schirm) */
 :root { --r: 16px; --kopf: 4.2rem; --links: max(20px, calc(50vw - 35rem)); --hb: 58px; }
 @media (max-width: 859px) { :root { --kopf: 3.25rem; } }
@@ -925,7 +938,7 @@ main { position: relative; min-height: 0; overflow: hidden; }
 .heim:focus-visible { outline: 3px solid #f4bd2a; outline-offset: 2px; border-radius: 4px; }
 body:has(.erde:not([hidden])) .heim { z-index: 95; }
 @media (max-width: 1279px) { body:not(:has(.erde:not([hidden]))) .heim span { display: none; } }
-@media (max-width: 859px) { .heim span { display: none; } .erde { grid-template-rows: minmax(0, 43%) minmax(0, 1fr); } }
+@media (max-width: 859px) { .heim { left: calc(max(var(--links), env(safe-area-inset-left, 0px)) - 12px); padding-left: 12px; } .heim span { display: none; } .erde { grid-template-rows: minmax(0, 43%) minmax(0, 1fr); } }
 .top { height: var(--kopf); padding-left: calc(max(var(--links), env(safe-area-inset-left, 0px)) + var(--hb)); }
 .brand { position: relative; } .brand::before { content: ""; position: absolute; left: -15px; top: 0; bottom: 0; border-left: 1px solid #ffffff40; }
 @media (min-width: 860px) { .erde-side { margin-top: var(--kopf); } }

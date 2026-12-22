@@ -67,7 +67,7 @@
   </div>
   <div class="schachtel-leiste">
     <button type="button" id="oeffnen" class="haupt" aria-expanded="false">Schachtel öffnen</button>
-    <fieldset class="deckelwahl"><legend>Deckel</legend><div class="wahl"><label><input type="radio" name="deckel" value="werkstatt" checked><span><img src="bilder/karten/deckel-werkstatt.webp" width="720" height="960" alt=""><b>Werkstatt</b></span></label><label><input type="radio" name="deckel" value="fernweh"><span><img src="bilder/karten/deckel-fernweh.webp" width="720" height="960" alt=""><b>Fernweh</b></span></label><label><input type="radio" name="deckel" value="nachtschicht"><span><img src="bilder/karten/deckel-nachtschicht.webp" width="720" height="960" alt=""><b>Nachtschicht</b></span></label><label><input type="radio" name="deckel" value="spieleabend"><span><img src="bilder/karten/deckel-spieleabend.webp" width="720" height="960" alt=""><b>Spieleabend</b></span></label></div></fieldset>
+    <fieldset class="deckelwahl"><legend>Deckel</legend><div class="wahl"><label><input type="radio" name="deckel" value="werkstatt" checked><span><img src="bilder/karten/deckel-werkstatt-klein.webp" width="216" height="288" alt=""><b>Werkstatt</b></span></label><label><input type="radio" name="deckel" value="fernweh"><span><img src="bilder/karten/deckel-fernweh-klein.webp" width="216" height="288" alt=""><b>Fernweh</b></span></label><label><input type="radio" name="deckel" value="nachtschicht"><span><img src="bilder/karten/deckel-nachtschicht-klein.webp" width="216" height="288" alt=""><b>Nachtschicht</b></span></label><label><input type="radio" name="deckel" value="spieleabend"><span><img src="bilder/karten/deckel-spieleabend-klein.webp" width="216" height="288" alt=""><b>Spieleabend</b></span></label></div></fieldset>
   </div>
 </section>
 <section class="szene" id="zerlegt" data-schluss="zusammen">
@@ -122,12 +122,22 @@
     </fieldset>
   </div>
 </form>
+<nav class="naechstes" aria-label="Nächstes Projekt">
+<div class="auslage">
+<a class="karte karte-rot" href="obstsalat.html">
+<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-obstsalat-stich.webp" width="720" height="576" alt=""><img class="gemalt" src="bilder/motiv-obstsalat.webp" width="720" height="576" alt=""></span>
+<span class="karte-text"><small>Nächstes Projekt</small><strong>Obstsalat</strong><span>Fliegendes Obst zerteilen, mit Webcam oder Finger.</span></span>
+</a>
+</div>
+<a class="naechstes-knopf" href="obstsalat.html">Nächstes Projekt: <b>Obstsalat</b> <span aria-hidden="true">→</span></a>
+</nav>
 </main>
 <footer class="fuss">
   <p>Privates Projekt. Texte, Stimmen und Kartenbilder entstehen mit KI-Werkzeugen.</p>
   <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
 <script src="js/suche.js"></script>
+<script src="js/weiter.js"></script>
 <script src="js/karten.js"></script>
 <script src="js/schachtel.js"></script>
 <script src="js/neigen.js"></script>

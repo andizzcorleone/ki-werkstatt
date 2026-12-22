@@ -34,7 +34,7 @@ Je Technologie ein `<li>` in `quelle/seiten/ueber-mich.html` und ein Zeichen in 
 3. Inhalt als `quelle/seiten/<id>.html` schreiben (bei `podcast` freiwillig).
 4. `python quelle/bauen.py` ausführen. Fehlende oder falsche Angaben werden gemeldet.
 
-`"startseite": 1` bis `4` legt eine Karte auf die Startseite, `"archiv": true` verschiebt ein Projekt ins Archiv. Skripte für eine Anwendung liegen in `js/` und stehen im Feld `skripte`.
+Alle laufenden Projekte liegen auf der Startseite: am PC vier zugleich, am Handy eins, der Rest läuft im Karussell mit. `"startseite": 1` und höher legt die Reihenfolge fest und nimmt die Sendung in „Zuletzt erschienen“ auf, `"archiv": true` verschiebt ein Projekt ins Archiv. Skripte für eine Anwendung liegen in `js/` und stehen im Feld `skripte`.
 
 ## Neue Folge ergänzen
 1. MP3 nach `audio/` legen, zum Beispiel `daten-update-2027-kw02.mp3`. Jahr und Woche im Dateinamen bestimmen Adresse und Reihenfolge.
@@ -74,3 +74,9 @@ Höchstens 1 GB für die Website, rund 100 GB Abrufe im Monat, 100 MiB je Datei.
 
 ## Weg zur Startseite
 Haus und „KI-Werkstatt“ stehen auf jeder Seite oben links an derselben Stelle. Die Kopfzeile (`.kopf`, Höhe `--kopf`) bleibt beim Scrollen stehen, Szenen beginnen darunter (`--klebt`). Der Atlas hat dafür den festen Link `.heim`. Er entsteht in `atlas_web/web_bauen.py` und rechnet mit denselben Maßen: Wer `--kopf` oder `--rand` ändert, passt beide Stellen an.
+
+## Weiterhören
+`js/weiter.js` merkt sich Folge, Stelle und Tempo in `sessionStorage` (Feld `hoeren`, bis zum Schließen des Tabs) und zeigt auf jeder Seite den Mini-Player. `js/player.js` und der Atlas (`atlas_web/web_bauen.py`) schreiben dasselbe Feld. Der Datenschutztext beschreibt das, bei Änderungen dort nachziehen.
+
+## Nächstes Projekt
+`bauen.py` hängt an jede Projektseite den Weg zum nächsten laufenden Projekt an, in der Reihenfolge von `projekte.json`. Neue Projekte und die Fehlerseite brauchen dafür nichts Eigenes.

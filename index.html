@@ -74,12 +74,23 @@
 <span class="hinten" aria-hidden="true"><span class="muster"><b>KI</b></span></span>
 </span>
 </a>
-<a class="karte karte-lila" href="ueber-mich.html">
+<a class="karte karte-rot" href="obstsalat.html">
 <span class="schatten"></span>
 <span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
 <span class="vorn">
-<span class="karte-foto motiv"><span class="gemalt"></span><img src="bilder/andreas.webp" width="546" height="568" alt=""></span>
-<span class="karte-text"><strong>Über mich</strong><span>Wer hier die Karten mischt.</span></span>
+<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-obstsalat-stich.webp" width="720" height="576" alt=""><img class="gemalt" src="bilder/motiv-obstsalat.webp" width="720" height="576" alt=""></span>
+<span class="karte-text"><strong>Obstsalat</strong><span>Fliegendes Obst zerteilen, mit Webcam oder Finger.</span></span>
+<span class="glanz"></span>
+</span>
+<span class="hinten" aria-hidden="true"><span class="muster"><b>KI</b></span></span>
+</span>
+</a>
+<a class="karte karte-rot" href="lineage.html">
+<span class="schatten"></span>
+<span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
+<span class="vorn">
+<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-lineage-stich.webp" width="720" height="576" alt=""><img class="gemalt" src="bilder/motiv-lineage.webp" width="720" height="576" alt=""></span>
+<span class="karte-text"><strong>Lineage in 3D</strong><span>Woher kommt die Zahl im Bericht? Ein Weg in drei Ebenen.</span></span>
 <span class="glanz"></span>
 </span>
 <span class="hinten" aria-hidden="true"><span class="muster"><b>KI</b></span></span>
@@ -87,7 +98,9 @@
 </a>
   </div>
   <div class="tisch-leiste">
-    <button type="button" id="naechste" hidden>Nächste Karte</button>
+    <button type="button" class="pfeil" id="vorige" aria-label="Vorherige Karte" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="tisch-stand" role="status"></span>
+    <button type="button" class="pfeil" id="naechste" aria-label="Nächste Karte" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button type="button" id="aufraeumen" hidden>Karten neu austeilen</button>
     <a href="projekte.html">Alle Projekte</a>
     <p id="tisch-hilfe"></p>
@@ -106,6 +119,7 @@
   <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
 <script src="js/suche.js"></script>
+<script src="js/weiter.js"></script>
 <script src="js/tisch.js"></script>
 <script src="js/linse.js"></script>
 </body>

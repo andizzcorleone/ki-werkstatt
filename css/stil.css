@@ -62,6 +62,9 @@ button.haupt { background: var(--gelb); color: #17211f; border-color: var(--gelb
 .hand { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 15rem); justify-content: space-between; gap: 1rem; padding: 1.4rem 0 1.2rem; perspective: 1100px; }
 .karte { position: relative; display: flex; flex-direction: column; aspect-ratio: 63 / 88; overflow: hidden; border: 10px solid var(--f); border-radius: 20px; background: var(--creme); color: #17211f; text-decoration: none; box-shadow: 0 10px 22px -8px #0009; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .js .hand .karte { will-change: transform; touch-action: none; cursor: grab; }
+@media (min-width: 52rem) { .js .hand { grid-template-columns: minmax(0, 1fr); } .js .hand .karte { grid-area: 1 / 1; justify-self: start; width: min(15rem, calc((100% - 3rem) / 4)); } }
+.pfeil { width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; border-radius: 50%; } .pfeil[hidden] { display: none; } .pfeil svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .karte.gezogen { cursor: grabbing; box-shadow: 0 30px 40px -14px #000a; }
 .karte svg, .karte-foto { display: block; width: 100%; flex: 1 1 0; min-height: 0; background: var(--h); color: var(--f); padding: 1.1rem; }
 .karte-foto { padding: .8rem .5rem 0; overflow: hidden; } .karte-foto img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; pointer-events: none; }
@@ -290,9 +293,10 @@ svg.schicht text { opacity: var(--schrift, 1); font-family: "Segoe UI", system-u
 .schirm .seite-index .tisch, .schirm .seite-index .neueste { grid-area: 1 / 1; }
 .schirm .tisch { margin: -3.8rem 0 -2.6rem; padding: 5rem var(--rand) 3.4rem; background: none; display: grid; grid-template-rows: 14rem auto minmax(0, 1fr); }
 .schirm .tisch-text { max-width: 34rem; } .schirm .tisch h1 { font-size: 5rem; } .schirm .tisch .lead { font-size: 1.35rem; }
-.schirm .hand { grid-auto-columns: calc(var(--kh) * 63 / 88); justify-content: space-evenly; padding: 1.2rem 0 1.4rem; } .schirm .hand .karte { height: var(--kh); }
+.schirm .hand { grid-auto-columns: calc(var(--kh) * 63 / 88); justify-content: space-evenly; padding: 1.2rem 0 1.4rem; } .schirm .hand .karte { height: var(--kh); width: auto; }
 .schirm .karte { container-type: inline-size; } .schirm .karte strong { font-size: clamp(1.15rem, 11.4cqw, 2rem); } .schirm .karte-text > span, .schirm .karte small { font-size: clamp(.92rem, 6.8cqw, 1.2rem); }
-.schirm .tisch-leiste { align-self: end; justify-content: center; }
+.schirm .tisch-leiste { align-self: end; justify-content: center; position: static; }
+.schirm .pfeil { position: absolute; z-index: 60; width: 3.4rem; height: 3.4rem; min-height: 0; top: calc(20.2rem + var(--kh) / 2 - 1.7rem); left: calc(var(--rand) - .6rem); background: #0f2422d9; } .schirm #naechste { left: auto; right: calc(var(--rand) - .6rem); }
 .schirm .neueste { position: relative; z-index: 1; justify-self: end; align-self: start; width: calc(21rem + var(--rand)); padding: 1rem var(--rand) 0 0; } .schirm .neueste h2, .schirm .neueste a span { color: #c4d6ce; } .schirm .neueste a { padding: .5rem 0; font-size: 1rem; } .schirm .neueste li + li { border-color: #ffffff24; }
 
 /* Projekte */
@@ -336,7 +340,7 @@ button:disabled { opacity: .4; cursor: default; }
 .schirm .seite-404 .auftakt { width: auto; margin: 0; align-self: center; }
 svg.schicht .k-katar { fill: #17211f; font-size: 21px; }
 /* Niedrige Laptop-Bildschirme, zum Beispiel Full HD mit 150 % Skalierung */
-@media (max-height: 690px) { .schirm .seite-index main { --kh: calc(100vh - 25rem); } .schirm .tisch { grid-template-rows: 11rem auto minmax(0, 1fr); padding-top: 4.4rem; } .schirm .tisch h1 { font-size: 4rem; } .schirm .neueste { padding-top: .3rem; } }
+@media (max-height: 690px) { .schirm .seite-index main { --kh: calc(100vh - 25rem); } .schirm .tisch { grid-template-rows: 11rem auto minmax(0, 1fr); padding-top: 4.4rem; } .schirm .tisch h1 { font-size: 4rem; } .schirm .neueste { padding-top: .3rem; } .schirm .pfeil { top: calc(16.6rem + var(--kh) / 2 - 1.7rem); } }
 @media (max-width: 1400px) { .schirm .einseitig .sp-kapitel span { display: none; } }
 @media (max-height: 690px) { .schirm .vorlage-podcast .buehne { gap: .5rem; } .schirm .vorlage-podcast .buehne h1 { font-size: 2.2rem; margin-bottom: .3rem; } }
 /* Am PC sitzt der Mini-Player in der Kopfzeile und verdeckt nichts */
@@ -522,3 +526,20 @@ html:not(.js) .deckel { transform: rotateX(54deg) rotateZ(-30deg) scale(.8); } h
 /* Handy quer: Kopfzeile scrollt mit, unten bleibt „Start“ stehen */
 @media (max-width: 51.99rem) and (max-height: 28rem) { html { --klebt: 0px; } .kopf { position: relative; } }
 html:not(.schirm) .seite-karten .werkbank { scroll-margin-top: 1rem; }
+/* Nächstes Projekt: schmal eine Karte am Seitenende, am PC ein Knopf in der Mitte der Fußzeile */
+.naechstes { width: min(100% - 2.5rem, 70rem); margin: 2.2rem auto 0; } .naechstes-knopf { display: none; } .naechstes .karte small { margin: 0; padding: 0; }
+.schirm .naechstes { position: absolute; z-index: 3; bottom: 0; left: 50%; translate: -50% 0; width: auto; height: 2.6rem; margin: 0; display: flex; align-items: center; } .schirm .naechstes .auslage { display: none; }
+.schirm .naechstes-knopf { display: block; padding: .15rem 1rem; border: 1px solid #ffffff4d; border-radius: 99px; color: var(--creme); font-size: .98rem; text-decoration: none; white-space: nowrap; } .schirm .naechstes-knopf:hover { border-color: var(--gelb); }
+/* Fehlerseite: alle Projekte zum Weitergehen */
+.seite-404 .auslage { margin-top: 1.6rem; }
+.schirm .seite-404 .auftakt { padding: 0; } .schirm .seite-404 .auslage { display: flex; flex-wrap: wrap; gap: 1.6rem; --kh: min(25rem, calc(100vh - 22rem), calc((100vw - 4 * var(--rand) - 6.4rem) / 5 * 88 / 63)); }
+/* Mini-Player: schmal bekommt die Seite darunter Platz, damit er nichts dauerhaft verdeckt */
+@media (max-width: 51.99rem) { .hoert body { padding-bottom: calc(var(--leiste) + 5rem); } }
+/* Handy quer: Text und Szene nebeneinander */
+@media (max-width: 74.99rem) and (max-height: 28rem) and (orientation: landscape) {
+  .aktiv .szene-bild { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 1.2rem; padding-top: .8rem; }
+  .aktiv .szene-text { align-self: center; } .aktiv .szene-text .gross { font-size: 1.35rem; } .aktiv .szene-text > p { font-size: .95rem; } .aktiv .szene-raum { height: calc(100% - .8rem); } .aktiv .stapel { width: min(74%, 78vh); } .seite-karten .aktiv .stapel { height: 72%; }
+}
+@media (max-width: 85rem) { .schirm .naechstes { left: 63%; } }
+@media (max-height: 610px) { .schirm .seite-ueber-mich main { gap: 1.6rem; } .schirm .seite-ueber-mich .text { padding: 1rem 1.4rem; font-size: .95rem; line-height: 1.45; } .schirm .seite-ueber-mich .text h2 { margin-top: .9rem; font-size: 1.25rem; } .schirm .seite-ueber-mich .buehne { gap: .9rem 1.6rem; } .schirm .seite-ueber-mich .buehne h1 { font-size: 3rem; } .schirm .seite-ueber-mich .ich-karte { width: 19rem; } }
+@media (max-height: 610px) { .schirm .seite-weltlage .buehne-bild { max-height: 6.5rem; } }

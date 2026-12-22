@@ -11,9 +11,9 @@ const plain = s => String(s ?? "").replace(/\[\[([^\]]+)\]\]/g, "$1");
 const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const fmtDate = iso => { const [y, m, d] = iso.split("-"); return `${+d}. ${["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][+m - 1]} ${y}`; };
 const shortDate = iso => { const [, m, d] = iso.split("-"); return `${d}.${m}.`; };
-const fluechtig = {}, nurKurz = k => k === "last" || k.startsWith("pos-");
-const store = { get(k, d) { if (nurKurz(k)) return k in fluechtig ? fluechtig[k] : d; try { const v = localStorage.getItem("wl-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { if (nurKurz(k)) { fluechtig[k] = v; return; } try { localStorage.setItem("wl-" + k, JSON.stringify(v)); } catch (e) {} } };
+const lager = k => k === "last" || k.startsWith("pos-") ? sessionStorage : localStorage;
+const store = { get(k, d) { try { const v = lager(k).getItem("wl-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { lager(k).setItem("wl-" + k, JSON.stringify(v)); } catch (e) {} } };
 const slug = s => s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const D = { episodes: {} };
@@ -2039,6 +2039,15 @@ const Player = (() => {
   $("track").addEventListener("keydown", e => { if (e.key === "ArrowRight") { audio.currentTime += 10; e.preventDefault(); } if (e.key === "ArrowLeft") { audio.currentTime -= 10; e.preventDefault(); } tick(); });
   return o;
 })();
+(() => {
+  const au = Player.audio; let zuletzt = 0;
+  const merke = () => { if (!Player.ep || !(au.currentTime > 0)) return; zuletzt = Date.now();
+    try { sessionStorage.setItem("hoeren", JSON.stringify({ id: Player.id, atlas: true, titel: Player.ep.title, url: "weltlage-atlas/#folge-" + Player.id, datei: "weltlage-atlas/" + Player.ep.audio, pos: au.currentTime, dauer: Player.ep.duration, tempo: au.playbackRate, spielt: !au.paused, zeit: zuletzt })); } catch (e) {} };
+  au.addEventListener("timeupdate", () => { if (!au.paused && Date.now() - zuletzt > 2000) merke(); });
+  au.addEventListener("pause", () => { if (!au.ended) merke(); });
+  au.addEventListener("ended", () => { try { sessionStorage.removeItem("hoeren"); } catch (e) {} });
+  addEventListener("pagehide", () => { if (!au.paused) merke(); });
+})();
 function setFollow(v) { S.follow = v; $("follow").checked = v; store.set("follow", v); }
 $("follow").checked = S.follow;
 $("follow").onchange = e => { setFollow(e.target.checked); if (S.follow && S.view === "folge" && Player.id === S.epId) { const i = sceneIndexAt(D.episodes[S.epId], Player.audio.currentTime); if (i !== S.scene) showScene(i, true); } };
@@ -2085,7 +2094,7 @@ function route() {
   else if ((m = h.match(/^netz(?:-(.+))?$/))) { setNav("chronik"); netzView(m[1]); }
   else if ((m = h.match(/^land-(.+)$/))) {
     if (!/^#land-/.test(S.prevHash || "")) S.profileBack = /^#(start|erde|folgen)?$/.test(S.prevHash || "") ? null : S.prevHash;
-    setNav("glossar"); if (S.view !== "start") startView();
+    setNav("glossar"); if (S.view !== "start" || !P) startView();
     const name = Object.keys(D.laender.countries).find(n => slug(D.laender.countries[n].de) === m[1]);
     if (name) openProfile(name);
   }
