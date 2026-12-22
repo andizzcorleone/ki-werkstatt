@@ -29,7 +29,7 @@
     k.el.style.transform = "translate3d(" + k.x.toFixed(2) + "px," + k.y.toFixed(2) + "px,0) rotate(" + k.r.toFixed(2) + "deg) rotateX(" + k.kx.toFixed(2) + "deg) rotateY(" + k.ky.toFixed(2) + "deg) scale(" + k.s.toFixed(4) + ")";
   }
   function start() {
-    if (ruhig.matches) { karten.forEach(function (k) { if (!k.frei) Object.assign(k, k.z); k.vx = k.vy = k.vr = 0; male(k); }); return; }
+    if (ruhig.matches) { karten.forEach(function (k) { if (!k.frei && !(griff && griff.k === k)) Object.assign(k, k.z); k.vx = k.vy = k.vr = 0; male(k); }); return; }
     if (!laeuft) { laeuft = true; zuletzt = performance.now(); requestAnimationFrame(schritt); }
   }
   function grenzen(k) {
@@ -60,6 +60,11 @@
     });
     if (aktiv) requestAnimationFrame(schritt); else laeuft = false;
   }
+  // Karten kommen verdeckt auf den Tisch und drehen sich um, sobald sie liegen
+  function umdrehen(k, s) {
+    clearTimeout(k.wende); k.el.classList.add("verdeckt");
+    k.wende = setTimeout(function () { k.el.classList.remove("verdeckt"); }, s * 1000);
+  }
   function austeilen() {
     ordne();
     if (ruhig.matches) return;
@@ -67,6 +72,7 @@
       var m = tisch.clientWidth / 2 - hand.offsetLeft - k.el.offsetLeft - k.el.offsetWidth / 2;
       k.x = schmal.matches ? 0 : m; k.y = tisch.clientHeight; k.r = (k.i - (karten.length - 1) / 2) * 24; k.vx = k.vy = k.vr = 0;
       k.warte = (schmal.matches ? karten.length - 1 - p : p) * 0.09; male(k);
+      umdrehen(k, schmal.matches ? 0.75 : 0.7 + p * 0.16);
     });
     start();
   }

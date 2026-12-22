@@ -68,6 +68,7 @@ def lade():
         pruefe(len(p.get("titel", "")) <= 24, "Titel ist länger als 24 Zeichen und passt nicht auf die Karte")
         pruefe(len(p.get("karte", "")) <= 60, "Kartentext ist länger als 60 Zeichen")
         pruefe((Q / "motive" / f"{p.get('motiv')}.svg").exists(), f"Motiv quelle/motive/{p.get('motiv')}.svg fehlt")
+        pruefe(not p.get("bild") or (ZIEL / "bilder" / f"{p['bild']}.webp").exists(), f"Bild bilder/{p.get('bild')}.webp fehlt")
         if p.get("vorlage") == "podcast":
             pruefe(p.get("folgen") and (Q / p["folgen"]).exists(), "Datei mit den Folgen fehlt")
         else:
@@ -100,16 +101,34 @@ def karte(p, zusatz=False):
 </a>"""
 
 
-KARTE_ICH = """<a class="karte karte-lila" href="ueber-mich.html">
-<span class="karte-foto"><img src="bilder/andreas.webp" width="546" height="568" alt=""></span>
-<span class="karte-text"><strong>Über mich</strong><span>Wer hier die Karten mischt.</span></span>
+def spielkarte(farbe, url, bild, titel, text):
+    """Karte auf dem Tisch der Startseite: Schatten, Kartondicke, Vorder- und Rückseite."""
+    return f"""<a class="karte karte-{farbe}" href="{url}">
+<span class="schatten"></span>
+<span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
+<span class="vorn">
+{bild}
+<span class="karte-text"><strong>{e(titel)}</strong><span>{e(text)}</span></span>
+<span class="glanz"></span>
+</span>
+<span class="hinten" aria-hidden="true"><span class="muster"><b>KI</b></span></span>
+</span>
 </a>"""
+
+
+def tischkarte(p):
+    bild = f'<img class="karte-bild" src="bilder/{p["bild"]}.webp" width="720" height="576" alt="">' if p.get("bild") else p["motiv"]
+    return spielkarte(p["farbe"], f"{p['id']}.html", bild, p.get("trennung", p["titel"]).replace("|", "\u00ad"), p["karte"])
+
+
+KARTE_ICH = ("lila", "ueber-mich.html", '<span class="karte-foto"><img src="bilder/andreas.webp" width="546" height="568" alt=""></span>',
+             "Über mich", "Wer hier die Karten mischt.")
 
 
 def hand(projekte):
     """Ausgewählte Projekte. Ist noch Platz, kommt die Karte „Über mich“ dazu."""
-    k = [karte(p) for p in sorted((p for p in projekte if p.get("startseite")), key=lambda p: p["startseite"])]
-    return "\n".join(k + [KARTE_ICH] if len(k) < KARTEN_START else k)
+    k = [tischkarte(p) for p in sorted((p for p in projekte if p.get("startseite")), key=lambda p: p["startseite"])]
+    return "\n".join(k + [spielkarte(*KARTE_ICH)] if len(k) < KARTEN_START else k)
 
 
 def uebersicht(kategorien, projekte):
