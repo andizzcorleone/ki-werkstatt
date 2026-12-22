@@ -8,6 +8,7 @@ from pathlib import Path
 A = Path(__file__).resolve().parent.parent / "weltlage-atlas"
 NAMEN = ("Geografie", "Geschichte", "Akteure", "Szenarien")
 KAPITEL = {"Karte im Kopf": "Geografie"}
+KLEIN = ("Singapore",)  # auf der groben Weltkarte nicht enthalten
 B, H = 600, 467
 e = html.escape
 
@@ -32,6 +33,15 @@ def ringe(topo):
         yield g["properties"]["name"], [[p for i in r for p in (boegen[i] if i >= 0 else boegen[~i][::-1])] for f in flaechen for r in f]
 
 
+def durchgehend(ring):
+    """Führt die Länge über die Datumsgrenze weiter, sonst reißt etwa Russland bei 180 Grad auf."""
+    aus, v = [ring[0]], 0
+    for (a, _), (x, y) in zip(ring, ring[1:]):
+        v += 360 if x - a < -180 else -360 if x - a > 180 else 0
+        aus.append((x + v, y))
+    return aus
+
+
 def merc(b):
     return math.degrees(math.log(math.tan(math.pi / 4 + math.radians(max(-84, min(84, b))) / 2)))
 
@@ -43,7 +53,7 @@ def karten(cfg, folge):
     laender = {}
     for name, rs in ringe(lies("lib/countries-110m.json" if cfg["karte"] == "110m" else "data/welt-50m.json")):
         d = ""
-        for r in rs:
+        for r in [[(x + v, y) for x, y in durchgehend(r)] for r in rs for v in (0, -360, 360)]:
             q, alt = [], None
             for p in map(pr, r):
                 if alt is None or math.hypot(p[0] - alt[0], p[1] - alt[1]) > 1.4:
@@ -60,6 +70,8 @@ def karten(cfg, folge):
         fokus = s.get("fokus", [])
         if isinstance(fokus, str):
             fokus = [n for g in szenen[fokus]["focus"].values() for n in g]
+        fehlt = [n for n in fokus if n not in laender and cfg["karte"] == "110m" and n not in KLEIN]
+        assert not fehlt, f"Karte zu {folge['id']}: {fehlt} nicht gezeichnet"
         rahmen = f'<clipPath id="s-{folge["id"]}-{i}"><rect width="{B}" height="{H}" rx="18"/></clipPath>'
         t = f'<g clip-path="url(#s-{folge["id"]}-{i})">'
         if i == 0:
