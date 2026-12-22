@@ -69,8 +69,9 @@ button.haupt { background: var(--gelb); color: #17211f; border-color: var(--gelb
 .tisch-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; min-height: 44px; }
 .tisch-leiste button { background: #ffffff14; border-color: #ffffff4d; } .tisch-leiste button:hover { border-color: var(--creme); }
 .tisch-leiste a { color: var(--creme); font-weight: 600; padding: .6rem 0; } .tisch-leiste p { margin: 0; color: #c9d8d1; font-size: .95rem; }
-.neueste { padding-top: 3rem; }
-.neueste .folge { margin-bottom: 1rem; }
+/* Zuletzt erschienen: bewusst leise, eine Zeile je Sendung */
+.neueste { padding-top: 2rem; } .neueste h2 { margin: 0 0 .3rem; font-family: inherit; font-size: .95rem; font-weight: 600; color: var(--leise); }
+.neueste ul { list-style: none; margin: 0; padding: 0; } .neueste a { display: block; padding: .7rem 0; color: inherit; text-decoration: none; line-height: 1.35; } .neueste a span { display: block; font-size: .92rem; color: var(--leise); } .neueste a:hover { text-decoration: underline; text-underline-offset: .2em; } .neueste li + li { border-top: 1px solid var(--linie); }
 .weiter { display: inline-block; padding: .55rem 0; font-weight: 600; }
 
 /* Bühne: die aufgeklappte Karte */
@@ -283,8 +284,7 @@ svg.schicht text { opacity: var(--schrift, 1); font-family: "Segoe UI", system-u
 .schirm .hand { grid-auto-columns: calc(var(--kh) * 63 / 88); justify-content: space-evenly; padding: 1.2rem 0 1.4rem; } .schirm .hand .karte { height: var(--kh); }
 .schirm .karte { container-type: inline-size; } .schirm .karte strong { font-size: clamp(1.15rem, 11.4cqw, 2rem); } .schirm .karte-text > span, .schirm .karte small { font-size: clamp(.92rem, 6.8cqw, 1.2rem); }
 .schirm .tisch-leiste { align-self: end; justify-content: center; }
-.schirm .neueste { position: relative; z-index: 1; justify-self: end; align-self: start; width: min(46vw, 50rem); padding: 1rem var(--rand) 0 0; width: calc(min(46vw, 50rem) + var(--rand)); } .schirm .neueste .gross { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.schirm .neueste .folge { margin: 0; padding: 1.1rem 1.4rem .7rem; color: var(--tinte); position: relative; } .schirm .neueste .folge > p:not(:last-child), .schirm .neueste .sp-kapitel { display: none; } .schirm .neueste .folge-titel { font-size: 1.3rem; margin: 0; } .schirm .neueste .kw { width: 3rem; font-size: 1.4rem; padding: .3rem 0 .35rem; } .schirm .neueste .kw span { font-size: .85rem; } .schirm .neueste .meta { margin: 0; } .schirm .neueste .spieler { margin: .6rem 0 0; } .schirm .neueste .ki { margin: .4rem 0 0; } .schirm .neueste .folge > p:last-child { position: absolute; right: 1.4rem; bottom: .55rem; margin: 0; } .schirm .neueste .weiter { padding: 0; } .schirm .neueste .sp-play { width: 3.2rem; height: 3.2rem; } .schirm .neueste .sp-spur { height: 3.2rem; } .schirm .neueste .sp-unten { margin-top: .5rem; }
+.schirm .neueste { position: relative; z-index: 1; justify-self: end; align-self: start; width: calc(21rem + var(--rand)); padding: 1rem var(--rand) 0 0; } .schirm .neueste h2, .schirm .neueste a span { color: #a9c0b7; } .schirm .neueste a { padding: .5rem 0; font-size: 1rem; } .schirm .neueste li + li { border-color: #ffffff24; }
 
 /* Projekte */
 .schirm .ueb-leiste, .schirm .ueb-filter, .schirm .ueb-blatt { display: flex; align-items: center; gap: .6rem; } .schirm .ueb-leiste { justify-content: space-between; margin-top: 1rem; } .ueb-filter [aria-pressed="true"] { background: var(--filz); color: var(--creme); border-color: var(--filz); } @media (prefers-color-scheme: dark) { .ueb-filter [aria-pressed="true"] { background: var(--gelb); color: #17211f; border-color: var(--gelb); } }
@@ -327,7 +327,7 @@ button:disabled { opacity: .4; cursor: default; }
 .schirm .seite-404 .auftakt { width: auto; margin: 0; align-self: center; }
 svg.schicht .k-katar { fill: #17211f; font-size: 21px; }
 /* Niedrige Laptop-Bildschirme, zum Beispiel Full HD mit 150 % Skalierung */
-@media (max-height: 690px) { .schirm .seite-index main { --kh: calc(100vh - 25rem); } .schirm .tisch { grid-template-rows: 11rem auto minmax(0, 1fr); padding-top: 4.4rem; } .schirm .tisch h1 { font-size: 4rem; } .schirm .neueste { padding-top: .3rem; } .schirm .neueste .sp-unten { display: none; } .schirm .neueste .folge { padding-top: .8rem; } }
+@media (max-height: 690px) { .schirm .seite-index main { --kh: calc(100vh - 25rem); } .schirm .tisch { grid-template-rows: 11rem auto minmax(0, 1fr); padding-top: 4.4rem; } .schirm .tisch h1 { font-size: 4rem; } .schirm .neueste { padding-top: .3rem; } }
 @media (max-width: 1400px) { .schirm .einseitig .sp-kapitel span { display: none; } }
 @media (max-height: 690px) { .schirm .vorlage-podcast .buehne { padding-block: 1rem .8rem; gap: .5rem; } .schirm .vorlage-podcast .buehne h1 { font-size: 2.2rem; margin-bottom: .3rem; } }
 /* Am PC sitzt der Mini-Player in der Kopfzeile und verdeckt nichts */

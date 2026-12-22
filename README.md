@@ -5,7 +5,7 @@ Statische Website mit Podcast, Projektseite und Kartengenerator. Keine Abhängig
 ## Struktur
 Vier Ebenen, die beim Wachsen gleich bleiben:
 
-1. **Startseite:** höchstens vier ausgewählte Karten und die neueste Folge.
+1. **Startseite:** höchstens vier ausgewählte Karten und je Sendung eine Textzeile zur neuesten Folge.
 2. **Projekte:** alle Projekte nach Kategorie (Hören, Ausprobieren, Werkzeuge). Leere Kategorien erscheinen nicht.
 3. **Projektseite:** eine von drei Vorlagen, `podcast`, `anwendung` oder `beschreibung`.
 4. **Folge:** eigene Seite je Podcast-Folge. Auf der Projektseite stehen die neuesten fünf, ältere im Archiv.

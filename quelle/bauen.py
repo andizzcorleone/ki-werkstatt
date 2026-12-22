@@ -33,7 +33,7 @@ ENTWURF = '<p class="hinweis">Entwurf mit Platzhaltern. Noch nicht veröffentlic
 
 # Feste Seiten: Titel, Beschreibung, Skripte. Projekte stehen in projekte.json.
 FEST = {
-    "index": ("KI-Werkstatt: Projekte zum Hören und Ausprobieren", "Podcasts, kleine Anwendungen und andere Projekte, mit KI gebaut.", ["config", "player", "tisch"]),
+    "index": ("KI-Werkstatt: Projekte zum Hören und Ausprobieren", "Podcasts, kleine Anwendungen und andere Projekte, mit KI gebaut.", ["tisch"]),
     "projekte": ("Projekte: KI-Werkstatt", "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.", ["neigen", "uebersicht"]),
     "ueber-mich": ("Über mich: Andreas und die KI-Werkstatt", "Wer hinter der KI-Werkstatt steckt: Power BI, Fabric und KI-Projekte nach Feierabend.", ["neigen"]),
     "impressum": ("Impressum: KI-Werkstatt", "Impressum", []),
@@ -173,9 +173,19 @@ def meta(f):
     return f'{e(f["datum"])}, {e(f["dauer"])} Minuten'
 
 
-def folge(p, f, stufe="h2", offen=False, kurz=False):
-    unten = (f'<p><a class="weiter" href="{f["url"]}">Artikel lesen</a> <a class="weiter" href="{p["id"]}.html">Alle Folgen</a></p>' if kurz else
-             f'<details{" open" if offen else ""}>\n<summary>Artikel lesen</summary>\n{artikel(f, anker=f["id"] + "-")}\n</details>')
+def zuletzt(projekte):
+    """Startseite: je Sendung nur eine Textzeile zur neuesten Folge, damit keine Sendung heraussticht."""
+    zeilen = []
+    for p in sorted((p for p in projekte if p.get("startseite") and not p.get("archiv")), key=lambda p: p["startseite"]):
+        titel, url = ((p["liste"][0]["titel"], p["liste"][0]["url"]) if p.get("liste") else
+                      (p["suche"][0]["t"], p["suche"][0]["u"]) if p.get("suche") else (None, None))
+        if titel:
+            zeilen.append(f'<li><a href="{url}"><span>{e(p["titel"])}</span> {e(titel)}</a></li>')
+    return "<ul>\n" + "\n".join(zeilen) + "\n</ul>"
+
+
+def folge(p, f, stufe="h2", offen=False):
+    unten = f'<details{" open" if offen else ""}>\n<summary>Artikel lesen</summary>\n{artikel(f, anker=f["id"] + "-")}\n</details>'
     return f"""<article class="folge" id="{f["id"]}">
 <div class="folge-kopf">
 <p class="kw"><span>KW</span>{f["kw"]}</p>
@@ -300,12 +310,10 @@ def suchdaten(projekte):
 def main():
     kategorien, projekte = lade()
     angaben, soll = lies_angaben(), set()
-    podcasts = [p for p in projekte if p.get("liste") and not p.get("archiv")]
-    neu = max(((p, p["liste"][0]) for p in podcasts), key=lambda x: (x[1]["jahr"], x[1]["nr"]), default=None)
     for name, (titel, beschreibung, skripte) in FEST.items():
         inhalt = (Q / "seiten" / f"{name}.html").read_text(encoding="utf-8").strip()
         inhalt = inhalt.replace("{{hand}}", hand(projekte)).replace("{{uebersicht}}", uebersicht(kategorien, projekte))
-        inhalt = inhalt.replace("{{neueste}}", folge(*neu, stufe="h3", kurz=True) if neu else "")
+        inhalt = inhalt.replace("{{neueste}}", zuletzt(projekte))
         ohne = name in OHNE_VORSCHAU
         schreibe(f"{name}.html", titel, beschreibung, angaben_einsetzen(inhalt, angaben), skripte, klasse=f"seite-{name}" + (" einseitig" if name in EINSEITIG else ""),
                  vorschau="" if ohne else linkvorschau(f"{name}.html", titel, beschreibung),
