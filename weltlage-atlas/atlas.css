@@ -947,6 +947,24 @@ body:has(.erde:not([hidden])) .heim { z-index: 95; }
 @media (min-width: 860px) { .erde-side { margin-top: var(--kopf); } }
 @media (max-width: 859px) { .top { height: var(--kopf); padding-left: calc(max(var(--links), env(safe-area-inset-left, 0px)) + 58px); }
   body:has(.search.open) .heim { visibility: hidden; }
-  body:has(.app[data-view="folge"]):not(:has(.erde:not([hidden]))) .heim { color: var(--ink); height: 48px; }
+  body:has(.app[data-view="folge"]):not(:has(.erde:not([hidden]))) .heim { height: 48px; }
   .app[data-view="folge"] .epbar > .btn { display: none; }
   .app[data-view="folge"] .epbar { padding-left: calc(max(var(--links), env(safe-area-inset-left, 0px)) + 32px); } }
+
+@font-face { font-family: "Titel"; font-weight: 600 700; font-display: swap; size-adjust: 86%; src: url("../schrift/zilla-slab-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF; }
+@font-face { font-family: "Titel"; font-weight: 600 700; font-display: swap; size-adjust: 86%; src: url("../schrift/zilla-slab-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+:root { --f-head: "Titel", Rockwell, Georgia, serif; --space: #1d413c; --sea: #9cc4d2; --water-ink: #1f5063; --land: #ece1c6; --land-focus: #efdba6; --coast: #7d8d80; --border: #fffaf0; --halo: #f7efdc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --space: #0f2422; --sea: #17323b; --water-ink: #8fb8c6; --land: #2b3a35; --land-focus: #56502f; --coast: #4b655f; --border: #132320; --halo: #132320; } }
+:root[data-theme="dark"] { --space: #0f2422; --sea: #17323b; --water-ink: #8fb8c6; --land: #2b3a35; --land-focus: #56502f; --coast: #4b655f; --border: #132320; --halo: #132320; }
+.btn { border-radius: 11px; } .panelbox { border-radius: 14px; } .drawer .tabs, .seg { border-radius: 11px; } .seg a, .tabs button { border-radius: 9px; }
+.btn.primary { background: #f4bd2a; border-color: #f4bd2a; color: #17211f; } .btn.primary:hover { background: #ffd04a; } .btn[aria-pressed="true"], .chip[aria-pressed="true"] { background: #17312f; border-color: #17312f; color: #fffaf0; }
+.scale { padding: 6px 8px; border-radius: 8px; background: var(--panel); }
+/* Leiste über der Folge: dunkel wie die Kopfzeile */
+.epbar { background: #17312f; border-color: #0b1d1b; color: #fffaf0; --ink: #fffaf0; --muted: #b4c8c0; --rule: #ffffff40; --panel: #17312f; --chip: #ffffff1a; } .epbar .btn[aria-pressed="true"] { background: #f4bd2a; border-color: #f4bd2a; color: #17211f; }
+/* Textseiten: ein Bogen Karton auf dem Filztisch */
+#pageview { background: radial-gradient(120% 90% at 50% 30%, #24504a, #17312f 72%); } .page { position: relative; box-sizing: border-box; margin: 26px auto 34px; padding: 30px 34px 36px; border-radius: 18px; background: #f6efdf; box-shadow: inset 0 0 0 1px #cfc6b0, 0 2px 4px #0008, 0 22px 34px -14px #000b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .page { background: var(--bg); box-shadow: inset 0 0 0 1px var(--rule); } } :root[data-theme="dark"] .page { background: var(--bg); box-shadow: inset 0 0 0 1px var(--rule); }
+@media (max-width: 859px) {
+  .page { margin: 12px 10px 16px; padding: 20px 14px 24px; border-radius: 16px; }
+  .tabbar { background: #17312f; border-color: #0b1d1b; } .tabbar a { color: #c4d6ce; } .tabbar a[aria-current="page"] { color: #fffaf0; box-shadow: inset 0 3px #f4bd2a; }
+}

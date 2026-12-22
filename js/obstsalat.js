@@ -9,48 +9,74 @@
   var B = 0, H = 0, M = 0; // Breite, Höhe und Maßstab für Größen in Pixeln
 
   /* ---------- Obst zeichnen ---------- */
-  var TUSCHE = "#17211f";
+  // Jede Frucht wird einmal Punkt für Punkt berechnet: Kugel mit Schale und Poren, innen Fruchtfleisch. Im Spiel wird nur noch kopiert.
+  // Das Licht liegt als eigenes Bild darüber und bleibt stehen, während sich die Frucht dreht.
   var SORTEN = {
-    apfel: { schale: "#c4472f", fleisch: "#fff3d6", kern: function (c) { ellipse(c, -.13, .06, .06, .12, "#5b3a22"); ellipse(c, .13, .06, .06, .12, "#5b3a22"); }, stiel: true },
-    orange: { schale: "#ee8a24", fleisch: "#ffc05c", kern: spalten("#fff0cf", 9) },
-    zitrone: { schale: "#f4cf3a", fleisch: "#fff0a0", kern: spalten("#fffbe0", 8), breit: 1.18 },
-    kiwi: { schale: "#7a5a35", fleisch: "#9cc24a", kern: function (c) { ellipse(c, 0, 0, .2, .2, "#f3f1cf"); for (var i = 0; i < 12; i++) ellipse(c, Math.cos(i * .5236) * .36, Math.sin(i * .5236) * .36, .035, .06, TUSCHE, i * .5236 + 1.57); } },
-    melone: { schale: "#2f6d4a", fleisch: "#e4573f", ring: "#e9f2cf", kern: function (c) { for (var i = 0; i < 7; i++) ellipse(c, Math.cos(i * .9) * .42, Math.sin(i * .9) * .42, .04, .07, TUSCHE, i * .9 + 1.57); }, gross: 1.2 },
-    pflaume: { schale: "#74497c", fleisch: "#f0b95a", kern: function (c) { ellipse(c, 0, 0, .2, .3, "#8a5a34"); }, stiel: true }
+    apfel: { fleisch: "#fff3d6", stiel: true }, orange: { fleisch: "#ff9d2e" }, zitrone: { fleisch: "#ffe35a", breit: 1.18 },
+    kiwi: { fleisch: "#9cc24a", matt: true }, melone: { fleisch: "#e4573f", gross: 1.2 }, pflaume: { fleisch: "#f0b95a", stiel: true }
   };
-  var NAMEN = Object.keys(SORTEN);
-  function ellipse(c, x, y, a, b, farbe, dreh) { c.fillStyle = farbe; c.beginPath(); c.ellipse(x, y, a, b, dreh || 0, 0, 7); c.fill(); }
-  function spalten(farbe, n) {
-    return function (c) { c.strokeStyle = farbe; c.lineWidth = .06; for (var i = 0; i < n; i++) { var w = i * 2 * Math.PI / n; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(w) * .74, Math.sin(w) * .74); c.stroke(); } };
+  var NAMEN = Object.keys(SORTEN), PI2 = 2 * Math.PI;
+  function wuerfel(x, y) { var n = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263); n = Math.imul(n ^ n >>> 13, 1274126177); return ((n ^ n >>> 16) >>> 0) / 4294967296; }
+  function rausch(x, y) { var i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j; u *= u * (3 - 2 * u); v *= v * (3 - 2 * v); return (wuerfel(i, j) * (1 - u) + wuerfel(i + 1, j) * u) * (1 - v) + (wuerfel(i, j + 1) * (1 - u) + wuerfel(i + 1, j + 1) * u) * v; }
+  function glatt(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  function mische(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  // Schale: x, y im Einheitskreis, z nach vorn. l ist die Lage um die Achse, damit Streifen der Rundung folgen
+  var SCHALE = {
+    apfel: function (x, y, z) { var l = Math.atan2(x, z + .25), n = rausch(l * 9 + 5, y * 2.2), c = mische([178, 26, 24], [232, 168, 62], glatt(.5, .95, n) * .55 * glatt(.9, -.7, y)); c = mische(c, [206, 190, 84], glatt(-.62, -1, y) * .7); return mische(c, [250, 226, 170], rausch(x * 34, y * 34) > .86 ? .4 : 0); },
+    orange: function (x, y, z) { return mische([240, 124, 14], [214, 88, 6], rausch(x / (z + .5) * 20, y / (z + .5) * 20) * .75); },
+    zitrone: function (x, y, z) { return mische(mische([250, 212, 34], [222, 172, 16], rausch(x / (z + .5) * 17 + 9, y / (z + .5) * 17) * .7), [176, 178, 50], glatt(.78, 1, Math.abs(x)) * .5); },
+    kiwi: function (x, y, z) { return mische([128, 92, 48], [82, 56, 26], rausch(x * 46, y * 13) * .6 + rausch(x * 9, y * 9 + 4) * .4); },
+    melone: function (x, y, z) { var l = Math.atan2(x, z + .12), n = rausch(l * 5 + 3, y * 7) * .9 + rausch(l * 14, y * 17) * .35; return mische([22, 74, 38], [126, 172, 84], glatt(.1, .75, Math.sin(l * 8 + n * 2.4) * .5 + .5) * .85); },
+    pflaume: function (x, y, z) { var c = mische([70, 26, 84], [122, 48, 100], rausch(x * 3 + 2, y * 3)); c = mische(c, [150, 140, 190], glatt(.45, .9, rausch(x * 4 + 7, y * 4)) * .38); return mische(c, [36, 10, 46], glatt(.09, 0, Math.abs(x - .32 * Math.sqrt(Math.max(0, 1 - y * y)))) * .6); }
+  };
+  function kerne(x, y, w, r, n, ort, a, b, farbe, c) { var s = (Math.round(w / PI2 * n)) * PI2 / n, d = w - s, u = (r * Math.cos(d) - ort) / a, v = r * Math.sin(d) / b, q = Math.hypot(u, v); return q > 1.15 ? c : mische(mische(farbe, [255, 255, 255], u < -.05 && v < 0 && q < .55 ? .35 : 0), c, glatt(.85, 1.15, q)); }
+  function schnitze(w, r, n, hell, dunkel, haut) { // Zitrusfrucht: Kammern mit Saftschläuchen, dazwischen helle Häute
+    var f = (w / PI2 * n % 1 + 1) % 1, rand = Math.min(f, 1 - f) * r * PI2 / n, c = mische(dunkel, hell, rausch(w * 26, r * 7) * .75 + rausch(w * 60, r * 22) * .3);
+    c = mische(haut, c, glatt(.012, .05, rand)); c = mische(haut, c, glatt(.05, .13, r)); return mische(c, haut, glatt(.76, .81, r));
   }
-  // Ein Bild je Sorte und Zustand, damit im Spiel nur noch kopiert wird
-  var bilder = {};
-  function male(name, offen, gross) {
-    var k = name + offen + Math.round(gross / 8);
-    if (bilder[k]) return bilder[k];
-    var l = document.createElement("canvas"), c = l.getContext("2d"), s = SORTEN[name];
-    l.width = l.height = Math.ceil(gross * 3); c.translate(l.width / 2, l.height / 2); c.scale(gross, gross);
-    if (name === "bombe") bombe(c);
-    else {
-      c.save(); c.scale(s.breit || 1, 1);
-      ellipse(c, 0, 0, 1, 1, s.schale);
-      if (offen) { if (s.ring) ellipse(c, 0, 0, .9, .9, s.ring); ellipse(c, 0, 0, .8, .8, s.fleisch); s.kern(c); }
-      else {
-        c.save(); c.beginPath(); c.arc(0, 0, 1, 0, 7); c.clip();
-        c.strokeStyle = "#17211f55"; c.lineWidth = .035; // Schraffur wie im Kupferstich
-        for (var i = 0; i < 7; i++) { c.beginPath(); c.arc(-.35, -.4, 1.02 + i * .11, .1, 1.5); c.stroke(); }
-        ellipse(c, -.38, -.42, .2, .13, "#fffaf0b0", -.7); c.restore();
-      }
-      c.strokeStyle = TUSCHE; c.lineWidth = .06; c.beginPath(); c.arc(0, 0, .98, 0, 7); c.stroke(); c.restore();
-      if (s.stiel && !offen) { c.strokeStyle = TUSCHE; c.lineWidth = .1; c.lineCap = "round"; c.beginPath(); c.moveTo(0, -.88); c.quadraticCurveTo(.04, -1.1, .18, -1.24); c.stroke(); ellipse(c, .4, -1.12, .24, .1, "#5f8f4e", -.35); }
+  var FLEISCH = {
+    apfel: function (x, y, w, r) { var c = mische([255, 246, 218], [246, 228, 180], rausch(x * 22, y * 22) * .5 + r * .4), h = r - .4 - .05 * Math.cos(w * 5); c = mische([226, 208, 150], c, glatt(0, .03, Math.abs(h))); c = kerne(x, y, w, r, 5, .21, .11, .055, [82, 44, 20], c); return mische(c, [184, 30, 26], glatt(.93, .96, r)); },
+    orange: function (x, y, w, r) { var c = schnitze(w, r, 10, [255, 178, 66], [240, 112, 12], [255, 232, 184]); return mische(c, [236, 122, 18], glatt(.9, .94, r)); },
+    zitrone: function (x, y, w, r) { var c = schnitze(w, r, 9, [255, 240, 130], [240, 206, 44], [255, 251, 222]); return mische(c, [246, 206, 36], glatt(.91, .95, r)); },
+    kiwi: function (x, y, w, r) { var c = mische([110, 160, 38], [186, 212, 96], rausch(w * 18, r * 3) * .8 * glatt(.95, .3, r)); c = mische([244, 244, 210], c, glatt(.16, .34, r + rausch(w * 9, 1) * .06)); c = kerne(x, y, w, r, 22, .43 + .05 * (Math.round(w / PI2 * 22) % 2), .05, .024, [24, 18, 14], c); return mische(c, [104, 74, 36], glatt(.94, .97, r)); },
+    melone: function (x, y, w, r) { var c = mische([226, 52, 44], [250, 112, 92], rausch(x * 26, y * 26) * .6 + rausch(x * 7, y * 7) * .4); c = kerne(x, y, w, r, 9, .5 + .1 * (Math.round(w / PI2 * 9) % 2), .075, .038, [30, 20, 16], c); c = mische(c, [240, 246, 214], glatt(.8, .88, r)); c = mische(c, [150, 192, 110], glatt(.9, .94, r)); return mische(c, [26, 80, 42], glatt(.95, .97, r)); },
+    pflaume: function (x, y, w, r) { var c = mische([232, 158, 44], [252, 206, 112], rausch(w * 15, r * 3) * .8), q = Math.hypot(x / .25, y / .4); c = mische(c, [196, 84, 40], glatt(1.5, 1, q) * .7); c = mische(mische([146, 92, 48], [98, 56, 28], rausch(x * 24, y * 13)), c, glatt(.96, 1.04, q)); return mische(c, [84, 30, 92], glatt(.92, .96, r)); }
+  };
+  function punkte(g, breit, f) { // f(x, y, r) liefert Farbe und Deckung, der Rand ist geglättet
+    var n = Math.ceil(g * 3), l = document.createElement("canvas"), c = l.getContext("2d"), d = c.createImageData(n, n), i = 0; l.width = l.height = n; d = c.createImageData(n, n);
+    for (var j = 0; j < n; j++) for (var k = 0; k < n; k++, i += 4) {
+      var x = (k + .5 - n / 2) / g / breit, y = (j + .5 - n / 2) / g, r = Math.hypot(x, y); if (r > 1 + 1 / g) continue;
+      var q = f(r > .999 ? x / r * .999 : x, r > .999 ? y / r * .999 : y, Math.min(r, .999)); d.data[i] = q[0]; d.data[i + 1] = q[1]; d.data[i + 2] = q[2]; d.data[i + 3] = (q.length > 3 ? q[3] : 255) * Math.min(1, Math.max(0, (1 - r) * g + .5));
     }
+    c.putImageData(d, 0, 0); return l;
+  }
+  function beleuchte(matt, x, y, r) { // dunkel zum Rand und nach unten rechts, dazu Glanz oben links und Widerschein am Rand
+    var z = Math.sqrt(1 - r * r), h = -.46 * x - .6 * y + .655 * z, dunkel = (1 - glatt(-.45, .85, h)) * .74, s = Math.max(0, -.27 * x - .35 * y + .9 * z), glanz = matt ? Math.pow(s, 12) * .16 : Math.pow(s, 90) * .85 + Math.pow(s, 14) * .2, saum = Math.pow(1 - z, 3) * glatt(-.1, .8, .6 * x + .75 * y) * .3;
+    var w = glanz + saum, a = w + dunkel * (1 - w); return [255 * w / (a || 1), 250 * w / (a || 1), 236 * w / (a || 1), 255 * a];
+  }
+  function blatt(c) {
+    c.lineCap = "round"; c.strokeStyle = "#4a3018"; c.lineWidth = .11; c.beginPath(); c.moveTo(0, -.86); c.quadraticCurveTo(.03, -1.1, .15, -1.26); c.stroke(); c.strokeStyle = "#8a6236"; c.lineWidth = .04; c.beginPath(); c.moveTo(-.02, -.9); c.quadraticCurveTo(.01, -1.1, .13, -1.25); c.stroke();
+    var f = c.createLinearGradient(.15, -1.3, .6, -1); f.addColorStop(0, "#8dbb5a"); f.addColorStop(1, "#2f6a34"); c.fillStyle = f; c.beginPath(); c.moveTo(.1, -1.08); c.quadraticCurveTo(.3, -1.4, .72, -1.22); c.quadraticCurveTo(.46, -.94, .1, -1.08); c.fill(); c.strokeStyle = "#d3e6a4aa"; c.lineWidth = .025; c.beginPath(); c.moveTo(.12, -1.09); c.quadraticCurveTo(.4, -1.2, .7, -1.22); c.stroke();
+  }
+  var bilder = {};
+  function male(name, offen) {
+    var k = name + (offen ? "-offen" : ""), s = SORTEN[name] || {}; if (bilder[k]) return bilder[k];
+    var g = Math.max(12, Math.min(170, .075 * M * (s.gross || 1) * (B ? bild.width / B : 1))), l, c;
+    if (name === "licht" || name === "licht-matt") return (bilder[k] = punkte(g * 1.2, 1, beleuchte.bind(null, name === "licht-matt")));
+    if (name === "schatten") { l = document.createElement("canvas"); l.width = l.height = 96; c = l.getContext("2d"); var v = c.createRadialGradient(48, 48, 8, 48, 48, 46); v.addColorStop(0, "#0009"); v.addColorStop(.55, "#0005"); v.addColorStop(1, "#0000"); c.fillStyle = v; c.fillRect(0, 0, 96, 96); return (bilder[k] = l); }
+    if (name === "bombe") l = punkte(g, 1, function (x, y, r) { return mische([48, 54, 58], [26, 30, 33], rausch(x * 40, y * 40)); });
+    else l = punkte(g, s.breit || 1, offen ? function (x, y, r) { var q = FLEISCH[name](x, y, Math.atan2(y, x), r), h = 1.05 - .16 * (x + y) * .7 - glatt(.9, 1, r) * .18; return [q[0] * h, q[1] * h, q[2] * h]; } : function (x, y, r) { return SCHALE[name](x, y, Math.sqrt(1 - r * r)); });
+    c = l.getContext("2d"); c.translate(l.width / 2, l.height / 2); c.scale(g, g);
+    if (name === "bombe") bombe(c); else if (!offen && s.breit) { // die Zitrone ist länglich, ihr Licht dreht mit
+      c.drawImage(male("licht"), -1.5 * s.breit, -1.5, 3 * s.breit, 3); c.globalCompositeOperation = "destination-over"; c.fillStyle = "#c39a1c"; [-1, 1].forEach(function (q) { c.beginPath(); c.ellipse(q * 1.1, 0, .2, .27, 0, 0, 7); c.fill(); }); c.globalCompositeOperation = "source-over";
+    } else if (!offen && s.stiel) blatt(c);
     return (bilder[k] = l);
   }
   function bombe(c) {
-    ellipse(c, 0, 0, 1, 1, "#22282b"); ellipse(c, -.36, -.4, .22, .14, "#fffaf080", -.7);
-    c.strokeStyle = "#f4bd2a"; c.lineWidth = .09; c.beginPath(); c.arc(0, 0, .95, 0, 7); c.stroke();
-    c.lineWidth = .17; c.lineCap = "round"; c.beginPath(); c.moveTo(-.32, -.26); c.lineTo(.32, .38); c.moveTo(.32, -.26); c.lineTo(-.32, .38); c.stroke();
-    c.strokeStyle = "#cdb98a"; c.lineWidth = .1; c.beginPath(); c.moveTo(.1, -.95); c.quadraticCurveTo(.2, -1.3, .5, -1.24); c.stroke(); ellipse(c, .55, -1.24, .13, .13, "#ee5a2a");
+    c.lineCap = "round"; c.strokeStyle = "#f4bd2a"; c.lineWidth = .1; c.beginPath(); c.arc(0, 0, .93, 0, 7); c.stroke();
+    c.lineWidth = .19; c.beginPath(); c.moveTo(-.34, -.3); c.lineTo(.34, .38); c.moveTo(.34, -.3); c.lineTo(-.34, .38); c.stroke();
+    c.fillStyle = "#5b6468"; c.fillRect(-.2, -1.12, .4, .2); c.strokeStyle = "#cdb98a"; c.lineWidth = .09; c.beginPath(); c.moveTo(0, -1.1); c.quadraticCurveTo(.12, -1.36, .5, -1.26); c.stroke();
+    var f = c.createRadialGradient(.55, -1.24, .02, .55, -1.24, .25); f.addColorStop(0, "#fffbe0"); f.addColorStop(.35, "#ffc23a"); f.addColorStop(1, "#ee5a2a00"); c.fillStyle = f; c.beginPath(); c.arc(.55, -1.24, .25, 0, 7); c.fill();
   }
 
   /* ---------- Spielregeln ---------- */
@@ -162,9 +188,14 @@
     }
     s.teile.forEach(function (o) {
       var r = o.r * M; stift.save(); stift.translate(o.x * B, o.y * H); stift.rotate(o.winkel + o.dreh);
-      stift.beginPath(); stift.rect(-r * 1.5, o.seite < 0 ? -r * 1.5 : 0, r * 3, r * 1.5); stift.clip(); setze(o, male(o.name, true, r * d), r); stift.restore();
+      stift.beginPath(); stift.rect(-r * 1.5, o.seite < 0 ? -r * 1.5 : 0, r * 3, r * 1.5); stift.clip(); setze(o, male(o.name, true), r); stift.restore();
     });
-    s.obst.forEach(function (o) { var r = o.r * M; stift.save(); stift.translate(o.x * B, o.y * H); stift.rotate(o.name === "bombe" ? o.dreh * .2 : o.dreh); setze(o, male(o.name, false, r * d), r); stift.restore(); });
+    s.obst.forEach(function (o) { 
+      var r = o.r * M, q = SORTEN[o.name] || {}; stift.save(); stift.translate(o.x * B, o.y * H);
+      if (art !== "kamera") stift.drawImage(male("schatten"), -r * 1.15, -r * .8, r * 2.7, r * 2.7);
+      stift.save(); stift.rotate(o.name === "bombe" ? o.dreh * .2 : o.dreh); setze(o, male(o.name), r); stift.restore();
+      if (!q.breit) setze(o, male(q.matt ? "licht-matt" : "licht"), r); stift.restore();
+    });
     s.tropfen.forEach(function (o) { stift.globalAlpha = 1 - o.alter / .55; stift.fillStyle = o.farbe; stift.beginPath(); stift.arc(o.x * B, o.y * H, o.r * M, 0, 7); stift.fill(); }); stift.globalAlpha = 1;
     var jetzt = performance.now(); stift.lineCap = "round"; stift.strokeStyle = "#fffaf0";
     Object.keys(spuren).forEach(function (k) {
@@ -196,7 +227,7 @@
     art = mit; spiel = neu(); spuren = {}; wege = []; vorher = regung = null; meldung.textContent = "";
     tafel.hidden = true; buehne.dataset.zustand = "spielt"; $("stand").hidden = false; anzeige(); knoepfe(); laeuft = true; zuletzt = performance.now(); requestAnimationFrame(takt);
     // Am Handy das ganze Spielfeld ins Bild holen
-    if (!document.documentElement.classList.contains("schirm")) buehne.scrollIntoView({ block: "center", behavior: ruhig.matches ? "auto" : "smooth" });
+    if (!document.documentElement.classList.contains("schirm")) buehne.scrollIntoView({ block: "start", behavior: ruhig.matches ? "auto" : "smooth" });
   }
   function ende() {
     laeuft = false; var rekord = spiel.punkte > beste; beste = Math.max(beste, spiel.punkte);

@@ -282,7 +282,7 @@ function globeHop(target, then, intro) {
         c.globalAlpha = a; c.textAlign = "center"; c.lineJoin = "round";
         c.font = `700 ${small ? 10.5 : 12}px 'Source Sans 3', 'Segoe UI', sans-serif`; c.fillStyle = colors.event;
         c.fillText(`WELTLAGE · WEEK ${ep.week.split("KW")[1]} · ${fmtDate(ep.date).toUpperCase()}`, cx, ty - (small ? 26 : 38));
-        c.font = `700 ${small ? 26 : 40}px 'Barlow Condensed', 'Arial Narrow', sans-serif`; c.fillStyle = colors.ink;
+        c.font = `700 ${small ? 26 : 40}px Titel, Rockwell, serif`; c.fillStyle = colors.ink;
         c.fillText(ep.title, cx, ty);
         c.font = `400 ${small ? 11 : 12}px 'Source Sans 3', 'Segoe UI', sans-serif`; c.fillStyle = colors.muted;
         c.fillText(small ? "Tap to skip" : "Click or press a key to skip", cx, h - 12);
