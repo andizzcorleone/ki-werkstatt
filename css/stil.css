@@ -275,7 +275,7 @@ svg.schicht text { opacity: var(--schrift, 1); font-family: "Segoe UI", system-u
 .schirm .buehne { padding: 2rem; border-radius: 24px; gap: 1rem 2.4rem; } .schirm .buehne h1 { font-size: 3.2rem; margin-bottom: .6rem; } .schirm .lead { font-size: 1.2rem; } .schirm .zurueck { margin-bottom: .4rem; } .schirm .zurueck a { padding: .2rem 0; } .schirm .klein { font-size: .98rem; line-height: 1.45; }
 
 /* Start */
-.schirm .seite-index { background: radial-gradient(120% 90% at 50% 62%, #24504a, var(--filz) 62%); color: var(--creme); } .schirm .seite-index .fuss, .schirm .seite-index .fuss a { color: #c9d8d1; }
+.schirm .seite-index { background: radial-gradient(120% 90% at 50% 62%, #24504a, var(--filz) 62%); color: var(--creme); } .schirm .seite-index .fuss, .schirm .seite-index .fuss a { color: #c9d8d1; } .seite-index .fuss { position: relative; z-index: 2; }
 .schirm .seite-index main { padding: 0; display: grid; --kh: min(33rem, calc(100vh - 28.4rem)); }
 .schirm .seite-index .tisch, .schirm .seite-index .neueste { grid-area: 1 / 1; }
 .schirm .tisch { margin: -3.8rem 0 -2.6rem; padding: 5rem var(--rand) 3.4rem; background: none; display: grid; grid-template-rows: 14rem auto minmax(0, 1fr); }
