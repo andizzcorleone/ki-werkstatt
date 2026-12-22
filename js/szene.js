@@ -28,10 +28,11 @@
     nimm();
     var n = schichten.length, zusammen = szene.dataset.schluss === "zusammen", hebung = schichten.map(function () { return 0; }), stand = -1, wartet = false;
     var AB = 0.12, BIS = zusammen ? 0.84 : 0.97; // Anteil des Scrollwegs, in dem die Schichten einzeln dran sind
+    var bild = szene.querySelector(".szene-bild"), oben = function () { return parseFloat(getComputedStyle(bild).top) || 0; }; // so weit unter dem Fensterrand bleibt die Szene stehen (Kopfzeile)
     szene.classList.add("aktiv"); szene.style.setProperty("--n", n);
     function male() {
       wartet = false;
-      var b = szene.getBoundingClientRect(), weg = b.height - innerHeight, p = Math.max(0, Math.min(1, -b.top / weg));
+      var b = szene.getBoundingClientRect(), o = oben(), weg = b.height - innerHeight + o, p = Math.max(0, Math.min(1, (o - b.top) / weg));
       var auf = weich(p / AB) * (zusammen ? 1 - weich((p - BIS) / (1 - BIS - 0.03)) : 1), i = Math.max(0, Math.min(n - 1, Math.floor((p - AB) / (BIS - AB) * n)));
       var hoch = stapel.clientHeight, luecke = hoch * (zusammen ? 0.17 : 0.3) * auf;
       stapel.style.transform = "rotateX(" + 56 * auf + "deg) rotateZ(" + -32 * auf + "deg) scale(" + (1 - (zusammen ? 0.12 : 0.24) * auf) + ")";
@@ -50,8 +51,8 @@
     function plane() { if (!wartet) { wartet = true; requestAnimationFrame(male); } }
     [].forEach.call(szene.querySelectorAll(".szene-schritte"), function (ol) { [].forEach.call(ol.children, function (li, k) {
       li.firstElementChild.addEventListener("click", function () {
-        var b = szene.getBoundingClientRect(), weg = b.height - innerHeight;
-        scrollTo({ top: scrollY + b.top + weg * (AB + (BIS - AB) * (k + 0.5) / n), behavior: "smooth" });
+        var b = szene.getBoundingClientRect(), h = oben(), weg = b.height - innerHeight + h;
+        scrollTo({ top: scrollY + b.top - h + weg * (AB + (BIS - AB) * (k + 0.5) / n), behavior: "smooth" });
       });
     }); });
     document.addEventListener("folge", function () { nimm(); stand = -1; male(); });

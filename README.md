@@ -71,3 +71,6 @@ Höchstens 1 GB für die Website, rund 100 GB Abrufe im Monat, 100 MiB je Datei.
 
 ## Lokal ansehen
 `python -m http.server 8080` im Hauptordner starten und `http://localhost:8080` öffnen.
+
+## Weg zur Startseite
+Haus und „KI-Werkstatt“ stehen auf jeder Seite oben links an derselben Stelle. Die Kopfzeile (`.kopf`, Höhe `--kopf`) bleibt beim Scrollen stehen, Szenen beginnen darunter (`--klebt`). Der Atlas hat dafür den festen Link `.heim`. Er entsteht in `atlas_web/web_bauen.py` und rechnet mit denselben Maßen: Wer `--kopf` oder `--rand` ändert, passt beide Stellen an.

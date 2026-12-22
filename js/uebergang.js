@@ -6,6 +6,9 @@
   window.SCHIRM = matchMedia("(min-width: 75rem) and (min-height: 35rem)");
   function schalte() { wurzel.classList.toggle("schirm", SCHIRM.matches); }
   SCHIRM.addEventListener("change", schalte); schalte();
+  // Die Kopfzeile bleibt beim Scrollen stehen und bekommt erst dann einen Hintergrund
+  function rolle() { wurzel.classList.toggle("gescrollt", scrollY > 4); }
+  addEventListener("scroll", rolle, { passive: true }); addEventListener("pageshow", rolle);
   var datei = function (u) { return new URL(u, location.href).pathname.split("/").pop() || "index.html"; };
   // Gibt der Karte, die zur anderen Seite gehört, denselben Namen wie deren Bühne
   function verbinde(uebergang, ziel) {

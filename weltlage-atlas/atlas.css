@@ -914,3 +914,22 @@ main { position: relative; min-height: 0; overflow: hidden; }
 .erde .eyebrow { color: var(--muted); } .erde-hint { color: #d5e2dc; }
 @media (min-width: 860px) { .erde-side { margin: 18px 0 18px 18px; border: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--rule), 0 2px 4px #0008, 0 22px 34px -14px #000b; padding: 30px 28px 20px; } }
 @media (max-width: 859px) { .erde-head h1 { font-size: 32px; } }
+/* Weg zur Startseite: Maße wie die Kopfzeile der Website (stil.css, .kopf und .schirm) */
+:root { --r: 16px; --kopf: 4.2rem; --links: max(20px, calc(50vw - 35rem)); --hb: 58px; }
+@media (max-width: 859px) { :root { --kopf: 3.25rem; } }
+@media (max-width: 831px) { :root { --links: 20px; } }
+@media (min-width: 1200px) and (min-height: 560px) { :root { --r: clamp(13.6px, 1.9vh, 20px); --kopf: calc(3.8 * var(--r)); --links: max(calc(2 * var(--r)), calc(50vw - 58 * var(--r))); } }
+@media (min-width: 1280px) { :root { --hb: calc(8 * var(--r) + 58px); } }
+.heim { position: fixed; z-index: 21; left: max(var(--links), env(safe-area-inset-left, 0px)); top: 0; height: var(--kopf); min-width: 44px; display: flex; align-items: center; gap: calc(.5 * var(--r)); color: #fffaf0; text-decoration: none; font: 700 calc(1.3 * var(--r))/1.12 var(--f-marke); }
+.heim svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.heim:focus-visible { outline: 3px solid #f4bd2a; outline-offset: 2px; border-radius: 4px; }
+body:has(.erde:not([hidden])) .heim { z-index: 95; }
+@media (max-width: 1279px) { body:not(:has(.erde:not([hidden]))) .heim span { display: none; } }
+@media (max-width: 859px) { .heim span { display: none; } .erde { grid-template-rows: minmax(0, 43%) minmax(0, 1fr); } }
+.top { height: var(--kopf); padding-left: calc(max(var(--links), env(safe-area-inset-left, 0px)) + var(--hb)); }
+.brand { position: relative; } .brand::before { content: ""; position: absolute; left: -15px; top: 0; bottom: 0; border-left: 1px solid #ffffff40; }
+@media (min-width: 860px) { .erde-side { margin-top: var(--kopf); } }
+@media (max-width: 859px) { .top { height: var(--kopf); padding-left: calc(max(var(--links), env(safe-area-inset-left, 0px)) + 58px); }
+  body:has(.search.open) .heim { visibility: hidden; }
+  body:has(.app[data-view="folge"]):not(:has(.erde:not([hidden]))) .heim { color: var(--ink); height: 48px; }
+  .app[data-view="folge"] .epbar { padding-left: calc(max(var(--links), env(safe-area-inset-left, 0px)) + 32px); } }
