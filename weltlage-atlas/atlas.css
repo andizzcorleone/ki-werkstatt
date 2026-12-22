@@ -897,3 +897,16 @@ main { position: relative; min-height: 0; overflow: hidden; }
 .infodlg h2 { font: 700 26px/1.1 var(--f-head); margin: 0 0 10px; } .infodlg p { margin: 0 0 10px; line-height: 1.45; }
 .infodlg form { margin: 14px 0 0; }
 @media (max-width: 899px) { .ki { display: none; } }
+/* Farben und Material der KI-Werkstatt: Filz, Karton, Gelb. Die Karte selbst bleibt unverändert. */
+:root { --bg: #f1ebdc; --panel: #fbf7ec; --ink: #17211f; --muted: #55635e; --rule: #d6ccb4; --chip: #ece4d1; --shadow: 0 2px 4px rgba(0, 0, 0, .25), 0 14px 26px -10px rgba(0, 0, 0, .45); --f-marke: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e1716; --panel: #14211f; --ink: #e8efea; --muted: #a9bab4; --rule: #34504b; --chip: #20332f; } }
+:root[data-theme="dark"] { --bg: #0e1716; --panel: #14211f; --ink: #e8efea; --muted: #a9bab4; --rule: #34504b; --chip: #20332f; }
+.top, .erde, .erde-globe { background: radial-gradient(120% 90% at 50% 50%, #24504a, #17312f 72%); isolation: isolate; }
+.top { background: #17312f; border-bottom-color: #0b1d1b; color: #fffaf0; --ink: #fffaf0; --muted: #b4c8c0; --rule: #ffffff40; --panel: #17312f; --chip: #ffffff1a; --bg: #0f2422; }
+.top::before, .erde-globe::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(../bilder/filz.webp); background-size: 260px; mix-blend-mode: soft-light; }
+.top { position: relative; } .nav a[aria-current="page"] { border-bottom-color: #f4bd2a; }
+.brand b, .erde-head h1 { font-family: var(--f-marke); } .erde-head h1 { font-size: 52px; letter-spacing: -.01em; }
+.top .btn.primary, .erde .btn.primary { background: #f4bd2a; border-color: #f4bd2a; color: #17211f; }
+.erde .eyebrow { color: var(--muted); } .erde-hint { color: #d5e2dc; }
+@media (min-width: 860px) { .erde-side { margin: 18px 0 18px 18px; border: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--rule), 0 2px 4px #0008, 0 22px 34px -14px #000b; padding: 30px 28px 20px; } }
+@media (max-width: 859px) { .erde-head h1 { font-size: 32px; } }

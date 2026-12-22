@@ -1712,7 +1712,7 @@ const float PI = 3.14159265;
 void main() {
   vec2 p = (gl_FragCoord.xy - c) / R;
   float r = length(p), aa = 1.2 / R;
-  float g = .6 * clamp((1.16 - r) / .2, 0., 1.);
+  float g = .16 * clamp((1.16 - r) / .2, 0., 1.);
   vec4 outer = vec4(sea * g, g);
   if (r > 1. + aa) { o = outer; return; }
   float z = sqrt(max(0., 1. - r * r)), cp = cos(rot.y), sp = sin(rot.y);
@@ -1799,7 +1799,7 @@ void main() {
   function decor() {
     const [cx, cy] = op.translate(), mk = () => { const k = document.createElement("canvas"); k.width = cv.width; k.height = cv.height; const x = k.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); return [k, x]; };
     const [g, gx] = mk(), gl = gx.createRadialGradient(cx, cy, R * .96, cx, cy, R * 1.16);
-    gl.addColorStop(0, d3.color(colors.sea).copy({ opacity: .6 }) + ""); gl.addColorStop(1, d3.color(colors.sea).copy({ opacity: 0 }) + "");
+    gl.addColorStop(0, d3.color(colors.sea).copy({ opacity: .16 }) + ""); gl.addColorStop(1, d3.color(colors.sea).copy({ opacity: 0 }) + "");
     gx.fillStyle = gl; gx.beginPath(); gx.arc(cx, cy, R * 1.16, 0, 7); gx.fill();
     gx.beginPath(); gx.arc(cx, cy, R, 0, 7); gx.fillStyle = colors.sea; gx.fill();
     const [h, hx] = mk(), sh = hx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R);

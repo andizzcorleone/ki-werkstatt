@@ -93,11 +93,18 @@ def lade():
 
 # ---------- Bausteine ----------
 
+def motivbild(p, wurzel="", klasse="karte-bild"):
+    """Gemaltes Bild, sonst das einfache Zeichen."""
+    if p.get("bild"):
+        return f'<img class="{klasse}" src="{wurzel}bilder/{p["bild"]}.webp" width="720" height="576" alt="">'
+    return p["motiv"].replace("<svg ", f'<svg class="{klasse}" ', 1)
+
+
 def karte(p, zusatz=False):
     stand = f'<small>{e(p["stand"])}</small>' if zusatz else ""
     return f"""<a class="karte karte-{p["farbe"]}{" neigt" if zusatz else ""}" href="{p["id"]}.html">
-{p["motiv"]}
-<span class="karte-text"><strong>{e(p["titel"])}</strong><span>{e(p["karte"])}</span>{stand}</span>
+{motivbild(p)}
+<span class="karte-text"><strong>{e(p.get("trennung", p["titel"]).replace("|", "\u00ad"))}</strong><span>{e(p["karte"])}</span>{stand}</span>
 </a>"""
 
 
@@ -117,8 +124,7 @@ def spielkarte(farbe, url, bild, titel, text):
 
 
 def tischkarte(p):
-    bild = f'<img class="karte-bild" src="bilder/{p["bild"]}.webp" width="720" height="576" alt="">' if p.get("bild") else p["motiv"]
-    return spielkarte(p["farbe"], f"{p['id']}.html", bild, p.get("trennung", p["titel"]).replace("|", "\u00ad"), p["karte"])
+    return spielkarte(p["farbe"], f"{p['id']}.html", motivbild(p), p.get("trennung", p["titel"]).replace("|", "\u00ad"), p["karte"])
 
 
 KARTE_ICH = ("lila", "ueber-mich.html", '<span class="karte-foto"><img src="bilder/andreas.webp" width="546" height="568" alt=""></span>',
@@ -150,10 +156,12 @@ def uebersicht(kategorien, projekte):
     return "\n".join(teile)
 
 
-def buehne(farbe, zurueck, titel, lead, klein="", rechts=""):
+def buehne(farbe, zurueck, titel, lead, klein="", rechts="", bild=""):
+    """Die gewählte Karte, vergrößert auf dem Filztisch."""
     ziel, text = zurueck
     return f"""<section class="buehne buehne-{farbe}">
-<div>
+<div class="buehne-karte">
+{bild}
 <p class="zurueck"><a href="{ziel}"><span aria-hidden="true">←</span> {e(text)}</a></p>
 <h1>{e(titel)}</h1>
 <p class="lead">{e(lead)}</p>
@@ -241,7 +249,7 @@ def folgen_archiv(liste):
 
 def projektseite(p, kategorien):
     zurueck = (f"projekte.html#{p['kategorie']}", "Projekte: " + kategorien[p["kategorie"]]["titel"])
-    rechts = p["motiv"].replace("<svg ", '<svg class="buehne-motiv" ', 1)
+    rechts = ""
     datei = Q / "seiten" / f"{p['id']}.html"
     inhalt = datei.read_text(encoding="utf-8").strip() if datei.exists() else ""
     # Eine Inhaltsdatei kann das Motiv in der Bühne durch etwas Eigenes ersetzen
@@ -254,8 +262,8 @@ def projektseite(p, kategorien):
         inhalt += '\n<section class="folgen" aria-label="Aktuelle Folgen">\n' + "\n".join(folge(p, f, offen=i == 0) for i, f in enumerate(aktuell)) + "\n</section>\n" + folgen_archiv(alt)
     elif p["vorlage"] == "beschreibung":
         inhalt = inhalt if m else f'<section class="text">\n{inhalt}\n</section>'
-    klasse = p["farbe"] + (" buehne-breit" if m else "")
-    return buehne(klasse, zurueck, p["titel"], p["lead"], p.get("klein", ""), rechts) + "\n" + inhalt.strip()
+    klasse = p["farbe"] + (" buehne-offen" if p["id"] == "weltlage" else "")
+    return buehne(klasse, zurueck, p["titel"], p["lead"], p.get("klein", ""), rechts, motivbild(p, klasse="buehne-bild")) + "\n" + inhalt.strip()
 
 
 def folgenseite(p, i):
@@ -264,7 +272,7 @@ def folgenseite(p, i):
         f'<a class="nachbar" rel="{rel}" href="{n["id"]}.html"><small>{text}</small><b>{e(n["titel"])}</b></a>'
         for rel, text, n in (("prev", "Ältere Folge", liste[i + 1] if i + 1 < len(liste) else None), ("next", "Neuere Folge", liste[i - 1] if i else None)) if n)
     nachbarn = f'<nav class="nachbarn" aria-label="Weitere Folgen">{nachbarn}</nav>'
-    kopf = buehne(p["farbe"], (f"../{p['id']}.html", p["titel"]), f["titel"], f["kurz"], f"KW {f['kw']}, {meta(f)}")
+    kopf = buehne(p["farbe"], (f"../{p['id']}.html", p["titel"]), f["titel"], f["kurz"], f"KW {f['kw']}, {meta(f)}", bild=motivbild(p, "../", "buehne-bild"))
     return f"""{kopf}
 <article class="text einzelfolge">
 {hinweis(f)}
@@ -306,7 +314,7 @@ def schreibe(pfad, titel, beschreibung, inhalt, skripte=(), aktiv="", klasse="",
     for n in ("index", "projekte", "ueber-mich"):
         s = s.replace(f"{{{{nav_{n}}}}}", ' aria-current="page"' if f"{n}.html" == pfad else ' aria-current="true"' if n == aktiv else "")
     for k, v in {"titel": e(titel), "beschreibung": e(beschreibung), "klasse": klasse, "linkvorschau": vorschau, "robots": robots,
-                 "themenfarbe": "#17312f" if pfad == "index.html" else "#eaf0ea",
+                 "themenfarbe": "#17312f",
                  "skripte": "".join(f'<script src="{w}js/{j}.js"></script>\n' for j in skripte), "inhalt": inhalt, "wurzel": w}.items():
         s = s.replace(f"{{{{{k}}}}}", v)
     assert "{{" not in s, f"{pfad}: Platzhalter übrig"

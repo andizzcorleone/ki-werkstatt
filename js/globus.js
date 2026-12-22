@@ -27,6 +27,7 @@
     g.clearRect(0, 0, groesse, groesse);
     var v = g.createRadialGradient(r * 0.7, r * 0.6, r * 0.1, r, r, R); v.addColorStop(0, "#2a7484"); v.addColorStop(1, "#123f4a");
     g.fillStyle = v; g.beginPath(); g.arc(r, r, R, 0, 7); g.fill();
+    g.strokeStyle = "#c9a24b"; g.lineWidth = Math.max(2, R / 70); g.stroke();
     g.fillStyle = "#d6e9ec"; var k = R / 95;
     land.forEach(function (p) { var q = dreh(p); if (q[2] < 0.04) return; g.globalAlpha = 0.3 + q[2] * 0.7; g.beginPath(); g.arc(q[0], q[1], k * (0.55 + q[2] * 0.75), 0, 7); g.fill(); });
     g.globalAlpha = 1;
