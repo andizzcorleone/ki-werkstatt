@@ -16,7 +16,7 @@ TEXTE = json.loads((Q / "en" / "texte.json").read_text(encoding="utf-8"))
 SKRIPTE = json.loads((Q / "en" / "skripte.json").read_text(encoding="utf-8"))
 MONATE = dict(zip("Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split(),
                   "January February March April May June July August September October November December".split()))
-GETEILT = r"(?:bilder|css|js|audio|film)/|favicon\.svg"   # liegt nur einmal im Hauptordner
+GETEILT = r"(?:bilder|css|js|audio|film|schrift|weltlage-atlas/schrift)/|favicon\.svg"   # liegt nur einmal im Hauptordner
 _benutzt = set()
 
 

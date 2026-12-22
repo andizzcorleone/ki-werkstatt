@@ -81,6 +81,12 @@ Haus und „KI-Werkstatt“ stehen auf jeder Seite oben links an derselben Stell
 ## Nächstes Projekt
 `bauen.py` hängt an jede Projektseite den Weg zum nächsten laufenden Projekt an, in der Reihenfolge von `projekte.json`. Neue Projekte und die Fehlerseite brauchen dafür nichts Eigenes.
 
+## Schriften und Größen
+- Titel: Zilla Slab 700 (`schrift/`), Lesetext: Source Sans 3 (Dateien des Atlas, `weltlage-atlas/schrift/`). Beide liegen auf der eigenen Seite, die Lizenztexte (SIL Open Font License) daneben.
+- In `zilla-slab-latin-700-normal.woff2` sind gerade Ziffern als Standard eingestellt. Bei einem Austausch der Datei wiederholen, sonst tanzen die Ziffern.
+- Größen: neun Stufen `--g1` bis `--g9` oben in `css/stil.css`, nichts unter 14 px. Neue Angaben nur über diese Stufen.
+- Der Kartengenerator schreibt Texte beim Speichern selbst auf das Bild, weil ein SVG-Bild die Schriften der Seite nicht kennt.
+
 ## Intro
 Der Film (7,4 s) wird in Blender gerechnet: `quelle/intro/blender/szene.py` baut Werkstatt, Gegenstände und Licht, `ablauf.json` enthält Kamera, Schärfe und Verwandlung je Format. `film/` enthält die fertigen Filme. Freie Oberflächen (Poly Haven, CC0) liegen außerhalb des Repos in `~/tools/polyhaven`.
 1. Probe: `blender -b --factory-startup -P quelle/intro/blender/szene.py -- breit 960x540 48 ORDNER 1.0,2.8,5.9`

@@ -4,7 +4,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var raum = $("li-raum"), bild = $("li-bild"), stift = bild.getContext("2d"), ruhig = matchMedia("(prefers-reduced-motion: reduce)");
-  var TUSCHE = "#17211f", PAPIER = "#fffdf6", TITEL = 'Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif', TEXT = '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif';
+  var TUSCHE = "#17211f", PAPIER = "#fffdf6", TITEL = '"Zilla Slab", Rockwell, Georgia, serif', TEXT = '"Source Sans 3", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif';
 
   /* ---------- Beispiel ---------- */
   // Farben geprüft auf Unterscheidbarkeit, auch bei Rot-Grün-Schwäche
@@ -124,7 +124,7 @@
     stift.fillStyle = TUSCHE; stift.textBaseline = "middle"; stift.textAlign = "left";
     if (lesbar) { stift.globalAlpha = a * Math.min(1, (0.5 - w.flach) * 4); stift.font = "600 17px " + TEXT; stift.fillText(k.name, 10, 17, W - 16); stift.globalAlpha = a; }
     stift.fillStyle = f; stift.strokeStyle = f;
-    if (k.sorte === "zahl") { stift.font = "700 " + (lesbar ? 30 : 36) + "px " + TITEL; stift.fillText(k.wert, 10, lesbar ? T - 18 : T / 2 + 2, W - 20); }
+    if (k.sorte === "zahl") { stift.font = "700 " + (lesbar ? 30 : 36) + "px " + TEXT; stift.fillText(k.wert, 10, lesbar ? T - 18 : T / 2 + 2, W - 20); }
     if (k.sorte === "linie") { stift.lineWidth = 4; stift.lineJoin = "round"; stift.beginPath(); KURVE.forEach(function (v, j) { stift[j ? "lineTo" : "moveTo"](12 + (W - 24) * j / (KURVE.length - 1), T - 10 - (T - y0 - 14) * v); }); stift.stroke(); }
     if (k.sorte === "saeulen") for (i = 0, n = SAEULEN.length; i < n; i++) { var b = (W - 24) / n, v = (T - y0 - 12) * SAEULEN[i]; stift.fillRect(12 + i * b, T - 9 - v, b * .68, v); }
     if (k.sorte === "balken") { n = T > 150 ? 4 : 3; for (i = 0; i < n; i++) { var z = (T - y0 - 8) / n; stift.fillRect(12, y0 + i * z + z * .14, (W - 24) * BALKEN[i], z * .66); } }
@@ -283,7 +283,7 @@
     var v = B / H; hochkant = v < 1.05; breit = Math.max(1, Math.min(2.1, v * 1.2)); abstand = hochkant ? 1.12 : .9; schrift = Math.max(12.5, Math.min(17, H / 46)); los(); if (ruhig.matches) zeichne();
   }
   raum.hidden = false; $("li-leiste").hidden = weiter.hidden = false; $("li-ohne").hidden = true; leiste.classList.add("aktiv-li");
-  new ResizeObserver(masse).observe(raum);
+  new ResizeObserver(masse).observe(raum); if (window.SCHRIFTEN) SCHRIFTEN.then(masse);
   new IntersectionObserver(function (e) { sichtbar = e[e.length - 1].isIntersecting; if (sichtbar) los(); }).observe(raum);
   zuSchritt(0);
 })();

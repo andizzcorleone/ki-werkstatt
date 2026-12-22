@@ -3,17 +3,20 @@
 Braucht Playwright und Microsoft Edge. Aufruf:  py -3.14 quelle/vorschau.py
 Nur nötig, wenn sich Motive oder Texte der Bilder ändern.
 """
+import base64
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 Q = Path(__file__).resolve().parent
 MOTIVE = [(Q / "motive" / f"{n}.svg").read_text(encoding="utf-8") for n in ("welle", "globus", "karten")]
-CSS = """
+SCHRIFT = "".join(f"@font-face{{font-family:'{n}';src:url(data:font/woff2;base64,{base64.b64encode((Q.parent / d).read_bytes()).decode()})}}" for n, d in (
+    ("Zilla Slab", "schrift/zilla-slab-latin-700-normal.woff2"), ("Source Sans 3", "weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2")))
+CSS = SCHRIFT + """
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:#eaf0ea;color:#17211f;
-font-family:Bahnschrift,"DIN Alternate","Roboto Condensed",sans-serif;position:relative}
+font-family:"Zilla Slab",serif;position:relative}
 .t{position:absolute;left:72px;top:0;height:630px;width:560px;display:flex;flex-direction:column;justify-content:center;gap:26px}
-.m{font-weight:700;font-size:34px}h1{font-size:84px;line-height:1.02}p{font:34px/1.35 "Segoe UI",sans-serif;color:#33433f}
+.m{font-weight:700;font-size:34px}h1{font-size:84px;line-height:1.02}p{font:34px/1.35 "Source Sans 3",sans-serif;color:#33433f}
 .k{position:absolute;border:14px solid var(--f);border-radius:26px;background:#fffaf0;overflow:hidden}
 .k svg{display:block;width:100%;background:var(--h);color:var(--f)}
 .g{--f:#17312f;--h:#f4bd2a}.p{--f:#1c5a68;--h:#d6e9ec}.r{--f:#a63d2b;--h:#f6ddd3}

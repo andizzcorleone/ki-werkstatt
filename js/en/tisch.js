@@ -251,7 +251,7 @@
   neu.addEventListener("click", function () { ebene = 10; austeilen(); });
   function legeHin() { ordne(); karten.forEach(function (k) { Object.assign(k, k.z); male(k); }); }
   schmal.addEventListener("change", legeHin);
-  var warte, breite = innerWidth; addEventListener("resize", function () { clearTimeout(warte); warte = setTimeout(function () { if (schmal.matches && breite === innerWidth) return; breite = innerWidth; legeHin(); }, 150); });
+  var warte, breite = innerWidth, hoehe = innerHeight; addEventListener("resize", function () { clearTimeout(warte); warte = setTimeout(function () { if (breite === innerWidth && (schmal.matches || hoehe === innerHeight)) return; breite = innerWidth; hoehe = innerHeight; legeHin(); }, 150); });
   // Wer aus einem Projekt zurückkommt, findet dessen Karte vor sich
   var von = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url;
   var her = von && karten.find(function (a) { return new URL(a.el.href).pathname === new URL(von).pathname; });

@@ -3,8 +3,8 @@
 (function () {
   "use strict";
   var B = 630, H = 880; // Verhältnis 63 x 88 mm
-  var SCHRIFT = "Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', sans-serif";
-  var TEXT = "'Segoe UI', system-ui, -apple-system, Roboto, sans-serif";
+  var SCHRIFT = "'Zilla Slab', Rockwell, Georgia, serif";
+  var TEXT = "'Source Sans 3', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif";
 
   var FARBEN = {
     moos: ["Moss", "#2f5d4a", "#dcebdd"], petrol: ["Teal", "#1c5a68", "#d6e9ec"], ziegel: ["Brick", "#a63d2b", "#f6ddd3"],
@@ -129,10 +129,15 @@
   function laden(k) { karte = Object.assign({}, k); fuellen(); }
 
   function lade(url) { return new Promise(function (ok, nein) { var b = new Image(); b.onload = function () { ok(b); }; b.onerror = nein; b.src = url; }); }
-  function alsBild(inhalt) { var u = URL.createObjectURL(new Blob([huelle(inhalt)], { type: "image/svg+xml;charset=utf-8" })); return lade(u).finally(function () { URL.revokeObjectURL(u); }); }
+  // Ein SVG als Bild kennt die Schriften der Seite nicht. Texte kommen deshalb heraus und werden selbst geschrieben.
+  function alsBild(inhalt, texte) {
+    var d = new DOMParser().parseFromString(huelle(inhalt), "image/svg+xml");
+    d.querySelectorAll("svg > text").forEach(function (t) { texte.push(t); t.remove(); });
+    var u = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(d)], { type: "image/svg+xml;charset=utf-8" })); return lade(u).finally(function () { URL.revokeObjectURL(u); });
+  }
   function speichern() {
-    var k = Object.assign({}, karte), bild = bildVon(k), t = schichten(k, true), S = 1.5;
-    Promise.all([alsBild(t[0] + t[1]), alsBild(t.kante + t[2] + t[3] + t[4]), bild ? lade(bild) : null]).then(function (b) {
+    var k = Object.assign({}, karte), bild = bildVon(k), t = schichten(k, true), S = 1.5, texte = [];
+    Promise.all([alsBild(t[0] + t[1], texte), alsBild(t.kante + t[2] + t[3] + t[4], texte), bild ? lade(bild) : null]).then(function (b) {
       var c = document.createElement("canvas"), g = c.getContext("2d"); c.width = B * S; c.height = H * S;
       g.drawImage(b[0], 0, 0, c.width, c.height);
       if (b[2]) { // Bild wie in der Vorschau: füllt das Fenster, mittig beschnitten
@@ -140,6 +145,10 @@
         g.save(); g.scale(S, S); g.clip(new Path2D(FENSTER[k.rahmen])); g.drawImage(b[2], 315 - w / 2, 313 - h / 2, w, h); g.restore();
       }
       g.drawImage(b[1], 0, 0, c.width, c.height);
+      g.scale(S, S); texte.forEach(function (t) {
+        var w = function (n) { return t.getAttribute(n) || ""; };
+        g.font = w("font-style") + " " + (w("font-weight") || 400) + " " + w("font-size") + "px " + w("font-family"); g.textAlign = "center"; g.fillStyle = w("fill"); g.fillText(t.textContent, +w("x"), +w("y"));
+      });
       return new Promise(function (ok, nein) { c.toBlob(function (x) { if (x) ok(x); else nein(); }, "image/png"); });
     }).then(function (blob) {
       var a = document.createElement("a"), u = URL.createObjectURL(blob);
@@ -175,5 +184,5 @@
     var k = $("karte"); k.classList.remove("gemischt"); void k.offsetWidth; k.classList.add("gemischt");
   });
   window.KARTEN = { set: SET, zeichne: zeichne, laden: laden, zerlege: zerlege };
-  fuellen();
+  fuellen(); if (window.SCHRIFTEN) SCHRIFTEN.then(neu);
 })();

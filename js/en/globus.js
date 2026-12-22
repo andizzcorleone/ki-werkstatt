@@ -94,7 +94,7 @@
     var belegt = [], fs = gross ? 15 : 13; g.textBaseline = "middle"; g.lineJoin = "round";
     sicht.forEach(function (s) {
       if (!s.an && !gross) return;
-      g.font = (s.an ? 700 : 600) + " " + fs + 'px "Segoe UI", system-ui, sans-serif';
+      g.font = (s.an ? 700 : 600) + " " + fs + 'px "Source Sans 3", "Segoe UI", system-ui, sans-serif';
       var o = s.o, w = g.measureText(o.name).width, re = o.x + 11 + w < B - 4, x = re ? o.x + 11 : o.x - 11, k = [re ? x : x - w, o.y - fs * 0.7, re ? x + w : x, o.y + fs * 0.7];
       if (belegt.some(function (b) { return k[0] < b[2] && k[2] > b[0] && k[1] < b[3] && k[3] > b[1]; })) return;
       belegt.push(k); g.textAlign = re ? "left" : "right"; g.strokeStyle = F.rand; g.lineWidth = 3.5; g.strokeText(o.name, x, o.y); g.fillStyle = F.schrift; g.fillText(o.name, x, o.y);

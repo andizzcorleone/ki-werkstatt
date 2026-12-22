@@ -9,6 +9,9 @@
   try { if (/(^|\/)(index\.html)?$/.test(location.pathname) && !wurzel.dataset.wurzel && !location.hash && !sparsam && !matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("intro")) { wurzel.classList.add("intro"); setTimeout(function () { if (!document.querySelector(".intro-buehne")) wurzel.classList.remove("intro"); }, 4000); } } catch (e) {}
   function schalte() { wurzel.classList.toggle("schirm", SCHIRM.matches); }
   SCHIRM.addEventListener("change", schalte); schalte();
+  // Eigene Schriften: Sind sie da, messen Listen, Karten und Zeichnungen neu
+  window.SCHRIFTEN = document.fonts ? Promise.all(['700 1em "Zilla Slab"', '400 1em "Source Sans 3"', '600 1em "Source Sans 3"', '700 1em "Source Sans 3"'].map(function (s) { return document.fonts.load(s).catch(function () {}); })) : Promise.resolve();
+  SCHRIFTEN.then(function () { dispatchEvent(new Event("resize")); });
   // Die Kopfzeile bleibt beim Scrollen stehen und bekommt erst dann einen Hintergrund
   function rolle() { wurzel.classList.toggle("gescrollt", scrollY > 4); }
   addEventListener("scroll", rolle, { passive: true }); addEventListener("pageshow", rolle);
