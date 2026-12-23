@@ -25,7 +25,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/stil.css?v=24dc7129">
+<link rel="stylesheet" href="css/stil.css?v=882f0707">
+<script src="js/thema.js?v=09e20350"></script>
 <script src="js/uebergang.js?v=61a1a4d6"></script>
 </head>
 <body class="projekt vorlage-anwendung seite-lineage einseitig">
@@ -38,6 +39,7 @@
     <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
   </nav>
   <p class="sprachwahl" id="sprachwahl"><b>DE</b><a href="en/lineage.html" hreflang="en" lang="en" aria-label="English version">EN</a></p>
+  <button type="button" class="themaknopf" id="themaknopf" aria-label="Dunkle Darstellung" title="Dunkle Darstellung" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mond" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/><g class="sonne"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></g></svg></button>
   <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
 </header>
 <main id="inhalt">
@@ -52,6 +54,7 @@
 
 </section>
 <section class="lineage" aria-label="Lineage erkunden">
+  <div id="li-bahn" class="li-bahn"><div id="li-halt" class="li-halt">
   <div id="li-raum" class="li-raum" hidden>
     <canvas id="li-bild" tabindex="0" role="img" aria-label="Drei Ebenen übereinander: unten Datenquellen, in der Mitte das semantische Modell, oben zwei Berichtsseiten. Pfeiltasten drehen die Ansicht. Alle Wege gibt es auch über das Feld „Element“ als Text."></canvas>
     <button type="button" id="li-gerade" class="li-gerade" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.500 10a7.500 7.500 0 1 1-1 5"/></svg></button>
@@ -64,6 +67,7 @@
     <li><button type="button">Auswirkung zeigen</button><p>Wähle eine Quelle. Du siehst jede Kachel, die sich mit ihr ändert.</p></li>
   </ol>
   <button type="button" id="li-weiter" class="li-weiter haupt" hidden>Weiter</button>
+  </div></div>
   <div id="li-leiste" class="li-leiste papier" hidden>
     <label>Element <select id="li-wahl"><option value="">Alles zeigen</option></select></label>
     <div id="li-weg" aria-live="polite"></div>
@@ -82,12 +86,12 @@
 </main>
 <footer class="fuss">
   <p>Privates Projekt. Texte, Stimmen und Kartenbilder entstehen mit KI-Werkzeugen.</p>
-  <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
+  <p><a href="unterstuetzen.html">Unterstützen</a> <a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
 <script src="js/suche.js?v=f42e4905"></script>
 <script src="js/weiter.js?v=e94f56e5"></script>
 <script src="js/sprache.js?v=80ec21d3"></script>
-<script src="js/lineage.js?v=eb4e5142"></script>
+<script src="js/lineage.js?v=98e13b08"></script>
 <script src="js/linse.js?v=9faf64ec"></script>
 <script src="js/drehen.js?v=6d153e45"></script>
 </body>

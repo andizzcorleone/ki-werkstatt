@@ -65,7 +65,7 @@ def vorlage():
     if IST == "de":
         return s
     for a in ("Zum Inhalt", "KI-Werkstatt, zur Startseite", "Seiten", "Start", "Projekte", "Über mich", "Suchen",
-              "Privates Projekt. Texte, Stimmen und Kartenbilder entstehen mit KI-Werkzeugen.", "Impressum", "Datenschutz"):
+              "Privates Projekt. Texte, Stimmen und Kartenbilder entstehen mit KI-Werkzeugen.", "Impressum", "Datenschutz", "Dunkle Darstellung"):
         n = len(re.findall(f'([>"]){re.escape(a)}([<"])', s))
         if not n:
             sys.exit(f"Text nicht mehr in vorlage.html: {a}")

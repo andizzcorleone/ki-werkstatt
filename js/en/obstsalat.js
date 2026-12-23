@@ -81,7 +81,7 @@
   }
 
   /* ---------- Spielregeln ---------- */
-  var spiel = null, beste = 0, art = "zeiger", laeuft = false, zuletzt = 0;
+  var spiel = null, beste = 0, BESTEN = "obstsalat-highscores", liste = [], art = "zeiger", laeuft = false, zuletzt = 0;
   function neu() { return { obst: [], teile: [], tropfen: [], punkte: 0, herzen: HERZEN, kombo: 0, letzter: -9, zeit: 0, warte: .6, zerteilt: 0 }; }
   function zufall(a, b) { return a + Math.random() * (b - a); }
   function wirf(s) {
@@ -205,7 +205,7 @@
     }); stift.globalAlpha = 1;
   }
   function anzeige() {
-    $("punkte").textContent = spiel.punkte; $("kombo").textContent = spiel.kombo > 1 ? spiel.kombo + " in a row" : "";
+    $("punkte").textContent = spiel.punkte; var vorn = beste > 0 && spiel.punkte > beste; $("rekord").textContent = beste ? "High score " + Math.max(beste, spiel.punkte) : ""; if (vorn && !$("rekord").classList.contains("geknackt")) sage("New high score!"); $("rekord").classList.toggle("geknackt", vorn); $("kombo").textContent = spiel.kombo > 1 ? spiel.kombo + " in a row" : "";
     var h = Math.max(0, spiel.herzen); $("herzen").setAttribute("aria-label", h + " of " + HERZEN + " lives");
     [].forEach.call($("herzen").children, function (e, i) { e.classList.toggle("weg", i >= h); });
   }
@@ -224,6 +224,18 @@
     if (dt > 0) schritt(spiel, dt);
     zeichne(spiel); if (laeuft) requestAnimationFrame(takt);
   }
+  // Die fünf besten Runden, nur auf diesem Gerät. Ist der Speicher gesperrt, gelten sie bis zum Verlassen der Seite.
+  try { liste = (JSON.parse(localStorage.getItem(BESTEN)) || []).filter(function (x) { return x && x.p > 0 && isFinite(x.p) && !isNaN(new Date(x.t)); }).slice(0, 5); } catch (e) { liste = []; }
+  function sichere() { try { if (liste.length) localStorage.setItem(BESTEN, JSON.stringify(liste)); else localStorage.removeItem(BESTEN); } catch (e) { /* Speicher gesperrt */ } }
+  function zeigeBeste(neu) {
+    beste = liste.length ? liste[0].p : 0; $("besten").hidden = !liste.length; var ol = $("besten").querySelector("ol"); ol.textContent = "";
+    liste.forEach(function (x, i) {
+      var li = document.createElement("li"); if (x === neu) { li.className = "neu"; li.setAttribute("aria-current", "true"); }
+      [["i", i + 1 + "."], ["b", x.p], ["span", x.a === "kamera" ? "Webcam" : ""], ["span", new Date(x.t).toLocaleDateString(document.documentElement.lang, { day: "2-digit", month: "2-digit", year: "2-digit" })]].forEach(function (z) { var el = document.createElement(z[0]); el.textContent = z[1]; li.append(el); }); ol.append(li);
+    });
+  }
+  $("besten-leeren").addEventListener("click", function () { liste = []; sichere(); zeigeBeste(); $("mit-zeiger").focus({ preventScroll: true }); });
+  zeigeBeste();
   function start(mit) {
     art = mit; spiel = neu(); spuren = {}; wege = []; vorher = regung = null; meldung.textContent = "";
     tafel.hidden = true; buehne.dataset.zustand = "spielt"; $("stand").hidden = false; anzeige(); knoepfe(); laeuft = true; zuletzt = performance.now(); requestAnimationFrame(takt);
@@ -231,10 +243,11 @@
     if (!document.documentElement.classList.contains("schirm")) buehne.scrollIntoView({ block: "start", behavior: ruhig.matches ? "auto" : "smooth" });
   }
   function ende() {
-    laeuft = false; var rekord = spiel.punkte > beste; beste = Math.max(beste, spiel.punkte);
+    laeuft = false; var rekord = spiel.punkte > beste, runde = { p: spiel.punkte, t: Date.now(), a: art };
+    if (runde.p) { liste.push(runde); liste.sort(function (a, b) { return b.p - a.p || a.t - b.t; }); liste = liste.slice(0, 5); sichere(); } zeigeBeste(runde);
     buehne.dataset.zustand = "ende"; tafel.hidden = false;
     $("tafel-titel").textContent = spiel.punkte + (spiel.punkte === 1 ? " point" : " points");
-    $("tafel-text").textContent = spiel.zerteilt + " pieces of fruit sliced. " + (rekord ? "That is your new best score." : "Your best score: " + beste + ".");
+    $("tafel-text").textContent = spiel.zerteilt + " pieces of fruit sliced. " + (rekord ? "New high score!" : "");
     knoepfe(); (art === "kamera" ? $("mit-kamera") : $("mit-zeiger")).focus({ preventScroll: true });
   }
   function knoepfe() {

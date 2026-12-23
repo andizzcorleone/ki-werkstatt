@@ -25,7 +25,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/stil.css?v=24dc7129">
+<link rel="stylesheet" href="css/stil.css?v=882f0707">
+<script src="js/thema.js?v=09e20350"></script>
 <script src="js/uebergang.js?v=61a1a4d6"></script>
 </head>
 <body class="projekt vorlage-anwendung seite-obstsalat einseitig">
@@ -38,6 +39,7 @@
     <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
   </nav>
   <p class="sprachwahl" id="sprachwahl"><b>DE</b><a href="en/obstsalat.html" hreflang="en" lang="en" aria-label="English version">EN</a></p>
+  <button type="button" class="themaknopf" id="themaknopf" aria-label="Dunkle Darstellung" title="Dunkle Darstellung" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mond" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/><g class="sonne"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></g></svg></button>
   <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
 </header>
 <main id="inhalt">
@@ -62,13 +64,14 @@
     <video id="kamera" muted playsinline aria-hidden="true"></video>
     <canvas id="spielbild" aria-hidden="true"></canvas>
     <div id="stand" class="stand" hidden>
-      <p><span id="punkte">0</span> Punkte <b id="kombo"></b></p>
+      <p><span id="punkte">0</span> Punkte <span id="rekord" class="rekord"></span> <b id="kombo"></b></p>
       <p id="herzen" role="img" aria-label="3 von 3 Leben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg></p>
     </div>
     <p id="zuruf" class="zuruf" aria-hidden="true"></p>
     <div id="tafel" class="tafel papier">
       <h2 id="tafel-titel" aria-live="polite">Bereit?</h2>
       <p id="tafel-text" data-anfang="Zerteile das Obst und lass die Bomben fliegen. Mit Webcam: Stell dich so hin, dass man deine Arme sieht.">Zerteile das Obst und lass die Bomben fliegen. Mit Webcam: Stell dich so hin, dass man deine Arme sieht.</p>
+      <div id="besten" class="besten" hidden><h3>Deine Highscores</h3><ol></ol><button type="button" id="besten-leeren">Liste löschen</button></div>
       <div class="knoepfe">
         <button type="button" id="mit-kamera" class="haupt">Mit Webcam spielen</button>
         <button type="button" id="mit-zeiger">Mit Maus oder Finger</button>
@@ -91,12 +94,12 @@
 </main>
 <footer class="fuss">
   <p>Privates Projekt. Texte, Stimmen und Kartenbilder entstehen mit KI-Werkzeugen.</p>
-  <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
+  <p><a href="unterstuetzen.html">Unterstützen</a> <a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
 <script src="js/suche.js?v=f42e4905"></script>
 <script src="js/weiter.js?v=e94f56e5"></script>
 <script src="js/sprache.js?v=80ec21d3"></script>
-<script src="js/obstsalat.js?v=b3e7a33a"></script>
+<script src="js/obstsalat.js?v=843a3fde"></script>
 <script src="js/linse.js?v=9faf64ec"></script>
 <script src="js/drehen.js?v=6d153e45"></script>
 </body>

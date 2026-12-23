@@ -23,7 +23,14 @@
     for (r = 1; r <= 3; r++) { s = Math.ceil(da.length / r); h = Math.min(31 * rem, (H - (r - 1) * luecke) / r, ((B + luecke) / s - luecke) * 88 / 63 - 1); if (h >= 17 * rem && h > hoch) { reihen = r; spalten = s; hoch = h; } }
     if (!hoch) for (r = 1; r <= 3; r++) { h = Math.min(31 * rem, (H - (r - 1) * luecke) / r); s = Math.floor((B + luecke) / (h * 63 / 88 + luecke)); if (h >= 17 * rem || r === 1) { reihen = r; spalten = s; hoch = h; if (r * s >= da.length) break; } }
     var pro = Math.max(1, reihen * spalten), n = Math.max(1, Math.ceil(da.length / pro)); seite = Math.max(0, Math.min(n - 1, seite));
-    raum.style.setProperty("--kh", hoch + "px");
+    // Bleibt mit hohen Karten viel Platz leer, liegen sie quer: Bild links, Text rechts. Bleibt genau ein Platz übrig, wird das neueste Projekt doppelt breit.
+    var quer = 0, breit = 0, wq = 0, q, w;
+    if (da.length > 4 && reihen * hoch + (reihen - 1) * luecke < H * .72) for (r = 2; r <= 4; r++) {
+      s = Math.ceil(da.length / r); w = (B - (s - 1) * luecke) / s - .5; q = Math.min((H - (r - 1) * luecke) / r, w / 1.3); if (w >= 17 * rem && q >= 9.5 * rem && w * q > wq * quer) { quer = q; wq = w; reihen = r; spalten = s; }
+    }
+    if (quer) { hoch = quer; breit = reihen * spalten - da.length === 1 ? 1 : 0; }
+    raum.classList.toggle("quer", !!quer); raum.style.setProperty("--kb", wq + "px"); raum.style.setProperty("--kh", hoch + "px");
+    var gross = breit ? da.filter(function (k) { return k.querySelector(".neu-marke"); })[0] || da[0] : null; karten.forEach(function (k) { k.classList.toggle("doppelt", k === gross); });
     karten.forEach(function (k) { var i = da.indexOf(k); k.hidden = i < seite * pro || i >= (seite + 1) * pro; });
     blatt.hidden = n < 2; stand.textContent = (seite + 1) + " von " + n; vor.disabled = seite === 0; nach.disabled = seite === n - 1;
   }

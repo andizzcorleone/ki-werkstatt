@@ -7,9 +7,14 @@
   var raum = $("li-raum"), bild = $("li-bild"), stift = bild.getContext("2d"), ruhig = matchMedia("(prefers-reduced-motion: reduce)");
   var TUSCHE = "#17211f", PAPIER = "#fffdf6", TITEL = '"Zilla Slab", Rockwell, Georgia, serif', TEXT = '"Source Sans 3", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif';
 
+  // Bühne hell oder dunkel: Schrift, Ränder und Flächen. Die Umrisse der Körper bleiben in beiden Fällen Tusche.
+  var HELL = { schrift: TUSCHE, hof: "#f4eeddf2", boden: "#f4eedd", ebene: "#fffaf0a8", rand: "#17211f59", wolke: "#ffffff70", wolkenrand: "#17211f40", blatt: "#ece5d3e6", kachel: "#fffefa", kachelrand: "#17211f66", leise: "#5c6a66", mantel: PAPIER };
+  var DUNKEL = { schrift: "#f1ece0", hof: "#15211ff2", boden: "#22332f", ebene: "#ffffff14", rand: "#ffffff52", wolke: "#ffffff12", wolkenrand: "#ffffff38", blatt: "#2c3e3af0", kachel: "#17231f", kachelrand: "#ffffff52", leise: "#9fb4ac", mantel: "#15211f" }, F = HELL;
+
   /* ---------- Beispiel ---------- */
   // Farben geprüft auf Unterscheidbarkeit, auch bei Rot-Grün-Schwäche
   var GEBIETE = { verkauf: ["Sales", "#b83a26"], ware: ["Goods", "#0083a3"], stamm: ["Master data", "#b27f00"], umfeld: ["Context", "#64409f"] };
+  var NACHTS = { verkauf: "#cf4835", ware: "#2f9ec0", stamm: "#b39a26", umfeld: "#8a63d2" }; // dieselben Farben, heller für dunklen Grund
   // Kennung, Name, Gebiet, Lage auf der Ebene (quer, tief)
   var QUELLEN = [
     ["bons", "Receipts", "verkauf", -1.16, .3], ["positionen", "Receipt lines", "verkauf", -.93, -.3], ["gutscheine", "Vouchers", "verkauf", -.68, .3],
@@ -92,7 +97,7 @@
   /* ---------- Zeichnen ---------- */
   function flaeche(p, fuell, rand2, dick) { stift.beginPath(); p.forEach(function (q, i) { stift[i ? "lineTo" : "moveTo"](q[0], q[1]); }); stift.closePath(); if (fuell) { stift.fillStyle = fuell; stift.fill(); } if (rand2) { stift.strokeStyle = rand2; stift.lineWidth = dick || 1; stift.stroke(); } }
   function ton(farbe, f) { return "rgb(" + [1, 3, 5].map(function (i) { var c = parseInt(farbe.substr(i, 2), 16); return Math.round(f < 0 ? c * (1 + f) : c + (255 - c) * f); }).join(",") + ")"; }
-  function farbe(k) { return GEBIETE[k.gebiet][1]; }
+  function farbe(k) { return F === DUNKEL ? NACHTS[k.gebiet] : GEBIETE[k.gebiet][1]; }
   function umriss(p) { // konvexe Hülle, für Klickfläche und Zylinderkörper
     p = p.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
     function halb(l) { var h = []; l.forEach(function (q) { while (h.length > 1 && (h[h.length - 1][0] - h[h.length - 2][0]) * (q[1] - h[h.length - 2][1]) - (h[h.length - 1][1] - h[h.length - 2][1]) * (q[0] - h[h.length - 2][0]) <= 0) h.pop(); h.push(q); }); h.pop(); return h; }
@@ -119,10 +124,10 @@
   function kachel(k, o) { // Der Inhalt wird mit auf die gekippte Fläche gelegt
     var p = zeig(auf(o, -o.b, o.h)), q = zeig(auf(o, o.b, o.h)), r = zeig(auf(o, -o.b, -o.h)), s = zeig(auf(o, o.b, -o.h));
     k.form = [p, q, s, r]; var W = o.b * 400, T = o.h * 400, g = gewaehlt(k), a = stift.globalAlpha;
-    flaeche(k.form, "#fffefa", g ? TUSCHE : "#17211f66", g ? 2.6 : 1.1);
+    flaeche(k.form, F.kachel, g ? F.schrift : F.kachelrand, g ? 2.6 : 1.1);
     stift.save(); stift.transform((q[0] - p[0]) / W, (q[1] - p[1]) / W, (r[0] - p[0]) / T, (r[1] - p[1]) / T, p[0], p[1]);
-    var lesbar = k0 / 200 * 17 >= 8.5 && w.flach < .5, y0 = lesbar ? 31 : 12, i, n, f = g ? TUSCHE : "#5c6a66";
-    stift.fillStyle = TUSCHE; stift.textBaseline = "middle"; stift.textAlign = "left";
+    var lesbar = k0 / 200 * 17 >= 8.5 && w.flach < .5, y0 = lesbar ? 31 : 12, i, n, f = g ? F.schrift : F.leise;
+    stift.fillStyle = F.schrift; stift.textBaseline = "middle"; stift.textAlign = "left";
     if (lesbar) { stift.globalAlpha = a * Math.min(1, (0.5 - w.flach) * 4); stift.font = "600 17px " + TEXT; stift.fillText(k.name, 10, 17, W - 16); stift.globalAlpha = a; }
     stift.fillStyle = f; stift.strokeStyle = f;
     if (k.sorte === "zahl") { stift.font = "700 " + (lesbar ? 30 : 36) + "px " + TEXT; stift.fillText(k.wert, 10, lesbar ? T - 18 : T / 2 + 2, W - 20); }
@@ -153,7 +158,7 @@
     var dick = Math.max(1.5, Math.min(2.6, k0 / 110)); stift.lineCap = stift.lineJoin = "round";
     kanten.filter(function (k) { return art < 0 || k.b.art === art; }).sort(function (a, b) { return a.an - b.an; }).forEach(function (k) {
       if (k.an < .02) return; var p = linie(k), g = sicht && k.ziel === 1; stift.globalAlpha = k.an; zug(p);
-      if (g) { stift.strokeStyle = PAPIER; stift.lineWidth = dick * 2.6; stift.stroke(); zug(p); }
+      if (g) { stift.strokeStyle = F.mantel; stift.lineWidth = dick * 2.6; stift.stroke(); zug(p); }
       stift.strokeStyle = farbe(k.a); stift.lineWidth = g ? dick * 1.5 : dick; stift.stroke();
       if (g && !ruhig.matches) for (var i = 0; i < 2; i++) { // Punkte wandern immer von der Quelle zum Bericht
         var t = (lauf * .32 + k.phase + i / 2) % 1 * (p.length - 1), j = Math.floor(t), q = p[j], r = p[Math.min(j + 1, p.length - 1)];
@@ -162,17 +167,17 @@
     }); stift.globalAlpha = 1;
   }
   function beziehungen() {
-    stift.setLineDash([5, 5]); stift.lineWidth = 1.3; stift.strokeStyle = TUSCHE; stift.globalAlpha = sicht ? .12 : .42;
+    stift.setLineDash([5, 5]); stift.lineWidth = 1.3; stift.strokeStyle = F.schrift; stift.globalAlpha = sicht ? .12 : .42;
     BEZIEHUNGEN.forEach(function (b) { var u = ort(nach[b[0]]), v = ort(nach[b[1]]); zug([zeig([u.x, u.y + .01, u.z]), zeig([v.x, v.y + .01, v.z])]); stift.stroke(); });
     stift.setLineDash([]); stift.globalAlpha = 1;
   }
   function ebene(i) {
-    var e = ecken(i, rand()).map(zeig); stift.globalAlpha = i ? 1 - w.flach : 1; flaeche(e, i ? "#fffaf0a8" : "#f4eedd", "#17211f59", 1.2);
-    if (!i && w.flach < 1) { stift.globalAlpha = 1 - w.flach; WOLKEN.forEach(function (c) { flaeche([[c[1], .56], [c[2], .56], [c[2], -.56], [c[1], -.56]].map(function (q) { return zeig([q[0] * breit, 0, q[1]]); }), "#ffffff70", "#17211f40", 1); }); }
+    var e = ecken(i, rand()).map(zeig); stift.globalAlpha = i ? 1 - w.flach : 1; flaeche(e, i ? F.ebene : F.boden, F.rand, 1.2);
+    if (!i && w.flach < 1) { stift.globalAlpha = 1 - w.flach; WOLKEN.forEach(function (c) { flaeche([[c[1], .56], [c[2], .56], [c[2], -.56], [c[1], -.56]].map(function (q) { return zeig([q[0] * breit, 0, q[1]]); }), F.wolke, F.wolkenrand, 1); }); }
     stift.globalAlpha = 1;
   }
   function blaetter() {
-    if (w.flach < 1) SEITEN.forEach(function (s, j) { var o = seite(j); o.a = NEIGUNG; stift.globalAlpha = Math.pow(1 - w.flach, 3); flaeche([auf(o, -o.b / 2 - .03, 0), auf(o, o.b / 2 + .03, 0), auf(o, o.b / 2 + .03, o.h + .1), auf(o, -o.b / 2 - .03, o.h + .1)].map(zeig), "#ece5d3e6", TUSCHE, 1.4); });
+    if (w.flach < 1) SEITEN.forEach(function (s, j) { var o = seite(j); o.a = NEIGUNG; stift.globalAlpha = Math.pow(1 - w.flach, 3); flaeche([auf(o, -o.b / 2 - .03, 0), auf(o, o.b / 2 + .03, 0), auf(o, o.b / 2 + .03, o.h + .1), auf(o, -o.b / 2 - .03, o.h + .1)].map(zeig), F.blatt, F.schrift, 1.4); });
     stift.globalAlpha = 1;
   }
 
@@ -184,7 +189,7 @@
     stift.textBaseline = "middle"; stift.textAlign = "left";
     function schreib(text, x, y, kopf, alpha, marke) { // Schrift mit hellem Rand, daneben die Farbe als Marke
       stift.globalAlpha = alpha; stift.font = kopf ? "700 " + g * 1.12 + "px " + TITEL : (marke ? "700 " : "600 ") + g + "px " + TEXT;
-      stift.lineWidth = 4; stift.lineJoin = "round"; stift.strokeStyle = "#f4eeddf2"; stift.strokeText(text, x, y); stift.fillStyle = TUSCHE; stift.fillText(text, x, y); stift.globalAlpha = 1;
+      stift.lineWidth = 4; stift.lineJoin = "round"; stift.strokeStyle = F.hof; stift.strokeText(text, x, y); stift.fillStyle = F.schrift; stift.fillText(text, x, y); stift.globalAlpha = 1;
     }
     if (hell > 0) for (var i = 0; i < 3; i++) { // Titel der Ebenen an der Ecke, die gerade links liegt
       var e = ecken(i, rand()).map(zeig).reduce(function (a, b) { return b[0] < a[0] ? b : a; }), t = (i + 1) + "  " + EBENEN[i]; stift.font = "700 " + g * 1.12 + "px " + TITEL; var b = stift.measureText(t).width, x = Math.max(6, Math.min(B - b - 6, e[0] + 2)), y = Math.min(H - g * .8, e[1] + g * 1.05);
@@ -222,18 +227,26 @@
   function los() { if (laeuft) return; laeuft = true; uhr = performance.now(); raum.dataset.ruht = ""; requestAnimationFrame(takt); }
 
   /* ---------- Schritte und Auswahl ---------- */
-  var leiste = $("li-schritte"), punkte = [].slice.call(leiste.children), weiter = $("li-weiter"), auswahl = $("li-wahl"), zeiger = null;
+  var leiste = $("li-schritte"), punkte = [].slice.call(leiste.children), weiter = $("li-weiter"), auswahl = $("li-wahl"), zeiger = null, hand = 0;
+  // stand: Lage im Ablauf. 0 ist das Knäuel, danach nimmt jeder Schritt eine Einheit ein. Beim Scrollen läuft der Wert stufenlos.
+  var ERSTER = .6, LAENGE = ERSTER + 4, stand = 0, rollt = false, ziel = -1, zielBis = 0, bahn = null, halt = null;
+  function mitteVon(n) { return n ? ERSTER + n - .5 : 0; }
+  function weich(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function ziele() {
+    var f = weich((stand - .04) / 1.02); werte.flach[1] = 1 - f; werte.nick[1] = misch(1.45, .42, f);
+    werte.gier[1] = f * (BLICK + (rollt ? (stand - 2) * .085 : 0)) + hand; werte.bund[1] = wahl ? 0 : weich((stand - 1.3) / .7); $("li-gerade").hidden = Math.abs(hand) < .05;
+  }
   function zuSchritt(n, behalte) {
     schritt = n; punkte.forEach(function (p, i) { p.classList.toggle("dran", i === n); p.firstElementChild.setAttribute("aria-pressed", i === n); });
-    werte.flach[1] = n ? 0 : 1; werte.nick[1] = n ? .42 : 1.45; if (!behalte) { werte.gier[1] = n ? BLICK : 0; $("li-gerade").hidden = true; }
+    if (!rollt || ziel >= 0) stand = mitteVon(n); if (!behalte) hand = 0;
     var l = n < 4 ? punkte[n + 1].firstElementChild.textContent : ""; weiter.textContent = n < 4 ? "Next" : "Start over"; if (l) weiter.append(el("span", "li-wohin", ": " + l)); raum.dataset.schritt = n + 1;
-    if (!behalte) waehle(n === 3 ? nach["k-wetterumsatz"] : n === 4 ? nach.kalender : null); los();
+    if (!behalte) waehle(n === 3 ? nach["k-wetterumsatz"] : n === 4 ? nach.kalender : null); ziele(); los();
   }
   function waehle(k) {
     wahl = k; sicht = k ? weg(k, k.art === 2 ? -1 : k.art === 0 ? 1 : 0) : null;
     knoten.forEach(function (n) { n.ziel = !sicht || gewaehlt(n) ? 1 : .16; }); kanten.forEach(function (e) { e.ziel = !sicht || sicht.kanten.indexOf(e) >= 0 ? 1 : .05; });
-    werte.bund[1] = schritt > 1 && !k ? 1 : 0; auswahl.value = k ? k.id : ""; raum.dataset.wahl = k ? k.id : ""; text();
-    if (k && schritt > 2 && k.art !== 1 && schritt !== (k.art ? 3 : 4)) zuSchritt(k.art ? 3 : 4, true); los();
+    auswahl.value = k ? k.id : ""; raum.dataset.wahl = k ? k.id : ""; text();
+    if (k && schritt > 2 && k.art !== 1 && schritt !== (k.art ? 3 : 4)) springe(k.art ? 3 : 4, true); ziele(); los();
   }
   function el(name, klasse, inhalt) { var e = document.createElement(name); if (klasse) e.className = klasse; if (inhalt) e.textContent = inhalt; return e; }
   function punkt(gebiet) { return el("i", "li-punkt li-" + gebiet); }
@@ -248,8 +261,8 @@
     glied("Report", b, b.length > 1 ? b.length + " tiles on " + (seiten > 1 ? seiten + " pages" : "one page") : null);
     if (!b.length) glied("Report", ["not used anywhere"]); z.append(liste);
   }
-  punkte.forEach(function (p, i) { p.firstElementChild.addEventListener("click", function () { zuSchritt(i); }); });
-  weiter.addEventListener("click", function () { zuSchritt((schritt + 1) % 5); });
+  punkte.forEach(function (p, i) { p.firstElementChild.addEventListener("click", function () { springe(i); }); });
+  weiter.addEventListener("click", function () { springe((schritt + 1) % 5); });
   [["Report", 2], ["Model", 1], ["Sources", 0]].forEach(function (g) { var o = el("optgroup"); o.label = g[0]; knoten.forEach(function (k) { if (k.art !== g[1]) return; var p = el("option", "", k.name); p.value = k.id; o.append(p); }); auswahl.append(o); });
   auswahl.addEventListener("change", function () { waehle(nach[auswahl.value] || null); });
   $("li-anzahl").textContent = knoten.length + " elements and " + (kanten.length + BEZIEHUNGEN.length) + " lines";
@@ -263,28 +276,54 @@
     return nah;
   }
   var griff = null;
-  bild.addEventListener("pointerdown", function (e) { if (e.button) return; griff = { x: e.clientX, y: e.clientY, gier: werte.gier[1], zieht: false }; });
+  bild.addEventListener("pointerdown", function (e) { if (e.button) return; griff = { x: e.clientX, y: e.clientY, hand: hand, zieht: false }; });
   bild.addEventListener("pointermove", function (e) {
     if (griff) {
       var d = e.clientX - griff.x; if (!griff.zieht && Math.abs(d) > 6) { griff.zieht = true; try { bild.setPointerCapture(e.pointerId); } catch (x) { /* Zeiger schon weg */ } }
-      if (griff.zieht) { dreh(griff.gier + d / B * 2.2); werte.gier[0] = werte.gier[1]; } return;
+      if (griff.zieht) { dreh(griff.hand + d / B * 2.2); werte.gier[0] = werte.gier[1]; } return;
     }
     if (e.pointerType !== "mouse") return; var k = treffer(e); bild.style.cursor = k ? "pointer" : "grab"; if (k !== zeiger) { zeiger = k; los(); }
   });
-  function dreh(g) { var m = schritt ? BLICK : 0; werte.gier[1] = Math.max(m - .45, Math.min(m + .75, g)); $("li-gerade").hidden = Math.abs(werte.gier[1] - m) < .05; los(); }
+  function dreh(g) { hand = Math.max(-.45, Math.min(.75, g)); ziele(); los(); }
   bild.addEventListener("pointerup", function (e) { if (griff && !griff.zieht) { var k = treffer(e, e.pointerType !== "mouse"); waehle(k === wahl ? null : k); } griff = null; });
   bild.addEventListener("pointercancel", function () { griff = null; });
   bild.addEventListener("pointerleave", function () { if (zeiger && !griff) { zeiger = null; los(); } });
-  bild.addEventListener("keydown", function (e) { var d = { ArrowLeft: -.12, ArrowRight: .12 }[e.key]; if (d) { e.preventDefault(); dreh(werte.gier[1] + d); } else if (e.key === "Escape") waehle(null); });
-  $("li-gerade").addEventListener("click", function () { dreh(schritt ? BLICK : 0); bild.focus({ preventScroll: true }); });
+  bild.addEventListener("keydown", function (e) { var d = { ArrowLeft: -.12, ArrowRight: .12 }[e.key]; if (d) { e.preventDefault(); dreh(hand + d); } else if (e.key === "Escape") waehle(null); });
+  $("li-gerade").addEventListener("click", function () { dreh(0); bild.focus({ preventScroll: true }); });
 
   /* ---------- Größe ---------- */
   function masse() {
     B = raum.clientWidth; H = raum.clientHeight; dichte = Math.min(devicePixelRatio || 1, 2); bild.width = Math.round(B * dichte); bild.height = Math.round(H * dichte);
     var v = B / H; hochkant = v < 1.05; breit = Math.max(1, Math.min(2.1, v * 1.2)); abstand = hochkant ? 1.12 : .9; schrift = Math.max(12.5, Math.min(17, H / 46)); los(); if (ruhig.matches) zeichne();
   }
+  function faerbe() { F = document.documentElement.classList.contains("dunkel") ? DUNKEL : HELL; los(); }
+  addEventListener("themawechsel", faerbe); faerbe();
   raum.hidden = false; $("li-leiste").hidden = weiter.hidden = false; $("li-ohne").hidden = true; leiste.classList.add("aktiv-li");
   new ResizeObserver(masse).observe(raum); if (window.SCHRIFTEN) SCHRIFTEN.then(masse);
   new IntersectionObserver(function (e) { sichtbar = e[e.length - 1].isIntersecting; if (sichtbar) los(); }).observe(raum);
-  zuSchritt(0);
+
+  /* ---------- Scrollen: die Ansicht bleibt stehen, die Seite läuft durch die Schritte ---------- */
+  // Am PC steht die ganze Seite still, am Handy nur Bild und Schritte. Bei reduzierter Bewegung bleiben die Knöpfe.
+  var haupt = document.querySelector("main"), aussen = el("div", "li-seite"), hoch = matchMedia("(min-height: 30rem)"), wartet = false;
+  haupt.before(aussen); aussen.append(haupt); var danach = haupt.querySelector(".naechstes"); if (danach) aussen.append(danach); // steht am Ende der Seite, nicht im stehenden Teil
+  var farben = el("span", "li-farben"); Object.keys(GEBIETE).forEach(function (g) { var s = el("span"); s.append(punkt(g), GEBIETE[g][0]); farben.append(s, " "); }); punkte[2].lastElementChild.append(farben);
+  function strecke() { return bahn.offsetHeight - halt.offsetHeight; }
+  function rolle() {
+    wartet = false; if (!rollt) return;
+    var s = Math.max(0, Math.min(1, ((parseFloat(getComputedStyle(halt).top) || 0) - bahn.getBoundingClientRect().top) / strecke())) * LAENGE, n = s < ERSTER ? 0 : Math.min(4, 1 + Math.floor(s - ERSTER));
+    if (ziel >= 0) { if (n !== ziel && performance.now() < zielBis) return; ziel = -1; } // unterwegs zu einem angeklickten Schritt
+    stand = s; if (n !== schritt) zuSchritt(n); else { ziele(); los(); }
+  }
+  function plane() { if (!wartet) { wartet = true; requestAnimationFrame(rolle); } }
+  function springe(n, behalte) {
+    if (rollt) { ziel = n; zielBis = performance.now() + 1800; scrollTo({ top: scrollY + bahn.getBoundingClientRect().top - (parseFloat(getComputedStyle(halt).top) || 0) + strecke() * mitteVon(n) / LAENGE, behavior: "smooth" }); }
+    zuSchritt(n, behalte);
+  }
+  function stelle() {
+    rollt = !ruhig.matches && hoch.matches; document.body.classList.toggle("rollt", rollt); bahn = SCHIRM.matches ? aussen : $("li-bahn"); halt = SCHIRM.matches ? haupt : $("li-halt");
+    ziel = -1; if (rollt) rolle(); else zuSchritt(schritt, true);
+  }
+  zuSchritt(0); stelle(); [SCHIRM, hoch, ruhig].forEach(function (m) { m.addEventListener("change", stelle); });
+  addEventListener("scroll", plane, { passive: true }); addEventListener("resize", plane);
+  ["wheel", "touchstart"].forEach(function (a) { addEventListener(a, function () { ziel = -1; }, { passive: true }); });
 })();

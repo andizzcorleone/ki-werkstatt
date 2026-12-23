@@ -69,7 +69,7 @@
     a.addEventListener("ended", function () { p.gehe(0); HOEREN.vergiss(); });
     a.addEventListener("error", function () { box.querySelector(".audio-fehler").hidden = false; });
     new ResizeObserver(p.male).observe(spur);
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", p.male);
+    addEventListener("themawechsel", p.male);
     new IntersectionObserver(function (e) { p.sichtbar = e[0].isIntersecting; mini.zeige(); }).observe(reihe);
     symbol(play, false, ""); p.tempo(); p.zeige();
     return p;

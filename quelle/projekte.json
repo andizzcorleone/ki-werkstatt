@@ -216,7 +216,7 @@
       ],
       "en": {
         "titel": "Window Fullscreen",
-        "trennung": "Window |Fullscreen",
+        "trennung": "Window Fullscreen",
         "karte": "Videos as large as your browser window.",
         "stand": "For Chrome and Edge",
         "beschreibung": "Browser extension for YouTube: the video fills the window, with the comments beside it.",
@@ -251,7 +251,8 @@
         "lead": "A small PowerShell script that sorts a crowded Downloads folder by file type.",
         "klein": "The files in the demo are made up. The script runs only on your computer and sends nothing."
       },
-      "gegenstand": "schrank"
+      "gegenstand": "schrank",
+      "neu": true
     }
   ]
 }

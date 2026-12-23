@@ -15,7 +15,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/stil.css?v=24dc7129">
+<link rel="stylesheet" href="../css/stil.css?v=882f0707">
+<script src="../js/thema.js?v=09e20350"></script>
 <script src="../js/uebergang.js?v=61a1a4d6"></script>
 </head>
 <body class="seite-datenschutz einseitig">
@@ -28,6 +29,7 @@
     <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>About me</span></a>
   </nav>
   <p class="sprachwahl" id="sprachwahl"><a href="../datenschutz.html" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a><b>EN</b></p>
+  <button type="button" class="themaknopf" id="themaknopf" aria-label="Dark appearance" title="Dark appearance" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mond" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/><g class="sonne"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></g></svg></button>
   <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search</span></button>
 </header>
 <main id="inhalt">
@@ -42,18 +44,18 @@
   <p>The website and the audio files are hosted on GitHub Pages, a service of GitHub, Inc., USA. When you open a page, GitHub processes technically necessary data. According to GitHub, visitors' IP addresses are logged and stored for security purposes. I have no access to these logs.</p>
   <p>The legal basis is Art. 6 (1) (f) GDPR. The legitimate interest is to provide the website securely and reliably. Data may be transferred to the USA in the process. According to its own information, GitHub relies on the EU-US Data Privacy Framework (Art. 45 GDPR) and on the European Commission's standard contractual clauses (Art. 46 GDPR).</p>
   <p>GitHub decides how long it stores the data. You can read more in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>.</p>
-  <h2>Intro and language</h2>
-  <p>Your browser remembers that the intro has played and whether you closed the note about the English version (sessionStorage) until you close the tab.</p>
+  <h2>Intro, language and appearance</h2>
+  <p>Your browser remembers your choice of light or dark on your device (localStorage). Your browser remembers that the intro has played and whether you closed the note about the English version (sessionStorage) until you close the tab.</p>
   <h2>Keep listening</h2>
   <p>When you listen to an episode, your browser remembers the episode, position and speed so that you can keep listening on the next page (sessionStorage). This information stays on your device and disappears when you close the tab.</p>
   <h2>Card generator</h2>
   <p>Anything you enter and your own pictures in the card generator stay in your browser. They are not transmitted and not kept after you close the page.</p>
   <h2>The “Fruit Salad” game</h2>
-  <p>You only play with a webcam if you allow the camera in your browser. The image is analysed on your device alone, not stored and not transmitted. “Camera off” or leaving the page ends the access. Scores are not stored.</p>
+  <p>You only play with a webcam if you allow the camera in your browser. The image is analysed on your device alone, not stored and not transmitted. “Camera off” or leaving the page ends the access. Your browser remembers your five best results on your device (localStorage) until you remove them in the game with “Delete list”. They are not transmitted.</p>
   <h2>Weltlage atlas</h2>
   <p>If you change settings in the atlas, such as playback speed or map layers, your browser remembers them on your device (localStorage) so that they still apply on your next visit. This information is not transmitted. You can delete it at any time through your browser's site data.</p>
   <h2>Links</h2>
-  <p>The website links to other sites. Those providers only receive data from you once you click a link.</p>
+  <p>The website links to other sites. Those providers only receive data from you once you click a link. This also applies to the support links to PayPal. If you send money there, PayPal processes your data under its own responsibility and shows me your name, the amount and your message.</p>
   <h2>Contact by email or phone</h2>
   <p>If you write to me or call me, I process your details in order to reply. The legal basis is Art. 6 (1) (f) GDPR, my legitimate interest is answering your enquiry. My mailbox is hosted by Microsoft. Depending on the provider, data may also be processed outside the EU. I delete your message once the matter is settled and there is no legal duty to keep it.</p>
   <h2>Your rights</h2>
@@ -65,7 +67,7 @@
 </main>
 <footer class="fuss">
   <p>A personal project. Texts, voices and card art are made with AI tools.</p>
-  <p><a href="impressum.html">Legal notice</a> <a href="datenschutz.html">Privacy</a></p>
+  <p><a href="unterstuetzen.html">Support</a> <a href="impressum.html">Legal notice</a> <a href="datenschutz.html">Privacy</a></p>
 </footer>
 <script src="../js/en/suche.js?v=8b289238"></script>
 <script src="../js/en/weiter.js?v=df67d36b"></script>

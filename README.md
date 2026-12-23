@@ -115,3 +115,10 @@ Quelle in `quelle/erweiterung/` (Texte deutsch und englisch in `_locales/`). Nac
 
 ## „Ordner-Aufräumer“
 Skript in `quelle/aufraeumer/`, eine allgemeine und vorsichtige Fassung (Vorschau, Rückgängig, löscht nichts). Muss UTF-8 mit BOM bleiben, sonst liest Windows PowerShell die Umlaute falsch. Packen wie oben mit `quelle/packen.py`. Vorführung: `js/aufraeumer.js`, die Dateinamen stehen als JSON in der Seite.
+
+## Unterstützen per PayPal
+In `quelle/angaben.json` das Feld `"paypal"` ergänzen (nur der Name hinter `paypal.me/`) und neu bauen. Dann entstehen `unterstuetzen.html` (de/en), der Link in der Fußzeile, der Link an jeder Podcast-Folge und der Satz im Datenschutz. Ohne das Feld fehlt alles davon.
+
+## „Neu“ und Darstellung
+`"neu": true` in `quelle/projekte.json` steht bei höchstens einem Projekt: Es bekommt die Marke „Neu“ und liegt auf der Startseite vorn. Beim nächsten Projekt umsetzen.
+Hell und dunkel schaltet `js/thema.js` (Klasse `dunkel` an `html`), auch für den Atlas. Skripte mit eigener Zeichnung hören auf das Ereignis `themawechsel`.

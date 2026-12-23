@@ -147,8 +147,6 @@
     "\" Punkt\"": "\" point\"",
     "\" Punkte\"": "\" points\"",
     "\" Stück Obst zerteilt. \"": "\" pieces of fruit sliced. \"",
-    "\"Das ist dein neuer Bestwert.\"": "\"That is your new best score.\"",
-    "\"Dein Bestwert: \"": "\"Your best score: \"",
     "\"Nochmal mit Webcam\"": "\"Again with webcam\"",
     "\"Mit Webcam spielen\"": "\"Play with webcam\"",
     "\"Nochmal mit Maus oder Finger\"": "\"Again with mouse or finger\"",
@@ -160,7 +158,9 @@
     "\"Dieser Browser gibt keine Kamera frei. Spiel einfach mit Maus oder Finger.\"": "\"This browser does not offer a camera. Just play with mouse or finger.\"",
     "\"Bitte die Kamera im Browser erlauben.\"": "\"Please allow the camera in your browser.\"",
     "\"Die Kamera wurde getrennt.\"": "\"The camera was disconnected.\"",
-    "\"Die Kamera lässt sich nicht starten. Spiel einfach mit Maus oder Finger.\"": "\"The camera could not be started. Just play with mouse or finger.\""
+    "\"Die Kamera lässt sich nicht starten. Spiel einfach mit Maus oder Finger.\"": "\"The camera could not be started. Just play with mouse or finger.\"",
+    "\"Neuer Highscore!\"": "\"New high score!\"",
+    "\"Highscore \"": "\"High score \""
   },
   "player.js": {
     "\" Minuten \"": "\" minutes \"",

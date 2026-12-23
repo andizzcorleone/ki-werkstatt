@@ -37,6 +37,8 @@ FELDER = {
     "name": "[Vorname Nachname]", "strasse": "[Straße und Hausnummer]", "ort": "[PLZ und Ort]",
     "telefon": "[Telefonnummer]", "email": "[E-Mail-Adresse]", "mailanbieter": "[E-Mail-Anbieter]",
 }
+# Freiwillige Unterstützung: Steht in angaben.json unter "paypal" ein PayPal.me-Name, gibt es die Seite und die Links dorthin, sonst nichts davon.
+PAYPAL = re.compile(r"[A-Za-z0-9]{1,20}")
 ENTWURF = '<p class="hinweis">Entwurf mit Platzhaltern. Noch nicht veröffentlichen.</p>\n'
 
 # Feste Seiten: Titel, Beschreibung, Skripte. Projekte stehen in projekte.json.
@@ -46,9 +48,10 @@ FEST = {
     "ueber-mich": ("Über mich: Andreas und die KI-Werkstatt", "Wer hinter der KI-Werkstatt steckt: Power BI, Fabric und KI-Projekte nach Feierabend.", ["neigen"]),
     "impressum": ("Impressum: KI-Werkstatt", "Impressum", []),
     "datenschutz": ("Datenschutz: KI-Werkstatt", "Datenschutzerklärung", []),
+    "unterstuetzen": ("Unterstützen: KI-Werkstatt", "Was eine Podcast-Folge kostet und wie du freiwillig etwas dazugeben kannst.", []),
     "404": ("Seite nicht gefunden: KI-Werkstatt", "Seite nicht gefunden", []),
 }
-EINSEITIG = ("index", "projekte", "ueber-mich", "impressum", "datenschutz", "404")  # am PC genau ein Bildschirm
+EINSEITIG = ("index", "projekte", "ueber-mich", "impressum", "datenschutz", "unterstuetzen", "404")  # am PC genau ein Bildschirm
 OHNE_VORSCHAU = ("impressum", "datenschutz", "404")
 
 
@@ -98,6 +101,8 @@ def lade():
             pruefe(p.get("folgen") and (Q / p["folgen"]).exists(), "Datei mit den Folgen fehlt")
         else:
             pruefe((Q / "seiten" / f"{p['id']}.html").exists(), f"Inhalt quelle/seiten/{p['id']}.html fehlt")
+    if sum(bool(p.get("neu")) for p in projekte) > 1:
+        fehler.append("„neu“ darf nur bei einem Projekt stehen")
     if fehler:
         sys.exit("Bitte in quelle/projekte.json korrigieren:\n  " + "\n  ".join(fehler))
     for p in projekte:
@@ -142,21 +147,26 @@ def drehbild(p):
             '<svg class="dreh-zeichen" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4M12 16l3-3M12 16l3 3"/></svg></span>')
 
 
+def neu_marke(p):
+    """Kleines „Neu“ auf der Karte, gesetzt mit "neu": true in projekte.json."""
+    return f'<span class="neu-marke">{T("Neu")}</span>' if p.get("neu") else ""
+
+
 def karte(p, zusatz=False, w="", vor=""):
     stand = f'<small>{e(p["stand"])}</small>' if zusatz else ""
     return f"""<a class="karte karte-{p["farbe"]}{" neigt" if zusatz else ""}" href="{w}{p["id"]}.html">
-{motivbild(p, w)}
+{motivbild(p, w)}{neu_marke(p) if zusatz else ""}
 <span class="karte-text">{f"<small>{vor}</small>" if vor else ""}<strong>{e(p.get("trennung", p["titel"]).replace("|", "\u00ad"))}</strong><span>{e(p["karte"])}</span>{stand}</span>
 </a>"""
 
 
-def spielkarte(farbe, url, bild, titel, text):
+def spielkarte(farbe, url, bild, titel, text, marke=""):
     """Karte auf dem Tisch der Startseite: Schatten, Kartondicke, Vorder- und Rückseite."""
     return f"""<a class="karte karte-{farbe}" href="{url}">
 <span class="schatten"></span>
 <span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
 <span class="vorn">
-{bild}
+{bild}{marke}
 <span class="karte-text"><strong>{e(titel)}</strong><span>{e(text)}</span></span>
 <span class="glanz"></span>
 </span>
@@ -166,7 +176,7 @@ def spielkarte(farbe, url, bild, titel, text):
 
 
 def tischkarte(p):
-    return spielkarte(p["farbe"], f"{p['id']}.html", motivbild(p), p.get("trennung", p["titel"]).replace("|", "\u00ad"), p["karte"])
+    return spielkarte(p["farbe"], f"{p['id']}.html", motivbild(p), p.get("trennung", p["titel"]).replace("|", "\u00ad"), p["karte"], neu_marke(p))
 
 
 KARTE_ICH = ("lila", "ueber-mich.html", '<span class="karte-foto motiv"><span class="gemalt"></span><img src="bilder/andreas.webp" width="546" height="568" alt=""></span>',
@@ -174,8 +184,8 @@ KARTE_ICH = ("lila", "ueber-mich.html", '<span class="karte-foto motiv"><span cl
 
 
 def hand(projekte):
-    """Alle laufenden Projekte, zuerst die mit „startseite“. Ist noch Platz, kommt die Karte „Über mich“ dazu."""
-    k = [tischkarte(p) for p in sorted((p for p in projekte if not p.get("archiv")), key=lambda p: p.get("startseite", 99))]
+    """Alle laufenden Projekte, zuerst das neueste, dann die mit „startseite“. Ist noch Platz, kommt die Karte „Über mich“ dazu."""
+    k = [tischkarte(p) for p in sorted((p for p in projekte if not p.get("archiv")), key=lambda p: (not p.get("neu"), p.get("startseite", 99)))]
     return "\n".join(k + [spielkarte(*KARTE_ICH[:3], T(KARTE_ICH[3]), T(KARTE_ICH[4]))] if len(k) < KARTEN_START else k)
 
 
@@ -238,7 +248,7 @@ def spieler(p, f, w=""):
     return f"""<div class="spieler" data-folge="{f["id"]}" data-titel="{e(f["titel"])}" data-url="{f["url"]}" data-sendung="{e(p["sendung"])}" data-dauer="{sekunden(f["dauer"])}" data-welle="{f.get("welle", "")}" data-kapitel="{kapitel}">
 <audio controls preload="none" src="{w}audio/{e(f["datei"])}" data-datei="{e(f["datei"])}" aria-label="{T("Folge KW {} anhören").format(f["kw"])}"></audio>
 <p class="audio-fehler" hidden>{T("Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.")}</p>
-<p class="ki">{e(p["stimmen"])}{" This episode is in German." if f["deutscher_ton"] else ""}</p>
+<p class="ki">{e(p["stimmen"])}{" This episode is in German." if f["deutscher_ton"] else ""}{f' <a href="{w}unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else ""}</p>
 </div>"""
 
 
@@ -317,7 +327,7 @@ def projektseite(p, kategorien, projekte):
     rechts = ""
     inhalt = sprache.seite(p["id"]) if (Q / "seiten" / f"{p['id']}.html").exists() else ""
     # Eine Inhaltsdatei kann das Motiv in der Bühne durch etwas Eigenes ersetzen
-    inhalt = schichten.einsetzen(inhalt)
+    inhalt = schichten.einsetzen(inhalt).replace("{{podcast-hilfe}}", f'<br><a href="unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else "")
     m = re.match(r"<!-- Bühne -->\n(.*?)<!-- Ende Bühne -->\n", inhalt, re.S)
     if m:
         rechts, inhalt = m[1].rstrip(), inhalt[m.end():]
@@ -366,7 +376,19 @@ def lies_angaben():
     return json.loads(ANGABEN.read_text(encoding="utf-8")) if ANGABEN.exists() else {}
 
 
+def paypal():
+    name = lies_angaben().get("paypal", "")
+    if name and not PAYPAL.fullmatch(name):
+        sys.exit("In quelle/angaben.json gehört unter „paypal“ nur der Name hinter paypal.me/, Buchstaben und Ziffern.")
+    return name
+
+
+def feste_seiten():
+    return {n: x for n, x in FEST.items() if n != "unterstuetzen" or paypal()}
+
+
 def angaben_einsetzen(inhalt, angaben):
+    inhalt = re.sub(r"<!-- PayPal -->(.*?)<!-- Ende PayPal -->", r"\1" if paypal() else "", inhalt, flags=re.S).replace("{{paypal}}", paypal())
     fertig = all(angaben.get(f) for f in FELDER)
     for f, platzhalter in FELDER.items():
         inhalt = inhalt.replace(f"{{{{{f}}}}}", e(angaben.get(f) or platzhalter))
@@ -381,7 +403,7 @@ def schreibe(pfad, titel, beschreibung, inhalt, skripte=(), aktiv="", klasse="",
     for n in ("index", "projekte", "ueber-mich"):
         s = s.replace(f"{{{{nav_{n}}}}}", ' aria-current="page"' if f"{n}.html" == pfad else ' aria-current="true"' if n == aktiv else "")
     for k, v in {"titel": e(titel), "beschreibung": e(beschreibung), "klasse": klasse, "linkvorschau": vorschau, "robots": robots,
-                 "themenfarbe": "#17312f",
+                 "themenfarbe": "#17312f", "unterstuetzen": f'<a href="{w}unterstuetzen.html">{T("Unterstützen")}</a> ' if paypal() else "",
                  "skripte": "".join(f'<script src="{w}js/{j}.js"></script>\n' for j in [*skripte, *(["linse"] if 'class="gemalt"' in inhalt else []), *(["drehen"] if "data-dreh=" in inhalt else [])]), "inhalt": inhalt, "wurzel": w, "sprachen": sprache.umschalter(pfad, w, ADRESSE), "andere": sprache.andere(pfad, ADRESSE)}.items():
         s = s.replace(f"{{{{{k}}}}}", v)
     assert "{{" not in s, f"{pfad}: Platzhalter übrig"
@@ -393,7 +415,7 @@ def schreibe(pfad, titel, beschreibung, inhalt, skripte=(), aktiv="", klasse="",
 def suchdaten(projekte):
     """Alles, was die Suche findet: Seiten, Projekte, Folgen und einzelne Artikelabschnitte."""
     d = [{"a": T("Projekt"), "t": p["titel"], "x": p["beschreibung"], "u": f"{p['id']}.html"} for p in projekte]
-    d += [{"a": T("Seite"), "t": T(t).split(":")[0], "x": T(b), "u": f"{n}.html"} for n, (t, b, _) in FEST.items() if n not in ("404", "index")]
+    d += [{"a": T("Seite"), "t": T(t).split(":")[0], "x": T(b), "u": f"{n}.html"} for n, (t, b, _) in feste_seiten().items() if n not in ("404", "index")]
     for p in projekte:
         d += p.get("suche", [])   # Folgen oder Seiten außerhalb des Bauskripts, z. B. der Weltlage-Atlas
         for f in p.get("liste", []):
@@ -413,7 +435,7 @@ def main():
 def baue():
     kategorien, projekte = lade()
     angaben, soll = lies_angaben(), set()
-    for name, (titel, beschreibung, skripte) in FEST.items():
+    for name, (titel, beschreibung, skripte) in feste_seiten().items():
         if name == "404" and sprache.IST != "de":
             continue   # es gibt nur eine Fehlerseite, sie ist zweisprachig
         titel, beschreibung, inhalt = T(titel), T(beschreibung), sprache.seite(name)
@@ -440,7 +462,7 @@ def baue():
     sprache.skripte(ZIEL)
     (ZIEL / "js" / ("" if sprache.IST == "de" else "en") / "suchdaten.js").write_text(suchdaten(projekte), encoding="utf-8", newline="\n")
 
-    print(f"{sprache.IST}: {len(FEST)} feste Seiten, {len(projekte)} Projekte, {len(soll)} Folgen gebaut.")
+    print(f"{sprache.IST}: {len(feste_seiten())} feste Seiten, {len(projekte)} Projekte, {len(soll)} Folgen gebaut.")
     for p in projekte:
         for x in (sprache.ordner(ZIEL) / p["id"]).glob("*.html"):
             if f"{p['id']}/{x.name}" not in soll:

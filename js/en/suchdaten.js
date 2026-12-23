@@ -67,6 +67,12 @@ window.SUCHDATEN = [
 "u": "datenschutz.html"
 },
 {
+"a": "Page",
+"t": "Support",
+"x": "What a podcast episode costs and how you can chip in if you like.",
+"u": "unterstuetzen.html"
+},
+{
 "a": "Episode, week 52 2026",
 "t": "R and Python visuals are being retired, catalogs move closer together",
 "x": "A deadline in May 2027, apps by chat from the semantic model, and a trap with blank rows in Direct Lake.",

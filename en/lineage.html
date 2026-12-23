@@ -25,7 +25,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/stil.css?v=24dc7129">
+<link rel="stylesheet" href="../css/stil.css?v=882f0707">
+<script src="../js/thema.js?v=09e20350"></script>
 <script src="../js/uebergang.js?v=61a1a4d6"></script>
 </head>
 <body class="projekt vorlage-anwendung seite-lineage einseitig">
@@ -38,6 +39,7 @@
     <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>About me</span></a>
   </nav>
   <p class="sprachwahl" id="sprachwahl"><a href="../lineage.html" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a><b>EN</b></p>
+  <button type="button" class="themaknopf" id="themaknopf" aria-label="Dark appearance" title="Dark appearance" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mond" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/><g class="sonne"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></g></svg></button>
   <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search</span></button>
 </header>
 <main id="inhalt">
@@ -52,6 +54,7 @@
 
 </section>
 <section class="lineage" aria-label="Explore the lineage">
+  <div id="li-bahn" class="li-bahn"><div id="li-halt" class="li-halt">
   <div id="li-raum" class="li-raum" hidden>
     <canvas id="li-bild" tabindex="0" role="img" aria-label="Three stacked layers: data sources at the bottom, the semantic model in the middle, two report pages on top. Arrow keys rotate the view. All paths are also available as text through the “Element” field."></canvas>
     <button type="button" id="li-gerade" class="li-gerade" title="Reset view" aria-label="Reset view" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.500 10a7.500 7.500 0 1 1-1 5"/></svg></button>
@@ -64,6 +67,7 @@
     <li><button type="button">Show the impact</button><p>Pick a source. You see every tile that changes with it.</p></li>
   </ol>
   <button type="button" id="li-weiter" class="li-weiter haupt" hidden>Next</button>
+  </div></div>
   <div id="li-leiste" class="li-leiste papier" hidden>
     <label>Element <select id="li-wahl"><option value="">Show everything</option></select></label>
     <div id="li-weg" aria-live="polite"></div>
@@ -74,7 +78,7 @@
 <div class="auslage">
 <a class="karte karte-petrol" href="fenster-vollbild.html">
 <span class="karte-bild motiv"><img class="stich" src="../bilder/motiv-fenster-vollbild-stich.webp" width="720" height="576" alt=""><img class="gemalt" src="../bilder/motiv-fenster-vollbild.webp" width="720" height="576" alt=""></span>
-<span class="karte-text"><small>Next project</small><strong>Window ­Fullscreen</strong><span>Videos as large as your browser window.</span></span>
+<span class="karte-text"><small>Next project</small><strong>Window Fullscreen</strong><span>Videos as large as your browser window.</span></span>
 </a>
 </div>
 <a class="naechstes-knopf" href="fenster-vollbild.html">Next project: <b>Window Fullscreen</b> <span aria-hidden="true">→</span></a>
@@ -82,12 +86,12 @@
 </main>
 <footer class="fuss">
   <p>A personal project. Texts, voices and card art are made with AI tools.</p>
-  <p><a href="impressum.html">Legal notice</a> <a href="datenschutz.html">Privacy</a></p>
+  <p><a href="unterstuetzen.html">Support</a> <a href="impressum.html">Legal notice</a> <a href="datenschutz.html">Privacy</a></p>
 </footer>
 <script src="../js/en/suche.js?v=8b289238"></script>
 <script src="../js/en/weiter.js?v=df67d36b"></script>
 <script src="../js/sprache.js?v=80ec21d3"></script>
-<script src="../js/en/lineage.js?v=04283bce"></script>
+<script src="../js/en/lineage.js?v=3499cef8"></script>
 <script src="../js/linse.js?v=9faf64ec"></script>
 <script src="../js/drehen.js?v=6d153e45"></script>
 </body>

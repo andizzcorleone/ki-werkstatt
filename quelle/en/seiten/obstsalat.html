@@ -12,13 +12,14 @@
     <video id="kamera" muted playsinline aria-hidden="true"></video>
     <canvas id="spielbild" aria-hidden="true"></canvas>
     <div id="stand" class="stand" hidden>
-      <p><span id="punkte">0</span> points <b id="kombo"></b></p>
+      <p><span id="punkte">0</span> points <span id="rekord" class="rekord"></span> <b id="kombo"></b></p>
       <p id="herzen" role="img" aria-label="3 of 3 lives"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg></p>
     </div>
     <p id="zuruf" class="zuruf" aria-hidden="true"></p>
     <div id="tafel" class="tafel papier">
       <h2 id="tafel-titel" aria-live="polite">Ready?</h2>
       <p id="tafel-text" data-anfang="Slice the fruit and let the bombs fly past. With a webcam: stand so that your arms are visible.">Slice the fruit and let the bombs fly past. With a webcam: stand so that your arms are visible.</p>
+      <div id="besten" class="besten" hidden><h3>Your high scores</h3><ol></ol><button type="button" id="besten-leeren">Delete list</button></div>
       <div class="knoepfe">
         <button type="button" id="mit-kamera" class="haupt">Play with webcam</button>
         <button type="button" id="mit-zeiger">With mouse or finger</button>

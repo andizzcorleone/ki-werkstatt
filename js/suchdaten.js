@@ -67,6 +67,12 @@ window.SUCHDATEN = [
 "u": "datenschutz.html"
 },
 {
+"a": "Seite",
+"t": "Unterstützen",
+"x": "Was eine Podcast-Folge kostet und wie du freiwillig etwas dazugeben kannst.",
+"u": "unterstuetzen.html"
+},
+{
 "a": "Folge KW 52 2026",
 "t": "R- und Python-Visuals laufen aus, Kataloge rücken zusammen",
 "x": "Eine Frist im Mai 2027, Apps per Chat aus dem semantischen Modell und eine Falle bei leeren Zeilen in Direct Lake.",

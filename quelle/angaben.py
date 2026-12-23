@@ -21,7 +21,7 @@ FRAGEN = [
 
 def main():
     alt = bauen.lies_angaben()
-    neu = {}
+    neu = {k: v for k, v in alt.items() if k not in [f[0] for f in FRAGEN]}   # weitere Felder wie paypal bleiben stehen
     print("Diese Angaben stehen später öffentlich auf der Website.\n")
     for feld, frage, muster, fehler in FRAGEN:
         vorgabe = alt.get(feld, "")
