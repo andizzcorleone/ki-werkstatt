@@ -163,9 +163,9 @@ def karte(p, zusatz=False, w="", vor=""):
 </a>"""
 
 
-def spielkarte(farbe, url, bild, titel, text, marke=""):
+def spielkarte(farbe, url, bild, titel, text, marke="", fest=False):
     """Karte auf dem Tisch der Startseite: Schatten, Kartondicke, Vorder- und Rückseite."""
-    return f"""<a class="karte karte-{farbe}" href="{url}">
+    return f"""<a class="karte karte-{farbe}{" fest" if fest else ""}" href="{url}">
 <span class="schatten"></span>
 <span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
 <span class="vorn">
@@ -178,7 +178,24 @@ def spielkarte(farbe, url, bild, titel, text, marke=""):
 </a>"""
 
 
+def neuester_ton(p):
+    """Neueste Folge einer Sendung als Daten für den Abspielknopf, None ohne Folgen."""
+    if p.get("liste"):
+        f = p["liste"][0]
+        return {"id": f["id"], "titel": f["titel"], "url": f["url"], "datei": ("" if sprache.IST == "de" else "../") + "audio/" + f["datei"], "dauer": sekunden(f["dauer"])}
+    return schichten.neueste_folge() if p["id"] == "weltlage" else None
+
+
+def ton_daten(ton):
+    return e(json.dumps(ton, ensure_ascii=False, separators=(",", ":")))
+
+
 def tischkarte(p):
+    """Podcasts bekommen einen Knopf auf der Karte. Er ist nur für Zeiger da, Tastatur und Vorleser haben die Liste „Neueste Folgen“."""
+    ton = neuester_ton(p)
+    if ton:
+        knopf = f'<span class="hoer-knopf" data-hoeren="{ton_daten(ton)}" aria-hidden="true">{PLAY}{T("Neueste Folge")}</span>'
+        return spielkarte(p["farbe"], f"{p['id']}.html", motivbild(p), p["titel"], p["karte"], neu_marke(p) + knopf, True)
     return spielkarte(p["farbe"], f"{p['id']}.html", motivbild(p), p.get("trennung", p["titel"]).replace("|", "\u00ad"), p["karte"], neu_marke(p))
 
 
@@ -187,8 +204,8 @@ KARTE_ICH = ("lila", "ueber-mich.html", '<span class="karte-foto motiv"><span cl
 
 
 def hand(projekte):
-    """Alle laufenden Projekte, zuerst das neueste, dann die mit „startseite“. Ist noch Platz, kommt die Karte „Über mich“ dazu."""
-    k = [tischkarte(p) for p in sorted((p for p in projekte if not p.get("archiv")), key=lambda p: (not p.get("neu"), p.get("startseite", 99)))]
+    """Alle laufenden Projekte: zuerst die Podcasts auf ihren festen Plätzen, dann das neueste, dann die mit „startseite“. Ist noch Platz, kommt die Karte „Über mich“ dazu."""
+    k = [tischkarte(p) for p in sorted((p for p in projekte if not p.get("archiv")), key=lambda p: (not neuester_ton(p), not neuester_ton(p) and not p.get("neu"), p.get("startseite", 99)))]
     return "\n".join(k + [spielkarte(*KARTE_ICH[:3], T(KARTE_ICH[3]), T(KARTE_ICH[4]))] if len(k) < KARTEN_START else k)
 
 
@@ -273,19 +290,13 @@ PLAY = schichten.PLAY
 
 
 def zuletzt(projekte):
-    """Startseite: je Sendung nur eine Zeile zur neuesten Folge mit Abspielknopf, damit keine Sendung heraussticht."""
+    """Startseite: je Sendung die neueste Folge mit Abspielknopf. Am PC eine kurze Liste, am Handy zwei Karten nebeneinander."""
     zeilen = []
     for p in sorted((p for p in projekte if p.get("startseite") and not p.get("archiv")), key=lambda p: p["startseite"]):
-        titel, url = ((p["liste"][0]["titel"], p["liste"][0]["url"]) if p.get("liste") else
-                      (p["suche"][0]["t"], p["suche"][0]["u"]) if p.get("suche") else (None, None))
-        if titel:
-            if p.get("liste"):
-                f = p["liste"][0]
-                ton = {"id": f["id"], "titel": titel, "url": url, "datei": ("" if sprache.IST == "de" else "../") + "audio/" + f["datei"], "dauer": sekunden(f["dauer"])}
-            else:
-                ton = schichten.neueste_folge()
-            daten = e(json.dumps(ton, ensure_ascii=False, separators=(",", ":")))
-            zeilen.append(f'<li><a class="sp-play" href="{url}" data-hoeren="{daten}" aria-label="{e(p["titel"])}{T(" anhören")}">{PLAY}</a><a href="{url}"><span>{e(p["titel"])}</span> {e(titel)}</a></li>')
+        ton = neuester_ton(p)
+        if ton:
+            bild = f'<img src="bilder/{p["bild"]}-stich.webp" width="720" height="576" alt="">'
+            zeilen.append(f'<li><a class="sp-play" href="{ton["url"]}" data-hoeren="{ton_daten(ton)}" aria-label="{e(p["titel"])}{T(" anhören")}">{PLAY}</a><a href="{ton["url"]}">{bild}<span>{e(p["titel"])}</span> {e(ton["titel"])}</a></li>')
     return "<ul>\n" + "\n".join(zeilen) + "\n</ul>"
 
 

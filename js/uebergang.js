@@ -18,7 +18,7 @@
   var datei = function (u) { return new URL(u, location.href).pathname.split("/").pop() || "index.html"; };
   // Gibt der Karte, die zur anderen Seite gehört, denselben Namen wie deren Bühne
   function verbinde(uebergang, ziel) {
-    var k = [].find.call(document.querySelectorAll(".karte"), function (a) { return datei(a.href) === datei(ziel); });
+    var k = [].find.call(document.querySelectorAll(".karte"), function (a) { return a.offsetWidth && datei(a.href) === datei(ziel); });
     if (!k) return;
     k.style.viewTransitionName = "buehne";
     var weg = function () { k.style.viewTransitionName = ""; }; uebergang.finished.then(weg, weg);

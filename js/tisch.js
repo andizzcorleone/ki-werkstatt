@@ -1,4 +1,5 @@
 // Kartentisch: Karten ziehen, werfen und neu austeilen. Sind es mehr, als Platz haben (breit vier, schmal eine), laufen sie als Karussell im Kreis.
+// Karten mit der Klasse „fest“ (die Podcasts) stehen am Anfang und behalten breit ihren Platz. Schmal fehlen sie hier, dort liegen sie über dem Karussell.
 (function () {
   "use strict";
   var tisch = document.getElementById("tisch"), hand = document.getElementById("hand");
@@ -7,15 +8,19 @@
   var karten = [].map.call(hand.children, function (el, i) {
     return { el: el, i: i, x: 0, y: 0, r: 0, s: 1, kx: 0, ky: 0, vx: 0, vy: 0, vr: 0, z: { x: 0, y: 0, r: 0, s: 1, kx: 0, ky: 0 }, frei: false, warte: 0, seite: 1 };
   });
-  var n = karten.length, vorn = 0, offen = 0, fokus = null, ebene = 10, laeuft = false, zuletzt = 0, griff = null, haus = null, halten = 0;
-  function mod(a) { return ((a % n) + n) % n; }
+  var n = karten.length, fest = hand.querySelectorAll(".fest").length, lauf = karten.slice(fest), N = lauf.length, vorn = 0, offen = 0, fokus = null, ebene = 10, laeuft = false, zuletzt = 0, griff = null, haus = null, halten = 0;
+  function mod(a) { return ((a % N) + N) % N; }
+  function feste() { return schmal.matches ? 0 : fest; }
+  // Platz auf dem Tisch, von links gezählt. -1: liegt schmal nicht im Karussell
+  function platz(k) { return k.i < fest ? (schmal.matches ? -1 : k.i) : feste() + mod(k.i - fest - vorn); }
+  function drehplaetze() { return plaetze() - feste(); }
   function plaetze() { return schmal.matches ? 1 : Math.min(4, n); }
   function links(k) { return hand.offsetLeft + k.el.offsetLeft; }
   function imBild(k) { var x = links(k) + k.x; return x > -k.el.offsetWidth && x < tisch.clientWidth; }
 
   // seite 0 liegt auf dem Tisch, -1 und 1 warten links und rechts außerhalb
   function ruhelage(k) {
-    var p = plaetze(), b = k.el.offsetWidth, m = mod(k.i - vorn);
+    var p = plaetze(), b = k.el.offsetWidth, m = platz(k);
     if (schmal.matches) return { x: k.seite * ((tisch.clientWidth + b) / 2 + 16), y: 0, r: k.seite * 5, s: 1, kx: 0, ky: 0 };
     if (k.seite) return { x: k.seite < 0 ? -links(k) - b * 1.3 : tisch.clientWidth - links(k) + b * 0.3, y: 40, r: k.seite * 9, s: 1, kx: 0, ky: 0 };
     var frei = hand.clientWidth - p * b, luecke = SCHIRM.matches ? frei / (p + 1) : frei / Math.max(1, p - 1), f = m - (p - 1) / 2; // Fächer: außen stärker gedreht und tiefer
@@ -25,23 +30,23 @@
   function ordne(d) {
     hausWeg(); var p = plaetze(), namen = [];
     karten.forEach(function (k) {
-      var m = mod(k.i - vorn), alt = k.seite;
-      k.seite = m < p ? 0 : d && !alt ? -d : schmal.matches ? (m <= n / 2 ? 1 : -1) : alt || 1;
+      var m = platz(k), alt = k.seite;
+      k.seite = m >= 0 && m < p ? 0 : d && !alt ? -d : schmal.matches ? (m <= N / 2 ? 1 : -1) : alt || 1;
       k.z = ruhelage(k); k.frei = k.wurf = false; k.stapel = null; k.el.inert = !!k.seite; k.el.style.zIndex = k.seite ? 0 : m + 1;
       if (k.seite && alt && k.seite !== alt) Object.assign(k, k.z, { vx: 0, vy: 0, vr: 0 }); // wechselt ungesehen die Seite
       if (!k.seite) namen[m] = k.el.querySelector("strong").textContent.replace(/\u00ad/g, "");
     });
-    vorige.hidden = naechste.hidden = n <= p; neu.hidden = true;
-    stand.className = schmal.matches ? "" : "nur-vorlesen"; stand.textContent = schmal.matches ? vorn + 1 + " von " + n : d ? namen.join(", ") : "";
+    vorige.hidden = naechste.hidden = N <= drehplaetze(); neu.hidden = true;
+    stand.className = schmal.matches ? "" : "nur-vorlesen"; stand.textContent = schmal.matches ? vorn + 1 + " von " + N : d ? namen.join(", ") : "";
     hilfe.textContent = schmal.matches ? "Wischen zum Blättern, tippen zum Öffnen" : "Du kannst die Karten ziehen und werfen";
     if (fokus && !fokus.seite) { fokus.el.focus({ preventScroll: true }); fokus = null; }
     start();
   }
-  function drehe(d) { if (!haus && n > plaetze()) { offen = Math.max(-3, Math.min(3, offen + d)); weiter(); } }
+  function drehe(d) { if (!haus && N > drehplaetze()) { offen = Math.max(-3, Math.min(3, offen + d)); weiter(); } }
   // Eine Karte weiter. Fliegt die nächste gerade noch zur anderen Seite hinaus, wartet das Karussell auf sie.
   function weiter() {
     if (!offen || griff) return;
-    var d = Math.sign(offen), rein = karten[mod(d > 0 ? vorn + plaetze() : vorn - 1)];
+    var d = Math.sign(offen), rein = lauf[mod(d > 0 ? vorn + drehplaetze() : vorn - 1)];
     if (rein.seite !== d) {
       if (imBild(rein) && !ruhig.matches) return start();
       rein.seite = d; Object.assign(rein, ruhelage(rein), { vx: 0, vy: 0, vr: 0 });
@@ -114,7 +119,7 @@
   function baueHaus(oben) {
     if (haus || griff && griff.weit) return;
     griff = null; offen = 0;
-    var funf = karten.filter(function (k) { return k !== oben && !k.seite; }).concat(karten.filter(function (k) { return k !== oben && k.seite; })).slice(0, 4).concat(oben);
+    var da = schmal.matches ? lauf : karten, funf = da.filter(function (k) { return k !== oben && !k.seite; }).concat(da.filter(function (k) { return k !== oben && k.seite; })).slice(0, 4).concat(oben);
     var h = oben.el.offsetHeight, b = oben.el.offsetWidth, s = schmal.matches ? 0.52 : 0.6, bog = NEIGUNG * Math.PI / 180, hoch = Math.cos(bog) * h * s, quer = Math.sin(bog) * h * s / 2, x = oben.el.offsetLeft + oben.x, y = oben.y;
     var form = [[-quer, -hoch / 2, NEIGUNG, 0, -90, 0], [quer, -hoch / 2, -NEIGUNG, 0, 90, 0], [0, -hoch - 3, 0, 90, 0, 90], [-quer, -hoch * 1.5 - 6, NEIGUNG, 0, -90, 0], [quer, -hoch * 1.5 - 6, -NEIGUNG, 0, 90, 0]];
     haus = { seit: performance.now(), steht: false, faellt: 0, s: s, fuss: h / 2 - 8, mitte: (hand.clientWidth - b) / 2, karten: funf.map(function (k, i) {
@@ -167,6 +172,7 @@
   // Solange das Haus steht, öffnet ein Klick keine Karte
   var gedrueckt = 0; hand.addEventListener("pointerdown", function () { gedrueckt = performance.now(); }, true);
   hand.addEventListener("click", function (e) {
+    if (karten.some(function (k) { return k.gezogenBis > performance.now(); })) { e.preventDefault(); e.stopPropagation(); return; } // geworfen, nicht angeklickt
     if (!haus) return; e.preventDefault(); e.stopPropagation(); if (e.detail === 0 || gedrueckt > haus.seit) einsturz();
   }, true);
   hand.addEventListener("contextmenu", function (e) { if (schmal.matches && (haus || griff)) e.preventDefault(); });
@@ -181,7 +187,7 @@
     if (ruhig.matches) return;
     karten.forEach(function (k) {
       if (k.seite) return;
-      var m = mod(k.i - vorn);
+      var m = platz(k);
       k.x = schmal.matches ? 0 : tisch.clientWidth / 2 - links(k) - k.el.offsetWidth / 2; k.y = tisch.clientHeight; k.r = (m - (plaetze() - 1) / 2) * 24; k.vx = k.vy = k.vr = 0;
       k.warte = m * 0.09; male(k);
       umdrehen(k, 0.7 + m * 0.16);
@@ -194,7 +200,7 @@
     el.addEventListener("pointerdown", function (e) {
       if (e.button || k.seite || haus) return;
       griff = { k: k, id: e.pointerId, sx: e.clientX, sy: e.clientY, x: k.x, y: k.y, vx: 0, vy: 0, lx: e.clientX, ly: e.clientY, t: e.timeStamp, weit: false };
-      if (schmal.matches && n > 4) { clearTimeout(halten); halten = setTimeout(function () { if (!griff || griff.k !== k || griff.weit) return; leuchte(k); halten = setTimeout(function () { if (griff && griff.k === k && !griff.weit) baueHaus(k); }, 450); }, 350); }
+      if (schmal.matches && N > 4) { clearTimeout(halten); halten = setTimeout(function () { if (!griff || griff.k !== k || griff.weit) return; leuchte(k); halten = setTimeout(function () { if (griff && griff.k === k && !griff.weit) baueHaus(k); }, 450); }, 350); }
     });
     el.addEventListener("pointermove", function (e) {
       if (griff && griff.k === k && griff.id === e.pointerId) {
@@ -207,7 +213,7 @@
         if (griff.weit) {
           griff.vx = griff.vx * 0.6 + (e.clientX - griff.lx) / dt * 0.4; griff.vy = griff.vy * 0.6 + (e.clientY - griff.ly) / dt * 0.4;
           k.x = griff.x + dx; if (!schmal.matches) k.y = griff.y + dy; male(k); start();
-          if (schmal.matches && n > 1) karten.forEach(function (a) { if (a.seite) { a.x = a.z.x + dx; male(a); } });
+          if (schmal.matches && N > 1) karten.forEach(function (a) { if (a.seite) { a.x = a.z.x + dx; male(a); } });
         }
         griff.lx = e.clientX; griff.ly = e.clientY; griff.t = e.timeStamp;
         return;
@@ -244,7 +250,7 @@
   // Pfeiltasten wandern von Karte zu Karte und drehen am Rand weiter
   hand.addEventListener("keydown", function (e) {
     var d = { ArrowLeft: -1, ArrowRight: 1 }[e.key], k = d && karten.find(function (a) { return a.el === document.activeElement; }); if (!k) return;
-    e.preventDefault(); fokus = karten[mod(k.i + d)];
+    e.preventDefault(); var ziel = platz(k) + d; fokus = karten.find(function (a) { return !a.seite && platz(a) === ziel; }) || lauf[mod(d > 0 ? vorn + drehplaetze() : vorn - 1)];
     if (!fokus.seite) { fokus.el.focus({ preventScroll: true }); fokus = null; } else drehe(d);
   });
   neu.addEventListener("click", function () { ebene = 10; austeilen(); });
@@ -254,7 +260,7 @@
   // Wer aus einem Projekt zurückkommt, findet dessen Karte vor sich
   var von = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url;
   var her = von && karten.find(function (a) { return new URL(a.el.href).pathname === new URL(von).pathname; });
-  if (her && her.i >= plaetze()) vorn = her.i - plaetze() + 1;
+  if (her && her.i - fest >= drehplaetze()) vorn = her.i - fest - drehplaetze() + 1;
   // Die Seite klappt dabei in ihre Karte zurück, also liegen die Karten schon. Sonst werden sie ausgeteilt.
   if (document.documentElement.classList.contains("intro")) legeHin(); else if (her) legeHin(); else austeilen();
   // Für das Intro: Karten verdeckt an ihre Stelle im Film legen, von dort federn sie auf ihren Platz und drehen sich um
@@ -263,7 +269,7 @@
     lande: function (orte) {
       vorn = 0; ordne(); var r = hand.getBoundingClientRect();
       hand.classList.add("sofort"); setTimeout(function () { hand.classList.remove("sofort"); }, 200); // schon verdeckt ankommen, nicht erst umdrehen
-      karten.forEach(function (k, i) {
+      (schmal.matches ? lauf : karten).forEach(function (k, i) {
         var o = orte[i]; if (!o) { Object.assign(k, k.z); male(k); return; }
         k.x = o.x - r.left - k.el.offsetLeft - k.el.offsetWidth / 2; k.y = o.y - r.top - k.el.offsetTop - k.el.offsetHeight / 2; k.r = o.r; k.s = o.b / k.el.offsetWidth; k.vx = k.vy = k.vr = 0;
         k.warte = 0.32 + i * 0.07; k.el.style.zIndex = k.seite ? 0 : 20 - i; male(k); umdrehen(k, k.seite ? 1.8 : 0.62 + i * 0.13);
