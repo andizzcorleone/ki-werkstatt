@@ -1,6 +1,6 @@
 # KI-Werkstatt
 
-Statische Website mit Podcast, Projektseite und Kartengenerator. Keine Abhängigkeiten, keine externen Dienste.
+Statische Website mit Podcasts, Projekten und Kartengenerator. Keine Abhängigkeiten, keine externen Dienste. Das Besondere: Jedes Projekt zeigt, was es gekostet hat und was schiefging, und gibt einen Bausatz zum Mitnehmen.
 
 ## Struktur
 Vier Ebenen, die beim Wachsen gleich bleiben:
@@ -35,6 +35,26 @@ Je Technologie ein `<li>` in `quelle/seiten/ueber-mich.html` und ein Zeichen in 
 4. `python quelle/bauen.py` ausführen. Fehlende oder falsche Angaben werden gemeldet.
 
 Alle laufenden Projekte liegen auf der Startseite: am PC vier zugleich, am Handy eins, der Rest läuft im Karussell mit. `"startseite": 1` und höher legt die Reihenfolge fest und nimmt die Sendung in „Zuletzt erschienen“ auf, `"archiv": true` verschiebt ein Projekt ins Archiv. Skripte für eine Anwendung liegen in `js/` und stehen im Feld `skripte`.
+
+## Bausatz und Kassenzettel
+Jedes Projekt braucht einen Eintrag in `quelle/bausatz.json`, daraus entsteht `bausatz/<id>.html`. Jeder Text steht als `[deutsch, englisch]`.
+- Kassenzettel: nur Gemessenes oder Belegtes eintragen, sonst „nicht gemessen“.
+- Bausatz: Fragen (`felder`) füllen die `{platzhalter}` im `prompt`. Dazu zwei Proben, woran man ein gutes Ergebnis erkennt.
+- `js/bausatz.js` setzt die Antworten ein. Es überträgt und speichert nichts.
+
+## Unterstützer-Deck
+Eingesandte Karten kommen als Code (`KW1.…`) per E-Mail. Immer über das Werkzeug aufnehmen, nie von Hand in `quelle/deck.json` schreiben, denn es prüft Länge, Zeichen und Links:
+1. `py -3.14 quelle/deck.py zeigen CODE`, Karte ansehen, Zahlungseingang prüfen
+2. `py -3.14 quelle/deck.py aufnehmen CODE`, dann `python quelle/bauen.py`
+3. Rückzug oder Fehler: `py -3.14 quelle/deck.py entfernen herz-d`
+
+Keine echten Namen ohne ausdrücklichen Wunsch, keine Werbung. In `deck.json` stehen auch die gemessenen Kosten je Folge (`folge`) für die offene Kasse.
+
+## Podcast-Feeds
+`bauen.py` schreibt `power-bi/feed.xml` und `weltlage/feed.xml` (auch unter `en/`). Titelbilder: `py -3.14 quelle/cover.py`. Mit den Adressen lassen sich die Podcasts bei Spotify und Apple anmelden. Die E-Mail-Adresse steht für die Bestätigung im Feed.
+
+## Mitmachen
+Abstimmung und Zuschriften laufen über einen getrennten Dienst (`claudesplayground/01_Business/18_werkstatt-dienst`). Erst mit `"dienst": "https://…"` in `quelle/angaben.json` entstehen `mitmachen.html`, der Link in der Fußzeile und der Absatz im Datenschutz. Themen: `quelle/mitmachen.json`. Freigegebene Zuschriften von Hand in `quelle/zuschriften.json` eintragen (`name`, `text`), gezeigt werden die letzten drei.
 
 ## Neue Folge ergänzen
 1. MP3 nach `audio/` legen, zum Beispiel `daten-update-2027-kw02.mp3`. Jahr und Woche im Dateinamen bestimmen Adresse und Reihenfolge.

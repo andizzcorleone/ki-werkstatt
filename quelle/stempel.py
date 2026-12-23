@@ -12,7 +12,7 @@ BEZUG = re.compile(r'(<(?:link rel="stylesheet" href|script src)=")([^"?:]+\.(?:
 
 def stemple(wurzel="/ki-werkstatt/"):
     kennung = {}
-    for seite in [*ZIEL.glob("*.html"), *(ZIEL / "power-bi").glob("*.html"), *(ZIEL / "weltlage-atlas").glob("*.html"), *(ZIEL / "en").rglob("*.html")]:
+    for seite in [*ZIEL.glob("*.html"), *(x for o in ("power-bi", "bausatz", "deck") for x in (ZIEL / o).glob("*.html")), *(ZIEL / "weltlage-atlas").glob("*.html"), *(ZIEL / "en").rglob("*.html")]:
         def ersetze(m):
             d = (ZIEL / m[2].removeprefix(wurzel) if m[2].startswith("/") else seite.parent / m[2]).resolve()
             if d not in kennung:   # Zeilenenden vereinheitlichen, damit Git nichts verschiebt

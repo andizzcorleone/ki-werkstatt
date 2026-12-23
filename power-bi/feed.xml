@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Daten-Update</title>
+<link>https://andizzcorleone.github.io/ki-werkstatt/power-bi.html</link>
+<atom:link href="https://andizzcorleone.github.io/ki-werkstatt/power-bi/feed.xml" rel="self" type="application/rss+xml"/>
+<language>de</language>
+<description>Wöchentlicher Podcast mit kurzen Artikeln zu Power BI und Microsoft Fabric. Text und Stimmen stammen von einer KI.</description>
+<itunes:author>KI-Werkstatt</itunes:author>
+<itunes:owner><itunes:name>Andreas Kretschmer</itunes:name><itunes:email>kretschmer.andreas@outlook.com</itunes:email></itunes:owner>
+<itunes:image href="https://andizzcorleone.github.io/ki-werkstatt/bilder/cover-power-bi.jpg"/>
+<itunes:category text="Technology"></itunes:category>
+<itunes:explicit>false</itunes:explicit>
+<itunes:type>episodic</itunes:type>
+<item>
+<title>R- und Python-Visuals laufen aus, Kataloge rücken zusammen</title>
+<description>Eine Frist im Mai 2027, Apps per Chat aus dem semantischen Modell und eine Falle bei leeren Zeilen in Direct Lake. Text und Stimmen stammen von einer KI. Quellen: https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw52.html</description>
+<link>https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw52.html</link>
+<guid isPermaLink="false">ki-werkstatt-power-bi-de-2026-kw52</guid>
+<pubDate>Mon, 21 Dec 2026 06:00:00 +0000</pubDate>
+<enclosure url="https://andizzcorleone.github.io/ki-werkstatt/audio/daten-update-2026-kw52.mp3" length="12967471" type="audio/mpeg"/>
+<itunes:duration>1081</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Der eigenständige Power BI Copilot verschwindet</title>
+<description>Neue Copilot-Standards, Auslastung im Warehouse sichtbar gemacht und eine Einstellung, die DirectQuery beschleunigen kann. Text und Stimmen stammen von einer KI. Quellen: https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw51.html</description>
+<link>https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw51.html</link>
+<guid isPermaLink="false">ki-werkstatt-power-bi-de-2026-kw51</guid>
+<pubDate>Mon, 14 Dec 2026 06:00:00 +0000</pubDate>
+<enclosure url="https://andizzcorleone.github.io/ki-werkstatt/audio/daten-update-2026-kw51.mp3" length="13751748" type="audio/mpeg"/>
+<itunes:duration>1146</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Neue Zeilen nach Sekunden: die Metadata Sync ist da</title>
+<description>Der SQL Analytics Endpoint aktualisiert sich selbst, Refreshes laufen minutengenau und leere Datumswerte bekommen einen Platzhalter. Text und Stimmen stammen von einer KI. Quellen: https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw50.html</description>
+<link>https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw50.html</link>
+<guid isPermaLink="false">ki-werkstatt-power-bi-de-2026-kw50</guid>
+<pubDate>Mon, 07 Dec 2026 06:00:00 +0000</pubDate>
+<enclosure url="https://andizzcorleone.github.io/ki-werkstatt/audio/daten-update-2026-kw50.mp3" length="12363411" type="audio/mpeg"/>
+<itunes:duration>1030</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Fabric ohne feste Kapazität, mit Kleingedrucktem</title>
+<description>F0 und On-Demand-Abrechnung, Schutz vor ungewolltem Datenabfluss und E-Mails, die trotz Tippfehler ankommen. Text und Stimmen stammen von einer KI. Quellen: https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw49.html</description>
+<link>https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw49.html</link>
+<guid isPermaLink="false">ki-werkstatt-power-bi-de-2026-kw49</guid>
+<pubDate>Mon, 30 Nov 2026 06:00:00 +0000</pubDate>
+<enclosure url="https://andizzcorleone.github.io/ki-werkstatt/audio/daten-update-2026-kw49.mp3" length="14149556" type="audio/mpeg"/>
+<itunes:duration>1179</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Nach der Ignite: Governance zieht in den OneLake-Katalog</title>
+<description>Apps im Desktop, serverloses PostgreSQL in Fabric und eine Volltextsuche, die „phone“ nicht mit „headphones“ verwechselt. Text und Stimmen stammen von einer KI. Quellen: https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw48.html</description>
+<link>https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw48.html</link>
+<guid isPermaLink="false">ki-werkstatt-power-bi-de-2026-kw48</guid>
+<pubDate>Mon, 23 Nov 2026 06:00:00 +0000</pubDate>
+<enclosure url="https://andizzcorleone.github.io/ki-werkstatt/audio/daten-update-2026-kw48.mp3" length="10630566" type="audio/mpeg"/>
+<itunes:duration>886</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
+</channel>
+</rss>

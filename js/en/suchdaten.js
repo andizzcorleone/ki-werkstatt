@@ -69,8 +69,50 @@ window.SUCHDATEN = [
 {
 "a": "Page",
 "t": "Support",
-"x": "What a podcast episode costs and how you can chip in if you like.",
+"x": "A card of your own in the supporters’ deck: 52 spots, open books, no ads.",
 "u": "unterstuetzen.html"
+},
+{
+"a": "Kit",
+"t": "Your own expert podcast",
+"x": "A prompt to take away and the project’s receipt.",
+"u": "bausatz/power-bi.html"
+},
+{
+"a": "Kit",
+"t": "Understand a conflict",
+"x": "A prompt to take away and the project’s receipt.",
+"u": "bausatz/weltlage.html"
+},
+{
+"a": "Kit",
+"t": "A card set from real moments",
+"x": "A prompt to take away and the project’s receipt.",
+"u": "bausatz/karten.html"
+},
+{
+"a": "Kit",
+"t": "Your own browser game",
+"x": "A prompt to take away and the project’s receipt.",
+"u": "bausatz/obstsalat.html"
+},
+{
+"a": "Kit",
+"t": "Trace a number back",
+"x": "A prompt to take away and the project’s receipt.",
+"u": "bausatz/lineage.html"
+},
+{
+"a": "Kit",
+"t": "Your own browser extension",
+"x": "A prompt to take away and the project’s receipt.",
+"u": "bausatz/fenster-vollbild.html"
+},
+{
+"a": "Kit",
+"t": "Your own tidy-up script",
+"x": "A prompt to take away and the project’s receipt.",
+"u": "bausatz/ordner-aufraeumer.html"
 },
 {
 "a": "Episode, week 52 2026",

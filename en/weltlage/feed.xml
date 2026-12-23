@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Weltlage</title>
+<link>https://andizzcorleone.github.io/ki-werkstatt/en/weltlage.html</link>
+<atom:link href="https://andizzcorleone.github.io/ki-werkstatt/en/weltlage/feed.xml" rel="self" type="application/rss+xml"/>
+<language>en</language>
+<description>A geopolitics podcast with a map, sources and a fact check. Text and voices are made by an AI.</description>
+<itunes:author>KI-Werkstatt</itunes:author>
+<itunes:owner><itunes:name>Andreas Kretschmer</itunes:name><itunes:email>kretschmer.andreas@outlook.com</itunes:email></itunes:owner>
+<itunes:image href="https://andizzcorleone.github.io/ki-werkstatt/bilder/cover-weltlage-en.jpg"/>
+<itunes:category text="News"><itunes:category text="Politics"/></itunes:category>
+<itunes:explicit>false</itunes:explicit>
+<itunes:type>episodic</itunes:type>
+<item>
+<title>G20 in Miami: a summit at the golf resort</title>
+<description>South Africa not invited, Putin by video, not a word on climate: what the G20 summit in Miami reveals about the world order. Text and voices are made by an AI. Sources: https://andizzcorleone.github.io/ki-werkstatt/en/weltlage.html#folge-2026-kw52-g20</description>
+<link>https://andizzcorleone.github.io/ki-werkstatt/en/weltlage.html#folge-2026-kw52-g20</link>
+<guid isPermaLink="false">ki-werkstatt-weltlage-en-2026-kw52-g20</guid>
+<pubDate>Tue, 22 Dec 2026 06:00:00 +0000</pubDate>
+<enclosure url="https://andizzcorleone.github.io/ki-werkstatt/en/weltlage-atlas/audio/2026-kw52-g20.mp3" length="4085877" type="audio/mpeg"/>
+<itunes:duration>681</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>The Barič explosion</title>
+<description>An explosives plant near Belgrade explodes, US intelligence suspects Moscow. Why Europe&#x27;s ammunition depends on so few factories. Text and voices are made by an AI. Sources: https://andizzcorleone.github.io/ki-werkstatt/en/weltlage.html#folge-2026-kw52-baric</description>
+<link>https://andizzcorleone.github.io/ki-werkstatt/en/weltlage.html#folge-2026-kw52-baric</link>
+<guid isPermaLink="false">ki-werkstatt-weltlage-en-2026-kw52-baric</guid>
+<pubDate>Tue, 22 Dec 2026 06:00:00 +0000</pubDate>
+<enclosure url="https://andizzcorleone.github.io/ki-werkstatt/en/weltlage-atlas/audio/2026-kw52-baric.mp3" length="4345920" type="audio/mpeg"/>
+<itunes:duration>724</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
+</channel>
+</rss>

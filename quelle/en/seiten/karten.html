@@ -76,5 +76,11 @@
       <label>Cost <input id="kosten" type="number" min="0" max="99" inputmode="numeric"></label>
       <label>Points <input id="punkte" type="number" min="0" max="99" inputmode="numeric"></label>
     </fieldset>
+    <!-- PayPal --><div class="deck-weg papier" id="deck-weg" data-frei="{{deck-namen}}" data-mail="{{email}}" hidden>
+      <h3 id="deck-platz"></h3>
+      <p>Design the card and send it to me. It will be public later, so a nickname is the better choice.</p>
+      <div class="knoepfe"><a class="knopf haupt" id="deck-mail" href="mailto:{{email}}">1. Send by email</a><a class="knopf" id="deck-geld" href="https://paypal.me/{{paypal}}/5EUR" rel="noopener">2. €5 or more via PayPal</a><button type="button" id="deck-code">Copy code</button></div>
+      <p class="klein" id="deck-meldung" role="status">No email app? Copy the code and send it to {{email}}.</p>
+    </div><!-- Ende PayPal -->
   </div>
 </form>

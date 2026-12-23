@@ -1,13 +1,25 @@
-<section class="text recht unterstuetzen">
-  <h1>Support, if you like</h1>
-  <p class="lead">Everything here stays free. If you like, you can chip in for the podcast costs.</p>
-  <ul class="beitraege">
-    <li><a class="papier" href="https://paypal.me/{{paypal}}/1EUR" rel="noopener"><b>1 €</b><span>about one episode</span></a></li>
-    <li><a class="papier" href="https://paypal.me/{{paypal}}/4EUR" rel="noopener"><b>4 €</b><span>about a month of Weltlage</span></a></li>
-    <li><a class="papier" href="https://paypal.me/{{paypal}}" rel="noopener"><b>Your amount</b><span>choose freely</span></a></li>
-  </ul>
-  <h2>What the money is for</h2>
-  <p>One episode costs me about one euro, German and English together. Most of that goes to the AI voices.</p>
-  <h2>Good to know</h2>
-  <p>The links lead to PayPal, where their terms apply. You will see my name there and I will see yours. Your contribution is a voluntary gift: there is nothing in return and no donation receipt.</p>
+<section class="deck-seite">
+<div class="papier deck-text">
+  <img class="deck-beispiel" src="bilder/deck/beispiel.webp" width="420" height="587" alt="Example card “Der Kartenbastler”">
+  <h1>Supporters’ deck</h1>
+  <p class="lead">Everything here stays free. If you help fund the podcasts, you get a card of your own as a thank-you.</p>
+  <h2>Open books</h2>
+  <dl class="kasse">
+{{kasse}}
+    <div class="summe"><dt>AI costs per month, about</dt><dd>{{kasse-summe}}</dd></div>
+  </dl>
+  <p class="klein">Projected from measured episodes, one per week, at prices from January 2027.</p>
+  <progress max="{{ziel}}" value="{{voll}}" aria-label="Cards taken"></progress>
+  <p class="deck-ziel"><b>{{vergeben}} of {{ziel}} cards.</b> 20 cards at €5 pay for about a year. Anything beyond that helps with the Claude plan.</p>
+  <h2>How to join the deck</h2>
+  <ol class="deck-weg-liste">
+    <li>Tap a free spot and design your card.</li>
+    <li>Send it by email and give €5 or more via PayPal.</li>
+    <li>I check it by hand and add it to the deck.</li>
+  </ol>
+  <p class="klein">No ads, no links. If a card does not fit, you get your money back. There is no donation receipt. <a href="https://paypal.me/{{paypal}}" rel="noopener">Support without a card</a></p>
+</div>
+<ul class="deck" aria-label="The 52 spots">
+{{deck}}
+</ul>
 </section>

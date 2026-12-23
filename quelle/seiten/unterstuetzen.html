@@ -1,13 +1,25 @@
-<section class="text recht unterstuetzen">
-  <h1>Freiwillig unterstützen</h1>
-  <p class="lead">Hier bleibt alles kostenlos. Wer mag, gibt etwas zu den Kosten der Podcasts dazu.</p>
-  <ul class="beitraege">
-    <li><a class="papier" href="https://paypal.me/{{paypal}}/1EUR" rel="noopener"><b>1 €</b><span>etwa eine Folge</span></a></li>
-    <li><a class="papier" href="https://paypal.me/{{paypal}}/4EUR" rel="noopener"><b>4 €</b><span>etwa ein Monat Weltlage</span></a></li>
-    <li><a class="papier" href="https://paypal.me/{{paypal}}" rel="noopener"><b>Dein Betrag</b><span>frei wählbar</span></a></li>
-  </ul>
-  <h2>Wofür das Geld ist</h2>
-  <p>Eine Folge kostet mich rund einen Euro, auf Deutsch und Englisch zusammen. Das meiste davon sind die KI-Stimmen.</p>
-  <h2>Gut zu wissen</h2>
-  <p>Die Links führen zu PayPal, dort gelten deren Bedingungen. Du siehst dort meinen Namen und ich sehe deinen. Dein Beitrag ist ein freiwilliges Geschenk: Es gibt dafür keine Gegenleistung und keine Spendenquittung.</p>
+<section class="deck-seite">
+<div class="papier deck-text">
+  <img class="deck-beispiel" src="bilder/deck/beispiel.webp" width="420" height="587" alt="Beispielkarte „Der Kartenbastler“">
+  <h1>Unterstützer-Deck</h1>
+  <p class="lead">Hier bleibt alles kostenlos. Wer die Podcasts mitfinanziert, bekommt als Dankeschön eine eigene Karte.</p>
+  <h2>Offene Kasse</h2>
+  <dl class="kasse">
+{{kasse}}
+    <div class="summe"><dt>KI-Kosten im Monat, rund</dt><dd>{{kasse-summe}}</dd></div>
+  </dl>
+  <p class="klein">Hochgerechnet aus gemessenen Folgen, eine pro Woche, Preise ab Januar 2027.</p>
+  <progress max="{{ziel}}" value="{{voll}}" aria-label="Vergebene Karten"></progress>
+  <p class="deck-ziel"><b>{{vergeben}} von {{ziel}} Karten.</b> 20 Karten zu 5 € bezahlen etwa ein Jahr. Was danach kommt, hilft beim Claude-Abo.</p>
+  <h2>So kommst du ins Deck</h2>
+  <ol class="deck-weg-liste">
+    <li>Freien Platz antippen und Karte gestalten.</li>
+    <li>Karte per E-Mail schicken, ab 5 € mit PayPal geben.</li>
+    <li>Ich prüfe sie von Hand und lege sie ins Deck.</li>
+  </ol>
+  <p class="klein">Keine Werbung, keine Links. Passt eine Karte nicht, bekommst du dein Geld zurück. Es gibt keine Spendenquittung. <a href="https://paypal.me/{{paypal}}" rel="noopener">Ohne Karte unterstützen</a></p>
+</div>
+<ul class="deck" aria-label="Die 52 Plätze">
+{{deck}}
+</ul>
 </section>

@@ -1,0 +1,107 @@
+{
+  "power-bi": {
+    "stand": ["Folge KW 52, Dezember 2026", "Episode of week 52, December 2026"],
+    "zeilen": [[["Skript", "Script"], ["0,03 $", "$0.03"]], [["Stimmen, deutsch und englisch", "Voices, German and English"], ["0,47 $", "$0.47"]], [["Fehler im KI-Entwurf", "Errors in the AI draft"], ["16, alle korrigiert", "16, all corrected"]]],
+    "summe": [["KI-Kosten der Folge", "AI cost of the episode"], ["0,50 $", "$0.50"]],
+    "schief": ["Der Entwurf nannte anderthalb Jahre Vorlauf bis Mai 2027. Es sind fünf Monate.", "The draft claimed a year and a half until May 2027. It is five months."],
+    "gelernt": ["Jede Aussage gegen die Quelle prüfen, erst danach vertonen.", "Check every claim against its source before recording."],
+    "titel": ["Dein eigener Fach-Podcast", "Your own expert podcast"],
+    "felder": [
+      {"id": "thema", "frage": ["Worum geht es?", "What is it about?"], "vorgabe": ["Gärtnern auf dem Balkon", "balcony gardening"]},
+      {"id": "laenge", "frage": ["Wie lang?", "How long?"], "wahl": [[["5 Minuten", "5 minutes"], ["5 Minuten, also rund 700 Wörter", "5 minutes, so roughly 750 words"]], [["10 Minuten", "10 minutes"], ["10 Minuten, also rund 1.400 Wörter", "10 minutes, so roughly 1,500 words"]], [["15 Minuten", "15 minutes"], ["15 Minuten, also rund 2.100 Wörter", "15 minutes, so roughly 2,250 words"]]]},
+      {"id": "form", "frage": ["Wer spricht?", "Who is speaking?"], "wahl": [[["Zwei im Gespräch", "Two in conversation"], ["ein Gespräch zwischen zwei Personen, eine fragt nach, eine erklärt", "a conversation between two people, one asks, one explains"]], [["Eine Stimme", "One voice"], ["eine einzelne Erzählstimme", "a single narrator"]]]}
+    ],
+    "prompt": ["Schreibe das Skript für eine Podcast-Folge über {thema}.\nLänge: {laenge}.\nForm: {form}.\n\nGrundlage sind nur die Texte, die ich unten einfüge.\n1. Setze hinter jede Tatsache die Nummer des Textes, aus dem sie stammt.\n2. Steht etwas nicht in den Texten, lass es weg.\n3. Keine Superlative, keine Werbesprache.\n4. Beginne mit der wichtigsten Neuigkeit, nicht mit einer Begrüßung.\n5. Liste am Ende alle Zahlen, Daten und Namen mit ihrem Beleg auf.\n\n[1] Text einfügen\n[2] Text einfügen", "Write the script for a podcast episode about {thema}.\nLength: {laenge}.\nForm: {form}.\n\nUse only the texts I paste below.\n1. After every fact, add the number of the text it comes from.\n2. If something is not in the texts, leave it out.\n3. No superlatives, no marketing language.\n4. Start with the most important news, not with a greeting.\n5. At the end, list all numbers, dates and names with their source.\n\n[1] Paste text\n[2] Paste text"],
+    "probe": [["Nimm drei Zahlen aus der Liste am Ende und suche sie in deinen Texten.", "Pick three numbers from the final list and find them in your texts."], ["Lies den Anfang laut. Stolperst du, lass ihn umschreiben.", "Read the opening aloud. If you stumble, have it rewritten."]]
+  },
+  "weltlage": {
+    "stand": ["Folge G20 in Miami, Dezember 2026", "Episode G20 in Miami, December 2026"],
+    "zeilen": [[["Recherche", "Research"], ["0,16 $", "$0.16"]], [["Skript", "Script"], ["0,05 $", "$0.05"]], [["Stimmen, deutsch und englisch", "Voices, German and English"], ["0,30 $", "$0.30"]], [["Zahlen im Takt, Medienblick", "Timed figures, media view"], ["0,07 $", "$0.07"]], [["Fehler im KI-Entwurf", "Errors in the AI draft"], ["6, alle korrigiert", "6, all corrected"]]],
+    "summe": [["KI-Kosten der Folge", "AI cost of the episode"], ["0,58 $", "$0.58"]],
+    "schief": ["Der Entwurf machte aus einem angekündigten Zoll einen verhängten.", "The draft turned an announced tariff into one already in force."],
+    "gelernt": ["Zu jeder Tatsache das wörtliche Zitat verlangen und es nachschlagen.", "Ask for the exact quote behind every fact and look it up."],
+    "titel": ["Einen Konflikt verstehen", "Understand a conflict"],
+    "felder": [
+      {"id": "thema", "frage": ["Welcher Konflikt?", "Which conflict?"], "vorgabe": ["die Straße von Hormus", "the Strait of Hormuz"]},
+      {"id": "wissen", "frage": ["Wie viel weißt du schon?", "How much do you know?"], "wahl": [[["Fast nichts", "Almost nothing"], ["Ich weiß fast nichts darüber. Erkläre jeden Fachbegriff.", "I know almost nothing about it. Explain every technical term."]], [["Die Nachrichten", "The headlines"], ["Ich kenne die Schlagzeilen, aber nicht die Hintergründe.", "I know the headlines, but not the background."]], [["Einiges", "Quite a bit"], ["Ich kenne die Grundlagen. Geh direkt zu den Streitfragen.", "I know the basics. Go straight to the disputed points."]]]},
+      {"id": "ende", "frage": ["Was willst du am Ende haben?", "What do you want at the end?"], "wahl": [[["Eine Übersicht", "An overview"], ["eine Tabelle: Akteur, Ziel, Druckmittel, Schwachstelle", "a table: actor, goal, leverage, weak spot"]], [["Drei Szenarien", "Three scenarios"], ["drei mögliche Entwicklungen und je ein Zeichen, an dem man sie früh erkennt", "three possible developments, each with one early warning sign"]]]}
+    ],
+    "prompt": ["Hilf mir, diesen Konflikt zu verstehen: {thema}.\n{wissen}\n\nGeh in vier Schichten vor:\n1. Geografie: Was gibt der Raum vor?\n2. Geschichte: Welche Ereignisse wirken bis heute?\n3. Interessen: Was will jede Seite, in ihren eigenen Worten?\n4. Abhängigkeiten: Wer braucht wen?\n\nTrenne in jeder Schicht Tatsachen von Einschätzungen.\nNenne zu jeder Tatsache eine Quelle mit Datum.\nBist du unsicher oder ist etwas umstritten, sag es.\nLetzter Teil: {ende}.", "Help me understand this conflict: {thema}.\n{wissen}\n\nWork through four layers:\n1. Geography: what does the terrain dictate?\n2. History: which events still matter today?\n3. Interests: what does each side want, in its own words?\n4. Dependencies: who needs whom?\n\nIn every layer, separate facts from assessments.\nGive a dated source for every fact.\nIf you are unsure or something is disputed, say so.\nFinal part: {ende}."],
+    "probe": [["Öffne zwei der genannten Quellen. Gibt es sie, und steht es dort?", "Open two of the sources. Do they exist, and do they say that?"], ["Würden beide Seiten ihre Interessen so beschrieben sehen wollen?", "Would both sides accept how their interests are described?"]]
+  },
+  "karten": {
+    "stand": ["Dezember 2026", "December 2026"],
+    "zeilen": [[["Programmieren", "Programming"], ["im Claude-Abo, nicht einzeln gemessen", "in the Claude plan, not measured"]], [["Gemalte Bilder", "Painted images"], ["Gemini, nicht gemessen", "Gemini, not measured"]]],
+    "summe": [["Kosten je Nutzung", "Cost per use"], ["0 €", "€0"]],
+    "schief": ["Eine Regel für die Schachtel hat nebenbei die ganze Startseite zerlegt.", "One rule for the box took the whole home page apart as a side effect."],
+    "gelernt": ["Nach jeder Änderung alle Seiten prüfen, nicht nur die geänderte.", "After every change, check all pages, not just the one you touched."],
+    "titel": ["Ein Kartenset aus echten Momenten", "A card set from real moments"],
+    "felder": [
+      {"id": "anlass", "frage": ["Für wen oder was?", "For whom or what?"], "vorgabe": ["Omas 80. Geburtstag", "Grandma's 80th birthday"]},
+      {"id": "anzahl", "frage": ["Wie viele Karten?", "How many cards?"], "wahl": [[["4", "4"], ["4", "4"]], [["8", "8"], ["8", "8"]], [["12", "12"], ["12", "12"]]]},
+      {"id": "ton", "frage": ["Welcher Ton?", "What tone?"], "wahl": [[["Herzlich", "Warm"], ["herzlich, ohne Kitsch", "warm, without being soppy"]], [["Frech", "Cheeky"], ["frech, aber nie verletzend", "cheeky, but never hurtful"]], [["Trocken", "Dry"], ["trocken und knapp", "dry and brief"]]]}
+    ],
+    "prompt": ["Erfinde {anzahl} Spielkarten für: {anlass}.\nTon: {ton}.\n\nFrage mich zuerst nach fünf echten Momenten, einen nach dem anderen. Erfinde keine Erlebnisse dazu.\nMach dann aus den Momenten die Karten, jede mit genau diesen Feldern:\n- Name (höchstens 24 Zeichen)\n- Art, zum Beispiel Person, Ort oder Ereignis (höchstens 18)\n- Wirkung im Spiel (höchstens 110)\n- Spruch (höchstens 80)\n- Kosten von 0 bis 9 und Punkte von 0 bis 5\n\nZähle die Zeichen nach und kürze, was zu lang ist.", "Invent {anzahl} playing cards for: {anlass}.\nTone: {ton}.\n\nFirst ask me for five real moments, one at a time. Do not make up experiences.\nThen turn the moments into cards, each with exactly these fields:\n- Name (24 characters at most)\n- Type, for example person, place or event (18 at most)\n- Effect in the game (110 at most)\n- Saying (80 at most)\n- Cost from 0 to 9 and points from 0 to 5\n\nCount the characters and shorten whatever is too long."],
+    "probe": [["Die Längen passen genau in den Kartengenerator. Trag eine Karte ein.", "The lengths fit the card generator exactly. Enter one card."], ["Lies die Karten jemandem vor, der dabei war. Lacht die Person?", "Read the cards to someone who was there. Do they laugh?"]]
+  },
+  "obstsalat": {
+    "stand": ["Dezember 2026", "December 2026"],
+    "zeilen": [[["Programmieren", "Programming"], ["im Claude-Abo, nicht einzeln gemessen", "in the Claude plan, not measured"]], [["Bibliotheken", "Libraries"], ["keine", "none"]]],
+    "summe": [["Kosten je Runde", "Cost per round"], ["0 €", "€0"]],
+    "schief": ["Das Original erkennt Hände. Im Browser hätte das ein großes Modell nachgeladen.", "The original detects hands. In the browser that would have meant loading a large model."],
+    "gelernt": ["Bewegung reicht: zwei kleine Kamerabilder vergleichen, mehr braucht es nicht.", "Motion is enough: compare two small camera frames, nothing more is needed."],
+    "titel": ["Dein eigenes Browserspiel", "Your own browser game"],
+    "felder": [
+      {"id": "ding", "frage": ["Was fliegt?", "What is flying?"], "vorgabe": ["Socken", "socks"]},
+      {"id": "steuerung", "frage": ["Wie spielt man?", "How do you play?"], "wahl": [[["Finger und Maus", "Finger and mouse"], ["mit Finger oder Maus wischen", "swiping with finger or mouse"]], [["Tastatur", "Keyboard"], ["mit den Pfeiltasten einen Korb bewegen und fangen", "moving a basket with the arrow keys to catch them"]]]},
+      {"id": "dauer", "frage": ["Wie lang ist eine Runde?", "How long is a round?"], "wahl": [[["30 Sekunden", "30 seconds"], ["30 Sekunden", "30 seconds"]], [["60 Sekunden", "60 seconds"], ["60 Sekunden", "60 seconds"]], [["Bis drei Fehler", "Until three misses"], ["bis drei Fehler gemacht sind", "until three misses"]]]}
+    ],
+    "prompt": ["Baue ein kleines Browserspiel in einer einzigen HTML-Datei. Es fliegen: {ding}.\nSteuerung: {steuerung}.\nEine Runde dauert: {dauer}.\n\n- Zeichne alles selbst auf ein Canvas. Keine Bibliotheken, keine Bilder, nichts aus dem Netz.\n- Es muss am Handy hochkant und am PC funktionieren.\n- Startbildschirm, laufende Punkte, Ergebnis, Knopf für die nächste Runde.\n- Rechne mit der vergangenen Zeit, nicht mit der Zahl der Bilder.\n- Pausiere, wenn der Tab in den Hintergrund geht.\n\nErkläre danach in drei Sätzen, wo ich Tempo und Farben ändere.", "Build a small browser game in a single HTML file. Flying objects: {ding}.\nControls: {steuerung}.\nA round lasts: {dauer}.\n\n- Draw everything yourself on a canvas. No libraries, no images, nothing from the network.\n- It must work on a phone in portrait and on a PC.\n- Start screen, live score, result, button for the next round.\n- Calculate with elapsed time, not with the number of frames.\n- Pause when the tab goes into the background.\n\nThen explain in three sentences where I can change speed and colours."],
+    "probe": [["Datei speichern, WLAN aus, öffnen. Läuft es noch?", "Save the file, turn off Wi-Fi, open it. Does it still run?"], ["Mitten im Spiel den Tab wechseln und zurückkommen.", "Switch tabs in the middle of a game and come back."]]
+  },
+  "lineage": {
+    "stand": ["Dezember 2026", "December 2026"],
+    "zeilen": [[["Programmieren", "Programming"], ["im Claude-Abo, nicht einzeln gemessen", "in the Claude plan, not measured"]], [["Bibliotheken", "Libraries"], ["keine", "none"]]],
+    "summe": [["Kosten je Nutzung", "Cost per use"], ["0 €", "€0"]],
+    "schief": ["Die ersten Farben für den Dunkelmodus fielen in der Prüfung auf Farbfehlsichtigkeit durch.", "The first dark mode colours failed the colour blindness check."],
+    "gelernt": ["Farben messen statt nach Gefühl wählen.", "Measure colours instead of choosing by feel."],
+    "titel": ["Eine Zahl zurückverfolgen", "Trace a number back"],
+    "felder": [
+      {"id": "zahl", "frage": ["Welche Zahl?", "Which number?"], "vorgabe": ["Umsatz im Dezember", "revenue in December"]},
+      {"id": "quelle", "frage": ["Woher kommt sie?", "Where does it come from?"], "wahl": [[["Excel", "Excel"], ["die Formeln und Blattnamen meiner Excel-Datei", "the formulas and sheet names of my Excel file"]], [["Power BI", "Power BI"], ["die Measures, Tabellen und Beziehungen meines Power-BI-Modells", "the measures, tables and relationships of my Power BI model"]], [["SQL", "SQL"], ["meine SQL-Abfragen und Sichten", "my SQL queries and views"]]]},
+      {"id": "leser", "frage": ["Für wen ist die Erklärung?", "Who is the explanation for?"], "wahl": [[["Fachabteilung", "Business team"], ["die Fachabteilung, ohne Technikwörter", "the business team, without technical terms"]], [["Technik", "Technical team"], ["das Technikteam, mit genauen Feldnamen", "the technical team, with exact field names"]]]}
+    ],
+    "prompt": ["Verfolge eine Zahl zurück bis zu ihrer Quelle: {zahl}.\nIch füge dir unten {quelle} ein, ohne echte Daten.\n\n1. Zeige den Weg als nummerierte Kette, von der Anzeige bis zur Quelle.\n2. Sag bei jedem Schritt, was mit der Zahl passiert: gefiltert, summiert, umgerechnet.\n3. Markiere Stellen, an denen sich ein Fehler verstecken kann.\n4. Fehlt dir ein Stück der Kette, frag nach. Rate nicht.\n5. Nenne, was sich noch ändert, wenn jemand die Quelle ändert.\n\nSchreib für {leser}.", "Trace a number back to its source: {zahl}.\nBelow I paste {quelle}, without real data.\n\n1. Show the path as a numbered chain, from the display to the source.\n2. For each step, say what happens to the number: filtered, summed, converted.\n3. Mark the places where an error could hide.\n4. If a piece of the chain is missing, ask me. Do not guess.\n5. Name what else changes if someone changes the source.\n\nWrite for {leser}."],
+    "probe": [["Rechne einen Schritt der Kette selbst nach.", "Recalculate one step of the chain yourself."], ["Vor dem Einfügen: keine echten Kunden- oder Firmendaten.", "Before pasting: no real customer or company data."]]
+  },
+  "fenster-vollbild": {
+    "stand": ["Dezember 2026", "December 2026"],
+    "zeilen": [[["Programmieren", "Programming"], ["im Claude-Abo, nicht einzeln gemessen", "in the Claude plan, not measured"]], [["Größe", "Size"], ["3 KB", "3 KB"]]],
+    "summe": [["Kosten je Nutzung", "Cost per use"], ["0 €", "€0"]],
+    "schief": ["Meine private Fassung las Kanaldaten aus. Das habe ich vor der Veröffentlichung entfernt.", "My private version read channel data. I removed that before publishing."],
+    "gelernt": ["Eine Erweiterung darf nur, was sie wirklich braucht.", "An extension may only do what it really needs."],
+    "titel": ["Deine eigene Browser-Erweiterung", "Your own browser extension"],
+    "felder": [
+      {"id": "wunsch", "frage": ["Was soll sie tun?", "What should it do?"], "vorgabe": ["die Seitenleiste ausblenden", "hide the sidebar"]},
+      {"id": "seite", "frage": ["Auf welcher Seite?", "On which site?"], "vorgabe": ["wikipedia.org", "wikipedia.org"]},
+      {"id": "start", "frage": ["Wie startet sie?", "How does it start?"], "wahl": [[["Tastenkürzel", "Shortcut"], ["mit einem Tastenkürzel an und aus", "on and off with a keyboard shortcut"]], [["Automatisch", "Automatically"], ["automatisch beim Laden der Seite", "automatically when the page loads"]]]}
+    ],
+    "prompt": ["Baue eine Browser-Erweiterung für Chrome und Edge (Manifest V3).\nAufgabe: {wunsch}.\nNur auf dieser Seite: {seite}.\nStart: {start}.\n\n- So wenige Rechte wie möglich. Begründe jedes einzelne.\n- Nichts senden, nichts speichern, keinen fremden Code laden.\n- Ändert sich der Aufbau der Seite, soll einfach nichts passieren statt etwas kaputtzugehen.\n- Gib mir jede Datei vollständig und die Schritte zum Einbauen.", "Build a browser extension for Chrome and Edge (Manifest V3).\nTask: {wunsch}.\nOnly on this site: {seite}.\nStart: {start}.\n\n- As few permissions as possible. Justify each one.\n- Send nothing, store nothing, load no third-party code.\n- If the layout of the site changes, nothing should happen instead of something breaking.\n- Give me every file in full and the installation steps."],
+    "probe": [["Steht in manifest.json nur deine Seite, nicht „alle Websites“?", "Does manifest.json list only your site, not “all websites”?"], ["Schalte sie aus. Sieht die Seite wieder aus wie vorher?", "Turn it off. Does the site look the same as before?"]]
+  },
+  "ordner-aufraeumer": {
+    "stand": ["Dezember 2026", "December 2026"],
+    "zeilen": [[["Programmieren", "Programming"], ["im Claude-Abo, nicht einzeln gemessen", "in the Claude plan, not measured"]], [["Prüfungen vor dem Upload", "Checks before upload"], ["19", "19"]]],
+    "summe": [["Kosten je Nutzung", "Cost per use"], ["0 €", "€0"]],
+    "schief": ["Mein altes Skript hätte im falschen Ordner fremde Ordner aufgelöst.", "In the wrong folder, my old script would have dissolved other folders."],
+    "gelernt": ["Erst Vorschau, dann fragen, nie löschen.", "Preview first, then ask, never delete."],
+    "titel": ["Dein eigener Aufräumer", "Your own tidy-up script"],
+    "felder": [
+      {"id": "ordner", "frage": ["Welcher Ordner?", "Which folder?"], "vorgabe": ["Downloads", "Downloads"]},
+      {"id": "system", "frage": ["Welcher Rechner?", "Which computer?"], "wahl": [[["Windows", "Windows"], ["PowerShell-Skript für Windows", "PowerShell script for Windows"]], [["Mac", "Mac"], ["Shell-Skript für macOS", "shell script for macOS"]], [["Linux", "Linux"], ["Shell-Skript für Linux", "shell script for Linux"]]]},
+      {"id": "art", "frage": ["Sortieren nach?", "Sort by?"], "wahl": [[["Dateiart", "File type"], ["nach Dateiart, zum Beispiel Bilder, Dokumente, Musik", "by file type, for example images, documents, music"]], [["Monat", "Month"], ["nach dem Monat der letzten Änderung", "by month of last change"]]]}
+    ],
+    "prompt": ["Schreibe ein {system}, das den Ordner „{ordner}“ sortiert: {art}.\n\n- Zeige zuerst eine Vorschau: welche Datei wohin. Verschiebe erst nach meinem Ja.\n- Lösche nichts und überschreibe nichts. Gibt es den Namen schon, hänge eine Nummer an.\n- Fass nur lose Dateien an, keine Unterordner.\n- Weigere dich bei Systemordnern und ganzen Laufwerken.\n- Schreibe ein Protokoll und baue „Rückgängig“ für den letzten Lauf ein.\n\nErkläre mir vor dem Code in fünf Sätzen, was er tut.", "Write a {system} that sorts the folder “{ordner}”: {art}.\n\n- First show a preview: which file goes where. Only move after I say yes.\n- Delete nothing and overwrite nothing. If the name exists, add a number.\n- Only touch loose files, no subfolders.\n- Refuse system folders and entire drives.\n- Write a log and add an “undo” for the last run.\n\nBefore the code, explain in five sentences what it does."],
+    "probe": [["Erst mit einem Testordner aus fünf Kopien starten.", "Start with a test folder of five copies."], ["Danach „Rückgängig“ ausführen. Liegt alles wieder am alten Platz?", "Then run “undo”. Is everything back in its old place?"]]
+  }
+}

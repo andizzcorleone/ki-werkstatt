@@ -19,6 +19,7 @@ from urllib.parse import urlparse
 import schichten
 import sprache
 import stempel
+import werkstatt
 from sprache import T
 
 Q = Path(__file__).resolve().parent
@@ -48,10 +49,11 @@ FEST = {
     "ueber-mich": ("Über mich: Andreas und die KI-Werkstatt", "Wer hinter der KI-Werkstatt steckt: Power BI, Fabric und KI-Projekte nach Feierabend.", ["neigen"]),
     "impressum": ("Impressum: KI-Werkstatt", "Impressum", []),
     "datenschutz": ("Datenschutz: KI-Werkstatt", "Datenschutzerklärung", []),
-    "unterstuetzen": ("Unterstützen: KI-Werkstatt", "Was eine Podcast-Folge kostet und wie du freiwillig etwas dazugeben kannst.", []),
+    "unterstuetzen": ("Unterstützen: KI-Werkstatt", "Eine eigene Karte im Unterstützer-Deck: 52 Plätze, offene Kasse, keine Werbung.", []),
+    "mitmachen": ("Mitmachen: KI-Werkstatt", "Über Themen für neue Podcasts abstimmen und eine Nachricht schicken.", ["mitmachen"]),
     "404": ("Seite nicht gefunden: KI-Werkstatt", "Seite nicht gefunden", []),
 }
-EINSEITIG = ("index", "projekte", "ueber-mich", "impressum", "datenschutz", "unterstuetzen", "404")  # am PC genau ein Bildschirm
+EINSEITIG = ("index", "projekte", "ueber-mich", "impressum", "datenschutz", "unterstuetzen", "mitmachen", "404")  # am PC genau ein Bildschirm
 OHNE_VORSCHAU = ("impressum", "datenschutz", "404")
 
 
@@ -208,7 +210,7 @@ def uebersicht(kategorien, projekte):
     return "\n".join(teile)
 
 
-def buehne(farbe, zurueck, titel, lead, klein="", rechts="", bild=""):
+def buehne(farbe, zurueck, titel, lead, klein="", rechts="", bild="", weg=""):
     """Die gewählte Karte, vergrößert auf dem Filztisch."""
     ziel, text = zurueck
     return f"""<section class="buehne buehne-{farbe}">
@@ -217,7 +219,7 @@ def buehne(farbe, zurueck, titel, lead, klein="", rechts="", bild=""):
 <p class="zurueck"><a href="{ziel}"><span aria-hidden="true">←</span> {e(text)}</a></p>
 <h1>{e(titel)}</h1>
 <p class="lead">{e(lead)}</p>
-{f'<p class="klein">{e(klein)}</p>' if klein else ""}
+{f'<p class="klein">{e(klein)}</p>' if klein else ""}{weg}
 </div>
 {rechts}
 </section>"""
@@ -248,7 +250,7 @@ def spieler(p, f, w=""):
     return f"""<div class="spieler" data-folge="{f["id"]}" data-titel="{e(f["titel"])}" data-url="{f["url"]}" data-sendung="{e(p["sendung"])}" data-dauer="{sekunden(f["dauer"])}" data-welle="{f.get("welle", "")}" data-kapitel="{kapitel}">
 <audio controls preload="none" src="{w}audio/{e(f["datei"])}" data-datei="{e(f["datei"])}" aria-label="{T("Folge KW {} anhören").format(f["kw"])}"></audio>
 <p class="audio-fehler" hidden>{T("Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.")}</p>
-<p class="ki">{e(p["stimmen"])}{" This episode is in German." if f["deutscher_ton"] else ""}{f' <a href="{w}unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else ""}</p>
+<p class="ki">{e(p["stimmen"])}{" This episode is in German." if f["deutscher_ton"] else ""}{f' <a href="{w}unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else ""} <a href="{w}{p["id"]}/feed.xml">{T("RSS-Feed")}</a></p>
 </div>"""
 
 
@@ -327,7 +329,9 @@ def projektseite(p, kategorien, projekte):
     rechts = ""
     inhalt = sprache.seite(p["id"]) if (Q / "seiten" / f"{p['id']}.html").exists() else ""
     # Eine Inhaltsdatei kann das Motiv in der Bühne durch etwas Eigenes ersetzen
-    inhalt = schichten.einsetzen(inhalt).replace("{{podcast-hilfe}}", f'<br><a href="unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else "")
+    inhalt = schichten.einsetzen(inhalt).replace("{{podcast-hilfe}}", (f'<br><a href="unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else "") + f' <a href="weltlage/feed.xml">{T("RSS-Feed")}</a>')
+    if "<!-- PayPal -->" in inhalt:
+        inhalt = angaben_einsetzen(inhalt, lies_angaben())
     m = re.match(r"<!-- Bühne -->\n(.*?)<!-- Ende Bühne -->\n", inhalt, re.S)
     if m:
         rechts, inhalt = m[1].rstrip(), inhalt[m.end():]
@@ -338,7 +342,7 @@ def projektseite(p, kategorien, projekte):
     elif p["vorlage"] == "beschreibung":
         inhalt = inhalt if m else f'<section class="text">\n{inhalt}\n</section>'
     klasse = p["farbe"] + (" buehne-offen" if p["id"] == "weltlage" else "")
-    return buehne(klasse, zurueck, p["titel"], p["lead"], p.get("klein", ""), rechts, drehbild(p)) + "\n" + inhalt.strip() + "\n" + naechstes(projekte, p)
+    return buehne(klasse, zurueck, p["titel"], p["lead"], p.get("klein", ""), rechts, drehbild(p), f'\n<p class="bausatz-weg"><a href="bausatz/{p["id"]}.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500L6 21zM9 8h6M9 12h6"/></svg>{T("Bausatz und Kassenzettel")}</a></p>') + "\n" + inhalt.strip() + "\n" + naechstes(projekte, p)
 
 
 def folgenseite(p, i):
@@ -362,7 +366,7 @@ def folgenseite(p, i):
 def linkvorschau(pfad, titel, beschreibung, bild="vorschau"):
     alt = T("Power BI Update: Podcast und kurze Artikel") if bild == "vorschau-power-bi" else T("KI-Werkstatt: Mit KI gebaut")
     unter = "" if sprache.IST == "de" else "en/"
-    bild += "" if sprache.IST == "de" else "-en"
+    bild += "" if sprache.IST == "de" or bild.startswith("deck/") else "-en"
     werte = {
         "og:type": "website", "og:locale": T("de_DE"), "og:site_name": "KI-Werkstatt",
         "og:title": titel, "og:description": beschreibung, "og:url": ADRESSE + unter + ("" if pfad == "index.html" else pfad),
@@ -383,12 +387,21 @@ def paypal():
     return name
 
 
+def dienst():
+    """Adresse des Mitmach-Dienstes aus angaben.json. Ohne sie gibt es weder die Seite „Mitmachen“ noch Links dorthin."""
+    adresse = lies_angaben().get("dienst", "")
+    if adresse and not re.fullmatch(r"https://[a-z0-9-]+(\.[a-z0-9-]+)+", adresse):
+        sys.exit("In quelle/angaben.json gehört unter „dienst“ nur die Adresse, zum Beispiel https://werkstatt-dienst.name.workers.dev")
+    return adresse
+
+
 def feste_seiten():
-    return {n: x for n, x in FEST.items() if n != "unterstuetzen" or paypal()}
+    return {n: x for n, x in FEST.items() if (n != "unterstuetzen" or paypal()) and (n != "mitmachen" or dienst())}
 
 
 def angaben_einsetzen(inhalt, angaben):
     inhalt = re.sub(r"<!-- PayPal -->(.*?)<!-- Ende PayPal -->", r"\1" if paypal() else "", inhalt, flags=re.S).replace("{{paypal}}", paypal())
+    inhalt = re.sub(r"<!-- Dienst -->(.*?)<!-- Ende Dienst -->", r"\1" if dienst() else "", inhalt, flags=re.S)
     fertig = all(angaben.get(f) for f in FELDER)
     for f, platzhalter in FELDER.items():
         inhalt = inhalt.replace(f"{{{{{f}}}}}", e(angaben.get(f) or platzhalter))
@@ -397,13 +410,18 @@ def angaben_einsetzen(inhalt, angaben):
 
 
 def schreibe(pfad, titel, beschreibung, inhalt, skripte=(), aktiv="", klasse="", vorschau="", robots=""):
+    inhalt = werkstatt.mitmachen(werkstatt.deck_einsetzen(inhalt, NAMEN), dienst())
     # Die Fehlerseite erscheint unter beliebigen Adressen und braucht deshalb absolute Pfade
     w = urlparse(ADRESSE).path if pfad == "404.html" else "../" * pfad.count("/")
     s = sprache.vorlage()
+    if pfad == "mitmachen.html":   # nur diese Seite darf mit dem Dienst sprechen
+        s = s.replace("media-src 'self';", f"media-src 'self'; connect-src {dienst()};")
     for n in ("index", "projekte", "ueber-mich"):
         s = s.replace(f"{{{{nav_{n}}}}}", ' aria-current="page"' if f"{n}.html" == pfad else ' aria-current="true"' if n == aktiv else "")
+    if pfad in ("power-bi.html", "weltlage.html"):
+        vorschau += f'\n<link rel="alternate" type="application/rss+xml" title="{e(titel)}" href="{pfad[:-5]}/feed.xml">'
     for k, v in {"titel": e(titel), "beschreibung": e(beschreibung), "klasse": klasse, "linkvorschau": vorschau, "robots": robots,
-                 "themenfarbe": "#17312f", "unterstuetzen": f'<a href="{w}unterstuetzen.html">{T("Unterstützen")}</a> ' if paypal() else "",
+                 "themenfarbe": "#17312f", "unterstuetzen": (f'<a href="{w}mitmachen.html">{T("Mitmachen")}</a> ' if dienst() else "") + (f'<a href="{w}unterstuetzen.html">{T("Unterstützen")}</a> ' if paypal() else ""),
                  "skripte": "".join(f'<script src="{w}js/{j}.js"></script>\n' for j in [*skripte, *(["linse"] if 'class="gemalt"' in inhalt else []), *(["drehen"] if "data-dreh=" in inhalt else [])]), "inhalt": inhalt, "wurzel": w, "sprachen": sprache.umschalter(pfad, w, ADRESSE), "andere": sprache.andere(pfad, ADRESSE)}.items():
         s = s.replace(f"{{{{{k}}}}}", v)
     assert "{{" not in s, f"{pfad}: Platzhalter übrig"
@@ -416,6 +434,7 @@ def suchdaten(projekte):
     """Alles, was die Suche findet: Seiten, Projekte, Folgen und einzelne Artikelabschnitte."""
     d = [{"a": T("Projekt"), "t": p["titel"], "x": p["beschreibung"], "u": f"{p['id']}.html"} for p in projekte]
     d += [{"a": T("Seite"), "t": T(t).split(":")[0], "x": T(b), "u": f"{n}.html"} for n, (t, b, _) in feste_seiten().items() if n not in ("404", "index")]
+    d += [{"a": T("Bausatz"), "t": werkstatt.s(b["titel"]), "x": T("Prompt zum Mitnehmen und der Kassenzettel des Projekts."), "u": f"bausatz/{i}.html"} for i, b in werkstatt.lies("bausatz.json").items()]
     for p in projekte:
         d += p.get("suche", [])   # Folgen oder Seiten außerhalb des Bauskripts, z. B. der Weltlage-Atlas
         for f in p.get("liste", []):
@@ -432,9 +451,14 @@ def main():
     sprache.pruefe_unbenutzt()
 
 
+NAMEN = {}   # Projekt-ID: Titel in der Sprache, die gerade gebaut wird
+
+
 def baue():
     kategorien, projekte = lade()
     angaben, soll = lies_angaben(), set()
+    NAMEN.update({p["id"]: p["titel"] for p in projekte})
+    saetze = werkstatt.bausaetze(projekte)
     for name, (titel, beschreibung, skripte) in feste_seiten().items():
         if name == "404" and sprache.IST != "de":
             continue   # es gibt nur eine Fehlerseite, sie ist zweisprachig
@@ -452,6 +476,10 @@ def baue():
         skripte = p.get("skripte", []) + (["config", "player"] if p["vorlage"] == "podcast" else [])
         schreibe(f"{p['id']}.html", titel, p["beschreibung"], projektseite(p, kategorien, projekte), skripte, "projekte",
                  f"projekt vorlage-{p['vorlage']} seite-{p['id']}" + (" einseitig" if p["vorlage"] == "podcast" or p.get("einseitig") else ""), linkvorschau(f"{p['id']}.html", titel, p["beschreibung"], bild))
+        if p["id"] in saetze:
+            b = saetze[p["id"]]
+            titel, text = f"{werkstatt.s(b['titel'])}: {T('Bausatz')}", T("Drei Fragen beantworten, Prompt mitnehmen. Dazu, was „{}“ gekostet hat und was schiefging.").format(p["titel"])
+            schreibe(f"bausatz/{p['id']}.html", titel, text, werkstatt.bausatz(p, b, paypal()), ["bausatz"], "projekte", "seite-bausatz einseitig", linkvorschau(f"bausatz/{p['id']}.html", titel, text))
         for i, f in enumerate(p.get("liste", [])):
             soll.add(f["url"])
             titel = f"{f['titel']}: {p['titel']}"
@@ -459,6 +487,11 @@ def baue():
                      linkvorschau(f["url"], titel, f["kurz"], bild))
             if not (ZIEL / "audio" / f["datei"]).exists():
                 print("Hinweis: nicht im Repo:", f["datei"])
+    if paypal():
+        for k in werkstatt.deck()["karten"]:
+            titel = f"{werkstatt.platzname(k['platz'])}: KI-Werkstatt"
+            schreibe(f"deck/{k['platz']}.html", titel, k["name"], werkstatt.deckseite(k), klasse="seite-deck einseitig", vorschau=linkvorschau(f"deck/{k['platz']}.html", titel, k["name"], "deck/" + k["platz"]))
+    werkstatt.feeds(projekte, ADRESSE, angaben)
     sprache.skripte(ZIEL)
     (ZIEL / "js" / ("" if sprache.IST == "de" else "en") / "suchdaten.js").write_text(suchdaten(projekte), encoding="utf-8", newline="\n")
 

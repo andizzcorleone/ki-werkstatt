@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de" data-wurzel="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#17312f">
+<meta name="description" content="Drei Fragen beantworten, Prompt mitnehmen. Dazu, was „Obstsalat“ gekostet hat und was schiefging.">
+<title>Dein eigenes Browserspiel: Bausatz</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="KI-Werkstatt">
+<meta property="og:title" content="Dein eigenes Browserspiel: Bausatz">
+<meta property="og:description" content="Drei Fragen beantworten, Prompt mitnehmen. Dazu, was „Obstsalat“ gekostet hat und was schiefging.">
+<meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/bausatz/obstsalat.html">
+<meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KI-Werkstatt: Mit KI gebaut">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://andizzcorleone.github.io/ki-werkstatt/bausatz/obstsalat.html">
+<link rel="alternate" hreflang="en" href="https://andizzcorleone.github.io/ki-werkstatt/en/bausatz/obstsalat.html">
+<link rel="alternate" hreflang="x-default" href="https://andizzcorleone.github.io/ki-werkstatt/bausatz/obstsalat.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/stil.css?v=74de3c61">
+<script src="../js/thema.js?v=09e20350"></script>
+<script src="../js/uebergang.js?v=61a1a4d6"></script>
+</head>
+<body class="seite-bausatz einseitig">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <a class="marke" href="../index.html" aria-label="KI-Werkstatt, zur Startseite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>KI-Werkstatt</span></a>
+  <nav aria-label="Seiten">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Start</span></a>
+    <a href="../projekte.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projekte</span></a>
+    <a href="../ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
+  </nav>
+  <p class="sprachwahl" id="sprachwahl"><b>DE</b><a href="../en/bausatz/obstsalat.html" hreflang="en" lang="en" aria-label="English version">EN</a></p>
+  <button type="button" class="themaknopf" id="themaknopf" aria-label="Dunkle Darstellung" title="Dunkle Darstellung" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mond" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/><g class="sonne"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></g></svg></button>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
+</header>
+<main id="inhalt">
+<section class="werkstueck" aria-label="Bausatz">
+<form class="papier bs-fragen" id="bausatz" data-vorlage="Baue ein kleines Browserspiel in einer einzigen HTML-Datei. Es fliegen: {ding}.
+Steuerung: {steuerung}.
+Eine Runde dauert: {dauer}.
+
+- Zeichne alles selbst auf ein Canvas. Keine Bibliotheken, keine Bilder, nichts aus dem Netz.
+- Es muss am Handy hochkant und am PC funktionieren.
+- Startbildschirm, laufende Punkte, Ergebnis, Knopf für die nächste Runde.
+- Rechne mit der vergangenen Zeit, nicht mit der Zahl der Bilder.
+- Pausiere, wenn der Tab in den Hintergrund geht.
+
+Erkläre danach in drei Sätzen, wo ich Tempo und Farben ändere." autocomplete="off">
+<p class="zurueck"><a href="../obstsalat.html"><span aria-hidden="true">←</span> Obstsalat</a></p>
+<h1>Dein eigenes Browserspiel</h1>
+<p class="lead">Drei Antworten, dann nimmst du den Prompt mit. Deine Eingaben bleiben im Browser.</p>
+<label class="bs-text"><b>Was fliegt?</b><input name="ding" maxlength="60" value="Socken" autocomplete="off"></label>
+<fieldset><legend>Wie spielt man?</legend><div class="wahl"><label><input type="radio" name="steuerung" value="mit Finger oder Maus wischen" checked><span>Finger und Maus</span></label><label><input type="radio" name="steuerung" value="mit den Pfeiltasten einen Korb bewegen und fangen"><span>Tastatur</span></label></div></fieldset>
+<fieldset><legend>Wie lang ist eine Runde?</legend><div class="wahl"><label><input type="radio" name="dauer" value="30 Sekunden" checked><span>30 Sekunden</span></label><label><input type="radio" name="dauer" value="60 Sekunden"><span>60 Sekunden</span></label><label><input type="radio" name="dauer" value="bis drei Fehler gemacht sind"><span>Bis drei Fehler</span></label></div></fieldset>
+</form>
+<div class="papier bs-ergebnis">
+<h2>Dein Prompt</h2>
+<pre id="prompt" tabindex="0">Baue ein kleines Browserspiel in einer einzigen HTML-Datei. Es fliegen: Socken.
+Steuerung: mit Finger oder Maus wischen.
+Eine Runde dauert: 30 Sekunden.
+
+- Zeichne alles selbst auf ein Canvas. Keine Bibliotheken, keine Bilder, nichts aus dem Netz.
+- Es muss am Handy hochkant und am PC funktionieren.
+- Startbildschirm, laufende Punkte, Ergebnis, Knopf für die nächste Runde.
+- Rechne mit der vergangenen Zeit, nicht mit der Zahl der Bilder.
+- Pausiere, wenn der Tab in den Hintergrund geht.
+
+Erkläre danach in drei Sätzen, wo ich Tempo und Farben ändere.</pre>
+<p class="bs-knoepfe"><button type="button" class="haupt" id="kopieren" hidden>Prompt kopieren</button> <span id="bs-meldung" role="status">Für ChatGPT, Claude, Gemini und andere.</span></p>
+<h3>Daran merkst du, ob es klappt</h3>
+<ol><li>Datei speichern, WLAN aus, öffnen. Läuft es noch?</li><li>Mitten im Spiel den Tab wechseln und zurückkommen.</li></ol>
+<p class="bs-dank" id="bs-dank" hidden>Hat es geholfen? <a href="../unterstuetzen.html">Leg deine Karte ins Deck</a></p>
+</div>
+<div class="zettel">
+<h2>Kassenzettel</h2>
+<p class="zettel-stand">Obstsalat<br>Dezember 2026</p>
+<dl>
+<div><dt>Programmieren</dt><dd>im Claude-Abo, nicht einzeln gemessen</dd></div>
+<div><dt>Bibliotheken</dt><dd>keine</dd></div>
+<div class="summe"><dt>Kosten je Runde</dt><dd>0 €</dd></div>
+</dl>
+<h3>Was schiefging</h3>
+<p>Das Original erkennt Hände. Im Browser hätte das ein großes Modell nachgeladen.</p>
+<h3>Was ich gelernt habe</h3>
+<p>Bewegung reicht: zwei kleine Kamerabilder vergleichen, mehr braucht es nicht.</p>
+</div>
+</section>
+</main>
+<footer class="fuss">
+  <p>Privates Projekt. Texte, Stimmen und Kartenbilder entstehen mit KI-Werkzeugen.</p>
+  <p><a href="../unterstuetzen.html">Unterstützen</a> <a href="../impressum.html">Impressum</a> <a href="../datenschutz.html">Datenschutz</a></p>
+</footer>
+<script src="../js/suche.js?v=f42e4905"></script>
+<script src="../js/weiter.js?v=e94f56e5"></script>
+<script src="../js/sprache.js?v=80ec21d3"></script>
+<script src="../js/bausatz.js?v=53a860e6"></script>
+</body>
+</html>

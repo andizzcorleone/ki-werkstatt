@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="same-origin">
 <meta name="theme-color" content="#17312f">
-<meta name="description" content="Was eine Podcast-Folge kostet und wie du freiwillig etwas dazugeben kannst.">
+<meta name="description" content="Eine eigene Karte im Unterstützer-Deck: 52 Plätze, offene Kasse, keine Werbung.">
 <title>Unterstützen: KI-Werkstatt</title>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="KI-Werkstatt">
 <meta property="og:title" content="Unterstützen: KI-Werkstatt">
-<meta property="og:description" content="Was eine Podcast-Folge kostet und wie du freiwillig etwas dazugeben kannst.">
+<meta property="og:description" content="Eine eigene Karte im Unterstützer-Deck: 52 Plätze, offene Kasse, keine Werbung.">
 <meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/unterstuetzen.html">
 <meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/stil.css?v=882f0707">
+<link rel="stylesheet" href="css/stil.css?v=74de3c61">
 <script src="js/thema.js?v=09e20350"></script>
 <script src="js/uebergang.js?v=61a1a4d6"></script>
 </head>
@@ -43,18 +43,81 @@
   <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
 </header>
 <main id="inhalt">
-<section class="text recht unterstuetzen">
-  <h1>Freiwillig unterstützen</h1>
-  <p class="lead">Hier bleibt alles kostenlos. Wer mag, gibt etwas zu den Kosten der Podcasts dazu.</p>
-  <ul class="beitraege">
-    <li><a class="papier" href="https://paypal.me/fuermeinegutnfreunde/1EUR" rel="noopener"><b>1 €</b><span>etwa eine Folge</span></a></li>
-    <li><a class="papier" href="https://paypal.me/fuermeinegutnfreunde/4EUR" rel="noopener"><b>4 €</b><span>etwa ein Monat Weltlage</span></a></li>
-    <li><a class="papier" href="https://paypal.me/fuermeinegutnfreunde" rel="noopener"><b>Dein Betrag</b><span>frei wählbar</span></a></li>
-  </ul>
-  <h2>Wofür das Geld ist</h2>
-  <p>Eine Folge kostet mich rund einen Euro, auf Deutsch und Englisch zusammen. Das meiste davon sind die KI-Stimmen.</p>
-  <h2>Gut zu wissen</h2>
-  <p>Die Links führen zu PayPal, dort gelten deren Bedingungen. Du siehst dort meinen Namen und ich sehe deinen. Dein Beitrag ist ein freiwilliges Geschenk: Es gibt dafür keine Gegenleistung und keine Spendenquittung.</p>
+<section class="deck-seite">
+<div class="papier deck-text">
+  <img class="deck-beispiel" src="bilder/deck/beispiel.webp" width="420" height="587" alt="Beispielkarte „Der Kartenbastler“">
+  <h1>Unterstützer-Deck</h1>
+  <p class="lead">Hier bleibt alles kostenlos. Wer die Podcasts mitfinanziert, bekommt als Dankeschön eine eigene Karte.</p>
+  <h2>Offene Kasse</h2>
+  <dl class="kasse">
+<div><dt>Weltlage</dt><dd>3,81 $</dd></div><div><dt>Power BI Update</dt><dd>4,20 $</dd></div>
+    <div class="summe"><dt>KI-Kosten im Monat, rund</dt><dd>8,02 $</dd></div>
+  </dl>
+  <p class="klein">Hochgerechnet aus gemessenen Folgen, eine pro Woche, Preise ab Januar 2027.</p>
+  <progress max="20" value="0" aria-label="Vergebene Karten"></progress>
+  <p class="deck-ziel"><b>0 von 20 Karten.</b> 20 Karten zu 5 € bezahlen etwa ein Jahr. Was danach kommt, hilft beim Claude-Abo.</p>
+  <h2>So kommst du ins Deck</h2>
+  <ol class="deck-weg-liste">
+    <li>Freien Platz antippen und Karte gestalten.</li>
+    <li>Karte per E-Mail schicken, ab 5 € mit PayPal geben.</li>
+    <li>Ich prüfe sie von Hand und lege sie ins Deck.</li>
+  </ol>
+  <p class="klein">Keine Werbung, keine Links. Passt eine Karte nicht, bekommst du dein Geld zurück. Es gibt keine Spendenquittung. <a href="https://paypal.me/fuermeinegutnfreunde" rel="noopener">Ohne Karte unterstützen</a></p>
+</div>
+<ul class="deck" aria-label="Die 52 Plätze">
+<li><a class="deck-frei herz" href="karten.html#platz=herz-2" data-platz="herz-2" aria-label="Herz-2, frei"><b>2</b><i aria-hidden="true">♥</i></a></li>
+<li><a class="deck-frei herz" href="karten.html#platz=herz-3" data-platz="herz-3" aria-label="Herz-3, frei"><b>3</b><i aria-hidden="true">♥</i></a></li>
+<li><a class="deck-frei herz" href="karten.html#platz=herz-4" data-platz="herz-4" aria-label="Herz-4, frei"><b>4</b><i aria-hidden="true">♥</i></a></li>
+<li><a class="deck-frei herz" href="karten.html#platz=herz-5" data-platz="herz-5" aria-label="Herz-5, frei"><b>5</b><i aria-hidden="true">♥</i></a></li>
+<li><a class="deck-frei herz" href="karten.html#platz=herz-6" data-platz="herz-6" aria-label="Herz-6, frei"><b>6</b><i aria-hidden="true">♥</i></a></li>
+<li><a class="deck-frei herz" href="karten.html#platz=herz-7" data-platz="herz-7" aria-label="Herz-7, frei"><b>7</b><i aria-hidden="true">♥</i></a></li>
+<li><a class="deck-frei herz" href="karten.html#platz=herz-8" data-platz="herz-8" aria-label="Herz-8, frei"><b>8</b><i aria-hidden="true">♥</i></a></li>
+<li><a class="deck-frei herz" href="karten.html#platz=herz-9" data-platz="herz-9" aria-label="Herz-9, frei"><b>9</b><i aria-hidden="true">♥</i></a></li>
+<li><a class="deck-frei herz" href="karten.html#platz=herz-10" data-platz="herz-10" aria-label="Herz-10, frei"><b>10</b><i aria-hidden="true">♥</i></a></li>
+<li><a class="deck-frei herz" href="karten.html#platz=herz-b" data-platz="herz-b" aria-label="Herz-Bube, frei"><b>B</b><i aria-hidden="true">♥</i></a></li>
+<li><a class="deck-frei herz" href="karten.html#platz=herz-d" data-platz="herz-d" aria-label="Herz-Dame, frei"><b>D</b><i aria-hidden="true">♥</i></a></li>
+<li><a class="deck-frei herz" href="karten.html#platz=herz-k" data-platz="herz-k" aria-label="Herz-König, frei"><b>K</b><i aria-hidden="true">♥</i></a></li>
+<li><a class="deck-frei herz" href="karten.html#platz=herz-a" data-platz="herz-a" aria-label="Herz-Ass, frei"><b>A</b><i aria-hidden="true">♥</i></a></li>
+<li><a class="deck-frei karo" href="karten.html#platz=karo-2" data-platz="karo-2" aria-label="Karo-2, frei"><b>2</b><i aria-hidden="true">♦</i></a></li>
+<li><a class="deck-frei karo" href="karten.html#platz=karo-3" data-platz="karo-3" aria-label="Karo-3, frei"><b>3</b><i aria-hidden="true">♦</i></a></li>
+<li><a class="deck-frei karo" href="karten.html#platz=karo-4" data-platz="karo-4" aria-label="Karo-4, frei"><b>4</b><i aria-hidden="true">♦</i></a></li>
+<li><a class="deck-frei karo" href="karten.html#platz=karo-5" data-platz="karo-5" aria-label="Karo-5, frei"><b>5</b><i aria-hidden="true">♦</i></a></li>
+<li><a class="deck-frei karo" href="karten.html#platz=karo-6" data-platz="karo-6" aria-label="Karo-6, frei"><b>6</b><i aria-hidden="true">♦</i></a></li>
+<li><a class="deck-frei karo" href="karten.html#platz=karo-7" data-platz="karo-7" aria-label="Karo-7, frei"><b>7</b><i aria-hidden="true">♦</i></a></li>
+<li><a class="deck-frei karo" href="karten.html#platz=karo-8" data-platz="karo-8" aria-label="Karo-8, frei"><b>8</b><i aria-hidden="true">♦</i></a></li>
+<li><a class="deck-frei karo" href="karten.html#platz=karo-9" data-platz="karo-9" aria-label="Karo-9, frei"><b>9</b><i aria-hidden="true">♦</i></a></li>
+<li><a class="deck-frei karo" href="karten.html#platz=karo-10" data-platz="karo-10" aria-label="Karo-10, frei"><b>10</b><i aria-hidden="true">♦</i></a></li>
+<li><a class="deck-frei karo" href="karten.html#platz=karo-b" data-platz="karo-b" aria-label="Karo-Bube, frei"><b>B</b><i aria-hidden="true">♦</i></a></li>
+<li><a class="deck-frei karo" href="karten.html#platz=karo-d" data-platz="karo-d" aria-label="Karo-Dame, frei"><b>D</b><i aria-hidden="true">♦</i></a></li>
+<li><a class="deck-frei karo" href="karten.html#platz=karo-k" data-platz="karo-k" aria-label="Karo-König, frei"><b>K</b><i aria-hidden="true">♦</i></a></li>
+<li><a class="deck-frei karo" href="karten.html#platz=karo-a" data-platz="karo-a" aria-label="Karo-Ass, frei"><b>A</b><i aria-hidden="true">♦</i></a></li>
+<li><a class="deck-frei pik" href="karten.html#platz=pik-2" data-platz="pik-2" aria-label="Pik-2, frei"><b>2</b><i aria-hidden="true">♠</i></a></li>
+<li><a class="deck-frei pik" href="karten.html#platz=pik-3" data-platz="pik-3" aria-label="Pik-3, frei"><b>3</b><i aria-hidden="true">♠</i></a></li>
+<li><a class="deck-frei pik" href="karten.html#platz=pik-4" data-platz="pik-4" aria-label="Pik-4, frei"><b>4</b><i aria-hidden="true">♠</i></a></li>
+<li><a class="deck-frei pik" href="karten.html#platz=pik-5" data-platz="pik-5" aria-label="Pik-5, frei"><b>5</b><i aria-hidden="true">♠</i></a></li>
+<li><a class="deck-frei pik" href="karten.html#platz=pik-6" data-platz="pik-6" aria-label="Pik-6, frei"><b>6</b><i aria-hidden="true">♠</i></a></li>
+<li><a class="deck-frei pik" href="karten.html#platz=pik-7" data-platz="pik-7" aria-label="Pik-7, frei"><b>7</b><i aria-hidden="true">♠</i></a></li>
+<li><a class="deck-frei pik" href="karten.html#platz=pik-8" data-platz="pik-8" aria-label="Pik-8, frei"><b>8</b><i aria-hidden="true">♠</i></a></li>
+<li><a class="deck-frei pik" href="karten.html#platz=pik-9" data-platz="pik-9" aria-label="Pik-9, frei"><b>9</b><i aria-hidden="true">♠</i></a></li>
+<li><a class="deck-frei pik" href="karten.html#platz=pik-10" data-platz="pik-10" aria-label="Pik-10, frei"><b>10</b><i aria-hidden="true">♠</i></a></li>
+<li><a class="deck-frei pik" href="karten.html#platz=pik-b" data-platz="pik-b" aria-label="Pik-Bube, frei"><b>B</b><i aria-hidden="true">♠</i></a></li>
+<li><a class="deck-frei pik" href="karten.html#platz=pik-d" data-platz="pik-d" aria-label="Pik-Dame, frei"><b>D</b><i aria-hidden="true">♠</i></a></li>
+<li><a class="deck-frei pik" href="karten.html#platz=pik-k" data-platz="pik-k" aria-label="Pik-König, frei"><b>K</b><i aria-hidden="true">♠</i></a></li>
+<li><a class="deck-frei pik" href="karten.html#platz=pik-a" data-platz="pik-a" aria-label="Pik-Ass, frei"><b>A</b><i aria-hidden="true">♠</i></a></li>
+<li><a class="deck-frei kreuz" href="karten.html#platz=kreuz-2" data-platz="kreuz-2" aria-label="Kreuz-2, frei"><b>2</b><i aria-hidden="true">♣</i></a></li>
+<li><a class="deck-frei kreuz" href="karten.html#platz=kreuz-3" data-platz="kreuz-3" aria-label="Kreuz-3, frei"><b>3</b><i aria-hidden="true">♣</i></a></li>
+<li><a class="deck-frei kreuz" href="karten.html#platz=kreuz-4" data-platz="kreuz-4" aria-label="Kreuz-4, frei"><b>4</b><i aria-hidden="true">♣</i></a></li>
+<li><a class="deck-frei kreuz" href="karten.html#platz=kreuz-5" data-platz="kreuz-5" aria-label="Kreuz-5, frei"><b>5</b><i aria-hidden="true">♣</i></a></li>
+<li><a class="deck-frei kreuz" href="karten.html#platz=kreuz-6" data-platz="kreuz-6" aria-label="Kreuz-6, frei"><b>6</b><i aria-hidden="true">♣</i></a></li>
+<li><a class="deck-frei kreuz" href="karten.html#platz=kreuz-7" data-platz="kreuz-7" aria-label="Kreuz-7, frei"><b>7</b><i aria-hidden="true">♣</i></a></li>
+<li><a class="deck-frei kreuz" href="karten.html#platz=kreuz-8" data-platz="kreuz-8" aria-label="Kreuz-8, frei"><b>8</b><i aria-hidden="true">♣</i></a></li>
+<li><a class="deck-frei kreuz" href="karten.html#platz=kreuz-9" data-platz="kreuz-9" aria-label="Kreuz-9, frei"><b>9</b><i aria-hidden="true">♣</i></a></li>
+<li><a class="deck-frei kreuz" href="karten.html#platz=kreuz-10" data-platz="kreuz-10" aria-label="Kreuz-10, frei"><b>10</b><i aria-hidden="true">♣</i></a></li>
+<li><a class="deck-frei kreuz" href="karten.html#platz=kreuz-b" data-platz="kreuz-b" aria-label="Kreuz-Bube, frei"><b>B</b><i aria-hidden="true">♣</i></a></li>
+<li><a class="deck-frei kreuz" href="karten.html#platz=kreuz-d" data-platz="kreuz-d" aria-label="Kreuz-Dame, frei"><b>D</b><i aria-hidden="true">♣</i></a></li>
+<li><a class="deck-frei kreuz" href="karten.html#platz=kreuz-k" data-platz="kreuz-k" aria-label="Kreuz-König, frei"><b>K</b><i aria-hidden="true">♣</i></a></li>
+<li><a class="deck-frei kreuz" href="karten.html#platz=kreuz-a" data-platz="kreuz-a" aria-label="Kreuz-Ass, frei"><b>A</b><i aria-hidden="true">♣</i></a></li>
+</ul>
 </section>
 </main>
 <footer class="fuss">

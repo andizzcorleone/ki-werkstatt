@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Power BI Update</title>
+<link>https://andizzcorleone.github.io/ki-werkstatt/en/power-bi.html</link>
+<atom:link href="https://andizzcorleone.github.io/ki-werkstatt/en/power-bi/feed.xml" rel="self" type="application/rss+xml"/>
+<language>en</language>
+<description>Weekly podcast with short articles on Power BI and Microsoft Fabric. Text and voices are made by an AI.</description>
+<itunes:author>KI-Werkstatt</itunes:author>
+<itunes:owner><itunes:name>Andreas Kretschmer</itunes:name><itunes:email>kretschmer.andreas@outlook.com</itunes:email></itunes:owner>
+<itunes:image href="https://andizzcorleone.github.io/ki-werkstatt/bilder/cover-power-bi-en.jpg"/>
+<itunes:category text="Technology"></itunes:category>
+<itunes:explicit>false</itunes:explicit>
+<itunes:type>episodic</itunes:type>
+<item>
+<title>R and Python visuals are being retired, catalogs move closer together</title>
+<description>A deadline in May 2027, apps by chat from the semantic model, and a trap with blank rows in Direct Lake. Text and voices are made by an AI. Sources: https://andizzcorleone.github.io/ki-werkstatt/en/power-bi/2026-kw52.html</description>
+<link>https://andizzcorleone.github.io/ki-werkstatt/en/power-bi/2026-kw52.html</link>
+<guid isPermaLink="false">ki-werkstatt-power-bi-en-2026-kw52</guid>
+<pubDate>Mon, 21 Dec 2026 06:00:00 +0000</pubDate>
+<enclosure url="https://andizzcorleone.github.io/ki-werkstatt/audio/daten-update-2026-kw52-en.mp3" length="12002301" type="audio/mpeg"/>
+<itunes:duration>1000</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
+</channel>
+</rss>

@@ -82,7 +82,11 @@
     "\"Vorschau der Karte „\" + karte.name + \"“\"": "\"Preview of the card “\" + karte.name + \"”\"",
     "\"Gespeichert als \"": "\"Saved as \"",
     "\"Das Bild konnte nicht erstellt werden. Versuche es in einem anderen Browser.\"": "\"The image could not be created. Please try another browser.\"",
-    "\"Dieses Bild kann der Browser nicht lesen.\"": "\"The browser cannot read this image.\""
+    "\"Dieses Bild kann der Browser nicht lesen.\"": "\"The browser cannot read this image.\"",
+    "\"Unterstützer-Deck: \"": "\"Supporters’ deck: \"",
+    "\"Bitte diese Zeile stehen lassen:\"": "\"Please leave this line as it is:\"",
+    "\"Dein Platz: \"": "\"Your spot: \"",
+    "\"Code kopiert.\"": "\"Code copied.\""
   },
   "lineage.js": {
     "\"Verkauf\"": "\"Sales\"",
@@ -241,5 +245,22 @@
     "\"Rückgängig\"": "\"Undo\"",
     "\"Noch ist nichts verschoben.\"": "\"Nothing has been moved yet.\"",
     "\"Fertig. Ein Ordner lässt sich öffnen.\"": "\"Done. You can open a folder.\""
+  },
+  "bausatz.js": {
+    "\"Kopiert. Jetzt in deine KI einfügen.\"": "\"Copied. Now paste it into your AI.\"",
+    "\"Der Text ist markiert, bitte selbst kopieren.\"": "\"The text is selected, please copy it yourself.\""
+  },
+  "mitmachen.js": {
+    "\"Für heute sind genug Stimmen oder Nachrichten von deinem Anschluss da.\"": "\"That is enough votes or messages from your connection for today.\"",
+    "\"Links sind nicht erlaubt.\"": "\"Links are not allowed.\"",
+    "\"Bitte 3 bis 500 Zeichen schreiben.\"": "\"Please write 3 to 500 characters.\"",
+    "\"Gerade ist Pause. Bitte versuch es später.\"": "\"Taking a break right now. Please try again later.\"",
+    "\"Das hat nicht geklappt. Bitte versuch es später noch einmal.\"": "\"That did not work. Please try again later.\"",
+    "\"Danke, deine Stimme ist gezählt.\"": "\"Thanks, your vote has been counted.\"",
+    "\"Eine Stimme pro Person und Runde.\"": "\"One vote per person and round.\"",
+    "\"Wird gezählt …\"": "\"Counting …\"",
+    "\"Wird geschickt …\"": "\"Sending …\"",
+    "\"Danke, deine Nachricht ist da.\"": "\"Thanks, your message has arrived.\"",
+    "\"Die Abstimmung ist gerade nicht erreichbar.\"": "\"Voting is not available right now.\""
   }
 }

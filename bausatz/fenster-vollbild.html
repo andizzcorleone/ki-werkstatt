@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de" data-wurzel="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#17312f">
+<meta name="description" content="Drei Fragen beantworten, Prompt mitnehmen. Dazu, was „Fenster-Vollbild“ gekostet hat und was schiefging.">
+<title>Deine eigene Browser-Erweiterung: Bausatz</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="KI-Werkstatt">
+<meta property="og:title" content="Deine eigene Browser-Erweiterung: Bausatz">
+<meta property="og:description" content="Drei Fragen beantworten, Prompt mitnehmen. Dazu, was „Fenster-Vollbild“ gekostet hat und was schiefging.">
+<meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/bausatz/fenster-vollbild.html">
+<meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KI-Werkstatt: Mit KI gebaut">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://andizzcorleone.github.io/ki-werkstatt/bausatz/fenster-vollbild.html">
+<link rel="alternate" hreflang="en" href="https://andizzcorleone.github.io/ki-werkstatt/en/bausatz/fenster-vollbild.html">
+<link rel="alternate" hreflang="x-default" href="https://andizzcorleone.github.io/ki-werkstatt/bausatz/fenster-vollbild.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/stil.css?v=74de3c61">
+<script src="../js/thema.js?v=09e20350"></script>
+<script src="../js/uebergang.js?v=61a1a4d6"></script>
+</head>
+<body class="seite-bausatz einseitig">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <a class="marke" href="../index.html" aria-label="KI-Werkstatt, zur Startseite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>KI-Werkstatt</span></a>
+  <nav aria-label="Seiten">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Start</span></a>
+    <a href="../projekte.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projekte</span></a>
+    <a href="../ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
+  </nav>
+  <p class="sprachwahl" id="sprachwahl"><b>DE</b><a href="../en/bausatz/fenster-vollbild.html" hreflang="en" lang="en" aria-label="English version">EN</a></p>
+  <button type="button" class="themaknopf" id="themaknopf" aria-label="Dunkle Darstellung" title="Dunkle Darstellung" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mond" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/><g class="sonne"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></g></svg></button>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
+</header>
+<main id="inhalt">
+<section class="werkstueck" aria-label="Bausatz">
+<form class="papier bs-fragen" id="bausatz" data-vorlage="Baue eine Browser-Erweiterung für Chrome und Edge (Manifest V3).
+Aufgabe: {wunsch}.
+Nur auf dieser Seite: {seite}.
+Start: {start}.
+
+- So wenige Rechte wie möglich. Begründe jedes einzelne.
+- Nichts senden, nichts speichern, keinen fremden Code laden.
+- Ändert sich der Aufbau der Seite, soll einfach nichts passieren statt etwas kaputtzugehen.
+- Gib mir jede Datei vollständig und die Schritte zum Einbauen." autocomplete="off">
+<p class="zurueck"><a href="../fenster-vollbild.html"><span aria-hidden="true">←</span> Fenster-Vollbild</a></p>
+<h1>Deine eigene Browser-Erweiterung</h1>
+<p class="lead">Drei Antworten, dann nimmst du den Prompt mit. Deine Eingaben bleiben im Browser.</p>
+<label class="bs-text"><b>Was soll sie tun?</b><input name="wunsch" maxlength="60" value="die Seitenleiste ausblenden" autocomplete="off"></label>
+<label class="bs-text"><b>Auf welcher Seite?</b><input name="seite" maxlength="60" value="wikipedia.org" autocomplete="off"></label>
+<fieldset><legend>Wie startet sie?</legend><div class="wahl"><label><input type="radio" name="start" value="mit einem Tastenkürzel an und aus" checked><span>Tastenkürzel</span></label><label><input type="radio" name="start" value="automatisch beim Laden der Seite"><span>Automatisch</span></label></div></fieldset>
+</form>
+<div class="papier bs-ergebnis">
+<h2>Dein Prompt</h2>
+<pre id="prompt" tabindex="0">Baue eine Browser-Erweiterung für Chrome und Edge (Manifest V3).
+Aufgabe: die Seitenleiste ausblenden.
+Nur auf dieser Seite: wikipedia.org.
+Start: mit einem Tastenkürzel an und aus.
+
+- So wenige Rechte wie möglich. Begründe jedes einzelne.
+- Nichts senden, nichts speichern, keinen fremden Code laden.
+- Ändert sich der Aufbau der Seite, soll einfach nichts passieren statt etwas kaputtzugehen.
+- Gib mir jede Datei vollständig und die Schritte zum Einbauen.</pre>
+<p class="bs-knoepfe"><button type="button" class="haupt" id="kopieren" hidden>Prompt kopieren</button> <span id="bs-meldung" role="status">Für ChatGPT, Claude, Gemini und andere.</span></p>
+<h3>Daran merkst du, ob es klappt</h3>
+<ol><li>Steht in manifest.json nur deine Seite, nicht „alle Websites“?</li><li>Schalte sie aus. Sieht die Seite wieder aus wie vorher?</li></ol>
+<p class="bs-dank" id="bs-dank" hidden>Hat es geholfen? <a href="../unterstuetzen.html">Leg deine Karte ins Deck</a></p>
+</div>
+<div class="zettel">
+<h2>Kassenzettel</h2>
+<p class="zettel-stand">Fenster-Vollbild<br>Dezember 2026</p>
+<dl>
+<div><dt>Programmieren</dt><dd>im Claude-Abo, nicht einzeln gemessen</dd></div>
+<div><dt>Größe</dt><dd>3 KB</dd></div>
+<div class="summe"><dt>Kosten je Nutzung</dt><dd>0 €</dd></div>
+</dl>
+<h3>Was schiefging</h3>
+<p>Meine private Fassung las Kanaldaten aus. Das habe ich vor der Veröffentlichung entfernt.</p>
+<h3>Was ich gelernt habe</h3>
+<p>Eine Erweiterung darf nur, was sie wirklich braucht.</p>
+</div>
+</section>
+</main>
+<footer class="fuss">
+  <p>Privates Projekt. Texte, Stimmen und Kartenbilder entstehen mit KI-Werkzeugen.</p>
+  <p><a href="../unterstuetzen.html">Unterstützen</a> <a href="../impressum.html">Impressum</a> <a href="../datenschutz.html">Datenschutz</a></p>
+</footer>
+<script src="../js/suche.js?v=f42e4905"></script>
+<script src="../js/weiter.js?v=e94f56e5"></script>
+<script src="../js/sprache.js?v=80ec21d3"></script>
+<script src="../js/bausatz.js?v=53a860e6"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "runde": "2027-1",
+  "themen": [
+    {"id": "ki-alltag", "name": ["KI im Alltag", "AI in everyday life"]},
+    {"id": "geschichte", "name": ["Geschichte", "History"]},
+    {"id": "energie", "name": ["Energie", "Energy"]},
+    {"id": "wirtschaft", "name": ["Wirtschaft", "Economy"]},
+    {"id": "weltraum", "name": ["Weltraum", "Space"]},
+    {"id": "gesundheit", "name": ["Gesundheit", "Health"]}
+  ]
+}

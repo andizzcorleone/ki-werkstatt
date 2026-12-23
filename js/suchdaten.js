@@ -69,8 +69,50 @@ window.SUCHDATEN = [
 {
 "a": "Seite",
 "t": "Unterstützen",
-"x": "Was eine Podcast-Folge kostet und wie du freiwillig etwas dazugeben kannst.",
+"x": "Eine eigene Karte im Unterstützer-Deck: 52 Plätze, offene Kasse, keine Werbung.",
 "u": "unterstuetzen.html"
+},
+{
+"a": "Bausatz",
+"t": "Dein eigener Fach-Podcast",
+"x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
+"u": "bausatz/power-bi.html"
+},
+{
+"a": "Bausatz",
+"t": "Einen Konflikt verstehen",
+"x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
+"u": "bausatz/weltlage.html"
+},
+{
+"a": "Bausatz",
+"t": "Ein Kartenset aus echten Momenten",
+"x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
+"u": "bausatz/karten.html"
+},
+{
+"a": "Bausatz",
+"t": "Dein eigenes Browserspiel",
+"x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
+"u": "bausatz/obstsalat.html"
+},
+{
+"a": "Bausatz",
+"t": "Eine Zahl zurückverfolgen",
+"x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
+"u": "bausatz/lineage.html"
+},
+{
+"a": "Bausatz",
+"t": "Deine eigene Browser-Erweiterung",
+"x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
+"u": "bausatz/fenster-vollbild.html"
+},
+{
+"a": "Bausatz",
+"t": "Dein eigener Aufräumer",
+"x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
+"u": "bausatz/ordner-aufraeumer.html"
 },
 {
 "a": "Folge KW 52 2026",

@@ -117,7 +117,7 @@
   function neu() {
     $("karte").innerHTML = zeichne(karte); zerlege(karte);
     $("karte").setAttribute("aria-label", "Vorschau der Karte „" + karte.name + "“");
-    $("meldung").textContent = "";
+    $("meldung").textContent = ""; deckStand();
   }
   function fuellen() {
     ["name", "art", "wirkung", "spruch", "kosten", "punkte"].forEach(function (id) { $(id).value = karte[id]; });
@@ -168,6 +168,33 @@
       .catch(function () { $("meldung").textContent = "Dieses Bild kann der Browser nicht lesen."; }).finally(function () { URL.revokeObjectURL(u); });
   }
 
+  // Unterstützer-Deck: Mit #platz=herz-d wird für einen freien Platz gestaltet. Der Code enthält nur die Felder der Karte,
+  // quelle/deck.py prüft ihn vor der Aufnahme. Diese Seite überträgt nichts selbst.
+  var deckWeg = $("deck-weg"), frei = deckWeg ? JSON.parse(deckWeg.dataset.frei) : {}, platz = "";
+  function deckCode() {
+    var roh = new TextEncoder().encode(JSON.stringify([platz, karte.motiv, karte.rahmen, karte.farbe, karte.name, karte.art, karte.wirkung, karte.spruch, karte.kosten, karte.punkte])), s = "";
+    roh.forEach(function (b) { s += String.fromCharCode(b); });
+    return "KW1." + btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function deckStand() {
+    if (!platz) return;
+    $("deck-mail").href = "mailto:" + deckWeg.dataset.mail + "?subject=" + encodeURIComponent("Unterstützer-Deck: " + frei[platz]) + "&body=" + encodeURIComponent(frei[platz] + ": " + karte.name + "\n\n" + "Bitte diese Zeile stehen lassen:" + "\n" + deckCode() + "\n");
+  }
+  function deckWahl() {
+    var m = location.hash.match(/^#platz=([a-z]{3,5}-[0-9a-z]{1,2})$/);
+    platz = m && Object.prototype.hasOwnProperty.call(frei, m[1]) ? m[1] : "";
+    if (!deckWeg) return;
+    deckWeg.hidden = !platz; $("formular").classList.toggle("fuers-deck", !!platz);
+    if (!platz) return;
+    if (karte.motiv === "eigen") laden(SET[0]); // eigene Bilder gehen nicht mit, sie bleiben im Browser
+    $("deck-platz").textContent = "Dein Platz: " + frei[platz]; deckStand();
+    requestAnimationFrame(function () { $("formular").scrollIntoView({ block: "start" }); });
+  }
+  if (deckWeg) $("deck-code").addEventListener("click", function () {
+    var c = deckCode(), sag = function (t) { $("deck-meldung").textContent = t; };
+    if (navigator.clipboard) navigator.clipboard.writeText(c).then(function () { sag("Code kopiert."); }, function () { sag(c); }); else sag(c);
+  });
+
   wahl("motive", "motiv", Object.assign({}, BILDER, MOTIVE), function (m, id) { if (BILDER[id]) return '<img src="bilder/karten/' + id + '.webp" width="880" height="643" alt=""><b>' + m + "</b>"; return '<svg viewBox="0 0 200 200" width="44" height="44" aria-hidden="true">' + m[1]("#17312f", "#dcebdd") + "</svg><b>" + m[0] + "</b>"; });
   wahl("rahmen", "rahmen", RAHMEN, function (r) { return r; });
   wahl("farben", "farbe", FARBEN, function (f, id) { return '<svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="' + f[1] + '"/></svg>' + f[0]; });
@@ -184,4 +211,5 @@
   });
   window.KARTEN = { set: SET, zeichne: zeichne, laden: laden, zerlege: zerlege };
   fuellen(); if (window.SCHRIFTEN) SCHRIFTEN.then(neu);
+  addEventListener("hashchange", deckWahl); deckWahl();
 })();

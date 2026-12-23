@@ -1,0 +1,19 @@
+<section class="mitmachen" id="mitmachen" data-dienst="{{dienst}}" data-runde="{{runde}}">
+<div class="papier">
+  <h1>Join in</h1>
+  <p class="lead">What should the next podcast be about? Every vote counts the same, supporters included.</p>
+  <noscript><p class="hinweis">Voting and writing need JavaScript.</p></noscript>
+  <ul class="mm-themen">
+{{themen}}
+  </ul>
+  <p class="klein" id="mm-stand" role="status"></p>
+</div>
+<form class="papier" id="zuschrift" autocomplete="off">
+  <h2>Write to me</h2>
+  <p>Praise, mistakes or an idea. I read everything, but only publish what I approve.</p>
+  <label><b>Message</b><textarea id="mm-text" rows="5" maxlength="500" minlength="3" required></textarea></label>
+  <label><b>Nickname, optional</b><input id="mm-name" maxlength="30"></label>
+  <p class="bs-knoepfe"><button type="submit" class="haupt">Send</button> <span id="mm-meldung" role="status">No links and no private data, please.</span></p>
+</form>
+{{post}}
+</section>
