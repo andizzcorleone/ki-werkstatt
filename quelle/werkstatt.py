@@ -239,7 +239,7 @@ def feeds(projekte, adresse, angaben):
             for f in schichten.lies("data/serie.json")["episodes"]:
                 ton = schichten.lies("data/folgen/" + f["id"] + ".json")
                 liste.append((f["id"], f["title"], f["teaser"], "weltlage.html#folge-" + f["id"], ordner + "weltlage-atlas/" + ton["audio"], f["duration"], dt.date.fromisoformat(f["date"])))
-            feed(p["id"], p["titel"], p["beschreibung"], "weltlage.html", p["id"], ("News", "Politics"), liste, adresse, angaben.get("name", ""), angaben.get("email", ""))
+            feed(p["id"], T("Weltlage: Ein Konflikt, eine Karte"), p["beschreibung"], "weltlage.html", p["id"], ("News", "Politics"), liste, adresse, angaben.get("name", ""), angaben.get("email", ""))   # Zusatz, weil es schon einen anderen Podcast „Weltlage“ gibt
 
 
 def sekunden(dauer):
