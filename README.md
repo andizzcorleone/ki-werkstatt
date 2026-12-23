@@ -42,13 +42,14 @@ Jedes Projekt braucht einen Eintrag in `quelle/bausatz.json`, daraus entsteht `b
 - Bausatz: Fragen (`felder`) füllen die `{platzhalter}` im `prompt`. Dazu zwei Proben, woran man ein gutes Ergebnis erkennt.
 - `js/bausatz.js` setzt die Antworten ein. Es überträgt und speichert nichts.
 
-## Unterstützer-Deck
+## Community-Deck
+**Karte und Geld bleiben getrennt.** Jeder darf kostenlos einreichen, auf der Deck-Seite steht kein PayPal-Link und auf „Unterstützen“ kein Verweis auf das Deck. Kein Mindestbetrag, kein „Dankeschön“, keine Rückzahlung.
 Eingesandte Karten kommen als Code (`KW1.…`) per E-Mail. Immer über das Werkzeug aufnehmen, nie von Hand in `quelle/deck.json` schreiben, denn es prüft Länge, Zeichen und Links:
-1. `py -3.14 quelle/deck.py zeigen CODE`, Karte ansehen, Zahlungseingang prüfen
+1. `py -3.14 quelle/deck.py zeigen CODE`, Karte ansehen
 2. `py -3.14 quelle/deck.py aufnehmen CODE`, dann `python quelle/bauen.py`
 3. Rückzug oder Fehler: `py -3.14 quelle/deck.py entfernen herz-d`
 
-Keine echten Namen ohne ausdrücklichen Wunsch, keine Werbung. In `deck.json` stehen auch die gemessenen Kosten je Folge (`folge`) für die offene Kasse.
+Keine echten Namen ohne ausdrücklichen Wunsch, keine Werbung. 20 Plätze (Zehn bis Ass). Die gemessenen Kosten je Folge für „Unterstützen“ stehen in `quelle/kosten.json`.
 
 ## Podcast-Feeds
 `bauen.py` schreibt `power-bi/feed.xml` und `weltlage/feed.xml` (auch unter `en/`). Titelbilder: `py -3.14 quelle/cover.py`. Mit den Adressen lassen sich die Podcasts bei Spotify und Apple anmelden. Die E-Mail-Adresse steht für die Bestätigung im Feed.

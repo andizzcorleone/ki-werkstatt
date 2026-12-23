@@ -1,7 +1,8 @@
-"""Offene Werkstatt: Bausatz und Kassenzettel je Projekt, das Unterstützer-Deck und die Podcast-Feeds.
+"""Offene Werkstatt: Bausatz und Kassenzettel je Projekt, das Community-Deck und die Podcast-Feeds.
 
 bausatz.json  je Projekt gemessene Kosten, was schiefging, drei Fragen und der Prompt, jeder Text als [deutsch, englisch]
-deck.json     Kosten je Folge, Ziel und vergebene Karten. Karten trägt nur quelle/deck.py ein, sie prüft jeden Code.
+kosten.json   gemessene KI-Kosten je Folge für die Seite „Unterstützen“
+deck.json     Karten im Community-Deck, unabhängig von Zahlungen. Karten trägt nur quelle/deck.py ein, sie prüft jeden Code.
 """
 import datetime as dt
 import html
@@ -19,9 +20,9 @@ Q = Path(__file__).resolve().parent
 ZIEL = Q.parent
 e = html.escape
 FARBEN = (("herz", "Herz", "♥"), ("karo", "Karo", "♦"), ("pik", "Pik", "♠"), ("kreuz", "Kreuz", "♣"))
-WERTE = (*((str(n), str(n)) for n in range(2, 11)), ("b", "Bube"), ("d", "Dame"), ("k", "König"), ("a", "Ass"))
+WERTE = (("10", "10"), ("b", "Bube"), ("d", "Dame"), ("k", "König"), ("a", "Ass"))   # 20 Plätze
 KURZ = {"b": ("B", "J"), "d": ("D", "Q"), "k": ("K", "K"), "a": ("A", "A")}
-PLATZ = re.compile(r"(herz|karo|pik|kreuz)-(10|[2-9bdka])")
+PLATZ = re.compile(r"(herz|karo|pik|kreuz)-(10|[bdka])")
 FOLGEN_JAHR = 52
 
 
@@ -55,7 +56,7 @@ def anfang(f):
     return s(f["vorgabe"]) if "vorgabe" in f else s(f["wahl"][0][1])
 
 
-def bausatz(p, b, unterstuetzen):
+def bausatz(p, b):
     zeilen = "\n".join(f"<div><dt>{e(s(n))}</dt><dd>{e(s(w))}</dd></div>" for n, w in b["zeilen"])
     felder = []
     for f in b["felder"]:
@@ -66,7 +67,7 @@ def bausatz(p, b, unterstuetzen):
             felder.append(f'<fieldset><legend>{e(s(f["frage"]))}</legend><div class="wahl">{wahl}</div></fieldset>')
     text = re.sub(r"\{(\w+)\}", lambda m: next(anfang(f) for f in b["felder"] if f["id"] == m[1]), s(b["prompt"]))
     probe = "".join(f"<li>{e(s(x))}</li>" for x in b["probe"])
-    dank = f'<p class="bs-dank" id="bs-dank" hidden>{T("Hat es geholfen?")} <a href="../unterstuetzen.html">{T("Leg deine Karte ins Deck")}</a></p>' if unterstuetzen else ""
+    dank = f'<p class="bs-dank" id="bs-dank" hidden>{T("Hat es geholfen?")} <a href="../community-deck.html">{T("Leg deine Karte ins Deck")}</a></p>'
     return f"""<section class="werkstueck" aria-label="{T("Bausatz")}">
 <form class="papier bs-fragen" id="bausatz" data-vorlage="{e(s(b["prompt"]))}" autocomplete="off">
 <p class="zurueck"><a href="../{p["id"]}.html"><span aria-hidden="true">←</span> {e(p["titel"])}</a></p>
@@ -97,7 +98,7 @@ def bausatz(p, b, unterstuetzen):
 </section>"""
 
 
-# ---------- Unterstützer-Deck ----------
+# ---------- Community-Deck ----------
 
 def platzname(platz):
     f, w = platz.split("-")
@@ -122,6 +123,9 @@ def geld(x):
 
 
 def deck_einsetzen(inhalt, titel):
+    if "{{kasse}}" in inhalt:
+        monat = {i: je * FOLGEN_JAHR / 12 for i, je in lies("kosten.json").items()}
+        inhalt = inhalt.replace("{{kasse}}", "".join(f"<div><dt>{e(titel[i])}</dt><dd>{geld(m)}</dd></div>" for i, m in monat.items())).replace("{{kasse-summe}}", geld(sum(monat.values())))
     if "{{deck" not in inhalt:
         return inhalt
     d = deck()
@@ -137,13 +141,7 @@ def deck_einsetzen(inhalt, titel):
                 felder.append(f'<li><a class="deck-karte" href="deck/{platz}.html" aria-label="{e(platzname(platz))}: {e(k["name"])}"><img src="bilder/deck/{platz}.webp" width="420" height="587" alt="" loading="lazy"></a></li>')
             else:
                 felder.append(f'<li><a class="deck-frei {f}" href="karten.html#platz={platz}" data-platz="{platz}" aria-label="{e(platzname(platz))}, {T("frei")}"><b>{kurz}</b><i aria-hidden="true">{zeichen}</i></a></li>')
-    n, ziel = len(karten), d["ziel"]
-    zeilen, summe = "", 0
-    for i, je in d["folge"].items():
-        monat = je * FOLGEN_JAHR / 12
-        summe += monat
-        zeilen += f'<div><dt>{e(titel[i])}</dt><dd>{geld(monat)}</dd></div>'
-    werte = {"deck": "\n".join(felder), "kasse": zeilen, "kasse-summe": geld(summe), "vergeben": str(n), "ziel": str(ziel), "voll": str(min(n, ziel))}
+    werte = {"deck": "\n".join(felder), "vergeben": str(len(karten)), "plaetze": str(len(FARBEN) * len(WERTE))}
     for k, v in werte.items():
         inhalt = inhalt.replace(f"{{{{{k}}}}}", v)
     return inhalt
@@ -166,10 +164,10 @@ def deckseite(k):
     return f"""<section class="deck-einzeln">
 <img src="../bilder/deck/{platz}.webp" width="420" height="587" alt="{e(k["name"])}. {e(k["wirkung"])} {e(k["spruch"])}">
 <div class="papier">
-<p class="zurueck"><a href="../unterstuetzen.html"><span aria-hidden="true">←</span> {T("Unterstützer-Deck")}</a></p>
+<p class="zurueck"><a href="../community-deck.html"><span aria-hidden="true">←</span> {T("Community-Deck")}</a></p>
 <h1>{e(platzname(platz))}</h1>
-<p class="lead">{T("Diese Karte gehört jemandem, der die Podcasts mitfinanziert.")}</p>
-<p><a class="knopf haupt" href="../unterstuetzen.html">{T("Eigene Karte dazulegen")}</a></p>
+<p class="lead">{T("Eingesandt für das Community-Deck.")}</p>
+<p><a class="knopf haupt" href="../community-deck.html">{T("Eigene Karte dazulegen")}</a></p>
 </div>
 </section>"""
 

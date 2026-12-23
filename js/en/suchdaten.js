@@ -69,8 +69,14 @@ window.SUCHDATEN = [
 {
 "a": "Page",
 "t": "Support",
-"x": "A card of your own in the supporters’ deck: 52 spots, open books, no ads.",
+"x": "Support voluntarily via PayPal.me and see what the podcasts cost.",
 "u": "unterstuetzen.html"
+},
+{
+"a": "Page",
+"t": "Community deck",
+"x": "Design a card and send it in. 20 spots, free of charge.",
+"u": "community-deck.html"
 },
 {
 "a": "Kit",

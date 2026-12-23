@@ -1,4 +1,4 @@
-"""Karten für das Unterstützer-Deck prüfen und aufnehmen.
+"""Karten für das Community-Deck prüfen und aufnehmen.
 
   py -3.14 quelle/deck.py zeigen CODE       prüft den Code und legt eine Vorschau in den Temp-Ordner
   py -3.14 quelle/deck.py aufnehmen CODE    prüft, zeichnet die Bilder und trägt die Karte in deck.json ein
@@ -25,7 +25,7 @@ ZIEL = Q.parent
 DATEI = Q / "deck.json"
 BILDER = ZIEL / "bilder" / "deck"
 ARCHIV = Path.home() / "claudesplayground" / "_archiv" / "ki-werkstatt-deck"
-PLATZ = re.compile(r"(herz|karo|pik|kreuz)-(10|[2-9bdka])")
+PLATZ = re.compile(r"(herz|karo|pik|kreuz)-(10|[bdka])")
 MOTIVE = {"laterne", "schluessel", "kompass", "kanne", "pilz", "boot", "kartenbastler", "nachtschicht", "planer", "abfahrt"}
 RAHMEN = {"klar", "kante", "bogen"}
 FARBEN = {"moos", "petrol", "ziegel", "pflaume", "schiefer"}

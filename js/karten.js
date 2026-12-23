@@ -168,7 +168,7 @@
       .catch(function () { $("meldung").textContent = "Dieses Bild kann der Browser nicht lesen."; }).finally(function () { URL.revokeObjectURL(u); });
   }
 
-  // Unterstützer-Deck: Mit #platz=herz-d wird für einen freien Platz gestaltet. Der Code enthält nur die Felder der Karte,
+  // Community-Deck: Mit #platz=herz-d wird für einen freien Platz gestaltet. Der Code enthält nur die Felder der Karte,
   // quelle/deck.py prüft ihn vor der Aufnahme. Diese Seite überträgt nichts selbst.
   var deckWeg = $("deck-weg"), frei = deckWeg ? JSON.parse(deckWeg.dataset.frei) : {}, platz = "";
   function deckCode() {
@@ -178,7 +178,7 @@
   }
   function deckStand() {
     if (!platz) return;
-    $("deck-mail").href = "mailto:" + deckWeg.dataset.mail + "?subject=" + encodeURIComponent("Unterstützer-Deck: " + frei[platz]) + "&body=" + encodeURIComponent(frei[platz] + ": " + karte.name + "\n\n" + "Bitte diese Zeile stehen lassen:" + "\n" + deckCode() + "\n");
+    $("deck-mail").href = "mailto:" + deckWeg.dataset.mail + "?subject=" + encodeURIComponent("Community-Deck: " + frei[platz]) + "&body=" + encodeURIComponent(frei[platz] + ": " + karte.name + "\n\n" + "Bitte diese Zeile stehen lassen:" + "\n" + deckCode() + "\n");
   }
   function deckWahl() {
     var m = location.hash.match(/^#platz=([a-z]{3,5}-[0-9a-z]{1,2})$/);

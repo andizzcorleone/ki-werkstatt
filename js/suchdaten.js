@@ -69,8 +69,14 @@ window.SUCHDATEN = [
 {
 "a": "Seite",
 "t": "Unterstützen",
-"x": "Eine eigene Karte im Unterstützer-Deck: 52 Plätze, offene Kasse, keine Werbung.",
+"x": "Freiwillig über PayPal.me unterstützen und sehen, was die Podcasts kosten.",
 "u": "unterstuetzen.html"
+},
+{
+"a": "Seite",
+"t": "Community-Deck",
+"x": "Gestalte eine Karte und schick sie ein. 20 Plätze, kostenlos.",
+"u": "community-deck.html"
 },
 {
 "a": "Bausatz",

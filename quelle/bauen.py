@@ -49,11 +49,12 @@ FEST = {
     "ueber-mich": ("Über mich: Andreas und die KI-Werkstatt", "Wer hinter der KI-Werkstatt steckt: Power BI, Fabric und KI-Projekte nach Feierabend.", ["neigen"]),
     "impressum": ("Impressum: KI-Werkstatt", "Impressum", []),
     "datenschutz": ("Datenschutz: KI-Werkstatt", "Datenschutzerklärung", []),
-    "unterstuetzen": ("Unterstützen: KI-Werkstatt", "Eine eigene Karte im Unterstützer-Deck: 52 Plätze, offene Kasse, keine Werbung.", []),
+    "unterstuetzen": ("Unterstützen: KI-Werkstatt", "Freiwillig über PayPal.me unterstützen und sehen, was die Podcasts kosten.", []),
+    "community-deck": ("Community-Deck: KI-Werkstatt", "Gestalte eine Karte und schick sie ein. 20 Plätze, kostenlos.", []),
     "mitmachen": ("Mitmachen: KI-Werkstatt", "Über Themen für neue Podcasts abstimmen und eine Nachricht schicken.", ["mitmachen"]),
     "404": ("Seite nicht gefunden: KI-Werkstatt", "Seite nicht gefunden", []),
 }
-EINSEITIG = ("index", "projekte", "ueber-mich", "impressum", "datenschutz", "unterstuetzen", "mitmachen", "404")  # am PC genau ein Bildschirm
+EINSEITIG = ("index", "projekte", "ueber-mich", "impressum", "datenschutz", "unterstuetzen", "community-deck", "mitmachen", "404")  # am PC genau ein Bildschirm
 OHNE_VORSCHAU = ("impressum", "datenschutz", "404")
 
 
@@ -330,7 +331,7 @@ def projektseite(p, kategorien, projekte):
     inhalt = sprache.seite(p["id"]) if (Q / "seiten" / f"{p['id']}.html").exists() else ""
     # Eine Inhaltsdatei kann das Motiv in der Bühne durch etwas Eigenes ersetzen
     inhalt = schichten.einsetzen(inhalt).replace("{{podcast-hilfe}}", (f'<br><a href="unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else "") + f' <a href="weltlage/feed.xml">{T("RSS-Feed")}</a>')
-    if "<!-- PayPal -->" in inhalt:
+    if "{{email}}" in inhalt:
         inhalt = angaben_einsetzen(inhalt, lies_angaben())
     m = re.match(r"<!-- Bühne -->\n(.*?)<!-- Ende Bühne -->\n", inhalt, re.S)
     if m:
@@ -421,7 +422,7 @@ def schreibe(pfad, titel, beschreibung, inhalt, skripte=(), aktiv="", klasse="",
     if pfad in ("power-bi.html", "weltlage.html"):
         vorschau += f'\n<link rel="alternate" type="application/rss+xml" title="{e(titel)}" href="{pfad[:-5]}/feed.xml">'
     for k, v in {"titel": e(titel), "beschreibung": e(beschreibung), "klasse": klasse, "linkvorschau": vorschau, "robots": robots,
-                 "themenfarbe": "#17312f", "unterstuetzen": (f'<a href="{w}mitmachen.html">{T("Mitmachen")}</a> ' if dienst() else "") + (f'<a href="{w}unterstuetzen.html">{T("Unterstützen")}</a> ' if paypal() else ""),
+                 "themenfarbe": "#17312f", "unterstuetzen": (f'<a href="{w}mitmachen.html">{T("Mitmachen")}</a> ' if dienst() else "") + f'<a href="{w}community-deck.html">{T("Community-Deck")}</a> ' + (f'<a href="{w}unterstuetzen.html">{T("Unterstützen")}</a> ' if paypal() else ""),
                  "skripte": "".join(f'<script src="{w}js/{j}.js"></script>\n' for j in [*skripte, *(["linse"] if 'class="gemalt"' in inhalt else []), *(["drehen"] if "data-dreh=" in inhalt else [])]), "inhalt": inhalt, "wurzel": w, "sprachen": sprache.umschalter(pfad, w, ADRESSE), "andere": sprache.andere(pfad, ADRESSE)}.items():
         s = s.replace(f"{{{{{k}}}}}", v)
     assert "{{" not in s, f"{pfad}: Platzhalter übrig"
@@ -479,7 +480,7 @@ def baue():
         if p["id"] in saetze:
             b = saetze[p["id"]]
             titel, text = f"{werkstatt.s(b['titel'])}: {T('Bausatz')}", T("Drei Fragen beantworten, Prompt mitnehmen. Dazu, was „{}“ gekostet hat und was schiefging.").format(p["titel"])
-            schreibe(f"bausatz/{p['id']}.html", titel, text, werkstatt.bausatz(p, b, paypal()), ["bausatz"], "projekte", "seite-bausatz einseitig", linkvorschau(f"bausatz/{p['id']}.html", titel, text))
+            schreibe(f"bausatz/{p['id']}.html", titel, text, werkstatt.bausatz(p, b), ["bausatz"], "projekte", "seite-bausatz einseitig", linkvorschau(f"bausatz/{p['id']}.html", titel, text))
         for i, f in enumerate(p.get("liste", [])):
             soll.add(f["url"])
             titel = f"{f['titel']}: {p['titel']}"
@@ -487,10 +488,9 @@ def baue():
                      linkvorschau(f["url"], titel, f["kurz"], bild))
             if not (ZIEL / "audio" / f["datei"]).exists():
                 print("Hinweis: nicht im Repo:", f["datei"])
-    if paypal():
-        for k in werkstatt.deck()["karten"]:
-            titel = f"{werkstatt.platzname(k['platz'])}: KI-Werkstatt"
-            schreibe(f"deck/{k['platz']}.html", titel, k["name"], werkstatt.deckseite(k), klasse="seite-deck einseitig", vorschau=linkvorschau(f"deck/{k['platz']}.html", titel, k["name"], "deck/" + k["platz"]))
+    for k in werkstatt.deck()["karten"]:
+        titel = f"{werkstatt.platzname(k['platz'])}: KI-Werkstatt"
+        schreibe(f"deck/{k['platz']}.html", titel, k["name"], werkstatt.deckseite(k), klasse="seite-deck einseitig", vorschau=linkvorschau(f"deck/{k['platz']}.html", titel, k["name"], "deck/" + k["platz"]))
     werkstatt.feeds(projekte, ADRESSE, angaben)
     sprache.skripte(ZIEL)
     (ZIEL / "js" / ("" if sprache.IST == "de" else "en") / "suchdaten.js").write_text(suchdaten(projekte), encoding="utf-8", newline="\n")
