@@ -63,7 +63,7 @@ Abstimmung und Zuschriften laufen über einen getrennten Dienst (`claudesplaygro
 
 ## Neue Folge ergänzen
 1. MP3 nach `audio/` legen, zum Beispiel `daten-update-2027-kw02.mp3`. Jahr und Woche im Dateinamen bestimmen Adresse und Reihenfolge.
-2. In `quelle/folgen.json` einen Eintrag ergänzen. Kapitel stehen als `[Sekunde, Titel]` unter `kapitel`, sie sind freiwillig.
+2. In `quelle/folgen.json` einen Eintrag ergänzen. Kapitel stehen als `[Sekunde, Titel]` unter `kapitel`, sie sind freiwillig. Genauere Titel für Spotify und Apple stehen je Sprache in `quelle/kapitel.json` (höchstens 40 Zeichen, so viele wie Kapitel). Fehlen sie, gelten die Namen aus dem Player. Das gilt auch für neue Weltlage-Folgen, dort mit der Kennung der Folge.
 3. `py -3.14 quelle/wellen.py` berechnet die Wellenform.
 4. `python quelle/bauen.py` ausführen und die geänderten Seiten committen.
 

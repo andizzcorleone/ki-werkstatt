@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:psc="http://podlove.org/simple-chapters">
 <channel>
 <title>Weltlage: Ein Konflikt, eine Karte</title>
 <link>https://andizzcorleone.github.io/ki-werkstatt/weltlage.html</link>
@@ -14,23 +14,53 @@
 <itunes:type>episodic</itunes:type>
 <item>
 <title>G20 in Miami: Gipfel im Golfresort</title>
-<description>Südafrika ausgeladen, Putin per Video, kein Wort zum Klima: Was der G20-Gipfel in Miami über die Weltordnung verrät. Text und Stimmen stammen von einer KI. Quellen: https://andizzcorleone.github.io/ki-werkstatt/weltlage.html#folge-2026-kw52-g20</description>
+<description><![CDATA[<p>Südafrika ausgeladen, Putin per Video, kein Wort zum Klima: Was der G20-Gipfel in Miami über die Weltordnung verrät. Text und Stimmen stammen von einer KI.</p>
+<p>00:00 Gipfel im Golfresort<br/>
+01:29 Doral und die G20 in Zahlen<br/>
+03:29 Von der Finanzrunde zum Gipfel<br/>
+05:59 Brasilien, Peking und Putin<br/>
+08:59 Drei Szenarien für die G20<br/>
+10:36 Regeln, die niemand aufschrieb</p>
+<p>Quellen: <a href="https://andizzcorleone.github.io/ki-werkstatt/weltlage.html#folge-2026-kw52-g20">https://andizzcorleone.github.io/ki-werkstatt/weltlage.html#folge-2026-kw52-g20</a></p>]]></description>
 <link>https://andizzcorleone.github.io/ki-werkstatt/weltlage.html#folge-2026-kw52-g20</link>
 <guid isPermaLink="false">ki-werkstatt-weltlage-de-2026-kw52-g20</guid>
 <pubDate>Tue, 22 Dec 2026 06:00:00 +0000</pubDate>
 <enclosure url="https://andizzcorleone.github.io/ki-werkstatt/weltlage-atlas/audio/2026-kw52-g20.mp3" length="4140446" type="audio/mpeg"/>
 <itunes:duration>690</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
+<psc:chapters version="1.2">
+<psc:chapter start="00:00:00" title="Gipfel im Golfresort"/>
+<psc:chapter start="00:01:29" title="Doral und die G20 in Zahlen"/>
+<psc:chapter start="00:03:29" title="Von der Finanzrunde zum Gipfel"/>
+<psc:chapter start="00:05:59" title="Brasilien, Peking und Putin"/>
+<psc:chapter start="00:08:59" title="Drei Szenarien für die G20"/>
+<psc:chapter start="00:10:36" title="Regeln, die niemand aufschrieb"/>
+</psc:chapters>
 </item>
 <item>
 <title>Die Explosion von Barič</title>
-<description>Ein Sprengstoffwerk bei Belgrad explodiert, US-Dienste verdächtigen Moskau. Warum Europas Munition an wenigen Fabriken hängt. Text und Stimmen stammen von einer KI. Quellen: https://andizzcorleone.github.io/ki-werkstatt/weltlage.html#folge-2026-kw52-baric</description>
+<description><![CDATA[<p>Ein Sprengstoffwerk bei Belgrad explodiert, US-Dienste verdächtigen Moskau. Warum Europas Munition an wenigen Fabriken hängt. Text und Stimmen stammen von einer KI.</p>
+<p>00:00 Explosionen in der Nacht<br/>
+02:16 Mitten unter NATO-Staaten<br/>
+04:20 Vrbětice und Einheit 29155<br/>
+06:53 Unterhalb der Kriegsschwelle<br/>
+09:57 Drei Szenarien<br/>
+11:28 Wenige Werke, viel Risiko</p>
+<p>Quellen: <a href="https://andizzcorleone.github.io/ki-werkstatt/weltlage.html#folge-2026-kw52-baric">https://andizzcorleone.github.io/ki-werkstatt/weltlage.html#folge-2026-kw52-baric</a></p>]]></description>
 <link>https://andizzcorleone.github.io/ki-werkstatt/weltlage.html#folge-2026-kw52-baric</link>
 <guid isPermaLink="false">ki-werkstatt-weltlage-de-2026-kw52-baric</guid>
 <pubDate>Tue, 22 Dec 2026 06:00:00 +0000</pubDate>
 <enclosure url="https://andizzcorleone.github.io/ki-werkstatt/weltlage-atlas/audio/2026-kw52-baric.mp3" length="4447444" type="audio/mpeg"/>
 <itunes:duration>741</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
+<psc:chapters version="1.2">
+<psc:chapter start="00:00:00" title="Explosionen in der Nacht"/>
+<psc:chapter start="00:02:16" title="Mitten unter NATO-Staaten"/>
+<psc:chapter start="00:04:20" title="Vrbětice und Einheit 29155"/>
+<psc:chapter start="00:06:53" title="Unterhalb der Kriegsschwelle"/>
+<psc:chapter start="00:09:57" title="Drei Szenarien"/>
+<psc:chapter start="00:11:28" title="Wenige Werke, viel Risiko"/>
+</psc:chapters>
 </item>
 </channel>
 </rss>

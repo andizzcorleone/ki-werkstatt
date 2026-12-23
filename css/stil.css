@@ -769,7 +769,8 @@ button.sp-play { min-width: 0; min-height: 0; }
 .deck-einzeln { width: min(100% - 2.5rem, 52rem); margin: 1.5rem auto; display: grid; gap: 1.6rem; justify-items: center; } .deck-einzeln > img { display: block; width: min(100%, 20rem); height: auto; border-radius: 14px; box-shadow: 0 20px 30px -10px #000b; } @media (min-width: 52rem) { .deck-einzeln { grid-template-columns: auto 1fr; align-items: center; } } .schirm .seite-deck main { display: grid; align-items: center; }
 .deck-beispiel { float: right; width: 6.2rem; height: auto; margin: 0 -.3rem .4rem 1rem; border-radius: 5px; rotate: 5deg; box-shadow: 0 8px 14px -4px #000a; }
 .schirm .deck-seite { grid-template-columns: 27rem minmax(0, 1fr); } @media (max-height: 720px) { .schirm .deck-beispiel { width: 4.6rem; } }
-.ki a + a, .atlas-weg a + a { margin-left: .8rem; }
+.ki a, .atlas-weg a { margin-right: .8rem; white-space: nowrap; }
+@media (max-width: 800px) { .ki a, .atlas-weg a { display: inline-block; padding: .45rem 0; } }
 .felder .deck-weg { grid-column: 1 / -1; } .schirm .seite-karten .werkbank.fuers-deck { height: auto; min-height: calc(100vh - var(--kopf)); } .schirm .deck-weg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 0 2rem; align-items: center; } .schirm .deck-weg[hidden] { display: none; } .schirm .deck-weg label { margin: 0; } .schirm .deck-weg .knoepfe { margin: .3rem 0; } .fuers-deck .vorschau #merken { display: none; } @media (max-height: 720px) { .schirm .felder .deck-weg { margin-top: 0; padding: .7rem 1rem; } .schirm .deck-weg .knoepfe { margin: .5rem 0; } .schirm .fuers-deck fieldset { margin-bottom: .6rem; } }
 
 /* Mitmachen: Abstimmung und Zuschriften, nur mit eingetragenem Dienst */

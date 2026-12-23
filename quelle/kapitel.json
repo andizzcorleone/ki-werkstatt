@@ -1,0 +1,26 @@
+{
+  "daten-update-2026-kw52.mp3": {
+    "de": ["Die Themen der Woche", "Power BI: Apps per Chat, R und Python", "Fabric: Kataloge anbinden", "Leerzeilen in Direct Lake", "Databricks: Suche und Decisions API", "Zum Ausprobieren"],
+    "en": ["This week's topics", "Power BI: apps by chat, R and Python", "Fabric: connecting catalogs", "Blank rows in Direct Lake", "Databricks: search and Decisions API", "Things to try"]
+  },
+  "daten-update-2026-kw51.mp3": {
+    "de": ["Die Themen der Woche", "Power BI: Umstellung beim Copilot", "Fabric: Abrechnung nach Bedarf", "DirectQuery schneller machen", "Semantic Views und Genie Code", "Zum Ausprobieren"]
+  },
+  "daten-update-2026-kw50.mp3": {
+    "de": ["Die Themen der Woche", "Power BI: genauere Refresh-Zeiten", "Fabric: die neue Metadata Sync", "Notebooks und leere Datumswerte", "Databricks: Iceberg und Lakebase", "Zum Ausprobieren"]
+  },
+  "daten-update-2026-kw49.mp3": {
+    "de": ["Die Themen der Woche", "Power BI: Verbindungen absichern", "Fabric: Zahlen nach Verbrauch", "Action.Try in Dataflows", "Semantik mit Apache Ossie", "Zum Ausprobieren"]
+  },
+  "daten-update-2026-kw48.mp3": {
+    "de": ["Die Themen der Woche", "Power BI: Apps und Copilot", "Fabric: HorizonDB und Governance", "Volltextsuche in DAX", "Databricks: Genie ZeroOps", "Zum Ausprobieren"]
+  },
+  "2026-kw52-g20": {
+    "de": ["Gipfel im Golfresort", "Doral und die G20 in Zahlen", "Von der Finanzrunde zum Gipfel", "Brasilien, Peking und Putin", "Drei Szenarien für die G20", "Regeln, die niemand aufschrieb"],
+    "en": ["Summit at the golf resort", "Doral and the G20 in numbers", "From finance round to summit", "Brazil, Beijing and Putin", "Three scenarios for the G20", "Rules nobody has written down"]
+  },
+  "2026-kw52-baric": {
+    "de": ["Explosionen in der Nacht", "Mitten unter NATO-Staaten", "Vrbětice und Einheit 29155", "Unterhalb der Kriegsschwelle", "Drei Szenarien", "Wenige Werke, viel Risiko"],
+    "en": ["Explosions in the night", "Surrounded by NATO countries", "Vrbětice and Unit 29155", "Below the threshold of war", "Three scenarios", "Few plants, high risk"]
+  }
+}

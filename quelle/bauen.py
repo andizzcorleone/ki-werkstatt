@@ -268,7 +268,7 @@ def spieler(p, f, w=""):
     return f"""<div class="spieler" data-folge="{f["id"]}" data-titel="{e(f["titel"])}" data-url="{f["url"]}" data-sendung="{e(p["sendung"])}" data-dauer="{sekunden(f["dauer"])}" data-welle="{f.get("welle", "")}" data-kapitel="{kapitel}">
 <audio controls preload="none" src="{w}audio/{e(f["datei"])}" data-datei="{e(f["datei"])}" aria-label="{T("Folge KW {} anhören").format(f["kw"])}"></audio>
 <p class="audio-fehler" hidden>{T("Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.")}</p>
-<p class="ki">{e(p["stimmen"])}{" This episode is in German." if f["deutscher_ton"] else ""}{f' <a href="{w}unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else ""} <a href="{w}{p["id"]}/feed.xml">{T("RSS-Feed")}</a></p>
+<p class="ki">{e(p["stimmen"])}{" This episode is in German." if f["deutscher_ton"] else ""}{f' <a href="{w}unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else ""} <a href="{w}{p["id"]}/feed.xml">{T("RSS-Feed")}</a>{werkstatt.themenlink(p["sendung"], lies_angaben().get("email", ""))}</p>
 </div>"""
 
 
@@ -341,7 +341,7 @@ def projektseite(p, kategorien, projekte):
     rechts = ""
     inhalt = sprache.seite(p["id"]) if (Q / "seiten" / f"{p['id']}.html").exists() else ""
     # Eine Inhaltsdatei kann das Motiv in der Bühne durch etwas Eigenes ersetzen
-    inhalt = schichten.einsetzen(inhalt).replace("{{podcast-hilfe}}", (f'<br><a href="unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else "") + f' <a href="weltlage/feed.xml">{T("RSS-Feed")}</a>')
+    inhalt = schichten.einsetzen(inhalt).replace("{{podcast-hilfe}}", (f'<br><a href="unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else "") + f' <a href="weltlage/feed.xml">{T("RSS-Feed")}</a>' + werkstatt.themenlink("Weltlage", lies_angaben().get("email", "")))
     if "{{email}}" in inhalt:
         inhalt = angaben_einsetzen(inhalt, lies_angaben())
     m = re.match(r"<!-- Bühne -->\n(.*?)<!-- Ende Bühne -->\n", inhalt, re.S)

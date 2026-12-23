@@ -11,6 +11,7 @@ import re
 import sys
 from email.utils import format_datetime
 from pathlib import Path
+from urllib.parse import quote
 
 import schichten
 import sprache
@@ -174,30 +175,60 @@ def deckseite(k):
 
 # ---------- Podcast-Feeds ----------
 
+def feedkapitel(schluessel, kapitel, dauer):
+    """[[Sekunde, Titel]] für die Feeds. Genauere Titel stehen in quelle/kapitel.json, sonst gelten die Namen aus dem Player.
+    Spotify und Apple verlangen mindestens drei Kapitel, das erste bei 00:00, Spotify dazu 30 Sekunden Abstand."""
+    if not kapitel:
+        return []
+    titel = lies("kapitel.json").get(schluessel, {}).get(sprache.IST)
+    if titel and len(titel) != len(kapitel):
+        sys.exit(f"quelle/kapitel.json: {schluessel} ({sprache.IST}) hat {len(titel)} Titel für {len(kapitel)} Kapitel")
+    liste = [[round(s), n] for s, n in zip([k[0] for k in kapitel], titel or [k[1] for k in kapitel])]
+    zeiten = [s for s, _ in liste] + [dauer]
+    if len(liste) < 3 or zeiten[0] != 0 or any(b - a < 30 for a, b in zip(zeiten, zeiten[1:])):
+        sys.exit(f"Kapitel von {schluessel} passen nicht zu den Vorgaben von Spotify und Apple: {liste}")
+    for _, n in liste:
+        if len(n) > 40:
+            sys.exit(f"Kapiteltitel über 40 Zeichen ({schluessel}): {n}")
+    return liste
+
+
+def themenlink(sendung, email):
+    """Vorbereitete E-Mail, mit der Hörer ein Thema vorschlagen."""
+    if not email:
+        return ""
+    betreff, text = T("Thema für {}").format(sendung), T("Mein Thema oder meine Frage:") + "\r\n\r\n"
+    return f' <a href="mailto:{html.escape(email)}?subject={quote(betreff)}&amp;body={quote(text)}">{T("Thema vorschlagen")}</a>'
+
+
 def feed(name, titel, beschreibung, seite, cover, kategorie, folgen, adresse, autor, email):
-    """RSS für Podcast-Apps. folgen: (Kennung, Titel, Text, Adresse, Datei, Sekunden, Datum)"""
+    """RSS für Podcast-Apps. folgen: (Kennung, Titel, Text, Adresse, Datei, Sekunden, Datum, Kapitel)"""
     x = lambda t: html.escape(str(t), quote=True)
     basis = adresse + ("" if sprache.IST == "de" else "en/")
     haupt, unter = kategorie
     kat = f'<itunes:category text="{haupt}">' + (f'<itunes:category text="{unter}"/>' if unter else "") + "</itunes:category>"
     teile = []
-    for kennung, t, text, url, datei, sek, tag in folgen:
+    for kennung, t, text, url, datei, sek, tag, kapitel in folgen:
         pfad = ZIEL / datei
         if not pfad.exists():
             sys.exit(f"Feed {name}: {datei} fehlt")
+        zeit = lambda s: f"{s // 60:02}:{s % 60:02}"
+        zeilen = "<br/>\n".join(f"{zeit(s)} {html.escape(n, quote=False)}" for s, n in kapitel)
+        marken = "".join(f'\n<psc:chapter start="00:{zeit(s)}" title="{x(n)}"/>' for s, n in kapitel)
         teile.append(f"""<item>
 <title>{x(t)}</title>
-<description>{x(text)} {x(T("Text und Stimmen stammen von einer KI."))} {x(T("Quellen"))}: {x(basis + url)}</description>
+<description><![CDATA[<p>{html.escape(text, quote=False)} {x(T("Text und Stimmen stammen von einer KI."))}</p>
+{f"<p>{zeilen}</p>{chr(10)}" if kapitel else ""}<p>{x(T("Quellen"))}: <a href="{x(basis + url)}">{x(basis + url)}</a></p>]]></description>
 <link>{x(basis + url)}</link>
 <guid isPermaLink="false">ki-werkstatt-{x(name)}-{sprache.IST}-{x(kennung)}</guid>
 <pubDate>{format_datetime(dt.datetime(tag.year, tag.month, tag.day, 6, tzinfo=dt.timezone.utc))}</pubDate>
 <enclosure url="{x(adresse + datei)}" length="{pfad.stat().st_size}" type="audio/mpeg"/>
 <itunes:duration>{round(sek)}</itunes:duration>
-<itunes:explicit>false</itunes:explicit>
+<itunes:explicit>false</itunes:explicit>{f'{chr(10)}<psc:chapters version="1.2">{marken}{chr(10)}</psc:chapters>' if kapitel else ""}
 </item>""")
     besitz = f"\n<itunes:owner><itunes:name>{x(autor)}</itunes:name><itunes:email>{x(email)}</itunes:email></itunes:owner>" if email else ""
     text = f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:psc="http://podlove.org/simple-chapters">
 <channel>
 <title>{x(titel)}</title>
 <link>{x(basis + seite)}</link>
@@ -230,7 +261,7 @@ def feeds(projekte, adresse, angaben):
     for p in projekte:
         if p["vorlage"] == "podcast":
             roh = {f["datei"]: f for f in lies(p["folgen"])}
-            liste = [(f["id"], f["titel"], f["kurz"], f["url"], "audio/" + f["datei"], sekunden(f["dauer"]), tag(roh[f["schluessel"]]["datum"]))
+            liste = [(f["id"], f["titel"], f["kurz"], f["url"], "audio/" + f["datei"], sekunden(f["dauer"]), tag(roh[f["schluessel"]]["datum"]), feedkapitel(f["schluessel"], f.get("kapitel"), sekunden(f["dauer"])))
                      for f in p["liste"] if not f["deutscher_ton"]]
             feed(p["id"], p["sendung"], p["beschreibung"], p["id"] + ".html", p["id"], ("Technology", ""), liste, adresse, angaben.get("name", ""), angaben.get("email", ""))
         elif p["id"] == "weltlage":
@@ -238,7 +269,7 @@ def feeds(projekte, adresse, angaben):
             ordner = "" if sprache.IST == "de" else "en/"
             for f in schichten.lies("data/serie.json")["episodes"]:
                 ton = schichten.lies("data/folgen/" + f["id"] + ".json")
-                liste.append((f["id"], f["title"], f["teaser"], "weltlage.html#folge-" + f["id"], ordner + "weltlage-atlas/" + ton["audio"], f["duration"], dt.date.fromisoformat(f["date"])))
+                liste.append((f["id"], f["title"], f["teaser"], "weltlage.html#folge-" + f["id"], ordner + "weltlage-atlas/" + ton["audio"], f["duration"], dt.date.fromisoformat(f["date"]), feedkapitel(f["id"], [[s, n] for n, s in ton["chapters"]], f["duration"])))
             feed(p["id"], T("Weltlage: Ein Konflikt, eine Karte"), p["beschreibung"], "weltlage.html", p["id"], ("News", "Politics"), liste, adresse, angaben.get("name", ""), angaben.get("email", ""))   # Zusatz, weil es schon einen anderen Podcast „Weltlage“ gibt
 
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:psc="http://podlove.org/simple-chapters">
 <channel>
 <title>Daten-Update</title>
 <link>https://andizzcorleone.github.io/ki-werkstatt/power-bi.html</link>
@@ -14,53 +14,128 @@
 <itunes:type>episodic</itunes:type>
 <item>
 <title>R- und Python-Visuals laufen aus, Kataloge rücken zusammen</title>
-<description>Eine Frist im Mai 2027, Apps per Chat aus dem semantischen Modell und eine Falle bei leeren Zeilen in Direct Lake. Text und Stimmen stammen von einer KI. Quellen: https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw52.html</description>
+<description><![CDATA[<p>Eine Frist im Mai 2027, Apps per Chat aus dem semantischen Modell und eine Falle bei leeren Zeilen in Direct Lake. Text und Stimmen stammen von einer KI.</p>
+<p>00:00 Die Themen der Woche<br/>
+01:20 Power BI: Apps per Chat, R und Python<br/>
+07:18 Fabric: Kataloge anbinden<br/>
+14:10 Leerzeilen in Direct Lake<br/>
+16:21 Databricks: Suche und Decisions API<br/>
+17:02 Zum Ausprobieren</p>
+<p>Quellen: <a href="https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw52.html">https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw52.html</a></p>]]></description>
 <link>https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw52.html</link>
 <guid isPermaLink="false">ki-werkstatt-power-bi-de-2026-kw52</guid>
 <pubDate>Mon, 21 Dec 2026 06:00:00 +0000</pubDate>
 <enclosure url="https://andizzcorleone.github.io/ki-werkstatt/audio/daten-update-2026-kw52.mp3" length="13031105" type="audio/mpeg"/>
 <itunes:duration>1086</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
+<psc:chapters version="1.2">
+<psc:chapter start="00:00:00" title="Die Themen der Woche"/>
+<psc:chapter start="00:01:20" title="Power BI: Apps per Chat, R und Python"/>
+<psc:chapter start="00:07:18" title="Fabric: Kataloge anbinden"/>
+<psc:chapter start="00:14:10" title="Leerzeilen in Direct Lake"/>
+<psc:chapter start="00:16:21" title="Databricks: Suche und Decisions API"/>
+<psc:chapter start="00:17:02" title="Zum Ausprobieren"/>
+</psc:chapters>
 </item>
 <item>
 <title>Der eigenständige Power BI Copilot verschwindet</title>
-<description>Neue Copilot-Standards, Auslastung im Warehouse sichtbar gemacht und eine Einstellung, die DirectQuery beschleunigen kann. Text und Stimmen stammen von einer KI. Quellen: https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw51.html</description>
+<description><![CDATA[<p>Neue Copilot-Standards, Auslastung im Warehouse sichtbar gemacht und eine Einstellung, die DirectQuery beschleunigen kann. Text und Stimmen stammen von einer KI.</p>
+<p>00:00 Die Themen der Woche<br/>
+01:11 Power BI: Umstellung beim Copilot<br/>
+05:51 Fabric: Abrechnung nach Bedarf<br/>
+14:41 DirectQuery schneller machen<br/>
+17:27 Semantic Views und Genie Code<br/>
+18:26 Zum Ausprobieren</p>
+<p>Quellen: <a href="https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw51.html">https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw51.html</a></p>]]></description>
 <link>https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw51.html</link>
 <guid isPermaLink="false">ki-werkstatt-power-bi-de-2026-kw51</guid>
 <pubDate>Mon, 14 Dec 2026 06:00:00 +0000</pubDate>
 <enclosure url="https://andizzcorleone.github.io/ki-werkstatt/audio/daten-update-2026-kw51.mp3" length="13815382" type="audio/mpeg"/>
 <itunes:duration>1151</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
+<psc:chapters version="1.2">
+<psc:chapter start="00:00:00" title="Die Themen der Woche"/>
+<psc:chapter start="00:01:11" title="Power BI: Umstellung beim Copilot"/>
+<psc:chapter start="00:05:51" title="Fabric: Abrechnung nach Bedarf"/>
+<psc:chapter start="00:14:41" title="DirectQuery schneller machen"/>
+<psc:chapter start="00:17:27" title="Semantic Views und Genie Code"/>
+<psc:chapter start="00:18:26" title="Zum Ausprobieren"/>
+</psc:chapters>
 </item>
 <item>
 <title>Neue Zeilen nach Sekunden: die Metadata Sync ist da</title>
-<description>Der SQL Analytics Endpoint aktualisiert sich selbst, Refreshes laufen minutengenau und leere Datumswerte bekommen einen Platzhalter. Text und Stimmen stammen von einer KI. Quellen: https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw50.html</description>
+<description><![CDATA[<p>Der SQL Analytics Endpoint aktualisiert sich selbst, Refreshes laufen minutengenau und leere Datumswerte bekommen einen Platzhalter. Text und Stimmen stammen von einer KI.</p>
+<p>00:00 Die Themen der Woche<br/>
+01:18 Power BI: genauere Refresh-Zeiten<br/>
+05:06 Fabric: die neue Metadata Sync<br/>
+12:10 Notebooks und leere Datumswerte<br/>
+15:13 Databricks: Iceberg und Lakebase<br/>
+16:17 Zum Ausprobieren</p>
+<p>Quellen: <a href="https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw50.html">https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw50.html</a></p>]]></description>
 <link>https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw50.html</link>
 <guid isPermaLink="false">ki-werkstatt-power-bi-de-2026-kw50</guid>
 <pubDate>Mon, 07 Dec 2026 06:00:00 +0000</pubDate>
 <enclosure url="https://andizzcorleone.github.io/ki-werkstatt/audio/daten-update-2026-kw50.mp3" length="12426732" type="audio/mpeg"/>
 <itunes:duration>1035</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
+<psc:chapters version="1.2">
+<psc:chapter start="00:00:00" title="Die Themen der Woche"/>
+<psc:chapter start="00:01:18" title="Power BI: genauere Refresh-Zeiten"/>
+<psc:chapter start="00:05:06" title="Fabric: die neue Metadata Sync"/>
+<psc:chapter start="00:12:10" title="Notebooks und leere Datumswerte"/>
+<psc:chapter start="00:15:13" title="Databricks: Iceberg und Lakebase"/>
+<psc:chapter start="00:16:17" title="Zum Ausprobieren"/>
+</psc:chapters>
 </item>
 <item>
 <title>Fabric ohne feste Kapazität, mit Kleingedrucktem</title>
-<description>F0 und On-Demand-Abrechnung, Schutz vor ungewolltem Datenabfluss und E-Mails, die trotz Tippfehler ankommen. Text und Stimmen stammen von einer KI. Quellen: https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw49.html</description>
+<description><![CDATA[<p>F0 und On-Demand-Abrechnung, Schutz vor ungewolltem Datenabfluss und E-Mails, die trotz Tippfehler ankommen. Text und Stimmen stammen von einer KI.</p>
+<p>00:00 Die Themen der Woche<br/>
+01:48 Power BI: Verbindungen absichern<br/>
+07:35 Fabric: Zahlen nach Verbrauch<br/>
+15:22 Action.Try in Dataflows<br/>
+17:20 Semantik mit Apache Ossie<br/>
+18:52 Zum Ausprobieren</p>
+<p>Quellen: <a href="https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw49.html">https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw49.html</a></p>]]></description>
 <link>https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw49.html</link>
 <guid isPermaLink="false">ki-werkstatt-power-bi-de-2026-kw49</guid>
 <pubDate>Mon, 30 Nov 2026 06:00:00 +0000</pubDate>
 <enclosure url="https://andizzcorleone.github.io/ki-werkstatt/audio/daten-update-2026-kw49.mp3" length="14213190" type="audio/mpeg"/>
 <itunes:duration>1184</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
+<psc:chapters version="1.2">
+<psc:chapter start="00:00:00" title="Die Themen der Woche"/>
+<psc:chapter start="00:01:48" title="Power BI: Verbindungen absichern"/>
+<psc:chapter start="00:07:35" title="Fabric: Zahlen nach Verbrauch"/>
+<psc:chapter start="00:15:22" title="Action.Try in Dataflows"/>
+<psc:chapter start="00:17:20" title="Semantik mit Apache Ossie"/>
+<psc:chapter start="00:18:52" title="Zum Ausprobieren"/>
+</psc:chapters>
 </item>
 <item>
 <title>Nach der Ignite: Governance zieht in den OneLake-Katalog</title>
-<description>Apps im Desktop, serverloses PostgreSQL in Fabric und eine Volltextsuche, die „phone“ nicht mit „headphones“ verwechselt. Text und Stimmen stammen von einer KI. Quellen: https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw48.html</description>
+<description><![CDATA[<p>Apps im Desktop, serverloses PostgreSQL in Fabric und eine Volltextsuche, die „phone“ nicht mit „headphones“ verwechselt. Text und Stimmen stammen von einer KI.</p>
+<p>00:00 Die Themen der Woche<br/>
+01:22 Power BI: Apps und Copilot<br/>
+05:55 Fabric: HorizonDB und Governance<br/>
+10:39 Volltextsuche in DAX<br/>
+12:42 Databricks: Genie ZeroOps<br/>
+13:52 Zum Ausprobieren</p>
+<p>Quellen: <a href="https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw48.html">https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw48.html</a></p>]]></description>
 <link>https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw48.html</link>
 <guid isPermaLink="false">ki-werkstatt-power-bi-de-2026-kw48</guid>
 <pubDate>Mon, 23 Nov 2026 06:00:00 +0000</pubDate>
 <enclosure url="https://andizzcorleone.github.io/ki-werkstatt/audio/daten-update-2026-kw48.mp3" length="10694201" type="audio/mpeg"/>
 <itunes:duration>891</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
+<psc:chapters version="1.2">
+<psc:chapter start="00:00:00" title="Die Themen der Woche"/>
+<psc:chapter start="00:01:22" title="Power BI: Apps und Copilot"/>
+<psc:chapter start="00:05:55" title="Fabric: HorizonDB und Governance"/>
+<psc:chapter start="00:10:39" title="Volltextsuche in DAX"/>
+<psc:chapter start="00:12:42" title="Databricks: Genie ZeroOps"/>
+<psc:chapter start="00:13:52" title="Zum Ausprobieren"/>
+</psc:chapters>
 </item>
 </channel>
 </rss>

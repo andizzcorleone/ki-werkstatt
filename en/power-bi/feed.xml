@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:psc="http://podlove.org/simple-chapters">
 <channel>
 <title>Power BI Update</title>
 <link>https://andizzcorleone.github.io/ki-werkstatt/en/power-bi.html</link>
@@ -14,13 +14,28 @@
 <itunes:type>episodic</itunes:type>
 <item>
 <title>R and Python visuals are being retired, catalogs move closer together</title>
-<description>A deadline in May 2027, apps by chat from the semantic model, and a trap with blank rows in Direct Lake. Text and voices are made by an AI. Sources: https://andizzcorleone.github.io/ki-werkstatt/en/power-bi/2026-kw52.html</description>
+<description><![CDATA[<p>A deadline in May 2027, apps by chat from the semantic model, and a trap with blank rows in Direct Lake. Text and voices are made by an AI.</p>
+<p>00:00 This week's topics<br/>
+01:13 Power BI: apps by chat, R and Python<br/>
+06:59 Fabric: connecting catalogs<br/>
+13:22 Blank rows in Direct Lake<br/>
+15:06 Databricks: search and Decisions API<br/>
+15:47 Things to try</p>
+<p>Sources: <a href="https://andizzcorleone.github.io/ki-werkstatt/en/power-bi/2026-kw52.html">https://andizzcorleone.github.io/ki-werkstatt/en/power-bi/2026-kw52.html</a></p>]]></description>
 <link>https://andizzcorleone.github.io/ki-werkstatt/en/power-bi/2026-kw52.html</link>
 <guid isPermaLink="false">ki-werkstatt-power-bi-en-2026-kw52</guid>
 <pubDate>Mon, 21 Dec 2026 06:00:00 +0000</pubDate>
 <enclosure url="https://andizzcorleone.github.io/ki-werkstatt/audio/daten-update-2026-kw52-en.mp3" length="12077534" type="audio/mpeg"/>
 <itunes:duration>1006</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
+<psc:chapters version="1.2">
+<psc:chapter start="00:00:00" title="This week&#x27;s topics"/>
+<psc:chapter start="00:01:13" title="Power BI: apps by chat, R and Python"/>
+<psc:chapter start="00:06:59" title="Fabric: connecting catalogs"/>
+<psc:chapter start="00:13:22" title="Blank rows in Direct Lake"/>
+<psc:chapter start="00:15:06" title="Databricks: search and Decisions API"/>
+<psc:chapter start="00:15:47" title="Things to try"/>
+</psc:chapters>
 </item>
 </channel>
 </rss>
