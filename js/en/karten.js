@@ -194,7 +194,7 @@
     var mit = karte.motiv === "eigen", datei = "karte-" + platz + ".txt";
     deckWeg.classList.toggle("mit-bild", mit);
     $("deck-mail").textContent = mit ? "2. Open email" : "Send by email";
-    sag(mit ? "Save first, then attach the file to the email." : "No email app? Copy the code and send it to " + deckWeg.dataset.mail + ".");
+    sag(mit ? "The text file contains your card as code. Save it first, then attach it to the email." : "No email app? Copy the code and send it to " + deckWeg.dataset.mail + ".");
     $("deck-mail").href = "mailto:" + deckWeg.dataset.mail + "?subject=" + encodeURIComponent("Community deck: " + frei[platz]) + "&body=" + encodeURIComponent(frei[platz] + ": " + karte.name + "\n\n" + (mit ? "Please attach this file: " + datei : "Please leave this line as it is:" + "\n" + deckCode()) + "\n");
   }
   function erlaubt(ev) {
@@ -228,7 +228,7 @@
       deckBild().then(function (b) {
         var a = document.createElement("a"), u = URL.createObjectURL(new Blob([kopf + "." + b], { type: "text/plain" }));
         a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 10000);
-        sag("Saved as " + name + ". Now attach it to the email.");
+        sag("Saved as " + name + ". It contains your card as code. Now attach it to the email.");
       }).catch(function () { sag("The picture could not be packed. Please try another one."); });
     });
   }
