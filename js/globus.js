@@ -215,6 +215,7 @@
   function maleUebersicht(sicht) {
     var orte = []; if (sicht <= 0) return; grund = 0;
     folgen.forEach(function (f) {
+      f.orte.forEach(function (o) { o.da = false; }); if (f.aus) return;
       var an = f === wahl, ton = [TON.rot, TON.petrol, TON.lila][f.i % 3]; g.globalAlpha = sicht * (an ? 1 : 0.35);
       f.boegen.forEach(function (b) { strich(b, 1, true, an ? 5 : 3, "#fffaf0b0"); strich(b, 1, true, an ? 2.6 : 1.6, ton); });
       f.orte.forEach(function (o) { var q = dreh(o.p); o.da = q[2] > 0.04; o.x = q[0]; o.y = q[1]; if (o.da) orte[an ? "unshift" : "push"]({ o: o, an: an, ton: ton }); });
@@ -291,9 +292,24 @@
     [].forEach.call(f.ol.children, function (li, k) { li.firstElementChild.addEventListener("click", function () { springe(f.halte.findIndex(function (h) { return h.k === k; })); }); });
   });
 
+  // Drei Folgen auf einmal, ältere über Blättern. Liste, Folgenwahl und Schauplätze zeigen immer dieselben drei
+  var JE = 3, blatt = 0, neuer = null, aelter = null;
+  function blaettere(n) {
+    blatt = klemme(n, 0, Math.ceil(folgen.length / JE) - 1);
+    folgen.forEach(function (f) { f.aus = Math.floor(f.i / JE) !== blatt; f.b.parentNode.hidden = f.aus; });
+    knoepfe.forEach(function (b) { var f = folgen.filter(function (x) { return x.id === b.dataset.folge; })[0]; b.hidden = !f || Math.floor(f.i / JE) !== Math.floor(wahl.i / JE); });
+    if (neuer) { neuer.disabled = !blatt; aelter.disabled = (blatt + 1) * JE >= folgen.length; } los();
+  }
+  if (folgen.length > JE) {
+    var kopf = neu("div", "themen-blaettern"), h2 = liste.previousElementSibling; h2.before(kopf); kopf.append(h2);
+    neuer = neu("button", "", kopf); aelter = neu("button", "", kopf); neuer.type = aelter.type = "button"; neuer.textContent = "Neuere"; aelter.textContent = "Ältere";
+    neuer.addEventListener("click", function () { blaettere(blatt - 1); }); aelter.addEventListener("click", function () { blaettere(blatt + 1); });
+  }
+  liste.classList.add("geblaettert");
+
   function waehle(f) {
     if (f === wahl) return; if (!ton.paused) ton.pause(); if (karte) karte.classList.remove("da"); wahl = f; karte = null; stand = -2; leiste.textContent = "";
-    folgen.forEach(function (x) { x.b.setAttribute("aria-pressed", x === f); if (x.ol) x.ol.hidden = x !== f; }); knoepfe.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.folge === f.id); });
+    folgen.forEach(function (x) { x.b.setAttribute("aria-pressed", x === f); if (x.ol) x.ol.hidden = x !== f; }); knoepfe.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.folge === f.id); }); blaettere(Math.floor(f.i / JE));
     szene.style.setProperty("--n", (f.halte.length * HOCH).toFixed(2)); history.replaceState(Object.assign({}, history.state, { folge: f.id }), ""); messen(); if (stand === -2) halt(-1); tonHalt = f.pos ? haltBei(f.pos) : -1; folgt = stand === tonHalt && inReise(); bauLeiste(); zielen();
   }
   folgen.forEach(function (f) { f.b.addEventListener("click", function () { waehle(f); zielen(); los(); }); });

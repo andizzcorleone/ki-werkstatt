@@ -22,7 +22,9 @@
     "\"Tempo \"": "\"Speed \"",
     "\"-fach, ändern\"": "\" times, change\"",
     ".replace(\".\", \",\")": "",
-    "\"Foto: \"": "\"Photo: \""
+    "\"Foto: \"": "\"Photo: \"",
+    "\"Neuere\"": "\"Newer\"",
+    "\"Ältere\"": "\"Older\""
   },
   "intro.js": {
     "\"Überspringen\"": "\"Skip\""

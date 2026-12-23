@@ -806,3 +806,7 @@ html:not(.js) .hoer-knopf { display: none; }
 .js #globus[hidden], .js .spielfeld[hidden] { display: block !important; visibility: hidden; } .js #ohne-skript { display: none; }
 /* Podcast am Handy: ältere Folgen kurz halten. Uhr, Sprungmarken und Links kommen mit dem ersten Abspielen */
 @media (max-width: 51.99rem) { .js .folge + .folge { padding-block: 1rem; } .js .folge + .folge .spieler:not(.gehoert) :is(.sp-unten, .sp-kapitel, .ki) { display: none; } }
+/* Weltlage: drei Folgen auf einmal, ältere über Blättern neben der Überschrift */
+.js .themen-folgen:not(.geblaettert) li:nth-child(n+4), .themen-folgen li[hidden], .folgen-wahl button[hidden] { display: none; }
+.themen-blaettern { display: flex; align-items: center; gap: .5rem; margin: 0 .8rem .6rem; } .themen-blaettern h2 { margin: 0 auto 0 0 !important; }
+.themen-blaettern button { min-height: 44px; padding: .3rem .8rem; } .themen-blaettern button:disabled { opacity: .45; }
