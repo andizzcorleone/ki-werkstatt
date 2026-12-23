@@ -79,6 +79,7 @@
       "startseite": 2,
       "karte": "Ein Konflikt, eine Karte, zwölf Minuten.",
       "stand": "Zwei Folgen mit Karte",
+      "spotify": "https://open.spotify.com/show/1KKfPuTXnBeXO2Li9tQGen",
       "beschreibung": "Podcast über Geopolitik mit Karte, Quellen und Faktencheck.",
       "lead": "Ein Podcast über Geopolitik: ein Schwerpunkt pro Folge, dazu ein Globus, der beim Hören mitreist.",
       "klein": "Text und Stimme stammen von einer KI. Die Quellen sind bei jeder Folge verlinkt, Fehler sind trotzdem möglich.",
@@ -114,6 +115,8 @@
         "titel": "Weltlage",
         "karte": "One conflict, one map, twelve minutes.",
         "stand": "Two episodes with a map",
+        "spotify": "",
+        "apple": "",
         "beschreibung": "A geopolitics podcast with a map, sources and a fact check.",
         "lead": "A podcast about geopolitics (“Weltlage” means state of the world): one topic per episode, with a globe that travels along as you listen.",
         "klein": "Text and voice come from an AI. Sources are linked with every episode, but mistakes are still possible."
