@@ -86,7 +86,15 @@
     "\"Community-Deck: \"": "\"Community deck: \"",
     "\"Bitte diese Zeile stehen lassen:\"": "\"Please leave this line as it is:\"",
     "\"Dein Platz: \"": "\"Your spot: \"",
-    "\"Code kopiert.\"": "\"Code copied.\""
+    "\"Code kopiert.\"": "\"Code copied.\"",
+    "\"2. E-Mail öffnen\"": "\"2. Open email\"",
+    "\"Per E-Mail schicken\"": "\"Send by email\"",
+    "\"Erst speichern, dann die Datei an die E-Mail anhängen.\"": "\"Save first, then attach the file to the email.\"",
+    "\"Kein E-Mail-Programm? Kopiere den Code und schick ihn an \"": "\"No email app? Copy the code and send it to \"",
+    "\"Bitte diese Datei anhängen: \"": "\"Please attach this file: \"",
+    "\"Bitte bestätige zuerst, dass du das Bild verwenden darfst.\"": "\"Please confirm first that you are allowed to use the picture.\"",
+    "\". Jetzt an die E-Mail anhängen.\"": "\". Now attach it to the email.\"",
+    "\"Das Bild ließ sich nicht verpacken. Versuche ein anderes.\"": "\"The picture could not be packed. Please try another one.\""
   },
   "lineage.js": {
     "\"Verkauf\"": "\"Sales\"",

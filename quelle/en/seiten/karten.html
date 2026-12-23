@@ -77,10 +77,16 @@
       <label>Points <input id="punkte" type="number" min="0" max="99" inputmode="numeric"></label>
     </fieldset>
     <div class="deck-weg papier" id="deck-weg" data-frei="{{deck-namen}}" data-mail="{{email}}" hidden>
-      <h3 id="deck-platz"></h3>
-      <p>Design the card and send it to me. It will be public later, so a nickname is the better choice.</p>
-      <div class="knoepfe"><a class="knopf haupt" id="deck-mail" href="mailto:{{email}}">Send by email</a><button type="button" id="deck-code">Copy code</button></div>
-      <p class="klein" id="deck-meldung" role="status">No email app? Copy the code and send it to {{email}}.</p>
+      <div>
+        <h3 id="deck-platz"></h3>
+        <p>Your card goes public once I have checked it.</p>
+        <label class="deck-von">Nickname, optional <input id="deck-von" maxlength="24" autocomplete="off"></label>
+      </div>
+      <div>
+        <label class="deck-ok nur-bild"><input type="checkbox" id="deck-ok"> <span>I am allowed to use this picture, and it shows no recognisable people.</span></label>
+        <div class="knoepfe"><button type="button" class="haupt nur-bild" id="deck-datei">1. Save card file</button><a class="knopf haupt" id="deck-mail" href="mailto:{{email}}">Send by email</a><button type="button" id="deck-code">Copy code</button></div>
+        <p class="klein" id="deck-meldung" role="status">No email app? Copy the code and send it to {{email}}.</p>
+      </div>
     </div>
   </div>
 </form>

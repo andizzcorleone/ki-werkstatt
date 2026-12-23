@@ -166,7 +166,7 @@ def deckseite(k):
 <div class="papier">
 <p class="zurueck"><a href="../community-deck.html"><span aria-hidden="true">←</span> {T("Community-Deck")}</a></p>
 <h1>{e(platzname(platz))}</h1>
-<p class="lead">{T("Eingesandt für das Community-Deck.")}</p>
+<p class="lead">{e(T("Eingesandt von {}.").format(k["von"])) if k.get("von") else T("Eingesandt für das Community-Deck.")}</p>
 <p><a class="knopf haupt" href="../community-deck.html">{T("Eigene Karte dazulegen")}</a></p>
 </div>
 </section>"""

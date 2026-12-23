@@ -20,7 +20,7 @@
     pilz: ["Mushroom", function (f, h) { return '<path d="M80 104h40l8 58a28 14 0 0 1-56 0z" fill="#fffaf0" stroke="' + f + '" stroke-width="6"/><path d="M22 108C26 52 62 28 100 28s74 24 78 80q-78 20-156 0z" fill="' + f + '"/><circle cx="68" cy="76" r="11" fill="' + h + '"/><circle cx="106" cy="58" r="14" fill="' + h + '"/><circle cx="142" cy="84" r="10" fill="' + h + '"/>'; }],
     boot: ["Boat", function (f, h) { return '<path d="M96 24v104H36z" fill="#fffaf0" stroke="' + f + '" stroke-width="6" stroke-linejoin="round"/><path d="M106 44v84h50z" fill="#c4472f"/><path d="M24 136h152l-24 32H48z" fill="' + f + '"/><path d="M14 180q14-12 28 0t28 0 28 0 28 0 28 0 28 0" fill="none" stroke="' + f + '" stroke-width="6"/>'; }]
   };
-  // Gemalte Bilder, 880 x 643. "eigen" ist ein Bild vom Gerät des Besuchers, es bleibt im Browser.
+  // Gemalte Bilder, 880 x 643. "eigen" ist ein Bild vom Gerät des Besuchers, es bleibt im Browser, bis er es selbst verschickt.
   var BILDER = { kartenbastler: "Maker", nachtschicht: "Night shift", planer: "Planner", abfahrt: "Departure" };
   // Die Karten in der Schachtel: echte Momente, die Spielregeln darauf sind frei erfunden
   var SET = [
@@ -169,17 +169,37 @@
       .catch(function () { $("meldung").textContent = "The browser cannot read this image."; }).finally(function () { URL.revokeObjectURL(u); });
   }
 
-  // Community-Deck: Mit #platz=herz-d wird für einen freien Platz gestaltet. Der Code enthält nur die Felder der Karte,
-  // quelle/deck.py prüft ihn vor der Aufnahme. Diese Seite überträgt nichts selbst.
+  // Community-Deck: Mit #platz=herz-d wird für einen freien Platz gestaltet. Der Code enthält die Felder der Karte und den Spitznamen,
+  // mit eigenem Bild wird daraus eine Datei. quelle/deck.py prüft beides vor der Aufnahme. Diese Seite überträgt nichts selbst.
   var deckWeg = $("deck-weg"), frei = deckWeg ? JSON.parse(deckWeg.dataset.frei) : {}, platz = "";
+  function sag(t) { $("deck-meldung").textContent = t; }
   function deckCode() {
-    var roh = new TextEncoder().encode(JSON.stringify([platz, karte.motiv, karte.rahmen, karte.farbe, karte.name, karte.art, karte.wirkung, karte.spruch, karte.kosten, karte.punkte])), s = "";
+    var roh = new TextEncoder().encode(JSON.stringify([platz, karte.motiv, karte.rahmen, karte.farbe, karte.name, karte.art, karte.wirkung, karte.spruch, karte.kosten, karte.punkte, $("deck-von").value])), s = "";
     roh.forEach(function (b) { s += String.fromCharCode(b); });
-    return "KW1." + btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    return "KW2." + webcode(btoa(s));
+  }
+  function webcode(s) { return s.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  // Neu gezeichnet statt kopiert: Standort, Kamera und alles andere aus der Originaldatei bleiben zurück
+  function deckBild() {
+    return lade(karte.bild).then(function (b) {
+      var c = document.createElement("canvas"), g = c.getContext("2d"), m, w, h, u; c.width = 880; c.height = 643;
+      m = Math.max(880 / b.naturalWidth, 643 / b.naturalHeight); w = b.naturalWidth * m; h = b.naturalHeight * m;
+      g.fillStyle = "#fffaf0"; g.fillRect(0, 0, 880, 643); g.drawImage(b, 440 - w / 2, 321.5 - h / 2, w, h);
+      for (var q = .86; q > .2; q -= .12) { u = c.toDataURL("image/jpeg", q); if (u.indexOf("data:image/jpeg;base64,") === 0 && u.length < 320000) return webcode(u.slice(23)); }
+      throw new Error();
+    });
   }
   function deckStand() {
     if (!platz) return;
-    $("deck-mail").href = "mailto:" + deckWeg.dataset.mail + "?subject=" + encodeURIComponent("Community deck: " + frei[platz]) + "&body=" + encodeURIComponent(frei[platz] + ": " + karte.name + "\n\n" + "Please leave this line as it is:" + "\n" + deckCode() + "\n");
+    var mit = karte.motiv === "eigen", datei = "karte-" + platz + ".txt";
+    deckWeg.classList.toggle("mit-bild", mit);
+    $("deck-mail").textContent = mit ? "2. Open email" : "Send by email";
+    sag(mit ? "Save first, then attach the file to the email." : "No email app? Copy the code and send it to " + deckWeg.dataset.mail + ".");
+    $("deck-mail").href = "mailto:" + deckWeg.dataset.mail + "?subject=" + encodeURIComponent("Community deck: " + frei[platz]) + "&body=" + encodeURIComponent(frei[platz] + ": " + karte.name + "\n\n" + (mit ? "Please attach this file: " + datei : "Please leave this line as it is:" + "\n" + deckCode()) + "\n");
+  }
+  function erlaubt(ev) {
+    if (karte.motiv !== "eigen" || $("deck-ok").checked) return true;
+    ev.preventDefault(); sag("Please confirm first that you are allowed to use the picture."); $("deck-ok").focus(); return false;
   }
   function deckWahl() {
     var m = location.hash.match(/^#platz=([a-z]{3,5}-[0-9a-z]{1,2})$/);
@@ -187,14 +207,27 @@
     if (!deckWeg) return;
     deckWeg.hidden = !platz; $("formular").classList.toggle("fuers-deck", !!platz);
     if (!platz) return;
-    if (karte.motiv === "eigen") laden(SET[0]); // eigene Bilder gehen nicht mit, sie bleiben im Browser
     $("deck-platz").textContent = "Your spot: " + frei[platz]; deckStand();
     requestAnimationFrame(function () { $("formular").scrollIntoView({ block: "start" }); });
   }
-  if (deckWeg) $("deck-code").addEventListener("click", function () {
-    var c = deckCode(), sag = function (t) { $("deck-meldung").textContent = t; };
-    if (navigator.clipboard) navigator.clipboard.writeText(c).then(function () { sag("Code copied."); }, function () { sag(c); }); else sag(c);
-  });
+  if (deckWeg) {
+    $("deck-von").addEventListener("input", deckStand);
+    $("deck-ok").addEventListener("change", deckStand);
+    $("deck-mail").addEventListener("click", erlaubt);
+    $("deck-code").addEventListener("click", function () {
+      var c = deckCode();
+      if (navigator.clipboard) navigator.clipboard.writeText(c).then(function () { sag("Code copied."); }, function () { sag(c); }); else sag(c);
+    });
+    $("deck-datei").addEventListener("click", function (ev) {
+      if (!erlaubt(ev)) return;
+      var name = "karte-" + platz + ".txt", kopf = deckCode();
+      deckBild().then(function (b) {
+        var a = document.createElement("a"), u = URL.createObjectURL(new Blob([kopf + "." + b], { type: "text/plain" }));
+        a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 10000);
+        sag("Saved as " + name + ". Now attach it to the email.");
+      }).catch(function () { sag("The picture could not be packed. Please try another one."); });
+    });
+  }
 
   wahl("motive", "motiv", Object.assign({}, BILDER, MOTIVE), function (m, id) { if (BILDER[id]) return '<img src="../bilder/karten/' + id + '.webp" width="880" height="643" alt=""><b>' + m + "</b>"; return '<svg viewBox="0 0 200 200" width="44" height="44" aria-hidden="true">' + m[1]("#17312f", "#dcebdd") + "</svg><b>" + m[0] + "</b>"; });
   wahl("rahmen", "rahmen", RAHMEN, function (r) { return r; });

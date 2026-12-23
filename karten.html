@@ -25,7 +25,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/stil.css?v=4104a5b5">
+<link rel="stylesheet" href="css/stil.css?v=bbf990ad">
 <script src="js/thema.js?v=09e20350"></script>
 <script src="js/uebergang.js?v=61a1a4d6"></script>
 </head>
@@ -130,10 +130,16 @@
       <label>Punkte <input id="punkte" type="number" min="0" max="99" inputmode="numeric"></label>
     </fieldset>
     <div class="deck-weg papier" id="deck-weg" data-frei="{&quot;herz-10&quot;:&quot;Herz-10&quot;,&quot;herz-b&quot;:&quot;Herz-Bube&quot;,&quot;herz-d&quot;:&quot;Herz-Dame&quot;,&quot;herz-k&quot;:&quot;Herz-König&quot;,&quot;herz-a&quot;:&quot;Herz-Ass&quot;,&quot;karo-10&quot;:&quot;Karo-10&quot;,&quot;karo-b&quot;:&quot;Karo-Bube&quot;,&quot;karo-d&quot;:&quot;Karo-Dame&quot;,&quot;karo-k&quot;:&quot;Karo-König&quot;,&quot;karo-a&quot;:&quot;Karo-Ass&quot;,&quot;pik-10&quot;:&quot;Pik-10&quot;,&quot;pik-b&quot;:&quot;Pik-Bube&quot;,&quot;pik-d&quot;:&quot;Pik-Dame&quot;,&quot;pik-k&quot;:&quot;Pik-König&quot;,&quot;pik-a&quot;:&quot;Pik-Ass&quot;,&quot;kreuz-10&quot;:&quot;Kreuz-10&quot;,&quot;kreuz-b&quot;:&quot;Kreuz-Bube&quot;,&quot;kreuz-d&quot;:&quot;Kreuz-Dame&quot;,&quot;kreuz-k&quot;:&quot;Kreuz-König&quot;,&quot;kreuz-a&quot;:&quot;Kreuz-Ass&quot;}" data-mail="kretschmer.andreas@outlook.com" hidden>
-      <h3 id="deck-platz"></h3>
-      <p>Gestalte die Karte und schick sie mir. Sie ist später öffentlich, nimm also lieber einen Spitznamen.</p>
-      <div class="knoepfe"><a class="knopf haupt" id="deck-mail" href="mailto:kretschmer.andreas@outlook.com">Per E-Mail schicken</a><button type="button" id="deck-code">Code kopieren</button></div>
-      <p class="klein" id="deck-meldung" role="status">Kein E-Mail-Programm? Kopiere den Code und schick ihn an kretschmer.andreas@outlook.com.</p>
+      <div>
+        <h3 id="deck-platz"></h3>
+        <p>Deine Karte ist öffentlich zu sehen, sobald ich sie geprüft habe.</p>
+        <label class="deck-von">Spitzname, freiwillig <input id="deck-von" maxlength="24" autocomplete="off"></label>
+      </div>
+      <div>
+        <label class="deck-ok nur-bild"><input type="checkbox" id="deck-ok"> <span>Ich darf das Bild verwenden, und es zeigt keine erkennbaren Menschen.</span></label>
+        <div class="knoepfe"><button type="button" class="haupt nur-bild" id="deck-datei">1. Kartendatei speichern</button><a class="knopf haupt" id="deck-mail" href="mailto:kretschmer.andreas@outlook.com">Per E-Mail schicken</a><button type="button" id="deck-code">Code kopieren</button></div>
+        <p class="klein" id="deck-meldung" role="status">Kein E-Mail-Programm? Kopiere den Code und schick ihn an kretschmer.andreas@outlook.com.</p>
+      </div>
     </div>
   </div>
 </form>
@@ -154,7 +160,7 @@
 <script src="js/suche.js?v=f42e4905"></script>
 <script src="js/weiter.js?v=e94f56e5"></script>
 <script src="js/sprache.js?v=80ec21d3"></script>
-<script src="js/karten.js?v=5d66ff8c"></script>
+<script src="js/karten.js?v=c54cd06b"></script>
 <script src="js/schachtel.js?v=4d86cf55"></script>
 <script src="js/neigen.js?v=aacd8923"></script>
 <script src="js/szene.js?v=0d940ba3"></script>

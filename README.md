@@ -44,10 +44,14 @@ Jedes Projekt braucht einen Eintrag in `quelle/bausatz.json`, daraus entsteht `b
 
 ## Community-Deck
 **Karte und Geld bleiben getrennt.** Jeder darf kostenlos einreichen, auf der Deck-Seite steht kein PayPal-Link und auf „Unterstützen“ kein Verweis auf das Deck. Kein Mindestbetrag, kein „Dankeschön“, keine Rückzahlung.
-Eingesandte Karten kommen als Code (`KW1.…`) per E-Mail. Immer über das Werkzeug aufnehmen, nie von Hand in `quelle/deck.json` schreiben, denn es prüft Länge, Zeichen und Links:
-1. `py -3.14 quelle/deck.py zeigen CODE`, Karte ansehen
+Eingesandte Karten kommen als Code (`KW2.…`) per E-Mail. Immer über das Werkzeug aufnehmen, nie von Hand in `quelle/deck.json` schreiben, denn es prüft Länge, Zeichen und Links:
+Mit eigenem Bild hängt eine Kartendatei (`karte-herz-d.txt`) an der E-Mail. **Nur diese .txt speichern, andere Anhänge nie öffnen.** Statt CODE geht dann der Pfad der Datei.
+1. `py -3.14 quelle/deck.py zeigen CODE`, Karte ansehen. Bei eigenen Bildern: keine erkennbaren Menschen, keine fremden Marken oder Figuren, nichts Anstößiges. Im Zweifel ablehnen.
 2. `py -3.14 quelle/deck.py aufnehmen CODE`, dann `python quelle/bauen.py`
 3. Rückzug oder Fehler: `py -3.14 quelle/deck.py entfernen herz-d`
+4. Widerruf der Einwilligung: Karte entfernen und zusätzlich aus der Git-Historie löschen (das Repo ist öffentlich), das steht so im Datenschutz
+
+Schutz: Texte ohne Links und Steuerzeichen, Bild nur als JPEG mit 880 × 643 Punkten und höchstens 245 KB. Geöffnet wird es allein im abgeschotteten Browser, veröffentlicht wird nur die neu gezeichnete Karte.
 
 Keine echten Namen ohne ausdrücklichen Wunsch, keine Werbung. 20 Plätze (Zehn bis Ass). Die gemessenen Kosten je Folge für „Unterstützen“ stehen in `quelle/kosten.json`.
 

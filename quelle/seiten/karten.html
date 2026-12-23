@@ -77,10 +77,16 @@
       <label>Punkte <input id="punkte" type="number" min="0" max="99" inputmode="numeric"></label>
     </fieldset>
     <div class="deck-weg papier" id="deck-weg" data-frei="{{deck-namen}}" data-mail="{{email}}" hidden>
-      <h3 id="deck-platz"></h3>
-      <p>Gestalte die Karte und schick sie mir. Sie ist später öffentlich, nimm also lieber einen Spitznamen.</p>
-      <div class="knoepfe"><a class="knopf haupt" id="deck-mail" href="mailto:{{email}}">Per E-Mail schicken</a><button type="button" id="deck-code">Code kopieren</button></div>
-      <p class="klein" id="deck-meldung" role="status">Kein E-Mail-Programm? Kopiere den Code und schick ihn an {{email}}.</p>
+      <div>
+        <h3 id="deck-platz"></h3>
+        <p>Deine Karte ist öffentlich zu sehen, sobald ich sie geprüft habe.</p>
+        <label class="deck-von">Spitzname, freiwillig <input id="deck-von" maxlength="24" autocomplete="off"></label>
+      </div>
+      <div>
+        <label class="deck-ok nur-bild"><input type="checkbox" id="deck-ok"> <span>Ich darf das Bild verwenden, und es zeigt keine erkennbaren Menschen.</span></label>
+        <div class="knoepfe"><button type="button" class="haupt nur-bild" id="deck-datei">1. Kartendatei speichern</button><a class="knopf haupt" id="deck-mail" href="mailto:{{email}}">Per E-Mail schicken</a><button type="button" id="deck-code">Code kopieren</button></div>
+        <p class="klein" id="deck-meldung" role="status">Kein E-Mail-Programm? Kopiere den Code und schick ihn an {{email}}.</p>
+      </div>
     </div>
   </div>
 </form>
