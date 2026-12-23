@@ -3,7 +3,7 @@
     "kw": 52,
     "datum": "21. Dezember 2026",
     "datei": "daten-update-2026-kw52.mp3",
-    "dauer": "18:01",
+    "dauer": "18:06",
     "titel": "R- und Python-Visuals laufen aus, Kataloge rücken zusammen",
     "kurz": "Eine Frist im Mai 2027, Apps per Chat aus dem semantischen Modell und eine Falle bei leeren Zeilen in Direct Lake.",
     "abschnitte": [
@@ -52,27 +52,26 @@
         "Einstieg"
       ],
       [
-        74,
+        80,
         "Power BI"
       ],
       [
-        432,
+        438,
         "Fabric"
       ],
       [
-        844,
+        850,
         "Praxis"
       ],
       [
-        974,
+        981,
         "Tellerrand"
       ],
       [
-        1015,
+        1022,
         "Ausprobieren"
       ]
     ],
-    "welle": "dgdafcegjpoirnsdmlivklfczg98uf9klfhjoipnhjmkjjhhkhheiabfcinmhjb7iag6eac7ccohohdovisorgnqqprsddjehfhjhhhae7blrpinmgag7nhk",
     "en": {
       "titel": "R and Python visuals are being retired, catalogs move closer together",
       "kurz": "A deadline in May 2027, apps by chat from the semantic model, and a trap with blank rows in Direct Lake.",
@@ -117,41 +116,42 @@
         ]
       ],
       "datei": "daten-update-2026-kw52-en.mp3",
-      "dauer": "16:40",
+      "dauer": "16:46",
       "kapitel": [
         [
           0,
           "Intro"
         ],
         [
-          66,
+          73,
           "Power BI"
         ],
         [
-          412,
+          419,
           "Fabric"
         ],
         [
-          795,
+          802,
           "In practice"
         ],
         [
-          899,
+          906,
           "Beyond"
         ],
         [
-          940,
+          947,
           "Try it"
         ]
       ],
-      "welle": "9ekificjk67cm88gjhiqigkncglulukruprqljlqhkjppkmpmszjuootrpmlqhflfbyrphia8fjaojkncahmrwmpkmfjjjmpochidfdgchghsvdpnhplhlgq"
-    }
+      "welle": "j6lggghfkg8cjgb9kjlhnnlpcgmptqmpzppqqklsnkipmpmqoqvsuqqtroqmtkkijgqxqhlbfckfnnklldilqwqnonigmmpopgkjgghheiiitygqojrmjnir"
+    },
+    "welle": "ebig6jeklotopzrqjrlsptjiuzdasrfmoillrptuirnnrkpnkpjjlk7liisqolgckhhacehhecrprnfqxsrxroptuxszkfmijfqnlmldjaepwtnqrkek9rko"
   },
   {
     "kw": 51,
     "datum": "14. Dezember 2026",
     "datei": "daten-update-2026-kw51.mp3",
-    "dauer": "19:06",
+    "dauer": "19:11",
     "titel": "Der eigenständige Power BI Copilot verschwindet",
     "kurz": "Neue Copilot-Standards, Auslastung im Warehouse sichtbar gemacht und eine Einstellung, die DirectQuery beschleunigen kann.",
     "abschnitte": [
@@ -200,27 +200,26 @@
         "Einstieg"
       ],
       [
-        66,
+        71,
         "Power BI"
       ],
       [
-        345,
+        351,
         "Fabric"
       ],
       [
-        875,
+        881,
         "Praxis"
       ],
       [
-        1040,
+        1047,
         "Tellerrand"
       ],
       [
-        1099,
+        1106,
         "Ausprobieren"
       ]
     ],
-    "welle": "igpjcjospkji9hf8afbhpsppinptpkoleiiescrkiksptotigrji9eqojckcigneoioskjjokhcefi6cgwzwtlfhfsoqwnnmnixoilgpfiaeilphhlcglnfg",
     "en": {
       "titel": "The standalone Power BI Copilot is going away",
       "kurz": "New Copilot defaults, warehouse utilisation made visible, and a setting that can speed up DirectQuery.",
@@ -264,13 +263,14 @@
           "https://blog.crossjoin.co.uk/2026/12/13/the-impact-of-value-filter-behavior-on-performance-in-power-bi-directquery-semantic-models/"
         ]
       ]
-    }
+    },
+    "welle": "befobcgtrllhb8ha6caehwuqejmutjnoahheolkoihrrukqqgoiif9mpm7l9kckgoanqnjlklk7fde898zyxxlchcunpyoolnhypgldr9k9cboqgglafknef"
   },
   {
     "kw": 50,
     "datum": "7. Dezember 2026",
     "datei": "daten-update-2026-kw50.mp3",
-    "dauer": "17:10",
+    "dauer": "17:15",
     "titel": "Neue Zeilen nach Sekunden: die Metadata Sync ist da",
     "kurz": "Der SQL Analytics Endpoint aktualisiert sich selbst, Refreshes laufen minutengenau und leere Datumswerte bekommen einen Platzhalter.",
     "abschnitte": [
@@ -319,27 +319,26 @@
         "Einstieg"
       ],
       [
-        72,
+        78,
         "Power BI"
       ],
       [
-        300,
+        306,
         "Fabric"
       ],
       [
-        723,
+        730,
         "Praxis"
       ],
       [
-        906,
+        913,
         "Tellerrand"
       ],
       [
-        970,
+        977,
         "Ausprobieren"
       ]
     ],
-    "welle": "9bbefddepgbfjf7bjelslwmdgnqidnjdfrksnprztsrzmvopqvpigqtjchdccadioro9dpofhmjfdfjbghhikljfmdfbeehhlaihn8fxhle6889j8i6fingk",
     "en": {
       "titel": "New rows within seconds: the new metadata sync is here",
       "kurz": "The SQL analytics endpoint updates itself, refreshes run to the minute, and blank dates get a placeholder.",
@@ -383,13 +382,14 @@
           "https://www.sqlbi.com/articles/handling-blank-dates-in-dax/"
         ]
       ]
-    }
+    },
+    "welle": "c677eefbalhehhdcfeimrnuhboqldilgihoxmqmzuqqyquqkruufkntlgheecfehmrrecnnkilngbhjfjejilljhlhfeefifmdhfpdexfmg8a9ak9j8ginhl"
   },
   {
     "kw": 49,
     "datum": "30. November 2026",
     "datei": "daten-update-2026-kw49.mp3",
-    "dauer": "19:39",
+    "dauer": "19:44",
     "titel": "Fabric ohne feste Kapazität, mit Kleingedrucktem",
     "kurz": "F0 und On-Demand-Abrechnung, Schutz vor ungewolltem Datenabfluss und E-Mails, die trotz Tippfehler ankommen.",
     "abschnitte": [
@@ -433,27 +433,26 @@
         "Einstieg"
       ],
       [
-        102,
+        108,
         "Power BI"
       ],
       [
-        449,
+        455,
         "Fabric"
       ],
       [
-        915,
+        922,
         "Praxis"
       ],
       [
-        1033,
+        1040,
         "Tellerrand"
       ],
       [
-        1125,
+        1132,
         "Ausprobieren"
       ]
     ],
-    "welle": "lhgighchcnpqsmhcfpglqngipnqtpnkjmnkqpinltmnornhduakcrmhoeslmjmlkkhjmiruuuznifficenlinfmrlmsjrrjmhokeadbofuqmqoklor6mvqmj",
     "en": {
       "titel": "Fabric without fixed capacity, with small print",
       "kurz": "F0 and on-demand billing, protection against unwanted data outflow, and emails that arrive despite a typo.",
@@ -492,13 +491,14 @@
           "https://blog.crossjoin.co.uk/2026/11/29/handling-errors-action-sequences-in-dataflows-gen2/"
         ]
       ]
-    }
+    },
+    "welle": "gebfeeccbhkoopi9fiigklmdkjpplpkblojmoikhmqhpolk9t9ffipcljjnijjjkiehjhkunuziifdfddhjjkdknnjpftnikdlje8c9leqolmmjjlp6hvokh"
   },
   {
     "kw": 48,
     "datum": "23. November 2026",
     "datei": "daten-update-2026-kw48.mp3",
-    "dauer": "14:46",
+    "dauer": "14:51",
     "titel": "Nach der Ignite: Governance zieht in den OneLake-Katalog",
     "kurz": "Apps im Desktop, serverloses PostgreSQL in Fabric und eine Volltextsuche, die „phone“ nicht mit „headphones“ verwechselt.",
     "hinweis": "Für diese erste Folge ist kein Faktencheck dokumentiert. Die im Audio genannten Copilot-Termine sind überholt, die aktuellen stehen bei KW 51.",
@@ -548,27 +548,26 @@
         "Einstieg"
       ],
       [
-        77,
+        82,
         "Power BI"
       ],
       [
-        349,
+        355,
         "Fabric"
       ],
       [
-        633,
+        639,
         "Praxis"
       ],
       [
-        755,
+        762,
         "Tellerrand"
       ],
       [
-        825,
+        832,
         "Ausprobieren"
       ]
     ],
-    "welle": "cfd9bbffefmiljjqlie9djhfl9ckfceegjihhhnnkzsqlkfmmjilmngfaiieldsilinponjsmrh9afmaacovxnpijkg6iijbrhrkeeabemhkfcjhhllfigeg",
     "en": {
       "titel": "After Ignite: governance moves into the OneLake catalog",
       "kurz": "Apps in the desktop, serverless PostgreSQL in Fabric, and a full-text search that does not confuse “phone” with “headphones”.",
@@ -613,6 +612,7 @@
           "https://www.sqlbi.com/articles/introducing-full-text-search-for-dax/"
         ]
       ]
-    }
+    },
+    "welle": "i6hebbfegjaqioopmpdghgkimialifhghlnihklrsvzvnlgnmlmnntigeliklisnnkotrnmxmrqddemiafnxzutepmbgnkihqntohhdagphnjaojknohljgi"
   }
 ]
