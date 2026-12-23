@@ -208,7 +208,11 @@
     deckWeg.hidden = !platz; $("formular").classList.toggle("fuers-deck", !!platz);
     if (!platz) return;
     $("deck-platz").textContent = "Your spot: " + frei[platz]; deckStand();
-    requestAnimationFrame(function () { $("formular").scrollIntoView({ block: "start" }); });
+    // Andere Skripte ändern beim Laden noch die Höhe der Seite. Deshalb nach dem Laden noch einmal ausrichten, außer der Besucher war schneller.
+    var hin = function () { $("formular").scrollIntoView({ block: "start", behavior: "instant" }); }, ruhig = true, halt = function () { ruhig = false; };
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (x) { addEventListener(x, halt, { once: true, passive: true }); });
+    requestAnimationFrame(hin); [120, 400].forEach(function (z) { setTimeout(function () { if (ruhig) hin(); }, z); });
+    if (document.readyState !== "complete") addEventListener("load", function () { setTimeout(function () { if (ruhig) hin(); }, 60); }, { once: true });
   }
   if (deckWeg) {
     $("deck-von").addEventListener("input", deckStand);
