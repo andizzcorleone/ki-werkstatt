@@ -103,5 +103,24 @@
     ],
     "prompt": ["Schreibe ein {system}, das den Ordner „{ordner}“ sortiert: {art}.\n\n- Zeige zuerst eine Vorschau: welche Datei wohin. Verschiebe erst nach meinem Ja.\n- Lösche nichts und überschreibe nichts. Gibt es den Namen schon, hänge eine Nummer an.\n- Fass nur lose Dateien an, keine Unterordner.\n- Weigere dich bei Systemordnern und ganzen Laufwerken.\n- Schreibe ein Protokoll und baue „Rückgängig“ für den letzten Lauf ein.\n\nErkläre mir vor dem Code in fünf Sätzen, was er tut.", "Write a {system} that sorts the folder “{ordner}”: {art}.\n\n- First show a preview: which file goes where. Only move after I say yes.\n- Delete nothing and overwrite nothing. If the name exists, add a number.\n- Only touch loose files, no subfolders.\n- Refuse system folders and entire drives.\n- Write a log and add an “undo” for the last run.\n\nBefore the code, explain in five sentences what it does."],
     "probe": [["Erst mit einem Testordner aus fünf Kopien starten.", "Start with a test folder of five copies."], ["Danach „Rückgängig“ ausführen. Liegt alles wieder am alten Platz?", "Then run “undo”. Is everything back in its old place?"]]
+  },
+  "fristen": {
+    "stand": ["Dezember 2026", "December 2026"],
+    "zeilen": [
+      [["Programmieren", "Programming"], ["im Claude-Abo, nicht einzeln gemessen", "in the Claude plan, not measured"]],
+      [["Kartenbild und Stich", "Card picture and engraving"], ["nicht gemessen", "not measured"]],
+      [["Fristen an der Quelle geprüft", "Deadlines checked at the source"], ["8", "8"]]
+    ],
+    "summe": [["Kosten je Nutzung", "Cost per use"], ["0 €", "€0"]],
+    "schief": ["Microsoft nannte für dasselbe Ende des Copilot zwei Termine: Ende Januar und den 15. Januar.", "Microsoft gave two dates for the same Copilot retirement: end of January and January 15."],
+    "gelernt": ["Jede Frist auf der Originalseite nachlesen und im Zweifel den früheren Termin nehmen.", "Read every deadline on the original page, and if in doubt take the earlier date."],
+    "titel": ["Dein eigener Fristenkalender", "Your own deadline calendar"],
+    "felder": [
+      {"id": "thema", "frage": ["Welche Produkte?", "Which products?"], "vorgabe": ["Power BI und Microsoft Fabric", "Power BI and Microsoft Fabric"]},
+      {"id": "rolle", "frage": ["Was ist deine Rolle?", "What is your role?"], "wahl": [[["Berichte", "Reports"], ["Ich baue Berichte.", "I build reports."]], [["Verwaltung", "Admin"], ["Ich verwalte die Umgebung.", "I administer the environment."]], [["Datenaufbereitung", "Data prep"], ["Ich lade und bereite Daten auf.", "I load and prepare data."]]]},
+      {"id": "vorlauf", "frage": ["Wie früh erinnern?", "How early to remind?"], "wahl": [[["4 Wochen", "4 weeks"], ["vier Wochen", "four weeks"]], [["3 Monate", "3 months"], ["drei Monate", "three months"]]]}
+    ],
+    "prompt": ["Suche angekündigte Abschaltungen und Umstellungen für {thema}. {rolle}\n\n- Nutze nur Seiten des Herstellers und verlinke jede Frist.\n- Nenne je Frist: Datum, was sich ändert, was ich tun muss.\n- Steht nur ein Monat fest, schreib den Monat und erfinde keinen Tag.\n- Widersprechen sich zwei Seiten, zeig mir beide.\n- Sortiere nach Datum. Ankündigungen ohne Termin kommen in eine eigene Liste.\n\nWenn ich die Liste bestätigt habe, mach daraus eine ICS-Datei mit ganztägigen Terminen und einer Erinnerung {vorlauf} vorher.", "Find announced retirements and changes for {thema}. {rolle}\n\n- Use only the vendor's own pages and link every deadline.\n- For each deadline, give the date, what changes and what I need to do.\n- If only a month is known, write the month and don't invent a day.\n- If two pages disagree, show me both.\n- Sort by date. Announcements without a date go in a separate list.\n\nOnce I have confirmed the list, turn it into an ICS file with all-day events and a reminder {vorlauf} ahead."],
+    "probe": [["Zwei Fristen auf der Seite des Herstellers nachlesen. Stimmen Datum und Umfang?", "Look up two deadlines on the vendor's page. Are date and scope right?"], ["Die ICS-Datei erst in einen leeren Testkalender laden.", "Load the ICS file into an empty test calendar first."]]
   }
 }

@@ -43,6 +43,12 @@ window.SUCHDATEN = [
 "u": "ordner-aufraeumer.html"
 },
 {
+"a": "Projekt",
+"t": "Fristenkalender",
+"x": "Welche Funktionen in Power BI und Microsoft Fabric wann enden und was zu tun ist, auch als Kalender-Abo.",
+"u": "fristen.html"
+},
+{
 "a": "Seite",
 "t": "Projekte",
 "x": "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.",
@@ -119,6 +125,60 @@ window.SUCHDATEN = [
 "t": "Dein eigener Aufräumer",
 "x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
 "u": "bausatz/ordner-aufraeumer.html"
+},
+{
+"a": "Bausatz",
+"t": "Dein eigener Fristenkalender",
+"x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
+"u": "bausatz/fristen.html"
+},
+{
+"a": "Frist",
+"t": "Eigenständiger Copilot in Power BI",
+"x": "15. Januar 2027. Der Copilot auf der Startseite, in Teams und in der mobilen App entfällt, ebenso der Copilot in Arbeitsbereichs-Apps. Der Copilot im Bericht bleibt.",
+"u": "fristen.html#frist-copilot-eigenstaendig"
+},
+{
+"a": "Frist",
+"t": "Q&A-Assistent auf iPhone und iPad",
+"x": "22. Januar 2027. In der iOS-App lassen sich Dashboards nicht mehr über den Q&A-Assistenten befragen.",
+"u": "fristen.html#frist-qna-ios"
+},
+{
+"a": "Frist",
+"t": "Neuer Treiber für Amazon Redshift",
+"x": "Im Januar 2027. Microsoft stellt den Redshift-Connector nach und nach je Region automatisch auf den ODBC-Treiber 2.x um.",
+"u": "fristen.html#frist-redshift-treiber"
+},
+{
+"a": "Frist",
+"t": "Q&A in Power BI",
+"x": "Im Februar 2027. Q&A verschwindet aus Berichten, Dashboards und eingebetteten Berichten. An der Stelle von Q&A-Visuals steht dann ein Fehler.",
+"u": "fristen.html#frist-qna"
+},
+{
+"a": "Frist",
+"t": "Fabric Runtime 1.3",
+"x": "31. März 2027. Die verlängerte Unterstützung für Runtime 1.3 (Spark 3.5) läuft bis Ende März. Danach gibt es keine Updates mehr.",
+"u": "fristen.html#frist-runtime-1-3"
+},
+{
+"a": "Frist",
+"t": "R- und Python-Visuals",
+"x": "Im Mai 2027. Sie funktionieren in veröffentlichten Berichten nicht mehr, auch in alten. Das gilt auch für Custom Visuals mit R. Python in Power Query bleibt.",
+"u": "fristen.html#frist-r-python-visuals"
+},
+{
+"a": "Frist",
+"t": "Echtzeit-Streaming in Power BI",
+"x": "31. Oktober 2027. Neue Push- und Streaming-Modelle sind danach nicht mehr möglich. Stream-Analytics-Jobs mit Ausgabe nach Power BI werden gestoppt.",
+"u": "fristen.html#frist-echtzeit-streaming"
+},
+{
+"a": "Frist",
+"t": "Purview Data Governance",
+"x": "12. November 2027. Unified Catalog und klassische Data Governance laufen nur noch bis zu diesem Tag. Datensicherheit und Compliance in Purview bleiben.",
+"u": "fristen.html#frist-purview-governance"
 },
 {
 "a": "Folge KW 52 2026",

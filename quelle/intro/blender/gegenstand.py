@@ -46,7 +46,17 @@ def schrank(g):  # Karteischränkchen mit neun Schubladen, zwei stehen offen
                 for i in range(int(auf / .045)): o = quader("Karte", (.185, .004, .165 + .022 * (i % 3)), F[(i * 7 // 3) % 4], q, ((i % 2) * .01, .06 + i * .045, .015 + .022 * (i % 3)), .002); o.rotation_euler[0] = -.10
     for i, (x, y, w) in enumerate(((-.34, .02, .25), (-.31, .0, -.12), (-.33, -.02, .06))): quader("Blatt", (.27, .20, .006), (P, GELB, P)[i], g, (x, y, 1.632 + .014 * i), .002).rotation_euler[2] = w
     q = gruppe("Glocke", g); q.location = (.42, -.05, 1.625); dreh("Glocke", [(.17, 0), (.17, .025), (.15, .035), (.15, .05), (.135, .11), (.08, .16), (.02, .175), (.02, .20), (.03, .215), (0, .225)], MESSING, q, .01, 64)
-for name, f in (("mikrofon", mikrofon), ("globus", globus), ("kartenhaus", kartenhaus), ("obst", obst), ("regal", regal), ("fernseher", fernseher), ("schrank", schrank)):
+def kalender(g):  # Würfelkalender: zwei Zahlenwürfel und drei Monatsleisten in einem Holzgestell
+    quader("Fuß", (.80, .40, .06), NUSS, g, (0, 0, .06), .025); quader("Rückwand", (.80, .045, .74), KIRSCH, g, (0, .335, .82), .03); quader("Boden", (.72, .33, .03), KIRSCH, g, (0, -.02, .56), .015)
+    for x in (-1, 1): quader("Wange", (.045, .37, .56), NUSS, g, (x * .755, 0, .66), .02); kugel("Kopf", .055, MESSING, g, (x * .755, 0, 1.25), 24)
+    P = stoff("Elfenbein", (.86, .81, .68), .45, Coat_Weight=.3)[0]; TINTE = stoff("Ziffer", (.02, .03, .03), .5)[0]
+    def ziffer(t, eltern, ort, dreh, gr, m=TINTE):
+        c = D.curves.new("Ziffer", "FONT"); c.body = t; c.size = gr; c.align_x = "CENTER"; c.align_y = "CENTER"; c.extrude = .004; c.offset = .006; o = D.objects.new("Ziffer", c); o.data.materials.append(m); o.parent = eltern; o.location = ort; o.rotation_euler = dreh; S.collection.objects.link(o)
+    for x, w, z in ((-.335, .05, "1375"), (.335, -.06, "5260")):
+        q = gruppe("Würfel", g); q.location = (x, -.05, .905); q.rotation_euler[2] = w; quader("Würfel", (.30, .30, .30), P, q, kante=.035)
+        for i, t in enumerate(z): a = i * math.pi / 2; ziffer(t, q, (.302 * math.sin(a), -.302 * math.cos(a), 0), (math.pi / 2, 0, a), .50, ROT if i == 0 else TINTE)
+    for i, m in enumerate((PETROL, GELB, ROT)): quader("Leiste", (.60, .075, .105), m, g, (((-.05, .03, 0)[i]), -.24 + .19 * i, .30), .02)
+for name, f in (("mikrofon", mikrofon), ("globus", globus), ("kartenhaus", kartenhaus), ("obst", obst), ("regal", regal), ("fernseher", fernseher), ("schrank", schrank), ("kalender", kalender)):
     if nur and name not in nur.split(","): continue
     g = gruppe(name); alt = set(D.objects); f(g)
     for o in list(g.children_recursive):
@@ -59,7 +69,7 @@ for name, f in (("mikrofon", mikrofon), ("globus", globus), ("kartenhaus", karte
     lichter = set(D.objects) - lichter; hebung = math.radians(24 if name == "obst" else 12)
     richtung = Vector((0, -math.cos(hebung), math.sin(hebung))); cam.rotation_euler = (-richtung).to_track_quat("-Z", "Y").to_euler()
     halb = max(weit * 1.02, (hoch * math.cos(hebung) + 2 * weit * math.sin(hebung)) / 2) * 1.05; cam.location = Vector((0, 0, mitte)) + richtung * (halb / math.tan(c.angle / 2) + weit * .6)
-    dreht = D.objects[g["kugel"]] if "kugel" in g else g; start = dreht.rotation_euler[2] + {"kartenhaus": .55, "regal": -.35, "fernseher": -.35, "schrank": -.42, "mikrofon": -.4, "globus": -1.9}.get(name, 0)   # beim Globus dreht sich nur die Kugel
+    dreht = D.objects[g["kugel"]] if "kugel" in g else g; start = dreht.rotation_euler[2] + {"kartenhaus": .55, "regal": -.35, "fernseher": -.35, "schrank": -.42, "kalender": -.42, "mikrofon": -.4, "globus": -1.9}.get(name, 0)   # beim Globus dreht sich nur die Kugel
     for i in range(anzahl):
         ziel = os.path.join(os.path.abspath(ZIEL), f"{name}_{i:02d}.png")
         if os.path.exists(ziel): continue

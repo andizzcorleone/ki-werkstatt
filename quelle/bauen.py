@@ -16,6 +16,7 @@ from itertools import groupby
 from pathlib import Path
 from urllib.parse import urlparse
 
+import fristen
 import schichten
 import sprache
 import stempel
@@ -273,7 +274,7 @@ def spieler(p, f, w=""):
     return f"""<div class="spieler" data-folge="{f["id"]}" data-titel="{e(f["titel"])}" data-url="{f["url"]}" data-sendung="{e(p["sendung"])}" data-dauer="{sekunden(f["dauer"])}" data-welle="{f.get("welle", "")}" data-kapitel="{kapitel}">
 <audio controls preload="none" src="{w}audio/{e(f["datei"])}" data-datei="{e(f["datei"])}" aria-label="{T("Folge KW {} anhören").format(f["kw"])}"></audio>
 <p class="audio-fehler" hidden>{T("Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.")}</p>
-<p class="ki">{e(p["stimmen"])}{" This episode is in German." if f["deutscher_ton"] else ""}{f' <a href="{w}unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else ""} <a href="{w}{p["id"]}/feed.xml">{T("RSS-Feed")}</a>{werkstatt.themenlink(p["sendung"], lies_angaben().get("email", ""))}</p>
+<p class="ki">{e(p["stimmen"])}{" This episode is in German." if f["deutscher_ton"] else ""}{f' <a href="{w}unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else ""} <a href="{w}{p["id"]}/feed.xml">{T("RSS-Feed")}</a>{f' <a href="{w}fristen.html">{T("Fristenkalender")}</a>' if p["id"] == "power-bi" else ""}{werkstatt.themenlink(p["sendung"], lies_angaben().get("email", ""))}</p>
 </div>"""
 
 
@@ -347,6 +348,7 @@ def projektseite(p, kategorien, projekte):
     inhalt = sprache.seite(p["id"]) if (Q / "seiten" / f"{p['id']}.html").exists() else ""
     # Eine Inhaltsdatei kann das Motiv in der Bühne durch etwas Eigenes ersetzen
     inhalt = schichten.einsetzen(inhalt).replace("{{podcast-hilfe}}", (f'<br><a href="unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else "") + f' <a href="weltlage/feed.xml">{T("RSS-Feed")}</a>' + werkstatt.themenlink("Weltlage", lies_angaben().get("email", "")))
+    inhalt = fristen.einsetzen(inhalt, projekte, ADRESSE)
     if "{{email}}" in inhalt:
         inhalt = angaben_einsetzen(inhalt, lies_angaben())
     m = re.match(r"<!-- Bühne -->\n(.*?)<!-- Ende Bühne -->\n", inhalt, re.S)
@@ -454,6 +456,7 @@ def suchdaten(projekte):
     d = [{"a": T("Projekt"), "t": p["titel"], "x": p["beschreibung"], "u": f"{p['id']}.html"} for p in projekte]
     d += [{"a": T("Seite"), "t": T(t).split(":")[0], "x": T(b), "u": f"{n}.html"} for n, (t, b, _) in feste_seiten().items() if n not in ("404", "index")]
     d += [{"a": T("Bausatz"), "t": werkstatt.s(b["titel"]), "x": T("Prompt zum Mitnehmen und der Kassenzettel des Projekts."), "u": f"bausatz/{i}.html"} for i, b in werkstatt.lies("bausatz.json").items()]
+    d += fristen.suche()
     for p in projekte:
         d += p.get("suche", [])   # Folgen oder Seiten außerhalb des Bauskripts, z. B. der Weltlage-Atlas
         for f in p.get("liste", []):
@@ -510,6 +513,7 @@ def baue():
         titel = f"{werkstatt.platzname(k['platz'])}: KI-Werkstatt"
         schreibe(f"deck/{k['platz']}.html", titel, k["name"], werkstatt.deckseite(k), klasse="seite-deck einseitig", vorschau=linkvorschau(f"deck/{k['platz']}.html", titel, k["name"], "deck/" + k["platz"]))
     werkstatt.feeds(projekte, ADRESSE, angaben)
+    fristen.schreibe(ZIEL, ADRESSE)
     sprache.skripte(ZIEL)
     (ZIEL / "js" / ("" if sprache.IST == "de" else "en") / "suchdaten.js").write_text(suchdaten(projekte), encoding="utf-8", newline="\n")
 

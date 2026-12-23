@@ -1,0 +1,73 @@
+{
+ "stand": "2026-12-23",
+ "fristen": [
+  {
+   "id": "copilot-eigenstaendig", "datum": "2027-01-15", "genau": "tag", "art": "ende", "bereich": "Power BI", "folge": "2026-kw51",
+   "titel": ["Eigenständiger Copilot in Power BI", "Standalone Copilot in Power BI"],
+   "was": ["Der Copilot auf der Startseite, in Teams und in der mobilen App entfällt, ebenso der Copilot in Arbeitsbereichs-Apps. Der Copilot im Bericht bleibt.", "Copilot on Power BI Home, in Teams and in the mobile app goes away, and so does Copilot in workspace apps. Copilot inside reports stays."],
+   "tun": ["Nutzer auf Microsoft Copilot in Power BI hinweisen. Als Admin die Mandanteneinstellung für den neuen Copilot prüfen.", "Point users to Microsoft Copilot in Power BI. As an admin, check the tenant setting for the new Copilot."],
+   "quelle": ["Microsoft Learn", "https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric"]
+  },
+  {
+   "id": "qna-ios", "datum": "2027-01-22", "genau": "tag", "art": "ende", "bereich": "Power BI", "folge": "2026-kw52",
+   "titel": ["Q&A-Assistent auf iPhone und iPad", "Q&A virtual analyst on iPhone and iPad"],
+   "was": ["In der iOS-App lassen sich Dashboards nicht mehr über den Q&A-Assistenten befragen.", "In the iOS app, you can no longer ask the Q&A virtual analyst about dashboards."],
+   "tun": ["Copilot in mobilen Berichten ausprobieren und die nötigen Lizenzen prüfen.", "Try Copilot in mobile reports and check which licenses it needs."],
+   "quelle": ["Power BI Blog", "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-December-2026-Feature-Summary/ba-p/5452242"]
+  },
+  {
+   "id": "redshift-treiber", "datum": "2027-01-01", "genau": "monat", "art": "wechsel", "bereich": "Power BI, Fabric", "folge": "2026-kw52",
+   "titel": ["Neuer Treiber für Amazon Redshift", "New driver for Amazon Redshift"],
+   "was": ["Microsoft stellt den Redshift-Connector nach und nach je Region automatisch auf den ODBC-Treiber 2.x um.", "Microsoft automatically moves the Redshift connector to the ODBC 2.x driver, region by region."],
+   "tun": ["Wer Redshift nutzt: die Vorschau vorab einschalten und Aktualisierungen testen.", "If you use Redshift: turn on the preview early and test your refreshes."],
+   "quelle": ["Power BI Blog", "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Amazon-Redshift-V2-Connector-for-Microsoft-Data-Factory/ba-p/5365631"]
+  },
+  {
+   "id": "qna", "datum": "2027-02-01", "genau": "monat", "art": "ende", "bereich": "Power BI", "folge": "2026-kw52",
+   "titel": ["Q&A in Power BI", "Q&A in Power BI"],
+   "was": ["Q&A verschwindet aus Berichten, Dashboards und eingebetteten Berichten. An der Stelle von Q&A-Visuals steht dann ein Fehler.", "Q&A disappears from reports, dashboards and embedded reports. Q&A visuals will show an error instead."],
+   "tun": ["Berichte mit Q&A-Visual suchen und umbauen. Ersatz ist Copilot, dafür braucht es eine Kapazität ab F2.", "Find and rebuild reports with a Q&A visual. The replacement is Copilot, which needs a capacity of F2 or higher."],
+   "quelle": ["Power BI Blog", "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-Q-A-retirement-reminder-February-2027-timeline-update/ba-p/5365841"]
+  },
+  {
+   "id": "runtime-1-3", "datum": "2027-03-31", "genau": "tag", "art": "ende", "bereich": "Fabric",
+   "titel": ["Fabric Runtime 1.3", "Fabric Runtime 1.3"],
+   "was": ["Die verlängerte Unterstützung für Runtime 1.3 (Spark 3.5) läuft bis Ende März. Danach gibt es keine Updates mehr.", "Extended support for Runtime 1.3 (Spark 3.5) runs through the end of March. After that, there are no more updates."],
+   "tun": ["Notebooks und Spark-Jobs in einer Testumgebung mit Runtime 2.0 laufen lassen, dann umstellen.", "Run notebooks and Spark jobs in a test environment on Runtime 2.0, then switch."],
+   "quelle": ["Microsoft Learn", "https://learn.microsoft.com/en-us/fabric/data-engineering/lifecycle"]
+  },
+  {
+   "id": "r-python-visuals", "datum": "2027-05-01", "genau": "monat", "art": "ende", "bereich": "Power BI", "folge": "2026-kw52",
+   "titel": ["R- und Python-Visuals", "R and Python visuals"],
+   "was": ["Sie funktionieren in veröffentlichten Berichten nicht mehr, auch in alten. Das gilt auch für Custom Visuals mit R. Python in Power Query bleibt.", "They stop working in published reports, including old ones. This also applies to custom visuals built on R. Python in Power Query stays."],
+   "tun": ["In PBIP-Projekten nach pythonVisual und scriptVisual suchen. Ersetzen durch Standard-Visual, Custom Visual oder Notebook.", "Search PBIP projects for pythonVisual and scriptVisual. Replace with a built-in visual, a custom visual or a notebook."],
+   "quelle": ["Microsoft Learn", "https://learn.microsoft.com/en-us/power-bi/create-reports/script-visuals-overview"]
+  },
+  {
+   "id": "echtzeit-streaming", "datum": "2027-10-31", "genau": "tag", "art": "ende", "bereich": "Power BI",
+   "titel": ["Echtzeit-Streaming in Power BI", "Real-time streaming in Power BI"],
+   "was": ["Neue Push- und Streaming-Modelle sind danach nicht mehr möglich. Stream-Analytics-Jobs mit Ausgabe nach Power BI werden gestoppt.", "New push and streaming models are no longer possible after this date. Stream Analytics jobs that output to Power BI are stopped."],
+   "tun": ["Live-Dashboards erfassen und den Umzug auf Real-Time Intelligence in Fabric planen.", "List your live dashboards and plan the move to Real-Time Intelligence in Fabric."],
+   "quelle": ["Microsoft Learn", "https://learn.microsoft.com/en-us/power-bi/connect-data/service-real-time-streaming"]
+  },
+  {
+   "id": "purview-governance", "datum": "2027-11-12", "genau": "tag", "art": "ende", "bereich": "Purview", "folge": "2026-kw48",
+   "titel": ["Purview Data Governance", "Purview Data Governance"],
+   "was": ["Unified Catalog und klassische Data Governance laufen nur noch bis zu diesem Tag. Datensicherheit und Compliance in Purview bleiben.", "Unified Catalog and classic data governance run only until this day. Data security and compliance in Purview stay."],
+   "tun": ["Glossar, Datenprodukte und Zuständigkeiten sichern und den OneLake-Katalog als Nachfolger prüfen.", "Save your glossary, data products and ownership, and evaluate the OneLake catalog as the successor."],
+   "quelle": ["Microsoft Learn", "https://learn.microsoft.com/en-us/purview/data-governance-overview"]
+  }
+ ],
+ "offen": [
+  {
+   "titel": ["Dataflow Gen1", "Dataflow Gen1"],
+   "text": ["Keine neuen Funktionen mehr. Mit Fabric empfiehlt Microsoft Gen2.", "No new features. With Fabric, Microsoft recommends Gen2."],
+   "quelle": "https://learn.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-introduction-self-service"
+  },
+  {
+   "titel": ["Karten mit Bing Maps", "Maps based on Bing Maps"],
+   "text": ["Sollen später durch Azure Maps ersetzt werden.", "To be replaced by Azure Maps later."],
+   "quelle": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-map-tips-and-tricks"
+  }
+ ]
+}

@@ -142,6 +142,13 @@ Quelle in `quelle/erweiterung/` (Texte deutsch und englisch in `_locales/`). Nac
 ## „Ordner-Aufräumer“
 Skript in `quelle/aufraeumer/`, eine allgemeine und vorsichtige Fassung (Vorschau, Rückgängig, löscht nichts). Muss UTF-8 mit BOM bleiben, sonst liest Windows PowerShell die Umlaute falsch. Packen wie oben mit `quelle/packen.py`. Vorführung: `js/aufraeumer.js`, die Dateinamen stehen als JSON in der Seite.
 
+## Fristenkalender
+`quelle/fristen.json` enthält alle Fristen, `quelle/fristen.py` prüft sie und baut daraus die Liste (`fristen.html`) und den Kalender zum Abonnieren (`fristen/power-bi-fabric.ics`, auch unter `en/`).
+- Jede Frist braucht eine Seite von Microsoft als Quelle, die man selbst gelesen hat. Steht nur ein Monat fest, gilt `"genau": "monat"`, ein Tag wird nie geraten.
+- Die `id` bleibt beim Verschieben gleich, sonst steht der Termin in abonnierten Kalendern doppelt.
+- `stand` ist das Datum, an dem zuletzt alle Quellen neu gelesen wurden.
+- Restzeit, Zeitstrahl und „vorbei“ rechnet `js/fristen.js` im Browser aus, ein neuer Bau ist dafür nicht nötig.
+
 ## Unterstützen per PayPal
 In `quelle/angaben.json` das Feld `"paypal"` ergänzen (nur der Name hinter `paypal.me/`) und neu bauen. Dann entstehen `unterstuetzen.html` (de/en), der Link in der Fußzeile, der Link an jeder Podcast-Folge und der Satz im Datenschutz. Ohne das Feld fehlt alles davon.
 

@@ -259,7 +259,35 @@
         "lead": "A small PowerShell script that sorts a crowded Downloads folder by file type.",
         "klein": "The files in the demo are made up. The script runs only on your computer and sends nothing."
       },
-      "gegenstand": "schrank",
+      "gegenstand": "schrank"
+    },
+    {
+      "id": "fristen",
+      "titel": "Fristenkalender",
+      "kategorie": "werkzeuge",
+      "vorlage": "anwendung",
+      "einseitig": true,
+      "motiv": "kalender",
+      "bild": "motiv-fristen",
+      "trennung": "Fristen|kalender",
+      "karte": "Was in Power BI und Fabric wann ausläuft.",
+      "stand": "Kalender zum Abonnieren",
+      "beschreibung": "Welche Funktionen in Power BI und Microsoft Fabric wann enden und was zu tun ist, auch als Kalender-Abo.",
+      "lead": "Was in Power BI und Microsoft Fabric endet, wann das ist und was du vorher tun kannst.",
+      "klein": "Jede Frist ist mit der Ankündigung von Microsoft verlinkt. Privates Projekt, kein Angebot von Microsoft.",
+      "skripte": [
+        "fristen"
+      ],
+      "en": {
+        "titel": "Deadline Calendar",
+        "trennung": "Deadline Calendar",
+        "karte": "What ends in Power BI and Fabric, and when.",
+        "stand": "Calendar to subscribe to",
+        "beschreibung": "Which features in Power BI and Microsoft Fabric end when and what to do, also as a calendar subscription.",
+        "lead": "What is ending in Power BI and Microsoft Fabric, when, and what you can do before then.",
+        "klein": "Every deadline links to Microsoft's announcement. Private project, not offered by Microsoft."
+      },
+      "gegenstand": "kalender",
       "neu": true
     }
   ]

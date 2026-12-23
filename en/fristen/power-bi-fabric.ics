@@ -1,0 +1,271 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KI-Werkstatt//Fristenkalender//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Power BI and Fabric deadlines
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:copilot-eigenstaendig-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:End: Standalone Copilot in Power BI
+DESCRIPTION:End: 15 January 2027\n\nCopilot on Power BI Home\, in Teams and
+  in the mobile app goes away\, and so does Copilot in workspace apps. Copi
+ lot inside reports stays.\n\nWhat to do: Point users to Microsoft Copilot 
+ in Power BI. As an admin\, check the tenant setting for the new Copilot.\n
+ \nSource: https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-p
+ ower-bi-fabric\nhttps://andizzcorleone.github.io/ki-werkstatt/en/fristen.h
+ tml#frist-copilot-eigenstaendig
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-cop
+ ilot-eigenstaendig
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:copilot-eigenstaendig-erinnerung-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:In 4 weeks: Standalone Copilot in Power BI
+DESCRIPTION:End: 15 January 2027\n\nCopilot on Power BI Home\, in Teams and
+  in the mobile app goes away\, and so does Copilot in workspace apps. Copi
+ lot inside reports stays.\n\nWhat to do: Point users to Microsoft Copilot 
+ in Power BI. As an admin\, check the tenant setting for the new Copilot.\n
+ \nSource: https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-p
+ ower-bi-fabric\nhttps://andizzcorleone.github.io/ki-werkstatt/en/fristen.h
+ tml#frist-copilot-eigenstaendig
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-cop
+ ilot-eigenstaendig
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:qna-ios-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:End: Q&A virtual analyst on iPhone and iPad
+DESCRIPTION:End: 22 January 2027\n\nIn the iOS app\, you can no longer ask 
+ the Q&A virtual analyst about dashboards.\n\nWhat to do: Try Copilot in mo
+ bile reports and check which licenses it needs.\n\nSource: https://communi
+ ty.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-December-2026-Fe
+ ature-Summary/ba-p/5452242\nhttps://andizzcorleone.github.io/ki-werkstatt/
+ en/fristen.html#frist-qna-ios
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-qna
+ -ios
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:qna-ios-erinnerung-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:In 4 weeks: Q&A virtual analyst on iPhone and iPad
+DESCRIPTION:End: 22 January 2027\n\nIn the iOS app\, you can no longer ask 
+ the Q&A virtual analyst about dashboards.\n\nWhat to do: Try Copilot in mo
+ bile reports and check which licenses it needs.\n\nSource: https://communi
+ ty.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-December-2026-Fe
+ ature-Summary/ba-p/5452242\nhttps://andizzcorleone.github.io/ki-werkstatt/
+ en/fristen.html#frist-qna-ios
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-qna
+ -ios
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:redshift-treiber-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Change: New driver for Amazon Redshift (in January 2027)
+DESCRIPTION:Change: in January 2027\n\nMicrosoft automatically moves the Re
+ dshift connector to the ODBC 2.x driver\, region by region.\n\nWhat to do:
+  If you use Redshift: turn on the preview early and test your refreshes.\n
+ \nSource: https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/
+ Amazon-Redshift-V2-Connector-for-Microsoft-Data-Factory/ba-p/5365631\nhttp
+ s://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-redshift-t
+ reiber
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-red
+ shift-treiber
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:redshift-treiber-erinnerung-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:In 4 weeks: New driver for Amazon Redshift
+DESCRIPTION:Change: in January 2027\n\nMicrosoft automatically moves the Re
+ dshift connector to the ODBC 2.x driver\, region by region.\n\nWhat to do:
+  If you use Redshift: turn on the preview early and test your refreshes.\n
+ \nSource: https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/
+ Amazon-Redshift-V2-Connector-for-Microsoft-Data-Factory/ba-p/5365631\nhttp
+ s://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-redshift-t
+ reiber
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-red
+ shift-treiber
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:qna-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:End: Q&A in Power BI (in February 2027)
+DESCRIPTION:End: in February 2027\n\nQ&A disappears from reports\, dashboar
+ ds and embedded reports. Q&A visuals will show an error instead.\n\nWhat t
+ o do: Find and rebuild reports with a Q&A visual. The replacement is Copil
+ ot\, which needs a capacity of F2 or higher.\n\nSource: https://community.
+ fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-Q-A-retirement-remi
+ nder-February-2027-timeline-update/ba-p/5365841\nhttps://andizzcorleone.gi
+ thub.io/ki-werkstatt/en/fristen.html#frist-qna
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-qna
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:qna-erinnerung-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:In 4 weeks: Q&A in Power BI
+DESCRIPTION:End: in February 2027\n\nQ&A disappears from reports\, dashboar
+ ds and embedded reports. Q&A visuals will show an error instead.\n\nWhat t
+ o do: Find and rebuild reports with a Q&A visual. The replacement is Copil
+ ot\, which needs a capacity of F2 or higher.\n\nSource: https://community.
+ fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-Q-A-retirement-remi
+ nder-February-2027-timeline-update/ba-p/5365841\nhttps://andizzcorleone.gi
+ thub.io/ki-werkstatt/en/fristen.html#frist-qna
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-qna
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:runtime-1-3-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:End: Fabric Runtime 1.3
+DESCRIPTION:End: 31 March 2027\n\nExtended support for Runtime 1.3 (Spark 3
+ .5) runs through the end of March. After that\, there are no more updates.
+ \n\nWhat to do: Run notebooks and Spark jobs in a test environment on Runt
+ ime 2.0\, then switch.\n\nSource: https://learn.microsoft.com/en-us/fabric
+ /data-engineering/lifecycle\nhttps://andizzcorleone.github.io/ki-werkstatt
+ /en/fristen.html#frist-runtime-1-3
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-run
+ time-1-3
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:runtime-1-3-erinnerung-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:In 4 weeks: Fabric Runtime 1.3
+DESCRIPTION:End: 31 March 2027\n\nExtended support for Runtime 1.3 (Spark 3
+ .5) runs through the end of March. After that\, there are no more updates.
+ \n\nWhat to do: Run notebooks and Spark jobs in a test environment on Runt
+ ime 2.0\, then switch.\n\nSource: https://learn.microsoft.com/en-us/fabric
+ /data-engineering/lifecycle\nhttps://andizzcorleone.github.io/ki-werkstatt
+ /en/fristen.html#frist-runtime-1-3
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-run
+ time-1-3
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:r-python-visuals-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:End: R and Python visuals (in May 2027)
+DESCRIPTION:End: in May 2027\n\nThey stop working in published reports\, in
+ cluding old ones. This also applies to custom visuals built on R. Python i
+ n Power Query stays.\n\nWhat to do: Search PBIP projects for pythonVisual 
+ and scriptVisual. Replace with a built-in visual\, a custom visual or a no
+ tebook.\n\nSource: https://learn.microsoft.com/en-us/power-bi/create-repor
+ ts/script-visuals-overview\nhttps://andizzcorleone.github.io/ki-werkstatt/
+ en/fristen.html#frist-r-python-visuals
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-r-p
+ ython-visuals
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:r-python-visuals-erinnerung-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:In 4 weeks: R and Python visuals
+DESCRIPTION:End: in May 2027\n\nThey stop working in published reports\, in
+ cluding old ones. This also applies to custom visuals built on R. Python i
+ n Power Query stays.\n\nWhat to do: Search PBIP projects for pythonVisual 
+ and scriptVisual. Replace with a built-in visual\, a custom visual or a no
+ tebook.\n\nSource: https://learn.microsoft.com/en-us/power-bi/create-repor
+ ts/script-visuals-overview\nhttps://andizzcorleone.github.io/ki-werkstatt/
+ en/fristen.html#frist-r-python-visuals
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-r-p
+ ython-visuals
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:echtzeit-streaming-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:End: Real-time streaming in Power BI
+DESCRIPTION:End: 31 October 2027\n\nNew push and streaming models are no lo
+ nger possible after this date. Stream Analytics jobs that output to Power 
+ BI are stopped.\n\nWhat to do: List your live dashboards and plan the move
+  to Real-Time Intelligence in Fabric.\n\nSource: https://learn.microsoft.c
+ om/en-us/power-bi/connect-data/service-real-time-streaming\nhttps://andizz
+ corleone.github.io/ki-werkstatt/en/fristen.html#frist-echtzeit-streaming
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-ech
+ tzeit-streaming
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:echtzeit-streaming-erinnerung-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:In 4 weeks: Real-time streaming in Power BI
+DESCRIPTION:End: 31 October 2027\n\nNew push and streaming models are no lo
+ nger possible after this date. Stream Analytics jobs that output to Power 
+ BI are stopped.\n\nWhat to do: List your live dashboards and plan the move
+  to Real-Time Intelligence in Fabric.\n\nSource: https://learn.microsoft.c
+ om/en-us/power-bi/connect-data/service-real-time-streaming\nhttps://andizz
+ corleone.github.io/ki-werkstatt/en/fristen.html#frist-echtzeit-streaming
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-ech
+ tzeit-streaming
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:purview-governance-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271112
+DTEND;VALUE=DATE:20271113
+SUMMARY:End: Purview Data Governance
+DESCRIPTION:End: 12 November 2027\n\nUnified Catalog and classic data gover
+ nance run only until this day. Data security and compliance in Purview sta
+ y.\n\nWhat to do: Save your glossary\, data products and ownership\, and e
+ valuate the OneLake catalog as the successor.\n\nSource: https://learn.mic
+ rosoft.com/en-us/purview/data-governance-overview\nhttps://andizzcorleone.
+ github.io/ki-werkstatt/en/fristen.html#frist-purview-governance
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-pur
+ view-governance
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:purview-governance-erinnerung-en@ki-werkstatt
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:In 4 weeks: Purview Data Governance
+DESCRIPTION:End: 12 November 2027\n\nUnified Catalog and classic data gover
+ nance run only until this day. Data security and compliance in Purview sta
+ y.\n\nWhat to do: Save your glossary\, data products and ownership\, and e
+ valuate the OneLake catalog as the successor.\n\nSource: https://learn.mic
+ rosoft.com/en-us/purview/data-governance-overview\nhttps://andizzcorleone.
+ github.io/ki-werkstatt/en/fristen.html#frist-purview-governance
+URL:https://andizzcorleone.github.io/ki-werkstatt/en/fristen.html#frist-pur
+ view-governance
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

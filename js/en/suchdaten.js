@@ -43,6 +43,12 @@ window.SUCHDATEN = [
 "u": "ordner-aufraeumer.html"
 },
 {
+"a": "Project",
+"t": "Deadline Calendar",
+"x": "Which features in Power BI and Microsoft Fabric end when and what to do, also as a calendar subscription.",
+"u": "fristen.html"
+},
+{
 "a": "Page",
 "t": "Projects",
 "x": "All KI-Werkstatt projects, sorted by category.",
@@ -119,6 +125,60 @@ window.SUCHDATEN = [
 "t": "Your own tidy-up script",
 "x": "A prompt to take away and the project’s receipt.",
 "u": "bausatz/ordner-aufraeumer.html"
+},
+{
+"a": "Kit",
+"t": "Your own deadline calendar",
+"x": "A prompt to take away and the project’s receipt.",
+"u": "bausatz/fristen.html"
+},
+{
+"a": "Deadline",
+"t": "Standalone Copilot in Power BI",
+"x": "15 January 2027. Copilot on Power BI Home, in Teams and in the mobile app goes away, and so does Copilot in workspace apps. Copilot inside reports stays.",
+"u": "fristen.html#frist-copilot-eigenstaendig"
+},
+{
+"a": "Deadline",
+"t": "Q&A virtual analyst on iPhone and iPad",
+"x": "22 January 2027. In the iOS app, you can no longer ask the Q&A virtual analyst about dashboards.",
+"u": "fristen.html#frist-qna-ios"
+},
+{
+"a": "Deadline",
+"t": "New driver for Amazon Redshift",
+"x": "In January 2027. Microsoft automatically moves the Redshift connector to the ODBC 2.x driver, region by region.",
+"u": "fristen.html#frist-redshift-treiber"
+},
+{
+"a": "Deadline",
+"t": "Q&A in Power BI",
+"x": "In February 2027. Q&A disappears from reports, dashboards and embedded reports. Q&A visuals will show an error instead.",
+"u": "fristen.html#frist-qna"
+},
+{
+"a": "Deadline",
+"t": "Fabric Runtime 1.3",
+"x": "31 March 2027. Extended support for Runtime 1.3 (Spark 3.5) runs through the end of March. After that, there are no more updates.",
+"u": "fristen.html#frist-runtime-1-3"
+},
+{
+"a": "Deadline",
+"t": "R and Python visuals",
+"x": "In May 2027. They stop working in published reports, including old ones. This also applies to custom visuals built on R. Python in Power Query stays.",
+"u": "fristen.html#frist-r-python-visuals"
+},
+{
+"a": "Deadline",
+"t": "Real-time streaming in Power BI",
+"x": "31 October 2027. New push and streaming models are no longer possible after this date. Stream Analytics jobs that output to Power BI are stopped.",
+"u": "fristen.html#frist-echtzeit-streaming"
+},
+{
+"a": "Deadline",
+"t": "Purview Data Governance",
+"x": "12 November 2027. Unified Catalog and classic data governance run only until this day. Data security and compliance in Purview stay.",
+"u": "fristen.html#frist-purview-governance"
 },
 {
 "a": "Episode, week 52 2026",

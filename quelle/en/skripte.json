@@ -272,5 +272,22 @@
     "\"Wird geschickt …\"": "\"Sending …\"",
     "\"Danke, deine Nachricht ist da.\"": "\"Thanks, your message has arrived.\"",
     "\"Die Abstimmung ist gerade nicht erreichbar.\"": "\"Voting is not available right now.\""
+  },
+  "fristen.js": {
+    "\"Mär\"": "\"Mar\"",
+    "\"Mai\"": "\"May\"",
+    "\"Okt\"": "\"Oct\"",
+    "\"Dez\"": "\"Dec\"",
+    "\"vorbei\"": "\"passed\"",
+    "\"nächsten Monat\"": "\"next month\"",
+    "\"diesen Monat\"": "\"this month\"",
+    "\"morgen\"": "\"tomorrow\"",
+    "\"heute\"": "\"today\"",
+    "\" Tagen\"": "\" days\"",
+    "\" Monaten\"": "\" months\"",
+    "\"Frühere\"": "\"Earlier\"",
+    "\"Spätere\"": "\"Later\"",
+    "\"Kopiert\"": "\"Copied\"",
+    "\"Adresse kopieren\"": "\"Copy address\""
   }
 }
