@@ -343,7 +343,9 @@ def projektseite(p, kategorien, projekte):
     elif p["vorlage"] == "beschreibung":
         inhalt = inhalt if m else f'<section class="text">\n{inhalt}\n</section>'
     klasse = p["farbe"] + (" buehne-offen" if p["id"] == "weltlage" else "")
-    return buehne(klasse, zurueck, p["titel"], p["lead"], p.get("klein", ""), rechts, drehbild(p), f'\n<p class="bausatz-weg"><a href="bausatz/{p["id"]}.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500L6 21zM9 8h6M9 12h6"/></svg>{T("Bausatz und Kassenzettel")}</a></p>') + "\n" + inhalt.strip() + "\n" + naechstes(projekte, p)
+    # Neutrales Zeichen statt Logo, reiner Link ohne eingebettete Inhalte
+    spotify = f'<a class="hoeren" href="{e(p["spotify"])}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.500l5.500 3.500-5.500 3.500z"/></svg>{T("Auf Spotify hören")}</a>' if p.get("spotify") else ""
+    return buehne(klasse, zurueck, p["titel"], p["lead"], p.get("klein", ""), rechts, drehbild(p), f'\n<p class="bausatz-weg"><a href="bausatz/{p["id"]}.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500L6 21zM9 8h6M9 12h6"/></svg>{T("Bausatz und Kassenzettel")}</a>{spotify}</p>') + "\n" + inhalt.strip() + "\n" + naechstes(projekte, p)
 
 
 def folgenseite(p, i):

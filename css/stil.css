@@ -746,6 +746,7 @@ button.sp-play { min-width: 0; min-height: 0; }
 
 /* Offene Werkstatt: Bausatz und Kassenzettel. Der Zettel bleibt auch im Dunkeln Papier. */
 .bausatz-weg { margin: .7rem 0 0; } .bausatz-weg a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; } .bausatz-weg svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.bausatz-weg:has(.hoeren) { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; align-items: center; } .bausatz-weg .hoeren { padding: 0 1rem; border: 2px solid currentColor; border-radius: 10px; text-decoration: none; }
 .werkstueck { width: min(100% - 2.5rem, 70rem); margin: 1rem auto; display: grid; gap: 1.4rem; } .werkstueck > * { min-width: 0; } .werkstueck .papier, .deck-text, .deck-einzeln .papier { padding: clamp(1.2rem, 4vw, 1.8rem); border-radius: 14px; }
 .werkstueck h1, .deck-text h1 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem); margin-bottom: .5rem; } .werkstueck h2, .deck-text h2 { font-size: var(--g5); margin: 0 0 .5rem; } .werkstueck h3 { font-size: var(--g3); margin: .9rem 0 .25rem; } .werkstueck .lead, .deck-text .lead { font-size: var(--g4); }
 .bs-fragen fieldset { margin: 1rem 0 0; padding: 0; border: 0; min-width: 0; } .bs-fragen legend, .bs-text b { display: block; padding: 0; margin-bottom: .4rem; font: 700 var(--g3)/1.2 var(--titel); } .bs-text { display: block; margin-top: 1rem; } .bs-text input { width: 100%; min-height: 44px; padding: .4rem .8rem; border: 2px solid var(--linie); border-radius: 10px; background: var(--grund); }
@@ -780,3 +781,5 @@ button.sp-play { min-width: 0; min-height: 0; }
 html:not(.schirm) .projekt .buehne .bausatz-weg { margin: -.15rem 0 -.6rem; }
 @media (min-height: 791px) and (max-height: 930px) { .schirm .recht-text { line-height: 1.37; } .schirm .recht-text h2 { margin-top: .8rem; } .schirm .recht-text p { margin-bottom: .4rem; } }
 @media (max-height: 630px) { .schirm .zettel { padding-block: .6rem .9rem; } .schirm .zettel h2 + p { margin-bottom: .3rem; } }
+html:not(.schirm) .projekt .buehne .bausatz-weg:has(.hoeren) { margin: -.15rem 0 .35rem; }
+.schirm .bausatz-weg:has(.hoeren) { margin-top: 0; } @media (max-height: 800px) { .schirm .bausatz-weg:has(.hoeren) { gap: 0; } .schirm .bausatz-weg:has(.hoeren) a { min-height: 30px; } .schirm .bausatz-weg .hoeren { min-height: 34px; } }

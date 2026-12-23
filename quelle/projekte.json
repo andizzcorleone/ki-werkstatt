@@ -47,6 +47,7 @@
       "klein": "Der Podcast heißt „Daten-Update“. Skript und Stimmen stammen von einer KI, die Quellen sind bei jeder Folge verlinkt.",
       "folgen": "folgen.json",
       "sendung": "Daten-Update",
+      "spotify": "https://open.spotify.com/show/2DMbcX5o53Du3HiMAgx5cz",
       "stimmen": "Lena und Max sind KI-Stimmen.",
       "vorschaubild": "vorschau-power-bi",
       "skripte": [
@@ -61,7 +62,8 @@
         "lead": "The most important Power BI and Microsoft Fabric news every week, to listen to or as a short article.",
         "klein": "In German, the podcast is called “Daten-Update”. Script and voices come from an AI, sources are linked with every episode.",
         "stimmen": "Lena and Max are AI voices.",
-        "sendung": "Power BI Update"
+        "sendung": "Power BI Update",
+        "spotify": ""
       },
       "gegenstand": "mikrofon"
     },
