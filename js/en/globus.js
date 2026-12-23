@@ -46,17 +46,25 @@
 
   /* ---------- Kugel: WebGL, sonst klein gerechnet ---------- */
   var GL = null, daten = null, klein = document.createElement("canvas"), welt = new Image(), nahBilder = {};
+  // Aus dem All: Satellitenbild, Wolken, Tag und Nacht. nahe (0 bis 1) blendet zur Reise über: dann ist überall Tag und die Wolken sind fort,
+  // damit jeder Schauplatz gut zu sehen ist. da: Wolken und Stadtlichter sind geladen.
   var VS = "#version 300 es\nin vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }", FS = "#version 300 es\n" +
-    "precision highp float; uniform vec2 c; uniform float R; uniform vec2 rot; uniform vec4 box; uniform float nah; uniform sampler2D karte; uniform sampler2D karte2; out vec4 o; const float PI = 3.14159265;\n" +
-    "void main() { vec2 p = (gl_FragCoord.xy - c) / R; float r = length(p), aa = 1.2 / R, s = .34 * exp(-max(0., r - 1.) * 17.); vec4 schein = vec4(vec3(.5, .78, .8) * s, s);\n" +
+    "precision highp float; uniform vec2 c; uniform float R; uniform vec2 rot; uniform vec4 box; uniform float nah, nahe, zeit; uniform vec2 da; uniform sampler2D karte, karte2, wolken, lichter; out vec4 o; const float PI = 3.14159265;\n" +
+    "void main() { vec2 p = (gl_FragCoord.xy - c) / R; float r = length(p), aa = 1.2 / R, w = max(0., r - 1.); vec3 L = normalize(mix(vec3(-.62, .4, .62), vec3(-.4, .45, .8), nahe));\n" +
+    "float s = (.55 * exp(-w * 26.) + .2 * exp(-w * 8.)) * mix(smoothstep(-.8, .7, dot(normalize(p + 1e-5), normalize(L.xy))), 1., .25 + .5 * nahe); vec4 schein = vec4(vec3(.36, .66, 1.) * s, s * .7);\n" +
     "if (r > 1. + aa) { o = schein; return; }\n" +
     "float z = sqrt(max(0., 1. - r * r)), cp = cos(rot.y), sp = sin(rot.y), x = z * cp - p.y * sp, y = z * sp + p.y * cp, lon = atan(p.x, x) + rot.x, lat = asin(clamp(y, -1., 1.));\n" +
     "float u = lon / (2. * PI) + .5, v = .5 - lat / PI, uA = fract(u), uB = fract(u + .5) - .5; vec2 gA = vec2(dFdx(uA), dFdy(uA)), gB = vec2(dFdx(uB), dFdy(uB)); bool A = dot(gA, gA) <= dot(gB, gB);\n" +
-    "vec2 gu = A ? gA : gB, gv = vec2(dFdx(v), dFdy(v)); vec3 f = textureGrad(karte, vec2(A ? uA : uB, v), vec2(gu.x, gv.x), vec2(gu.y, gv.y)).rgb;\n" +
+    "vec2 gu = A ? gA : gB, gv = vec2(dFdx(v), dFdy(v)), gx = vec2(gu.x, gv.x), gy = vec2(gu.y, gv.y), uv = vec2(uA, v); vec3 f = textureGrad(karte, uv, gx, gy).rgb;\n" +
     "vec2 m = vec2((fract(u) * 360. - 180. - box.x) / (box.z - box.x), (box.w - lat * 180. / PI) / (box.w - box.y)), sk = vec2(360. / (box.z - box.x), 180. / (box.w - box.y)); vec2 e = min(m, 1. - m);\n" +
-    "vec3 f2 = textureGrad(karte2, m, vec2(gu.x, gv.x) * sk, vec2(gu.y, gv.y) * sk).rgb; f = mix(f, f2, nah * smoothstep(0., .07, min(e.x, e.y)));\n" +
-    "vec3 n = vec3(p, z); float li = .5 + .62 * max(0., dot(n, normalize(vec3(-.45, .5, .75)))); f = f * li + pow(max(0., dot(n, normalize(vec3(-.45, .5, 1.75)))), 60.) * .1 + vec3(.35, .6, .64) * pow(1. - z, 3.) * .4;\n" +
-    "o = mix(schein, vec4(min(f, 1.), 1.), clamp((1. + aa - r) / (2. * aa), 0., 1.)); }";
+    "vec3 f2 = textureGrad(karte2, m, gx * sk, gy * sk).rgb; f = mix(f, f2, nah * smoothstep(0., .07, min(e.x, e.y)));\n" +
+    "vec3 n = vec3(p, z); float li = dot(n, L), meer = smoothstep(.04, .14, f.b - f.r), hell = max(0., dot(normalize(L + vec3(0., 0., 1.)), n));\n" +
+    "vec2 wv = vec2(fract(uv.x + zeit * .0011), v); float wo = textureGrad(wolken, wv, gx, gy).r * .8 * da.x * (1. - nahe), ws = textureGrad(wolken, wv + vec2(.003, .004), gx, gy).r * da.x * (1. - nahe);\n" +
+    "vec3 k = pow(f, vec3(1.75)) * (1. - ws * .4) + vec3(1., .9, .72) * (pow(hell, 90.) * .4 + pow(hell, 14.) * .04) * meer * (1. - wo) * (1. - nahe * .75); k = mix(k, vec3(.92, .95, 1.), wo);\n" +
+    "float tag = mix(smoothstep(-.14, .28, li) * (.04 + 1.5 * max(0., li)), .62 + .72 * max(0., li), nahe), nacht = (1. - smoothstep(-.2, .08, li)) * (1. - nahe);\n" +
+    "k = k * tag + vec3(1., .7, .34) * textureGrad(lichter, uv, gx, gy).r * da.y * nacht * 1.5 * (1. - wo * .6) + (pow(f, vec3(2.)) * .035 + vec3(.0012, .003, .008)) * nacht;\n" +
+    "k += vec3(.25, .55, 1.) * pow(1. - z, 2.6) * mix(smoothstep(-.15, .7, li) * .8, .45, nahe); k = pow(1. - exp(-k * 1.7), vec3(1. / 2.1));\n" +
+    "o = mix(schein, vec4(min(k, 1.), 1.), clamp((1. + aa - r) / (2. * aa), 0., 1.)); }";
   (function () {
     var gl = kugel.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return;
     var pr = gl.createProgram();
@@ -64,14 +72,14 @@
     gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var a = gl.getAttribLocation(pr, "a"), u = {}; gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    ["c", "R", "rot", "box", "nah", "karte", "karte2"].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
-    gl.uniform1i(u.karte, 0); gl.uniform1i(u.karte2, 1); GL = { gl: gl, u: u, t: [gl.createTexture(), gl.createTexture()], nah: null };
-    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, GL.t[1]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.generateMipmap(gl.TEXTURE_2D);
+    ["c", "R", "rot", "box", "nah", "nahe", "zeit", "da", "karte", "karte2", "wolken", "lichter"].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
+    gl.uniform1i(u.karte, 0); gl.uniform1i(u.karte2, 1); gl.uniform1i(u.wolken, 2); gl.uniform1i(u.lichter, 3); GL = { gl: gl, u: u, t: [0, 1, 2, 3].map(function () { return gl.createTexture(); }), nah: null };
+    [1, 2, 3].forEach(function (i) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, GL.t[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.generateMipmap(gl.TEXTURE_2D); });
   })();
   function textur(i, bild) {
     var gl = GL.gl, an = gl.getExtension("EXT_texture_filter_anisotropic"); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, GL.t[i]);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bild); gl.generateMipmap(gl.TEXTURE_2D);
-    if (i) gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); if (i > 1) gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, bild); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bild); gl.generateMipmap(gl.TEXTURE_2D);
+    if (i === 1) gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
   }
   function auftragen() {
@@ -81,16 +89,21 @@
   welt.onload = function () { auftragen(); los(); };
   kugel.addEventListener("webglcontextlost", function () { GL = null; kugel.hidden = true; auftragen(); los(); });
   if (!GL) kugel.hidden = true;
+  // Wolken und Stadtlichter kommen erst, wenn die Seite steht, und blenden ein
+  var himmel = [0, 0], himmelSeit = [0, 0], zeit = 0, wach = 0, steht = false;
+  function himmelLaden() { if (GL) ["wolken", "lichter"].forEach(function (n, i) { var b = new Image(); b.onload = function () { if (!GL) return; textur(i + 2, b); himmelSeit[i] = performance.now(); los(); }; b.src = "../bilder/erde-" + n + ".webp"; }); }
+  if (document.readyState === "complete") himmelLaden(); else addEventListener("load", function () { setTimeout(himmelLaden, 200); });
   function nahLaden(f) { // scharfer Ausschnitt nur für Folgen, die nah heranfahren
     if (!GL || !f.nah || nahBilder[f.id]) return;
-    var b = nahBilder[f.id] = new Image(); b.onload = function () { b.da = true; los(); }; b.src = "../bilder/erde-nah-" + f.id + ".webp";
+    var b = nahBilder[f.id] = new Image(); b.onload = function () { b.da = true; los(); }; b.src = "../bilder/erde-tag-nah-" + f.id + ".webp";
   }
   function maleKugel() {
     if (GL) {
       if (!welt.complete || !welt.naturalWidth) return;
       var gl = GL.gl, u = GL.u, n = wahl.nah && nahBilder[wahl.id] && nahBilder[wahl.id].da;
       if (n && GL.nah !== wahl.id) { textur(1, nahBilder[wahl.id]); GL.nah = wahl.id; gl.uniform4f(u.box, wahl.nah[0], wahl.nah[1], wahl.nah[2], wahl.nah[3]); }
-      gl.viewport(0, 0, kugel.width, kugel.height); gl.uniform2f(u.c, K.x * d, kugel.height - K.y * d); gl.uniform1f(u.R, K.R * d); gl.uniform2f(u.rot, K.lo * RAD, K.la * RAD); gl.uniform1f(u.nah, n ? weich((K.z - 1.1) / 0.8) : 0);
+      gl.viewport(0, 0, kugel.width, kugel.height); gl.uniform2f(u.c, K.x * d, kugel.height - K.y * d); gl.uniform1f(u.R, K.R * d); gl.uniform2f(u.rot, K.lo * RAD, K.la * RAD); gl.uniform1f(u.nah, n ? weich((K.z - 1.1) / 0.8) : 0); gl.uniform1f(u.nahe, weich((e - 0.15) / 0.6)); gl.uniform1f(u.zeit, zeit);
+      himmelSeit.forEach(function (t, i) { himmel[i] = t ? ruhig ? 1 : klemme((performance.now() - t) / 900, 0, 1) : 0; }); gl.uniform2f(u.da, himmel[0], himmel[1]);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return;
     }
     if (!daten) return;
@@ -227,8 +240,9 @@
 
   /* ---------- Ablauf ---------- */
   function schritt(t) {
-    var treib = treibt(); if (treib && t - alt < 28 && performance.now() - seit > 1300) { requestAnimationFrame(schritt); return; } // beim Treiben reichen 30 Bilder je Sekunde
-    var dt = klemme((t - alt) / 1000, 0, 0.04), ruht = true; alt = t;
+    // In der Übersicht ziehen die Wolken, dafür reichen 30 Bilder je Sekunde. Nach zwei Minuten ohne Zutun ruht der Globus.
+    var zieht = GL && !ruhig && himmelSeit[0] && e < 0.7 && performance.now() - wach < 120000, treib = treibt(); if (zieht && steht && t - alt < 28) { requestAnimationFrame(schritt); return; } if (treib && t - alt < 28 && performance.now() - seit > 1300) { requestAnimationFrame(schritt); return; } // beim Treiben reichen 30 Bilder je Sekunde
+    var dt = klemme((t - alt) / 1000, 0, 0.04), ruht = true; alt = t; if (zieht) zeit += dt;
     if (treib) { ziel.lo = basis + 4.5 / ziel.z * Math.sin((performance.now() - seit) / 14000); ruht = false; }
     if (!zug) {
       if (frei) { if (Math.abs(vlo) > 0.5) { K.lo += vlo * dt; vlo *= Math.exp(-dt * 2); ruht = false; } }
@@ -244,9 +258,9 @@
       if (Math.abs(soll - l.h) < 0.0003 || ruhig) l.h = soll; else { l.h += (soll - l.h) * (1 - Math.exp(-dt * 5)); ruht = false; }
     });
     if (!ruhig && performance.now() - seit < 1200) ruht = false;
-    male(); if (sichtbar && !document.hidden && (!ruht || zug)) requestAnimationFrame(schritt); else laeuft = false;
+    steht = ruht && !zug; if (zieht) ruht = false; male(); if (sichtbar && !document.hidden && (!ruht || zug)) requestAnimationFrame(schritt); else laeuft = false;
   }
-  function los() { if (!laeuft && sichtbar && wahl) { laeuft = true; alt = performance.now(); requestAnimationFrame(schritt); } }
+  function los() { wach = performance.now(); steht = false; if (!laeuft && sichtbar && wahl) { laeuft = true; alt = performance.now(); requestAnimationFrame(schritt); } }
   function oben() { return parseFloat(getComputedStyle(szenenbild).top) || 0; }
   function weg() { return szene.offsetHeight - innerHeight + oben(); }
   function rolle() { // Scrollstand: e = Übergang vom Kopf in die Szene, danach der Halt
@@ -371,7 +385,7 @@
     if (schmal) M.y1 = y + M.R1 + 2; // am Handy größer, unten läuft er weich aus, darunter liegt die Leiste
     buehne.classList.toggle("schmal", schmal); unten = null; buehne.style.setProperty("--maske", (schmal ? y - 6 : x - 26) + "px");
     if (kugel.width !== Math.round(B * dm) || kugel.height !== Math.round(H * dm) || d !== dm) { d = dm; kugel.width = c.width = Math.round(B * d); kugel.height = c.height = Math.round(H * d); }
-    g.setTransform(d, 0, 0, d, 0, 0); var src = "../bilder/erde-relief" + (M.R1 * d * Math.PI > 1500 ? "" : "-klein") + ".webp"; if (welt.getAttribute("src") !== src && !/relief\.webp/.test(welt.getAttribute("src") || "")) welt.src = src;
+    g.setTransform(d, 0, 0, d, 0, 0); var src = "../bilder/erde-tag" + (M.R1 * d * Math.PI > 1500 ? "" : "-klein") + ".webp"; if (welt.getAttribute("src") !== src && !/tag\.webp/.test(welt.getAttribute("src") || "")) welt.src = src;
     misst = true; rolle(); misst = false; if (folgt && stand !== tonHalt && !ton.paused) hin(tonHalt, true); zielen(); los();
   }
 
