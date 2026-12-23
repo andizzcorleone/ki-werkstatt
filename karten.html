@@ -25,9 +25,11 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/stil.css?v=fe597408">
+<link rel="stylesheet" href="css/stil.css?v=cdd596cf">
+<link rel="preload" as="image" href="bilder/filz.webp" type="image/webp">
+<link rel="preload" as="image" href="bilder/leinen.webp" type="image/webp">
 <script src="js/thema.js?v=09e20350"></script>
-<script src="js/uebergang.js?v=4d714d64"></script>
+<script src="js/uebergang.js?v=5716357e"></script>
 </head>
 <body class="projekt vorlage-anwendung seite-karten">
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
@@ -63,7 +65,7 @@
     <div class="welt">
     <div class="ding boden"><i class="w-unten"></i><i class="w-vorn"></i><i class="w-hinten"></i><i class="w-links"></i><i class="w-rechts"></i></div>
     <div id="faecher"></div>
-    <div class="ding deckel" id="deckel"><i class="w-vorn"><b>KI-Werkstatt</b></i><i class="w-hinten"><b>KI-Werkstatt</b></i><i class="w-links"><b></b></i><i class="w-rechts"><b></b></i><i class="innen i-vorn"></i><i class="innen i-hinten"></i><i class="innen i-links"></i><i class="innen i-rechts"></i><i class="innen i-oben"></i><i class="w-oben"><img src="bilder/karten/deckel-werkstatt.webp" width="720" height="960" alt=""><b></b></i></div>
+    <div class="ding deckel" id="deckel"><i class="w-vorn"><b>KI-Werkstatt</b></i><i class="w-hinten"><b>KI-Werkstatt</b></i><i class="w-links"><b></b></i><i class="w-rechts"><b></b></i><i class="innen i-vorn"></i><i class="innen i-hinten"></i><i class="innen i-links"></i><i class="innen i-rechts"></i><i class="innen i-oben"></i><i class="w-oben"><img src="bilder/karten/deckel-werkstatt.webp" srcset="bilder/karten/deckel-werkstatt-480.webp 480w, bilder/karten/deckel-werkstatt.webp 720w" sizes="(max-width: 51.99rem) 64vw, 31rem" width="720" height="960" alt="" fetchpriority="high"><b></b></i></div>
     </div>
     <div class="ansichten" id="ansichten" role="group" aria-label="Ansicht"><button type="button" data-ansicht="iso" aria-pressed="true" title="Schräge Ansicht, Zoom zurücksetzen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 4.500v9l-8 4.500-8-4.500V7z"/><path d="M4 7l8 4.500L20 7M12 11.500v9"/></svg>Schräg</button><button type="button" data-ansicht="oben" aria-pressed="false" title="Von oben"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="voll" d="M12 2.500l8 4.500-8 4.500-8-4.500z"/><path d="M12 2.500l8 4.500v9l-8 4.500-8-4.500V7z"/><path d="M4 7l8 4.500L20 7M12 11.500v9"/></svg>Oben</button><button type="button" data-ansicht="vorn" aria-pressed="false" title="Von vorn"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="voll" d="M4 7l8 4.500v9L4 16z"/><path d="M12 2.500l8 4.500v9l-8 4.500-8-4.500V7z"/><path d="M4 7l8 4.500L20 7M12 11.500v9"/></svg>Vorn</button><button type="button" data-ansicht="seite" aria-pressed="false" title="Von der Seite"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="voll" d="M20 7l-8 4.500v9l8-4.500z"/><path d="M12 2.500l8 4.500v9l-8 4.500-8-4.500V7z"/><path d="M4 7l8 4.500L20 7M12 11.500v9"/></svg>Seite</button></div>
     <p class="griff" id="griff"><span class="maus">Ziehen dreht, Mausrad zoomt</span><span class="finger">Ziehen dreht, zwei Finger zoomen</span></p>
@@ -76,7 +78,7 @@
   </div>
   <div class="schachtel-leiste">
     <button type="button" id="oeffnen" class="haupt" aria-expanded="false">Schachtel öffnen</button>
-    <fieldset class="deckelwahl"><legend>Deckel</legend><div class="wahl"><label><input type="radio" name="deckel" value="werkstatt" checked><span><img src="bilder/karten/deckel-werkstatt-klein.webp" width="216" height="288" alt=""><b>Werkstatt</b></span></label><label><input type="radio" name="deckel" value="fernweh"><span><img src="bilder/karten/deckel-fernweh-klein.webp" width="216" height="288" alt=""><b>Fernweh</b></span></label><label><input type="radio" name="deckel" value="nachtschicht"><span><img src="bilder/karten/deckel-nachtschicht-klein.webp" width="216" height="288" alt=""><b>Nachtschicht</b></span></label><label><input type="radio" name="deckel" value="spieleabend"><span><img src="bilder/karten/deckel-spieleabend-klein.webp" width="216" height="288" alt=""><b>Spieleabend</b></span></label></div></fieldset>
+    <fieldset class="deckelwahl"><legend>Deckel</legend><div class="wahl"><label><input type="radio" name="deckel" value="werkstatt" checked><span><img src="bilder/karten/deckel-werkstatt-klein.webp" width="216" height="288" alt="" loading="lazy"><b>Werkstatt</b></span></label><label><input type="radio" name="deckel" value="fernweh"><span><img src="bilder/karten/deckel-fernweh-klein.webp" width="216" height="288" alt="" loading="lazy"><b>Fernweh</b></span></label><label><input type="radio" name="deckel" value="nachtschicht"><span><img src="bilder/karten/deckel-nachtschicht-klein.webp" width="216" height="288" alt="" loading="lazy"><b>Nachtschicht</b></span></label><label><input type="radio" name="deckel" value="spieleabend"><span><img src="bilder/karten/deckel-spieleabend-klein.webp" width="216" height="288" alt="" loading="lazy"><b>Spieleabend</b></span></label></div></fieldset>
   </div>
 </section>
 <section class="szene" id="zerlegt" data-schluss="zusammen">
@@ -146,7 +148,7 @@
 <nav class="naechstes" aria-label="Nächstes Projekt">
 <div class="auslage">
 <a class="karte karte-rot" href="obstsalat.html">
-<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-obstsalat-stich.webp" width="720" height="576" alt=""><img class="gemalt" src="bilder/motiv-obstsalat.webp" width="720" height="576" alt=""></span>
+<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-obstsalat-stich.webp" srcset="bilder/motiv-obstsalat-stich-400.webp 400w, bilder/motiv-obstsalat-stich-560.webp 560w, bilder/motiv-obstsalat-stich.webp 720w" sizes="(max-width: 51.99rem) 36vw, 18rem" width="720" height="576" alt="" loading="lazy"><img class="gemalt" data-src="bilder/motiv-obstsalat.webp" width="720" height="576" alt=""></span>
 <span class="karte-text"><small>Nächstes Projekt</small><strong>Obstsalat</strong><span>Fliegendes Obst zerteilen, mit Webcam oder Finger.</span></span>
 </a>
 </div>
@@ -160,11 +162,11 @@
 <script src="js/suche.js?v=f42e4905"></script>
 <script src="js/weiter.js?v=e94f56e5"></script>
 <script src="js/sprache.js?v=80ec21d3"></script>
-<script src="js/karten.js?v=5796e3f5"></script>
-<script src="js/schachtel.js?v=4d86cf55"></script>
+<script src="js/karten.js?v=b08673f3"></script>
+<script src="js/schachtel.js?v=ad271ad3"></script>
 <script src="js/neigen.js?v=aacd8923"></script>
 <script src="js/szene.js?v=0d940ba3"></script>
-<script src="js/linse.js?v=9faf64ec"></script>
-<script src="js/drehen.js?v=6d153e45"></script>
+<script src="js/linse.js?v=5f5cf7e7"></script>
+<script src="js/drehen.js?v=475ba134"></script>
 </body>
 </html>

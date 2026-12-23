@@ -4,8 +4,8 @@
   var wurzel = document.documentElement; wurzel.classList.add("js");
   // Ab dieser Größe passt jede Seite auf einen Bildschirm. Die Gestaltung hängt an der Klasse "schirm".
   window.SCHIRM = matchMedia("(min-width: 75rem) and (min-height: 35rem)");
-  // Startseite: einmal je Tab läuft zuerst das Intro (js/intro.js), außer bei reduzierter Bewegung oder Datensparen
-  var sparsam = navigator.connection && navigator.connection.saveData;
+  // Startseite: einmal je Tab läuft zuerst das Intro (js/intro.js), außer bei reduzierter Bewegung, Datensparen oder langsamer Verbindung
+  var netz = navigator.connection, sparsam = netz && (netz.saveData || /2g|3g/.test(netz.effectiveType) || netz.downlink < 3);
   try { if (/(^|\/)(index\.html)?$/.test(location.pathname) && !wurzel.dataset.wurzel && !location.hash && !sparsam && !matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("intro")) { wurzel.classList.add("intro"); setTimeout(function () { if (!document.querySelector(".intro-buehne")) wurzel.classList.remove("intro"); }, 4000); } } catch (e) {}
   function schalte() { wurzel.classList.toggle("schirm", SCHIRM.matches); }
   SCHIRM.addEventListener("change", schalte); schalte();

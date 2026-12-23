@@ -63,7 +63,7 @@
     });
   }
   function nimmDeckel(id) {
-    deckel.dataset.deckel = id; deckel.querySelector("img").src = "bilder/karten/deckel-" + id + ".webp";
+    deckel.dataset.deckel = id; var db = deckel.querySelector("img"), dq = "bilder/karten/deckel-" + id; if (!db.src.endsWith(dq + ".webp")) { db.srcset = dq + "-480.webp 480w, " + dq + ".webp 720w"; db.src = dq + ".webp"; }
     deckel.querySelector(".w-oben b").textContent = deckel.querySelector(".w-links b").textContent = deckel.querySelector(".w-rechts b").textContent = NAMEN[id];
   }
   function hin(id) { $(id).scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }

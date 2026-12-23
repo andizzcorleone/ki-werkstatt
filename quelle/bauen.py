@@ -130,12 +130,17 @@ def lade():
 
 # ---------- Bausteine ----------
 
-def motivbild(p, wurzel="", klasse="karte-bild"):
-    """Kupferstich, darunter die gemalte Fassung für den Röntgenblick (js/linse.js). Ohne Bild das einfache Zeichen."""
+def stich(p, wurzel="", klasse="", breite="17rem", spaeter=False):
+    """Kupferstich in drei Größen (quelle/leichter.py), der Browser nimmt die passende. breite: Anzeigebreite für sizes. spaeter: erst laden, wenn das Bild in die Nähe kommt."""
+    b = f"{wurzel}bilder/{p['bild']}-stich"
+    return (f'<img{f' class="{klasse}"' if klasse else ""} src="{b}.webp" srcset="{b}-400.webp 400w, {b}-560.webp 560w, {b}.webp 720w" sizes="{breite}" width="720" height="576" alt=""{" loading=\"lazy\"" if spaeter else ""}>')
+
+
+def motivbild(p, wurzel="", klasse="karte-bild", breite="(max-width: 51.99rem) 13rem, 18rem", spaeter=False):
+    """Kupferstich, darunter die gemalte Fassung für den Röntgenblick. Sie lädt erst, wenn sich ein Zeiger meldet (js/linse.js). Ohne Bild das einfache Zeichen."""
     if p.get("bild"):
-        def img(name, art):
-            return f'<img class="{art}" src="{wurzel}bilder/{name}.webp" width="720" height="576" alt="">'
-        return f'<span class="{klasse} motiv">{img(p["bild"] + "-stich", "stich")}{img(p["bild"], "gemalt")}</span>'
+        gemalt = f'<img class="gemalt" data-src="{wurzel}bilder/{p["bild"]}.webp" width="720" height="576" alt="">'
+        return f'<span class="{klasse} motiv">{stich(p, wurzel, "stich", breite, spaeter)}{gemalt}</span>'
     return p["motiv"].replace("<svg ", f'<svg class="{klasse}" ', 1)
 
 
@@ -158,7 +163,7 @@ def neu_marke(p):
 def karte(p, zusatz=False, w="", vor=""):
     stand = f'<small>{e(p["stand"])}</small>' if zusatz else ""
     return f"""<a class="karte karte-{p["farbe"]}{" neigt" if zusatz else ""}" href="{w}{p["id"]}.html">
-{motivbild(p, w)}{neu_marke(p) if zusatz else ""}
+{motivbild(p, w, breite="(max-width: 51.99rem) 36vw, 18rem", spaeter=True)}{neu_marke(p) if zusatz else ""}
 <span class="karte-text">{f"<small>{vor}</small>" if vor else ""}<strong>{e(p.get("trennung", p["titel"]).replace("|", "\u00ad"))}</strong><span>{e(p["karte"])}</span>{stand}</span>
 </a>"""
 
@@ -195,8 +200,8 @@ def tischkarte(p):
     ton = neuester_ton(p)
     if ton:
         knopf = f'<span class="hoer-knopf" data-hoeren="{ton_daten(ton)}" aria-hidden="true">{PLAY}{T("Neueste Folge")}</span>'
-        return spielkarte(p["farbe"], f"{p['id']}.html", motivbild(p), p["titel"], p["karte"], neu_marke(p) + knopf, True)
-    return spielkarte(p["farbe"], f"{p['id']}.html", motivbild(p), p.get("trennung", p["titel"]).replace("|", "\u00ad"), p["karte"], neu_marke(p))
+        return spielkarte(p["farbe"], f"{p['id']}.html", motivbild(p, spaeter=True), p["titel"], p["karte"], neu_marke(p) + knopf, True)
+    return spielkarte(p["farbe"], f"{p['id']}.html", motivbild(p, spaeter=True), p.get("trennung", p["titel"]).replace("|", "\u00ad"), p["karte"], neu_marke(p))
 
 
 KARTE_ICH = ("lila", "ueber-mich.html", '<span class="karte-foto motiv"><span class="gemalt"></span><img src="bilder/andreas.webp" width="546" height="568" alt=""></span>',
@@ -295,7 +300,7 @@ def zuletzt(projekte):
     for p in sorted((p for p in projekte if p.get("startseite") and not p.get("archiv")), key=lambda p: p["startseite"]):
         ton = neuester_ton(p)
         if ton:
-            bild = f'<img src="bilder/{p["bild"]}-stich.webp" width="720" height="576" alt="">'
+            bild = stich(p, breite="45vw", spaeter=True)   # am PC ausgeblendet, dort lädt es nicht
             zeilen.append(f'<li><a class="sp-play" href="{ton["url"]}" data-hoeren="{ton_daten(ton)}" aria-label="{e(p["titel"])}{T(" anhören")}">{PLAY}</a><a href="{ton["url"]}">{bild}<span>{e(p["titel"])}</span> {e(ton["titel"])}</a></li>')
     return "<ul>\n" + "\n".join(zeilen) + "\n</ul>"
 
@@ -350,7 +355,7 @@ def projektseite(p, kategorien, projekte):
     if p["vorlage"] == "podcast":
         aktuell, alt = p["liste"][:FOLGEN_AKTUELL], p["liste"][FOLGEN_AKTUELL:]
         rechts += "\n" + folgenliste(p["liste"])
-        inhalt += '\n<section class="folgen" aria-label="' + T("Aktuelle Folgen") + '">\n' + "\n".join(folge(p, f, offen=i == 0) for i, f in enumerate(aktuell)) + "\n</section>\n" + folgen_archiv(alt)
+        inhalt += '\n<section class="folgen" aria-label="' + T("Aktuelle Folgen") + '">\n' + "\n".join(folge(p, f) for f in aktuell) + "\n</section>\n" + folgen_archiv(alt)
     elif p["vorlage"] == "beschreibung":
         inhalt = inhalt if m else f'<section class="text">\n{inhalt}\n</section>'
     klasse = p["farbe"] + (" buehne-offen" if p["id"] == "weltlage" else "")

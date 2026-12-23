@@ -22,7 +22,8 @@
   function weiter() { if (!lauf) lauf = requestAnimationFrame(schritt); }
   function lade() {
     if (lade.an || !el.offsetParent) return; lade.an = true;
-    var b = new Image(); b.src = el.querySelector("img").src.replace("-1.webp", ".webp");
+    // Kleine Anzeige: der halb so große Bilderbogen reicht (quelle/leichter.py)
+    var b = new Image(); b.src = el.querySelector("img").src.replace("-1.webp", bild.offsetHeight * devicePixelRatio > 260 ? ".webp" : "-klein.webp");
     b.decode().then(function () {
       bild.style.backgroundImage = "url(" + b.src + ")"; bereit = true; el.classList.add("bereit");
       male(); if (!ruhig && !zug) { anlauf = performance.now(); weiter(); }

@@ -96,6 +96,7 @@ def pfade(s, ziel):
     if IST == "de":
         return s
     s = re.sub(rf'((?:src|href|poster)=")((?:\.\./)*)({GETEILT})', r"\1\2../\3", s)
+    s = re.sub(r'srcset="[^"]*"', lambda m: re.sub(rf'(["\s])((?:\.\./)*)(?={GETEILT})', r"\1\2../", m[0]), s)
     return re.sub(r'(src="[./]*js/)(\w+\.js)', lambda m: m[1] + ("en/" if m[2] in SKRIPTE or m[2] == "suchdaten.js" else "") + m[2], s)
 
 

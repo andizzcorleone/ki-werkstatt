@@ -232,7 +232,7 @@
     });
   }
 
-  wahl("motive", "motiv", Object.assign({}, BILDER, MOTIVE), function (m, id) { if (BILDER[id]) return '<img src="bilder/karten/' + id + '.webp" width="880" height="643" alt=""><b>' + m + "</b>"; return '<svg viewBox="0 0 200 200" width="44" height="44" aria-hidden="true">' + m[1]("#17312f", "#dcebdd") + "</svg><b>" + m[0] + "</b>"; });
+  wahl("motive", "motiv", Object.assign({}, BILDER, MOTIVE), function (m, id) { if (BILDER[id]) return '<img src="bilder/karten/' + id + '.webp" width="880" height="643" alt="" loading="lazy"><b>' + m + "</b>"; return '<svg viewBox="0 0 200 200" width="44" height="44" aria-hidden="true">' + m[1]("#17312f", "#dcebdd") + "</svg><b>" + m[0] + "</b>"; });
   wahl("rahmen", "rahmen", RAHMEN, function (r) { return r; });
   wahl("farben", "farbe", FARBEN, function (f, id) { return '<svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="' + f[1] + '"/></svg>' + f[0]; });
   ["name", "art", "wirkung", "spruch"].forEach(function (id) { $(id).addEventListener("input", function () { karte[id] = this.value; neu(); }); });

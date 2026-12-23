@@ -147,3 +147,11 @@ In `quelle/angaben.json` das Feld `"paypal"` ergänzen (nur der Name hinter `pay
 ## „Neu“ und Darstellung
 `"neu": true` in `quelle/projekte.json` steht bei höchstens einem Projekt: Es bekommt die Marke „Neu“ und liegt auf der Startseite vorn. Beim nächsten Projekt umsetzen.
 Hell und dunkel schaltet `js/thema.js` (Klasse `dunkel` an `html`), auch für den Atlas. Skripte mit eigener Zeichnung hören auf das Ereignis `themawechsel`.
+
+## Ladezeit
+Zielwerte: Hauptinhalt sichtbar in 1,0 s (PC), 1,5 s (Handy, 10 Mbit/s) und 2,5 s (Handy, 1,6 Mbit/s), Layoutsprung höchstens 0,1.
+- Nach jedem neuen Kupferstich, Bilderbogen oder Schachteldeckel `py -3.14 quelle/leichter.py` ausführen, dann `quelle/bauen.py`. Ohne die kleineren Fassungen (`-400`, `-560`, `-klein`, `-480`) fehlen die Bilder auf der Website.
+- Die gemalten Bilder des Röntgenblicks lädt erst der Zeiger (`js/linse.js`), Karten außerhalb des Bildschirms lädt der Browser später (`loading="lazy"`).
+- Was ein Skript erst einblendet oder anordnet, hat seinen Platz vorab im CSS (letzter Abschnitt in `css/stil.css`).
+- Der Intro-Film startet nicht von selbst bei 2G, 3G oder unter 3 Mbit/s (`js/uebergang.js`).
+- Atlas: Regionen laden nach, Titelbild und Karte vorab (Ersetzungen in `atlas_web/web_bauen.py`).

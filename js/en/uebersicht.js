@@ -31,10 +31,11 @@
     }
     if (quer) { hoch = quer; breit = reihen * spalten - da.length === 1 ? 1 : 0; }
     raum.classList.toggle("quer", !!quer); raum.style.setProperty("--kb", wq + "px"); raum.style.setProperty("--kh", hoch + "px");
-    var gross = breit ? da.filter(function (k) { return k.querySelector(".neu-marke"); })[0] || da[0] : null; karten.forEach(function (k) { k.classList.toggle("doppelt", k === gross); });
+    var gross = breit ? da.filter(function (k) { return k.querySelector(".neu-marke"); })[0] || da[0] : null; karten.forEach(function (k) { k.classList.toggle("doppelt", k === gross); if (k === gross) k.querySelector(".stich").sizes = "34rem"; });
     karten.forEach(function (k) { var i = da.indexOf(k); k.hidden = i < seite * pro || i >= (seite + 1) * pro; });
     blatt.hidden = n < 2; stand.textContent = (seite + 1) + " of " + n; vor.disabled = seite === 0; nach.disabled = seite === n - 1;
   }
+  function fertig() { raum.classList.add("geordnet"); }
   addEventListener("resize", ordne); SCHIRM.addEventListener("change", ordne);
-  addEventListener("hashchange", function () { ordne.war = false; wahl = "alle"; seite = 0; ordne(); }); ordne();
+  addEventListener("hashchange", function () { ordne.war = false; wahl = "alle"; seite = 0; ordne(); }); ordne(); fertig();
 })();

@@ -852,7 +852,7 @@ async function loadEpisode(id) {
 }
 async function folgeView(id, sceneId) {
   let ep;
-  try { ep = await loadEpisode(id); } catch (e) { location.hash = "#start"; return; }
+  try { ep = await loadEpisode(id); await holeRegionen(); } catch (e) { location.hash = "#start"; return; }
   const first = S.view !== "folge" || S.epId !== id;
   S.intro = first && !reduce && S.layers.intro !== false && !S.fromGlobe && !sceneId; S.fromGlobe = false;
   S.view = "folge"; app.dataset.view = "folge"; S.epId = id;
@@ -2116,12 +2116,15 @@ addEventListener("keydown", e => {
 
 // =====================================================================  Start
 const opt = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+let regionenDa; const holeRegionen = () => regionenDa ||= opt("data/regionen.json").then(r => { D.regionen = r; });
+if (/^#folge-/.test(location.hash)) holeRegionen();
+const kleinDa = opt("lib/countries-110m.json");
 Promise.all([...["serie", "tracker", "glossar", "laender", "ebenen", "welt-50m", "bilder"].map(n => fetch(`data/${n}.json`).then(r => r.json())),
-  opt("data/regionen.json"), opt("data/indikatoren.json"), opt("relief/info.json"), opt("data/chronik.json"), opt("data/netz.json"), opt("data/personen.json"), opt("data/medien.json")])
+  null, opt("data/indikatoren.json"), opt("relief/info.json"), opt("data/chronik.json"), opt("data/netz.json"), opt("data/personen.json"), opt("data/medien.json")])
 .then(async ([serie, tracker, glossar, laender, ebenen, topo, bilder, regionen, ind, rinfo, chronik, netz, personen, medien]) => {
-  Object.assign(D, { serie, tracker, glossar, laender, ebenen, bilder, regionen, ind, chronik: chronik || { events: [] }, netz: netz || { types: {}, nodes: [], links: [] }, personen: (personen && personen.persons) || [], medien });
+  Object.assign(D, { serie, tracker, glossar, laender, ebenen, bilder, ind, chronik: chronik || { events: [] }, netz: netz || { types: {}, nodes: [], links: [] }, personen: (personen && personen.persons) || [], medien });
   RF.info = rinfo;
-  await opt("lib/countries-110m.json").then(t => {
+  await kleinDa.then(t => {
     if (!t) return; const o = t.objects.countries;
     GL.countries = topojson.feature(t, o).features; GL.land = topojson.merge(t, o.geometries); GL.borders = topojson.mesh(t, o, (a, b) => a !== b); requestDraw();
   });
@@ -2153,6 +2156,7 @@ Promise.all([...["serie", "tracker", "glossar", "laender", "ebenen", "welt-50m",
     await Player.load(mit.id, mit.spielt && Date.now() - mit.zeit < 8000);
   }
   route();
+  setTimeout(holeRegionen, 1500);
   if (showErde) Erde.show();
   let rt, lastSize = "";
   new ResizeObserver(() => {

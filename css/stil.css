@@ -800,3 +800,9 @@ html:not(.schirm) .projekt .buehne .bausatz-weg:has(.hoeren) { margin: -.15rem 0
 }
 html:not(.js) .hoer-knopf { display: none; }
 .hoer-apps { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .5rem; } .bausatz-weg .hoeren { padding: 0 .8rem 0 .6rem; gap: .35rem; white-space: nowrap; }
+
+/* Kein Springen beim Laden: Was erst ein Skript anordnet oder einblendet, hat seinen Platz von Anfang an */
+.js.schirm .seite-projekte main:not(.geordnet) .kategorie { visibility: hidden; }
+.js #globus[hidden], .js .spielfeld[hidden] { display: block !important; visibility: hidden; } .js #ohne-skript { display: none; }
+/* Podcast am Handy: ältere Folgen kurz halten. Uhr, Sprungmarken und Links kommen mit dem ersten Abspielen */
+@media (max-width: 51.99rem) { .js .folge + .folge { padding-block: 1rem; } .js .folge + .folge .spieler:not(.gehoert) :is(.sp-unten, .sp-kapitel, .ki) { display: none; } }

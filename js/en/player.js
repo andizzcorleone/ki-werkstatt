@@ -65,7 +65,7 @@
     a.addEventListener("loadedmetadata", function () { if (wunsch != null) { a.currentTime = wunsch; wunsch = null; } a.playbackRate = tempo; });
     a.addEventListener("timeupdate", function () { if (wunsch == null) { p.pos = a.currentTime; p.zeige(); if (Date.now() - gesichert > 2000) sichere(); } });
     addEventListener("pagehide", function () { if (!a.paused) sichere(); });
-    a.addEventListener("play", function () { alle.forEach(function (x) { if (x !== p) x.a.pause(); }); aktiv = p; document.dispatchEvent(new CustomEvent("hoert", { detail: p.id })); symbol(play, true, ""); box.classList.add("spielt"); melde(p); mini.zeige(); });
+    a.addEventListener("play", function () { alle.forEach(function (x) { if (x !== p) x.a.pause(); }); aktiv = p; document.dispatchEvent(new CustomEvent("hoert", { detail: p.id })); symbol(play, true, ""); box.classList.add("spielt", "gehoert"); melde(p); mini.zeige(); });
     a.addEventListener("pause", function () { symbol(play, false, ""); box.classList.remove("spielt"); mini.zeige(); if (!a.ended) sichere(); });
     a.addEventListener("ended", function () { p.gehe(0); HOEREN.vergiss(); });
     a.addEventListener("error", function () { box.querySelector(".audio-fehler").hidden = false; });
