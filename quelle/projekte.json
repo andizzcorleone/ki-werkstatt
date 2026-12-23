@@ -48,6 +48,7 @@
       "folgen": "folgen.json",
       "sendung": "Daten-Update",
       "spotify": "https://open.spotify.com/show/2DMbcX5o53Du3HiMAgx5cz",
+      "apple": "https://podcasts.apple.com/de/podcast/daten-update/id6851129943",
       "stimmen": "Lena und Max sind KI-Stimmen.",
       "vorschaubild": "vorschau-power-bi",
       "skripte": [
@@ -63,7 +64,8 @@
         "klein": "In German, the podcast is called “Daten-Update”. Script and voices come from an AI, sources are linked with every episode.",
         "stimmen": "Lena and Max are AI voices.",
         "sendung": "Power BI Update",
-        "spotify": ""
+        "spotify": "",
+        "apple": ""
       },
       "gegenstand": "mikrofon"
     },
