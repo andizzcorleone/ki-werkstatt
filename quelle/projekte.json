@@ -78,7 +78,7 @@
       "bild": "motiv-weltlage",
       "startseite": 2,
       "karte": "Ein Konflikt, eine Karte, zwölf Minuten.",
-      "stand": "Zwei Folgen mit Karte",
+      "stand": "Wöchentlich neu",
       "spotify": "https://open.spotify.com/show/1KKfPuTXnBeXO2Li9tQGen",
       "apple": "https://podcasts.apple.com/de/podcast/weltlage-ein-konflikt-eine-karte/id6851162988",
       "beschreibung": "Podcast über Geopolitik mit Karte, Quellen und Faktencheck.",
@@ -89,6 +89,17 @@
         "globus"
       ],
       "suche": [
+        {
+          "a": "Folge KW 53 2026",
+          "t": "Angriff auf Havanna",
+          "x": "Was über den US-Angriff auf Kuba bekannt ist und warum die Insel für Washington so wichtig ist.",
+          "u": "weltlage.html#folge-2026-kw53-havanna",
+          "en": {
+            "a": "Episode, week 53 2026",
+            "t": "Attack on Havana",
+            "x": "What is known about the US attack on Cuba and why the island matters so much to Washington."
+          }
+        },
         {
           "a": "Folge KW 52 2026",
           "t": "G20 in Miami: Gipfel im Golfresort",
@@ -115,7 +126,7 @@
       "en": {
         "titel": "Weltlage",
         "karte": "One conflict, one map, twelve minutes.",
-        "stand": "Two episodes with a map",
+        "stand": "New every week",
         "spotify": "",
         "apple": "",
         "beschreibung": "A geopolitics podcast with a map, sources and a fact check.",

@@ -361,6 +361,12 @@ window.SUCHDATEN = [
 "u": "power-bi/2026-kw48.html#abschnitt-4"
 },
 {
+"a": "Folge KW 53 2026",
+"t": "Angriff auf Havanna",
+"x": "Was über den US-Angriff auf Kuba bekannt ist und warum die Insel für Washington so wichtig ist.",
+"u": "weltlage.html#folge-2026-kw53-havanna"
+},
+{
 "a": "Folge KW 52 2026",
 "t": "G20 in Miami: Gipfel im Golfresort",
 "x": "Südafrika ausgeladen, Putin per Video, kein Wort zum Klima.",

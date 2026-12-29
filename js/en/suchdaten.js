@@ -361,6 +361,12 @@ window.SUCHDATEN = [
 "u": "power-bi/2026-kw48.html#abschnitt-4"
 },
 {
+"a": "Episode, week 53 2026",
+"t": "Attack on Havana",
+"x": "What is known about the US attack on Cuba and why the island matters so much to Washington.",
+"u": "weltlage.html#folge-2026-kw53-havanna"
+},
+{
 "a": "Episode, week 52 2026",
 "t": "G20 in Miami: a summit at the golf resort",
 "x": "South Africa not invited, Putin by video, not a word on climate.",
