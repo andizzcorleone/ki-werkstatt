@@ -72,7 +72,7 @@ button.haupt { background: var(--gelb); color: #17211f; border-color: var(--gelb
 .fuss a { color: inherit; display: inline-block; padding: .5rem 0; margin-right: 1.25rem; }
 
 /* Kartentisch */
-.tisch { position: relative; overflow: hidden; margin-top: calc(-1 * var(--kopf)); padding: 5.6rem max(1.25rem, calc(50vw - 35rem)) 1.5rem; color: var(--creme); }
+.tisch { position: relative; overflow: hidden; overflow: clip; margin-top: calc(-1 * var(--kopf)); padding: 5.6rem max(1.25rem, calc(50vw - 35rem)) 1.5rem; color: var(--creme); }
 .tisch-text { max-width: 46rem; }
 .tisch h1 { margin-bottom: .6rem; }
 /* Je Bereich ein Feld: Name, neueste Folge und zwei Karten. Schmal stehen die Felder untereinander */
@@ -578,6 +578,7 @@ html.landung .tisch-text, html.landung .kopf, html.landung .feld, html.landung .
 .sprachhinweis a { color: inherit; font-weight: 600; padding: .5rem 0; } .sprachhinweis button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; }
 .sprachhinweis svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .schirm .sprachhinweis { left: 50%; translate: -50% 0; bottom: 3rem; }
+.schirm .seite-index .sprachhinweis { left: var(--rand); translate: none; bottom: 2.9rem; }
 html.intro .sprachhinweis, html.hoert .sprachhinweis { display: none; }
 @keyframes hinweis-auf { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) { .sprachhinweis { animation: none; } }
