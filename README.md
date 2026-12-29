@@ -134,7 +134,7 @@ Deutsch ist die Vorlage, Englisch entsteht beim Bauen unter `en/`. `bauen.py` br
 - Atlas: `en/weltlage-atlas/` kommt fertig aus dem Weltlage-Projekt. Nach neuen Folgen erst dort bauen, dann `bauen.py`.
 
 ## Easter Egg: Kartenhaus
-Karten auf der Startseite rasten aufeinander ein, die Kante leuchtet golden (`stapeln` in `js/tisch.js`). Liegen alle offenen Karten auf einem Stapel, baut `baueHaus` aus fünf Karten ein Kartenhaus, die fehlende kommt aus dem Karussell dazu. Am Handy genügt es, eine Karte knapp eine Sekunde zu halten. Antippen lässt das Haus einstürzen. Mit weniger als fünf Projekten passiert nichts.
+Karten auf der Startseite rasten aufeinander ein, die Kante leuchtet golden (`stapeln` in `js/tisch.js`). Liegen alle offenen Karten auf einem Stapel, baut `baueHaus` aus fünf Karten ein Kartenhaus, die fünfte („Über mich“) wartet dafür neben dem Tisch. Am Handy genügt es, eine Karte knapp eine Sekunde zu halten. Antippen lässt das Haus einstürzen.
 
 ## Browser-Erweiterung „Fenster-Vollbild“
 Quelle in `quelle/erweiterung/` (Texte deutsch und englisch in `_locales/`). Nach Änderungen `python quelle/packen.py` ausführen, das schreibt `downloads/fenster-vollbild.zip`. Die Vorführung auf der Seite steckt in `js/fenster.js` und benutzt den Introfilm.
