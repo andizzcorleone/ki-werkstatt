@@ -13,6 +13,31 @@
 <itunes:explicit>false</itunes:explicit>
 <itunes:type>episodic</itunes:type>
 <item>
+<title>Fabric Policies planen, zwei Ergebnisse aus einer DAX-Abfrage</title>
+<description><![CDATA[<p>Schritt für Schritt zu Regeln für neue Fabric-Items und die Frage, wann mehrere EVALUATE-Anweisungen Kapazität sparen können. Text und Stimmen stammen von einer KI.</p>
+<p>00:00 Die Themen der Woche<br/>
+01:06 Power BI: eine Abfrage je Visual<br/>
+02:18 Fabric Policies Schritt für Schritt<br/>
+08:30 Mehrere EVALUATE in einer Abfrage<br/>
+10:24 Databricks: drei Beiträge kurz<br/>
+11:22 Zum Ausprobieren</p>
+<p>Quellen: <a href="https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw53.html">https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw53.html</a></p>]]></description>
+<link>https://andizzcorleone.github.io/ki-werkstatt/power-bi/2026-kw53.html</link>
+<guid isPermaLink="false">ki-werkstatt-power-bi-de-2026-kw53</guid>
+<pubDate>Tue, 29 Dec 2026 06:00:00 +0000</pubDate>
+<enclosure url="https://andizzcorleone.github.io/ki-werkstatt/audio/daten-update-2026-kw53.mp3" length="8817748" type="audio/mpeg"/>
+<itunes:duration>734</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+<psc:chapters version="1.2">
+<psc:chapter start="00:00:00" title="Die Themen der Woche"/>
+<psc:chapter start="00:01:06" title="Power BI: eine Abfrage je Visual"/>
+<psc:chapter start="00:02:18" title="Fabric Policies Schritt für Schritt"/>
+<psc:chapter start="00:08:30" title="Mehrere EVALUATE in einer Abfrage"/>
+<psc:chapter start="00:10:24" title="Databricks: drei Beiträge kurz"/>
+<psc:chapter start="00:11:22" title="Zum Ausprobieren"/>
+</psc:chapters>
+</item>
+<item>
 <title>R- und Python-Visuals laufen aus, Kataloge rücken zusammen</title>
 <description><![CDATA[<p>Eine Frist im Mai 2027, Apps per Chat aus dem semantischen Modell und eine Falle bei leeren Zeilen in Direct Lake. Text und Stimmen stammen von einer KI.</p>
 <p>00:00 Die Themen der Woche<br/>

@@ -57,6 +57,7 @@
 </div>
 
 <ul class="folgenliste" id="folgenliste">
+<li><a href="power-bi/2026-kw53.html" data-folge="2026-kw53"><span>KW 53</span><b>Fabric Policies planen, zwei Ergebnisse aus einer DAX-Abfrage</b></a></li>
 <li><a href="power-bi/2026-kw52.html" data-folge="2026-kw52"><span>KW 52</span><b>R- und Python-Visuals laufen aus, Kataloge rücken zusammen</b></a></li>
 <li><a href="power-bi/2026-kw51.html" data-folge="2026-kw51"><span>KW 51</span><b>Der eigenständige Power BI Copilot verschwindet</b></a></li>
 <li><a href="power-bi/2026-kw50.html" data-folge="2026-kw50"><span>KW 50</span><b>Neue Zeilen nach Sekunden: die Metadata Sync ist da</b></a></li>
@@ -65,6 +66,41 @@
 </ul>
 </section>
 <section class="folgen" aria-label="Aktuelle Folgen">
+<article class="folge" id="2026-kw53">
+<div class="folge-kopf">
+<p class="kw"><span>KW</span>53</p>
+<div>
+<h2 class="folge-titel"><a href="power-bi/2026-kw53.html">Fabric Policies planen, zwei Ergebnisse aus einer DAX-Abfrage</a></h2>
+<p class="meta">29. Dezember 2026, 12:14 Minuten</p>
+</div>
+</div>
+<p>Schritt für Schritt zu Regeln für neue Fabric-Items und die Frage, wann mehrere EVALUATE-Anweisungen Kapazität sparen können.</p>
+
+<div class="spieler" data-folge="2026-kw53" data-titel="Fabric Policies planen, zwei Ergebnisse aus einer DAX-Abfrage" data-url="power-bi/2026-kw53.html" data-sendung="Daten-Update" data-dauer="734" data-welle="hd8heeejeczmkpoinpegjkumkklrjmgjfikgeihqlbbhhoglnfkggfab788k98rnrqlkhgh86mm9gdjfenjihkkdhibebiedd9c7dnr9bfnigbiiqhrmrjgk" data-kapitel="[[0,&quot;Einstieg&quot;],[66,&quot;Power BI&quot;],[138,&quot;Fabric&quot;],[510,&quot;Praxis&quot;],[624,&quot;Tellerrand&quot;],[682,&quot;Ausprobieren&quot;]]">
+<audio controls preload="none" src="audio/daten-update-2026-kw53.mp3" data-datei="daten-update-2026-kw53.mp3" aria-label="Folge KW 53 anhören"></audio>
+<p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
+<p class="ki">Lena und Max sind KI-Stimmen. <a href="unterstuetzen.html">Podcast unterstützen</a> <a href="power-bi/feed.xml">RSS-Feed</a> <a href="fristen.html">Fristenkalender</a> <a href="mailto:kretschmer.andreas@outlook.com?subject=Thema%20f%C3%BCr%20Daten-Update&amp;body=Mein%20Thema%20oder%20meine%20Frage%3A%0D%0A%0D%0A">Thema vorschlagen</a></p>
+</div>
+<details>
+<summary>Artikel lesen</summary>
+<div class="artikel">
+<h3 id="2026-kw53-abschnitt-1">Erst planen, dann Regeln schreiben</h3>
+<p>Fabric Policies sind als Vorschau verfügbar. Sie legen je Kapazität fest, welche Items in welchen Arbeitsbereichen entstehen dürfen. Microsoft rät, vorher Zuständigkeiten und erlaubte Item-Typen zu klären. So bekommen Tests ihren Platz, ohne wichtigen Produktions-Workloads Kapazität wegzunehmen.</p>
+<h3 id="2026-kw53-abschnitt-2">So entscheidet eine Policy</h3>
+<p>Die Richtlinie „Allow item creation“ kennt Allow all, Blocked und Advanced. Bei Advanced muss mindestens eine Regel vollständig passen, sonst wird das Anlegen blockiert. Zugriff auf Arbeitsbereiche vergibt eine Policy nicht. Auch die Einstellung, ob Benutzer Fabric-Items anlegen dürfen, bleibt bestehen.</p>
+<h3 id="2026-kw53-abschnitt-3">Viele Kapazitäten, eine Vorlage</h3>
+<p>Für rund 100 Kapazitäten schlägt der Beitrag eine Vorlage mit zwei Regeln und ein Verzeichnis der Arbeitsbereiche vor. Grenzen: 50 IDs je Bedingung und 50 Regeln insgesamt. Beim Ersetzen werden vorhandene Regeln überschrieben. Getestet wird zuerst auf einer eigenen Testkapazität.</p>
+<h3 id="2026-kw53-abschnitt-4">Praxis: zwei Ergebnisse, eine Abfrage</h3>
+<p>Chris Webb zeigt, dass eine DAX-Abfrage mit mehreren EVALUATE-Anweisungen mehrere Ergebnistabellen liefert. Das kann manchmal weniger Kapazität kosten als getrennte Abfragen. Interessant ist das für selbst gebaute Oberflächen, denn Power-BI-Berichte schicken für jedes Visual eine eigene Abfrage.</p>
+<h3>Quellen</h3>
+<ul>
+<li><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Plan-your-Fabric-governance-architecture-with-policies-Preview/ba-p/5467448" rel="noopener">Fabric Policies: Governance planen (Vorschau)</a>, Microsoft Fabric Blog</li>
+<li><a href="https://blog.crossjoin.co.uk/2026/12/27/benefits-of-returning-multiple-resultsets-from-a-single-dax-query/" rel="noopener">Multiple Resultsets From A Single DAX Query</a>, Chris Webb&#x27;s BI Blog</li>
+<li><a href="https://www.databricks.com/blog/deconstructing-lakebase" rel="noopener">Deconstructing Lakebase</a>, Databricks Blog</li>
+</ul>
+</div>
+</details>
+</article>
 <article class="folge" id="2026-kw52">
 <div class="folge-kopf">
 <p class="kw"><span>KW</span>52</p>
@@ -208,42 +244,15 @@
 </div>
 </details>
 </article>
-<article class="folge" id="2026-kw48">
-<div class="folge-kopf">
-<p class="kw"><span>KW</span>48</p>
-<div>
-<h2 class="folge-titel"><a href="power-bi/2026-kw48.html">Nach der Ignite: Governance zieht in den OneLake-Katalog</a></h2>
-<p class="meta">23. November 2026, 14:51 Minuten</p>
-</div>
-</div>
-<p>Apps im Desktop, serverloses PostgreSQL in Fabric und eine Volltextsuche, die „phone“ nicht mit „headphones“ verwechselt.</p>
-<p class="hinweis">Für diese erste Folge ist kein Faktencheck dokumentiert. Die im Audio genannten Copilot-Termine sind überholt, die aktuellen stehen bei KW 51.</p>
-<div class="spieler" data-folge="2026-kw48" data-titel="Nach der Ignite: Governance zieht in den OneLake-Katalog" data-url="power-bi/2026-kw48.html" data-sendung="Daten-Update" data-dauer="891" data-welle="i6hebbfegjaqioopmpdghgkimialifhghlnihklrsvzvnlgnmlmnntigeliklisnnkotrnmxmrqddemiafnxzutepmbgnkihqntohhdagphnjaojknohljgi" data-kapitel="[[0,&quot;Einstieg&quot;],[82,&quot;Power BI&quot;],[355,&quot;Fabric&quot;],[639,&quot;Praxis&quot;],[762,&quot;Tellerrand&quot;],[832,&quot;Ausprobieren&quot;]]">
-<audio controls preload="none" src="audio/daten-update-2026-kw48.mp3" data-datei="daten-update-2026-kw48.mp3" aria-label="Folge KW 48 anhören"></audio>
-<p class="audio-fehler" hidden>Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.</p>
-<p class="ki">Lena und Max sind KI-Stimmen. <a href="unterstuetzen.html">Podcast unterstützen</a> <a href="power-bi/feed.xml">RSS-Feed</a> <a href="fristen.html">Fristenkalender</a> <a href="mailto:kretschmer.andreas@outlook.com?subject=Thema%20f%C3%BCr%20Daten-Update&amp;body=Mein%20Thema%20oder%20meine%20Frage%3A%0D%0A%0D%0A">Thema vorschlagen</a></p>
-</div>
-<details>
-<summary>Artikel lesen</summary>
-<div class="artikel">
-<h3 id="2026-kw48-abschnitt-1">Purview Data Governance läuft aus</h3>
-<p>Microsoft macht den OneLake-Katalog zum Ort für Daten-Governance und stellt Purview Data Governance ein. Die Bereiche für Sicherheit und Compliance, etwa Information Protection und Data Loss Prevention, bleiben bestehen.</p>
-<h3 id="2026-kw48-abschnitt-2">Apps und Datenbanken in Fabric</h3>
-<p>Fabric Apps und das Open-Source-Werkzeug Rayfin sind allgemein verfügbar. Dazu kommt HorizonDB als Vorschau: ein serverloses PostgreSQL, das nach fünf Minuten ohne Aktivität pausiert.</p>
-<h3 id="2026-kw48-abschnitt-3">Kennzahlen offen beschreiben</h3>
-<p>Semantic Views starten als Vorschau. Kennzahlen werden einmal zentral definiert, auf Basis des offenen Projekts Apache Ossie, das noch im Incubator-Status ist.</p>
-<h3 id="2026-kw48-abschnitt-4">Praxis: Volltextsuche in DAX</h3>
-<p>TEXTCONTAINS prüft, ob ein Begriff vorkommt, TEXTSIMILARITY liefert einen Wert für die Relevanz. Voraussetzung ist ein Volltextindex ab Kompatibilitätsgrad 1708. Er kostet Speicher und verlängert die Aktualisierung, also nur für Spalten nutzen, in denen wirklich gesucht wird.</p>
-<h3>Quellen</h3>
-<ul>
-<li><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/OneLake-The-unified-foundation-for-data-context-governance-and/ba-p/5423035" rel="noopener">OneLake als Governance-Zentrum</a>, Microsoft Fabric Blog</li>
-<li><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Build-and-operate-intelligent-apps-with-Microsoft-Fabric-New/ba-p/5423020" rel="noopener">Fabric Apps und HorizonDB</a>, Microsoft Fabric Blog</li>
-<li><a href="https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-at-Ignite-Building-on-the-momentum/ba-p/5422974" rel="noopener">Power BI at Ignite</a>, Power BI Blog</li>
-<li><a href="https://www.sqlbi.com/articles/introducing-full-text-search-for-dax/" rel="noopener">Full-text search for DAX</a>, SQLBI</li>
+</section>
+<section class="folgen archiv" id="archiv">
+<h2 class="gross">Ältere Folgen</h2>
+<details open>
+<summary>2026, 1 Folge</summary>
+<ul class="zeilen">
+<li><a href="power-bi/2026-kw48.html"><span>KW 48</span><b>Nach der Ignite: Governance zieht in den OneLake-Katalog</b><small>23. November 2026, 14:51 Minuten</small></a></li>
 </ul>
-</div>
 </details>
-</article>
 </section>
 <nav class="naechstes" aria-label="Nächstes Projekt">
 <div class="auslage">

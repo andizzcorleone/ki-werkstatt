@@ -1,5 +1,143 @@
 [
   {
+    "kw": 53,
+    "datum": "29. Dezember 2026",
+    "datei": "daten-update-2026-kw53.mp3",
+    "dauer": "12:14",
+    "kapitel": [
+      [
+        0,
+        "Einstieg"
+      ],
+      [
+        66,
+        "Power BI"
+      ],
+      [
+        138,
+        "Fabric"
+      ],
+      [
+        510,
+        "Praxis"
+      ],
+      [
+        624,
+        "Tellerrand"
+      ],
+      [
+        682,
+        "Ausprobieren"
+      ]
+    ],
+    "titel": "Fabric Policies planen, zwei Ergebnisse aus einer DAX-Abfrage",
+    "kurz": "Schritt für Schritt zu Regeln für neue Fabric-Items und die Frage, wann mehrere EVALUATE-Anweisungen Kapazität sparen können.",
+    "abschnitte": [
+      [
+        "Erst planen, dann Regeln schreiben",
+        "Fabric Policies sind als Vorschau verfügbar. Sie legen je Kapazität fest, welche Items in welchen Arbeitsbereichen entstehen dürfen. Microsoft rät, vorher Zuständigkeiten und erlaubte Item-Typen zu klären. So bekommen Tests ihren Platz, ohne wichtigen Produktions-Workloads Kapazität wegzunehmen."
+      ],
+      [
+        "So entscheidet eine Policy",
+        "Die Richtlinie „Allow item creation“ kennt Allow all, Blocked und Advanced. Bei Advanced muss mindestens eine Regel vollständig passen, sonst wird das Anlegen blockiert. Zugriff auf Arbeitsbereiche vergibt eine Policy nicht. Auch die Einstellung, ob Benutzer Fabric-Items anlegen dürfen, bleibt bestehen."
+      ],
+      [
+        "Viele Kapazitäten, eine Vorlage",
+        "Für rund 100 Kapazitäten schlägt der Beitrag eine Vorlage mit zwei Regeln und ein Verzeichnis der Arbeitsbereiche vor. Grenzen: 50 IDs je Bedingung und 50 Regeln insgesamt. Beim Ersetzen werden vorhandene Regeln überschrieben. Getestet wird zuerst auf einer eigenen Testkapazität."
+      ],
+      [
+        "Praxis: zwei Ergebnisse, eine Abfrage",
+        "Chris Webb zeigt, dass eine DAX-Abfrage mit mehreren EVALUATE-Anweisungen mehrere Ergebnistabellen liefert. Das kann manchmal weniger Kapazität kosten als getrennte Abfragen. Interessant ist das für selbst gebaute Oberflächen, denn Power-BI-Berichte schicken für jedes Visual eine eigene Abfrage."
+      ]
+    ],
+    "quellen": [
+      [
+        "Fabric Policies: Governance planen (Vorschau)",
+        "Microsoft Fabric Blog",
+        "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Plan-your-Fabric-governance-architecture-with-policies-Preview/ba-p/5467448"
+      ],
+      [
+        "Multiple Resultsets From A Single DAX Query",
+        "Chris Webb's BI Blog",
+        "https://blog.crossjoin.co.uk/2026/12/27/benefits-of-returning-multiple-resultsets-from-a-single-dax-query/"
+      ],
+      [
+        "Deconstructing Lakebase",
+        "Databricks Blog",
+        "https://www.databricks.com/blog/deconstructing-lakebase"
+      ]
+    ],
+    "en": {
+      "titel": "Planning with Fabric policies, two results from one DAX query",
+      "kurz": "Step by step to rules for new Fabric items, and when several EVALUATE statements in one query can save capacity.",
+      "abschnitte": [
+        [
+          "Plan first, then write rules",
+          "Fabric policies are available in preview. For each capacity, they define which items may be created in which workspaces. Microsoft advises agreeing on ownership and approved item types beforehand. That gives tests their place without taking capacity away from important production workloads."
+        ],
+        [
+          "How a policy decides",
+          "The “Allow item creation” policy offers Allow all, Blocked and Advanced. With Advanced, at least one rule has to match completely, otherwise creation is blocked. A policy does not grant access to workspaces. The setting that controls whether users can create Fabric items also stays in force."
+        ],
+        [
+          "Many capacities, one template",
+          "For around 100 capacities, the post suggests a template with two rules and an inventory of workspaces. The limits are 50 IDs per condition and 50 rules in total. Replacing rules overwrites the existing ones. Testing starts on a separate test capacity."
+        ],
+        [
+          "In practice: two results, one query",
+          "Chris Webb shows that a DAX query with several EVALUATE statements returns several result tables. This can sometimes use less capacity than separate queries. It is interesting for front ends you build yourself, because Power BI reports send a separate query for each visual."
+        ]
+      ],
+      "quellen": [
+        [
+          "Plan your Fabric governance with policies (Preview)",
+          "Microsoft Fabric Blog",
+          "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Plan-your-Fabric-governance-architecture-with-policies-Preview/ba-p/5467448"
+        ],
+        [
+          "Multiple Resultsets From A Single DAX Query",
+          "Chris Webb's BI Blog",
+          "https://blog.crossjoin.co.uk/2026/12/27/benefits-of-returning-multiple-resultsets-from-a-single-dax-query/"
+        ],
+        [
+          "Deconstructing Lakebase",
+          "Databricks Blog",
+          "https://www.databricks.com/blog/deconstructing-lakebase"
+        ]
+      ],
+      "datei": "daten-update-2026-kw53-en.mp3",
+      "dauer": "11:52",
+      "kapitel": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          66,
+          "Power BI"
+        ],
+        [
+          137,
+          "Fabric"
+        ],
+        [
+          497,
+          "In practice"
+        ],
+        [
+          616,
+          "Beyond"
+        ],
+        [
+          668,
+          "Try it"
+        ]
+      ],
+      "welle": "jfclcgfgjkgwrqgmnmfnedmkopkmphiejgbki9ilklrzgwug7ba69a6id7eaeiffahgfhlmkgpyplspmgkninknmqijjkjdgltmdphnsrrkuhjnpltipmqmt"
+    },
+    "welle": "hd8heeejeczmkpoinpegjkumkklrjmgjfikgeihqlbbhhoglnfkggfab788k98rnrqlkhgh86mm9gdjfenjihkkdhibebiedd9c7dnr9bfnigbiiqhrmrjgk"
+  },
+  {
     "kw": 52,
     "datum": "21. Dezember 2026",
     "datei": "daten-update-2026-kw52.mp3",

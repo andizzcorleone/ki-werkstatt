@@ -181,6 +181,36 @@ window.SUCHDATEN = [
 "u": "fristen.html#frist-purview-governance"
 },
 {
+"a": "Episode, week 53 2026",
+"t": "Planning with Fabric policies, two results from one DAX query",
+"x": "Step by step to rules for new Fabric items, and when several EVALUATE statements in one query can save capacity.",
+"u": "power-bi/2026-kw53.html"
+},
+{
+"a": "Article, week 53 2026",
+"t": "Plan first, then write rules",
+"x": "Fabric policies are available in preview. For each capacity, they define which items may be created in which workspaces. Microsoft advises agreeing on ownership and approved item types beforehand. That gives tests their place without taking capacity away from important production workloads.",
+"u": "power-bi/2026-kw53.html#abschnitt-1"
+},
+{
+"a": "Article, week 53 2026",
+"t": "How a policy decides",
+"x": "The “Allow item creation” policy offers Allow all, Blocked and Advanced. With Advanced, at least one rule has to match completely, otherwise creation is blocked. A policy does not grant access to workspaces. The setting that controls whether users can create Fabric items also stays in force.",
+"u": "power-bi/2026-kw53.html#abschnitt-2"
+},
+{
+"a": "Article, week 53 2026",
+"t": "Many capacities, one template",
+"x": "For around 100 capacities, the post suggests a template with two rules and an inventory of workspaces. The limits are 50 IDs per condition and 50 rules in total. Replacing rules overwrites the existing ones. Testing starts on a separate test capacity.",
+"u": "power-bi/2026-kw53.html#abschnitt-3"
+},
+{
+"a": "Article, week 53 2026",
+"t": "In practice: two results, one query",
+"x": "Chris Webb shows that a DAX query with several EVALUATE statements returns several result tables. This can sometimes use less capacity than separate queries. It is interesting for front ends you build yourself, because Power BI reports send a separate query for each visual.",
+"u": "power-bi/2026-kw53.html#abschnitt-4"
+},
+{
 "a": "Episode, week 52 2026",
 "t": "R and Python visuals are being retired, catalogs move closer together",
 "x": "A deadline in May 2027, apps by chat from the semantic model, and a trap with blank rows in Direct Lake.",

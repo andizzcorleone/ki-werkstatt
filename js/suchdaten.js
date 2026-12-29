@@ -181,6 +181,36 @@ window.SUCHDATEN = [
 "u": "fristen.html#frist-purview-governance"
 },
 {
+"a": "Folge KW 53 2026",
+"t": "Fabric Policies planen, zwei Ergebnisse aus einer DAX-Abfrage",
+"x": "Schritt für Schritt zu Regeln für neue Fabric-Items und die Frage, wann mehrere EVALUATE-Anweisungen Kapazität sparen können.",
+"u": "power-bi/2026-kw53.html"
+},
+{
+"a": "Artikel KW 53 2026",
+"t": "Erst planen, dann Regeln schreiben",
+"x": "Fabric Policies sind als Vorschau verfügbar. Sie legen je Kapazität fest, welche Items in welchen Arbeitsbereichen entstehen dürfen. Microsoft rät, vorher Zuständigkeiten und erlaubte Item-Typen zu klären. So bekommen Tests ihren Platz, ohne wichtigen Produktions-Workloads Kapazität wegzunehmen.",
+"u": "power-bi/2026-kw53.html#abschnitt-1"
+},
+{
+"a": "Artikel KW 53 2026",
+"t": "So entscheidet eine Policy",
+"x": "Die Richtlinie „Allow item creation“ kennt Allow all, Blocked und Advanced. Bei Advanced muss mindestens eine Regel vollständig passen, sonst wird das Anlegen blockiert. Zugriff auf Arbeitsbereiche vergibt eine Policy nicht. Auch die Einstellung, ob Benutzer Fabric-Items anlegen dürfen, bleibt bestehen.",
+"u": "power-bi/2026-kw53.html#abschnitt-2"
+},
+{
+"a": "Artikel KW 53 2026",
+"t": "Viele Kapazitäten, eine Vorlage",
+"x": "Für rund 100 Kapazitäten schlägt der Beitrag eine Vorlage mit zwei Regeln und ein Verzeichnis der Arbeitsbereiche vor. Grenzen: 50 IDs je Bedingung und 50 Regeln insgesamt. Beim Ersetzen werden vorhandene Regeln überschrieben. Getestet wird zuerst auf einer eigenen Testkapazität.",
+"u": "power-bi/2026-kw53.html#abschnitt-3"
+},
+{
+"a": "Artikel KW 53 2026",
+"t": "Praxis: zwei Ergebnisse, eine Abfrage",
+"x": "Chris Webb zeigt, dass eine DAX-Abfrage mit mehreren EVALUATE-Anweisungen mehrere Ergebnistabellen liefert. Das kann manchmal weniger Kapazität kosten als getrennte Abfragen. Interessant ist das für selbst gebaute Oberflächen, denn Power-BI-Berichte schicken für jedes Visual eine eigene Abfrage.",
+"u": "power-bi/2026-kw53.html#abschnitt-4"
+},
+{
 "a": "Folge KW 52 2026",
 "t": "R- und Python-Visuals laufen aus, Kataloge rücken zusammen",
 "x": "Eine Frist im Mai 2027, Apps per Chat aus dem semantischen Modell und eine Falle bei leeren Zeilen in Direct Lake.",
