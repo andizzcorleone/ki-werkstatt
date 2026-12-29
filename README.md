@@ -142,6 +142,9 @@ Quelle in `quelle/erweiterung/` (Texte deutsch und englisch in `_locales/`). Nac
 ## „Ordner-Aufräumer“
 Skript in `quelle/aufraeumer/`, eine allgemeine und vorsichtige Fassung (Vorschau, Rückgängig, löscht nichts). Muss UTF-8 mit BOM bleiben, sonst liest Windows PowerShell die Umlaute falsch. Packen wie oben mit `quelle/packen.py`. Vorführung: `js/aufraeumer.js`, die Dateinamen stehen als JSON in der Seite.
 
+## Uhrzeit der Folgen
+`quelle/zeiten.json` hält fest, wann eine Folge online ging (Weltzeit). Daraus entsteht `pubDate` im Feed, das Spotify und Apple anzeigen. Das Werkzeug zum Hochladen trägt neue Folgen selbst ein.
+
 ## Fristenkalender
 `quelle/fristen.json` enthält alle Fristen, `quelle/fristen.py` prüft sie und baut daraus die Liste (`fristen.html`) und den Kalender zum Abonnieren (`fristen/power-bi-fabric.ics`, auch unter `en/`).
 - Jede Frist braucht eine Seite von Microsoft als Quelle, die man selbst gelesen hat. Steht nur ein Monat fest, gilt `"genau": "monat"`, ein Tag wird nie geraten.

@@ -202,13 +202,13 @@ def themenlink(sendung, email):
 
 
 def feed(name, titel, beschreibung, seite, cover, kategorie, folgen, adresse, autor, email):
-    """RSS für Podcast-Apps. folgen: (Kennung, Titel, Text, Adresse, Datei, Sekunden, Datum, Kapitel)"""
+    """RSS für Podcast-Apps. folgen: (Kennung, Titel, Text, Adresse, Datei, Sekunden, Zeitpunkt, Kapitel)"""
     x = lambda t: html.escape(str(t), quote=True)
     basis = adresse + ("" if sprache.IST == "de" else "en/")
     haupt, unter = kategorie
     kat = f'<itunes:category text="{haupt}">' + (f'<itunes:category text="{unter}"/>' if unter else "") + "</itunes:category>"
     teile = []
-    for kennung, t, text, url, datei, sek, tag, kapitel in folgen:
+    for kennung, t, text, url, datei, sek, zeit_online, kapitel in folgen:
         pfad = ZIEL / datei
         if not pfad.exists():
             sys.exit(f"Feed {name}: {datei} fehlt")
@@ -221,7 +221,7 @@ def feed(name, titel, beschreibung, seite, cover, kategorie, folgen, adresse, au
 {f"<p>{zeilen}</p>{chr(10)}" if kapitel else ""}<p>{x(T("Quellen"))}: <a href="{x(basis + url)}">{x(basis + url)}</a></p>]]></description>
 <link>{x(basis + url)}</link>
 <guid isPermaLink="false">ki-werkstatt-{x(name)}-{sprache.IST}-{x(kennung)}</guid>
-<pubDate>{format_datetime(dt.datetime(tag.year, tag.month, tag.day, 6, tzinfo=dt.timezone.utc))}</pubDate>
+<pubDate>{format_datetime(zeit_online)}</pubDate>
 <enclosure url="{x(adresse + datei)}" length="{pfad.stat().st_size}" type="audio/mpeg"/>
 <itunes:duration>{round(sek)}</itunes:duration>
 <itunes:explicit>false</itunes:explicit>{f'{chr(10)}<psc:chapters version="1.2">{marken}{chr(10)}</psc:chapters>' if kapitel else ""}
@@ -257,11 +257,18 @@ def tag(text):
     return dt.date(int(j), MONATE.index(m) + 1, int(t))
 
 
+
+def zeitpunkt(schluessel, tag):
+    """Wann die Folge online ging. Steht in quelle/zeiten.json (Weltzeit), ältere Folgen ohne Eintrag gelten ab 6 Uhr."""
+    z = lies("zeiten.json").get(schluessel)
+    return dt.datetime.fromisoformat(z) if z else dt.datetime(tag.year, tag.month, tag.day, 6, tzinfo=dt.timezone.utc)
+
+
 def feeds(projekte, adresse, angaben):
     for p in projekte:
         if p["vorlage"] == "podcast":
             roh = {f["datei"]: f for f in lies(p["folgen"])}
-            liste = [(f["id"], f["titel"], f["kurz"], f["url"], "audio/" + f["datei"], sekunden(f["dauer"]), tag(roh[f["schluessel"]]["datum"]), feedkapitel(f["schluessel"], f.get("kapitel"), sekunden(f["dauer"])))
+            liste = [(f["id"], f["titel"], f["kurz"], f["url"], "audio/" + f["datei"], sekunden(f["dauer"]), zeitpunkt(f["schluessel"], tag(roh[f["schluessel"]]["datum"])), feedkapitel(f["schluessel"], f.get("kapitel"), sekunden(f["dauer"])))
                      for f in p["liste"] if not f["deutscher_ton"]]
             feed(p["id"], p["sendung"], p["beschreibung"], p["id"] + ".html", p["id"], ("Technology", ""), liste, adresse, angaben.get("name", ""), angaben.get("email", ""))
         elif p["id"] == "weltlage":
@@ -269,7 +276,7 @@ def feeds(projekte, adresse, angaben):
             ordner = "" if sprache.IST == "de" else "en/"
             for f in schichten.lies("data/serie.json")["episodes"]:
                 ton = schichten.lies("data/folgen/" + f["id"] + ".json")
-                liste.append((f["id"], f["title"], f["teaser"], "weltlage.html#folge-" + f["id"], ordner + "weltlage-atlas/" + ton["audio"], f["duration"], dt.date.fromisoformat(f["date"]), feedkapitel(f["id"], [[s, n] for n, s in ton["chapters"]], f["duration"])))
+                liste.append((f["id"], f["title"], f["teaser"], "weltlage.html#folge-" + f["id"], ordner + "weltlage-atlas/" + ton["audio"], f["duration"], zeitpunkt(f["id"], dt.date.fromisoformat(f["date"])), feedkapitel(f["id"], [[s, n] for n, s in ton["chapters"]], f["duration"])))
             feed(p["id"], T("Weltlage: Ein Konflikt, eine Karte"), p["beschreibung"], "weltlage.html", p["id"], ("News", "Politics"), liste, adresse, angaben.get("name", ""), angaben.get("email", ""))   # Zusatz, weil es schon einen anderen Podcast „Weltlage“ gibt
 
 
