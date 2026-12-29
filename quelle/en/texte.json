@@ -127,5 +127,10 @@
   "Allgemein: KI-Werkstatt": "General: KI-Werkstatt",
   "Podcast zur Weltpolitik, Spiele und kleine Helfer, mit KI gebaut.": "A podcast on world politics, games and small helpers, built with AI.",
   "Power BI: KI-Werkstatt": "Power BI: KI-Werkstatt",
-  "Podcast, Fristenkalender und Lineage in 3D rund um Power BI und Microsoft Fabric.": "Podcast, deadline calendar and lineage in 3D for Power BI and Microsoft Fabric."
+  "Podcast, Fristenkalender und Lineage in 3D rund um Power BI und Microsoft Fabric.": "Podcast, deadline calendar and lineage in 3D for Power BI and Microsoft Fabric.",
+  "Kurzvideo, {} Min.": "Short video in German, {} min",
+  "Kurzvideo": "Short video",
+  "Schließen": "Close",
+  "Video abspielen": "Play video",
+  "Beim Abspielen gehen Daten an YouTube (Google).": "Playing the video sends data to YouTube (Google)."
 }

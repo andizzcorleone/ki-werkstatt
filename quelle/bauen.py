@@ -423,6 +423,11 @@ def angaben_einsetzen(inhalt, angaben):
     return inhalt.replace("{{entwurf}}", "" if fertig else ENTWURF)
 
 
+VIDEOFENSTER = """
+<dialog class="video-fenster" aria-label="{0}"><button type="button" class="video-zu" aria-label="{1}">×</button><div class="video-flaeche"><button type="button" class="video-start" aria-label="{2}"><img alt=""><i></i></button></div><p>{3} <a href="datenschutz.html#videos">{4}</a></p></dialog>
+"""
+
+
 def schreibe(pfad, titel, beschreibung, inhalt, skripte=(), aktiv="", klasse="", vorschau="", robots=""):
     inhalt = werkstatt.mitmachen(werkstatt.deck_einsetzen(inhalt, NAMEN), dienst())
     # Die Fehlerseite erscheint unter beliebigen Adressen und braucht deshalb absolute Pfade
@@ -430,6 +435,11 @@ def schreibe(pfad, titel, beschreibung, inhalt, skripte=(), aktiv="", klasse="",
     s = sprache.vorlage()
     if pfad == "mitmachen.html":   # nur diese Seite darf mit dem Dienst sprechen
         s = s.replace("media-src 'self';", f"media-src 'self'; connect-src {dienst()};")
+    fenster = VIDEOFENSTER.format(*map(T, ("Kurzvideo", "Schließen", "Video abspielen", "Beim Abspielen gehen Daten an YouTube (Google).", "Datenschutz")))
+    if "data-video=" in inhalt:   # nur Seiten mit Video dürfen YouTube einbetten, geladen wird es erst nach dem Klick
+        s = s.replace("media-src 'self';", "media-src 'self'; frame-src https://www.youtube-nocookie.com;")
+        inhalt += fenster
+        skripte = [*skripte, "video"]
     for n in ("index", *BEREICHE, "ueber-mich"):
         s = s.replace(f"{{{{nav_{n}}}}}", ' aria-current="page"' if f"{n}.html" == pfad else ' aria-current="true"' if n == aktiv else "")
     if pfad in ("power-bi.html", "weltlage.html"):

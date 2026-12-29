@@ -149,6 +149,13 @@ def neueste_folge():
     return {"id": f["id"], "atlas": True, "titel": f["title"], "url": "weltlage.html#folge-" + f["id"], "datei": "weltlage-atlas/" + ton["audio"], "dauer": ton["duration"]}
 
 
+def video(f):
+    """Kurzvideo zur Folge (quelle/videos.json, Bild bilder/video-<Folge>.webp). Ohne Skript führt der Link zu YouTube."""
+    v, text = json.loads((WURZEL / "quelle/videos.json").read_text(encoding="utf-8")).get(f["id"]), T("Kurzvideo, {} Min.")
+    return "" if not v else (f'<a class="video-weg" href="https://www.youtube.com/watch?v={v["youtube"]}" data-video="{v["youtube"]}" data-titel="{e(f["title"].split(":")[0])}" rel="noopener">'
+                             f'<span class="video-bild"><img src="bilder/video-{f["id"]}.webp" width="960" height="540" alt="" loading="lazy"></span>{text.format(round(v["dauer"] / 60))}</a>')
+
+
 def einsetzen(inhalt):
     if "{{weltlage-" not in inhalt:
         return inhalt
@@ -157,7 +164,7 @@ def einsetzen(inhalt):
     liste = "\n".join(
         f'      <li data-folge="{f["id"]}" data-orte="{e(json.dumps(f["map"], ensure_ascii=False, separators=(",", ":")))}"><span>{T("KW")} {int(f["kw"][-2:])}</span> <b>{e(f["title"])}</b> '
         f'<a href="weltlage-atlas/{lies("data/folgen/" + f["id"] + ".json")["audio"]}" aria-label="{e(f["title"].split(":")[0])}{T(" anhören")}"><i class="sp-play">{PLAY}</i>{T("Anhören, {} Min.").format(round(f["duration"] / 60))}</a>'
-        f'<a class="quellen-weg" href="weltlage-atlas/#folge-{f["id"]}--{lies("data/folgen/" + f["id"] + ".json")["scenes"][0]["id"]}--quellen" aria-label="{T("Quellen")}: {e(f["title"].split(":")[0])}">{T("Quellen")}</a></li>' for f in serie)
+        f'<a class="quellen-weg" href="weltlage-atlas/#folge-{f["id"]}--{lies("data/folgen/" + f["id"] + ".json")["scenes"][0]["id"]}--quellen" aria-label="{T("Quellen")}: {e(f["title"].split(":")[0])}">{T("Quellen")}</a>{video(f)}</li>' for f in serie)
     mit = [f for f in serie if f["id"] in cfg]
     wahl = "".join(f'<button type="button" data-folge="{f["id"]}" aria-pressed="{"false" if i else "true"}">{e(cfg[f["id"]]["kurz"])}</button>' for i, f in enumerate(mit))
     schritte = ""

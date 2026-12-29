@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="same-origin">
 <meta name="theme-color" content="#17312f">
 <meta name="description" content="A geopolitics podcast with a map, sources and a fact check.">
@@ -26,7 +26,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/stil.css?v=64c2892e">
+<link rel="stylesheet" href="../css/stil.css?v=03a62fc8">
 <link rel="preload" as="image" href="../bilder/filz.webp" type="image/webp">
 <link rel="preload" as="image" href="../bilder/leinen.webp" type="image/webp">
 <script src="../js/thema.js?v=09e20350"></script>
@@ -60,7 +60,7 @@
   <div class="themen-block">
     <h2>Listen now</h2>
     <ul class="themen themen-folgen" id="themen">
-      <li data-folge="2026-kw53-havanna" data-orte="[[-82.34,23.14,&quot;Havana&quot;],[-75.14,19.92,&quot;Guantánamo&quot;],[-77.04,38.9,&quot;Washington&quot;]]"><span>Week 53</span> <b>Attack on Havana</b> <a href="weltlage-atlas/audio/2026-kw53-havanna.mp3" aria-label="Attack on Havana: listen"><i class="sp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu-an" d="M7 4.500v15l12-7.500z"/><path class="zu-aus" d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/></svg></i>Listen, 13 min</a><a class="quellen-weg" href="weltlage-atlas/#folge-2026-kw53-havanna--havanna--quellen" aria-label="Sources: Attack on Havana">Sources</a></li>
+      <li data-folge="2026-kw53-havanna" data-orte="[[-82.34,23.14,&quot;Havana&quot;],[-75.14,19.92,&quot;Guantánamo&quot;],[-77.04,38.9,&quot;Washington&quot;]]"><span>Week 53</span> <b>Attack on Havana</b> <a href="weltlage-atlas/audio/2026-kw53-havanna.mp3" aria-label="Attack on Havana: listen"><i class="sp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu-an" d="M7 4.500v15l12-7.500z"/><path class="zu-aus" d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/></svg></i>Listen, 13 min</a><a class="quellen-weg" href="weltlage-atlas/#folge-2026-kw53-havanna--havanna--quellen" aria-label="Sources: Attack on Havana">Sources</a><a class="video-weg" href="https://www.youtube.com/watch?v=Ws0a-fvqFYI" data-video="Ws0a-fvqFYI" data-titel="Attack on Havana" rel="noopener"><span class="video-bild"><img src="../bilder/video-2026-kw53-havanna.webp" width="960" height="540" alt="" loading="lazy"></span>Short video in German, 2 min</a></li>
       <li data-folge="2026-kw52-g20" data-orte="[[-80.34,25.81,&quot;Doral&quot;],[28.19,-25.75,&quot;Pretoria&quot;],[-47.88,-15.79,&quot;Brasília&quot;]]"><span>Week 52</span> <b>G20 in Miami: a summit at the golf resort</b> <a href="weltlage-atlas/audio/2026-kw52-g20.mp3" aria-label="G20 in Miami: listen"><i class="sp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu-an" d="M7 4.500v15l12-7.500z"/><path class="zu-aus" d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/></svg></i>Listen, 12 min</a><a class="quellen-weg" href="weltlage-atlas/#folge-2026-kw52-g20--doral--quellen" aria-label="Sources: G20 in Miami">Sources</a></li>
       <li data-folge="2026-kw52-baric" data-orte="[[20.26,44.65,&quot;Barič&quot;],[18.01,53.12,&quot;Bydgoszcz&quot;],[17.9,49.09,&quot;Vrbětice&quot;]]"><span>Week 52</span> <b>The Barič explosion</b> <a href="weltlage-atlas/audio/2026-kw52-baric.mp3" aria-label="The Barič explosion: listen"><i class="sp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu-an" d="M7 4.500v15l12-7.500z"/><path class="zu-aus" d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/></svg></i>Listen, 12 min</a><a class="quellen-weg" href="weltlage-atlas/#folge-2026-kw52-baric--baric--quellen" aria-label="Sources: The Barič explosion">Sources</a></li>
     </ul>
@@ -127,6 +127,8 @@
 </div>
 <a class="naechstes-knopf" href="karten.html">Next project: <b>Card Generator</b> <span aria-hidden="true">→</span></a>
 </nav>
+<dialog class="video-fenster" aria-label="Short video"><button type="button" class="video-zu" aria-label="Close">×</button><div class="video-flaeche"><button type="button" class="video-start" aria-label="Play video"><img alt=""><i></i></button></div><p>Playing the video sends data to YouTube (Google). <a href="datenschutz.html#videos">Privacy</a></p></dialog>
+
 </main>
 <footer class="fuss">
   <p>A personal project. Texts, voices and card art are made with AI tools.</p>
@@ -137,6 +139,7 @@
 <script src="../js/sprache.js?v=80ec21d3"></script>
 <script src="../js/laender.js?v=dc3197f3"></script>
 <script src="../js/en/globus.js?v=8881db4f"></script>
+<script src="../js/video.js?v=4b8ce2cf"></script>
 <script src="../js/linse.js?v=5f5cf7e7"></script>
 <script src="../js/drehen.js?v=475ba134"></script>
 </body>
