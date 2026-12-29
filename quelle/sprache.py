@@ -64,7 +64,7 @@ def vorlage():
     s = (Q / "vorlage.html").read_text(encoding="utf-8")
     if IST == "de":
         return s
-    for a in ("Zum Inhalt", "KI-Werkstatt, zur Startseite", "Seiten", "Start", "Projekte", "Über mich", "Suchen",
+    for a in ("Zum Inhalt", "KI-Werkstatt, zur Startseite", "Seiten", "Start", "Allgemein", "Power BI", "Über mich", "Suchen",
               "Privates Projekt. Texte, Stimmen und Kartenbilder entstehen mit KI-Werkzeugen.", "Impressum", "Datenschutz", "Dunkle Darstellung"):
         n = len(re.findall(f'([>"]){re.escape(a)}([<"])', s))
         if not n:

@@ -2,12 +2,6 @@
 window.SUCHDATEN = [
 {
 "a": "Projekt",
-"t": "Power BI Update",
-"x": "Wöchentlicher Podcast mit kurzen Artikeln zu Power BI und Microsoft Fabric.",
-"u": "power-bi.html"
-},
-{
-"a": "Projekt",
 "t": "Weltlage",
 "x": "Podcast über Geopolitik mit Karte, Quellen und Faktencheck.",
 "u": "weltlage.html"
@@ -26,12 +20,6 @@ window.SUCHDATEN = [
 },
 {
 "a": "Projekt",
-"t": "Lineage in 3D",
-"x": "Datenherkunft verständlich gezeigt: von der Quelle in der Cloud über das semantische Modell bis zur Kachel im Bericht.",
-"u": "lineage.html"
-},
-{
-"a": "Projekt",
 "t": "Fenster-Vollbild",
 "x": "Browser-Erweiterung für YouTube: Das Video füllt das Fenster, die Kommentare stehen daneben.",
 "u": "fenster-vollbild.html"
@@ -44,14 +32,38 @@ window.SUCHDATEN = [
 },
 {
 "a": "Projekt",
+"t": "Power BI Update",
+"x": "Wöchentlicher Podcast mit kurzen Artikeln zu Power BI und Microsoft Fabric.",
+"u": "power-bi.html"
+},
+{
+"a": "Projekt",
 "t": "Fristenkalender",
 "x": "Welche Funktionen in Power BI und Microsoft Fabric wann enden und was zu tun ist, auch als Kalender-Abo.",
 "u": "fristen.html"
 },
 {
+"a": "Projekt",
+"t": "Lineage in 3D",
+"x": "Datenherkunft verständlich gezeigt: von der Quelle in der Cloud über das semantische Modell bis zur Kachel im Bericht.",
+"u": "lineage.html"
+},
+{
+"a": "Seite",
+"t": "Allgemein",
+"x": "Podcast zur Weltpolitik, Spiele und kleine Helfer, mit KI gebaut.",
+"u": "allgemein.html"
+},
+{
+"a": "Seite",
+"t": "Power BI",
+"x": "Podcast, Fristenkalender und Lineage in 3D rund um Power BI und Microsoft Fabric.",
+"u": "power-bi-projekte.html"
+},
+{
 "a": "Seite",
 "t": "Projekte",
-"x": "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.",
+"x": "Alle Projekte der KI-Werkstatt, getrennt nach Allgemein und Power BI.",
 "u": "projekte.html"
 },
 {
@@ -179,6 +191,24 @@ window.SUCHDATEN = [
 "t": "Purview Data Governance",
 "x": "12. November 2027. Unified Catalog und klassische Data Governance laufen nur noch bis zu diesem Tag. Datensicherheit und Compliance in Purview bleiben.",
 "u": "fristen.html#frist-purview-governance"
+},
+{
+"a": "Folge KW 53 2026",
+"t": "Angriff auf Havanna",
+"x": "Was über den US-Angriff auf Kuba bekannt ist und warum die Insel für Washington so wichtig ist.",
+"u": "weltlage.html#folge-2026-kw53-havanna"
+},
+{
+"a": "Folge KW 52 2026",
+"t": "G20 in Miami: Gipfel im Golfresort",
+"x": "Südafrika ausgeladen, Putin per Video, kein Wort zum Klima.",
+"u": "weltlage.html#folge-2026-kw52-g20"
+},
+{
+"a": "Folge KW 52 2026",
+"t": "Die Explosion von Barič",
+"x": "Was über die Explosionen im serbischen Sprengstoffwerk bekannt ist.",
+"u": "weltlage.html#folge-2026-kw52-baric"
 },
 {
 "a": "Folge KW 53 2026",
@@ -359,23 +389,5 @@ window.SUCHDATEN = [
 "t": "Praxis: Volltextsuche in DAX",
 "x": "TEXTCONTAINS prüft, ob ein Begriff vorkommt, TEXTSIMILARITY liefert einen Wert für die Relevanz. Voraussetzung ist ein Volltextindex ab Kompatibilitätsgrad 1708. Er kostet Speicher und verlängert die Aktualisierung, also nur für Spalten nutzen, in denen wirklich gesucht wird.",
 "u": "power-bi/2026-kw48.html#abschnitt-4"
-},
-{
-"a": "Folge KW 53 2026",
-"t": "Angriff auf Havanna",
-"x": "Was über den US-Angriff auf Kuba bekannt ist und warum die Insel für Washington so wichtig ist.",
-"u": "weltlage.html#folge-2026-kw53-havanna"
-},
-{
-"a": "Folge KW 52 2026",
-"t": "G20 in Miami: Gipfel im Golfresort",
-"x": "Südafrika ausgeladen, Putin per Video, kein Wort zum Klima.",
-"u": "weltlage.html#folge-2026-kw52-g20"
-},
-{
-"a": "Folge KW 52 2026",
-"t": "Die Explosion von Barič",
-"x": "Was über die Explosionen im serbischen Sprengstoffwerk bekannt ist.",
-"u": "weltlage.html#folge-2026-kw52-baric"
 }
 ];

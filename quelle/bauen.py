@@ -2,7 +2,7 @@
 
 Aufruf im Hauptordner:  python quelle/bauen.py
 
-Ebenen: Startseite (höchstens vier Karten) > Übersicht "Projekte" > Projektseite > Folge.
+Ebenen: Startseite (zwei Bereiche mit je zwei Karten) > Bereich "Allgemein" oder "Power BI" > Projektseite > Folge.
 Ein neues Projekt braucht einen Eintrag in projekte.json, ein Motiv und je nach Vorlage eine Inhaltsdatei.
 
 Sprachen: Deutsch liegt im Hauptordner, Englisch unter en/. Die Übersetzungen stehen in quelle/en (feste Texte, Seiten,
@@ -29,7 +29,7 @@ e = html.escape
 
 # Öffentliche Adresse, für Linkvorschau und Fehlerseite. Bei einer eigenen Domain hier ändern.
 ADRESSE = "https://andizzcorleone.github.io/ki-werkstatt/"
-KARTEN_START = 4      # so viele Karten liegen am PC gleichzeitig auf der Startseite, weitere laufen im Karussell mit
+KARTEN_JE_BEREICH = 2 # so viele Karten zeigt die Startseite je Bereich, der Rest steht auf der Bereichsseite
 FOLGEN_AKTUELL = 5    # so viele Folgen stehen mit Player auf der Projektseite, der Rest im Archiv
 AUDIO_WARNUNG = 500   # MB, ab hier sollte das Audio umziehen (GitHub Pages erlaubt 1 GB)
 VORLAGEN = ("podcast", "anwendung", "beschreibung")
@@ -46,7 +46,9 @@ ENTWURF = '<p class="hinweis">Entwurf mit Platzhaltern. Noch nicht veröffentlic
 # Feste Seiten: Titel, Beschreibung, Skripte. Projekte stehen in projekte.json.
 FEST = {
     "index": ("KI-Werkstatt: Projekte zum Hören und Ausprobieren", "Podcasts, kleine Anwendungen und andere Projekte, mit KI gebaut.", ["tisch", "intro"]),
-    "projekte": ("Projekte: KI-Werkstatt", "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.", ["neigen", "uebersicht"]),
+    "allgemein": ("Allgemein: KI-Werkstatt", "Podcast zur Weltpolitik, Spiele und kleine Helfer, mit KI gebaut.", ["neigen", "uebersicht"]),
+    "power-bi-projekte": ("Power BI: KI-Werkstatt", "Podcast, Fristenkalender und Lineage in 3D rund um Power BI und Microsoft Fabric.", ["neigen", "uebersicht"]),
+    "projekte": ("Projekte: KI-Werkstatt", "Alle Projekte der KI-Werkstatt, getrennt nach Allgemein und Power BI.", ["neigen", "uebersicht"]),
     "ueber-mich": ("Über mich: Andreas und die KI-Werkstatt", "Wer hinter der KI-Werkstatt steckt: Power BI, Fabric und KI-Projekte nach Feierabend.", ["neigen"]),
     "impressum": ("Impressum: KI-Werkstatt", "Impressum", []),
     "datenschutz": ("Datenschutz: KI-Werkstatt", "Datenschutzerklärung", []),
@@ -55,7 +57,8 @@ FEST = {
     "mitmachen": ("Mitmachen: KI-Werkstatt", "Über Themen für neue Podcasts abstimmen und eine Nachricht schicken.", ["mitmachen"]),
     "404": ("Seite nicht gefunden: KI-Werkstatt", "Seite nicht gefunden", []),
 }
-EINSEITIG = ("index", "projekte", "ueber-mich", "impressum", "datenschutz", "unterstuetzen", "community-deck", "mitmachen", "404")  # am PC genau ein Bildschirm
+BEREICHE = ("allgemein", "power-bi-projekte")   # Menüpunkte und Seiten, gleich den Kategorien in projekte.json
+EINSEITIG = ("index", *BEREICHE, "projekte", "ueber-mich", "impressum", "datenschutz", "unterstuetzen", "community-deck", "mitmachen", "404")  # am PC genau ein Bildschirm
 OHNE_VORSCHAU = ("impressum", "datenschutz", "404")
 
 
@@ -169,9 +172,9 @@ def karte(p, zusatz=False, w="", vor=""):
 </a>"""
 
 
-def spielkarte(farbe, url, bild, titel, text, marke="", fest=False):
+def spielkarte(farbe, url, bild, titel, text, marke="", platz=0):
     """Karte auf dem Tisch der Startseite: Schatten, Kartondicke, Vorder- und Rückseite."""
-    return f"""<a class="karte karte-{farbe}{" fest" if fest else ""}" href="{url}">
+    return f"""<a class="karte karte-{farbe}{f" platz-{platz}" if platz else ""}" href="{url}">
 <span class="schatten"></span>
 <span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
 <span class="vorn">
@@ -196,39 +199,40 @@ def ton_daten(ton):
     return e(json.dumps(ton, ensure_ascii=False, separators=(",", ":")))
 
 
-def tischkarte(p):
-    """Podcasts bekommen einen Knopf auf der Karte. Er ist nur für Zeiger da, Tastatur und Vorleser haben die Liste „Neueste Folgen“."""
-    ton = neuester_ton(p)
-    if ton:
-        knopf = f'<span class="hoer-knopf" data-hoeren="{ton_daten(ton)}" aria-hidden="true">{PLAY}{T("Neueste Folge")}</span>'
-        return spielkarte(p["farbe"], f"{p['id']}.html", motivbild(p, spaeter=True), p["titel"], p["karte"], neu_marke(p) + knopf, True)
-    return spielkarte(p["farbe"], f"{p['id']}.html", motivbild(p, spaeter=True), p.get("trennung", p["titel"]).replace("|", "\u00ad"), p["karte"], neu_marke(p))
-
-
 KARTE_ICH = ("lila", "ueber-mich.html", '<span class="karte-foto motiv"><span class="gemalt"></span><img src="bilder/andreas.webp" width="546" height="568" alt=""></span>',
              "Über mich", "Wer hier die Karten mischt.")
 
 
-def hand(projekte):
-    """Alle laufenden Projekte: zuerst die Podcasts auf ihren festen Plätzen, dann das neueste, dann die mit „startseite“. Ist noch Platz, kommt die Karte „Über mich“ dazu."""
-    k = [tischkarte(p) for p in sorted((p for p in projekte if not p.get("archiv")), key=lambda p: (not neuester_ton(p), not neuester_ton(p) and not p.get("neu"), p.get("startseite", 99)))]
-    return "\n".join(k + [spielkarte(*KARTE_ICH[:3], T(KARTE_ICH[3]), T(KARTE_ICH[4]))] if len(k) < KARTEN_START else k)
+def hand(kategorien, projekte):
+    """Startseite: je Bereich ein Feld mit der neuesten Folge und zwei Karten, dazu der Weg zu allen. Zuerst liegt die Sendung, dann was in projekte.json unter „startseite“ vorn steht."""
+    teile, platz = [], 0
+    for i, k in enumerate(kategorien.values(), 1):
+        da = sorted((p for p in projekte if p["kategorie"] == k["id"] and not p.get("archiv")), key=lambda p: (not neuester_ton(p), p.get("startseite", 99)))
+        p, ton = da[0], neuester_ton(da[0])
+        neu = f'<p class="bereich-neu"><a class="sp-play" href="{ton["url"]}" data-hoeren="{ton_daten(ton)}" aria-label="{e(p["titel"])}{T(" anhören")}">{PLAY}</a><a href="{ton["url"]}"><small>{T("Neueste Folge")}</small>{e(ton["titel"])}</a></p>' if ton else ""
+        teile.append(f'<span class="feld feld-{i} feld-{k["farbe"]}" aria-hidden="true"></span>\n<div class="bereich bereich-{i}">\n<h2><a href="{k["id"]}.html">{e(k["titel"])}</a></h2>\n<a class="bereich-alle" href="{k["id"]}.html" aria-label="{e(k["titel"])}: {T("Alle {} ansehen").format(len(da))}">{T("Alle {} ansehen").format(len(da))} <span aria-hidden="true">→</span></a>\n{neu}\n</div>')
+        for x in da[:KARTEN_JE_BEREICH]:
+            platz += 1
+            teile.append(spielkarte(x["farbe"], f"{x['id']}.html", motivbild(x, spaeter=True), x.get("trennung", x["titel"]).replace("|", "\u00ad"), x["karte"], neu_marke(x), platz))
+    # Die fünfte Karte wartet neben dem Tisch: für das Ende des Intros und für das Kartenhaus
+    return "\n".join(teile + [spielkarte(*KARTE_ICH[:3], T(KARTE_ICH[3]), T(KARTE_ICH[4]), platz=5)])
 
 
-def uebersicht(kategorien, projekte):
+def uebersicht(kategorien, projekte, nur=""):
+    """Alle Bereiche untereinander, mit „nur“ ein einzelner ohne eigene Überschrift."""
     teile = []
     for k in kategorien.values():
+        if nur and k["id"] != nur:
+            continue
         karten = [karte(p, True) for p in projekte if p["kategorie"] == k["id"] and not p.get("archiv")]
         if karten:
             teile.append(f"""<section class="kategorie" id="{k["id"]}">
-<h2 class="gross">{e(k["titel"])}</h2>
-<p>{e(k["text"])}</p>
-<div class="auslage">
+{"" if nur else f'<h2 class="gross">{e(k["titel"])}</h2>{chr(10)}<p>{e(k["text"])}</p>{chr(10)}'}<div class="auslage">
 {chr(10).join(karten)}
 </div>
 </section>""")
     alt = [p for p in projekte if p.get("archiv")]
-    if alt:
+    if alt and not nur:
         zeilen = "\n".join(f'<li><a href="{p["id"]}.html"><b>{e(p["titel"])}</b><small>{e(p["karte"])}</small></a></li>' for p in alt)
         teile.append(f'<section class="kategorie" id="archiv">\n<h2 class="gross">' + T("Archiv") + '</h2>\n<p>' + T("Abgeschlossene Projekte, die nicht mehr gepflegt werden.") + f'</p>\n<ul class="zeilen">\n{zeilen}\n</ul>\n</section>')
     return "\n".join(teile)
@@ -250,8 +254,8 @@ def buehne(farbe, zurueck, titel, lead, klein="", rechts="", bild="", weg=""):
 
 
 def naechstes(projekte, p):
-    """Am Ende jeder Projektseite: das nächste laufende Projekt, nach dem letzten wieder das erste. Schmal als Karte, am PC als Knopf in der Fußzeile."""
-    laufend = [x for x in projekte if not x.get("archiv")]
+    """Am Ende jeder Projektseite: das nächste laufende Projekt im selben Bereich, nach dem letzten wieder das erste. Schmal als Karte, am PC als Knopf in der Fußzeile."""
+    laufend = [x for x in projekte if not x.get("archiv") and x["kategorie"] == p["kategorie"]]
     n = laufend[(laufend.index(p) + 1) % len(laufend)] if p in laufend else laufend[0]
     if n is p:
         return ""
@@ -295,17 +299,6 @@ def meta(f):
 PLAY = schichten.PLAY
 
 
-def zuletzt(projekte):
-    """Startseite: je Sendung die neueste Folge mit Abspielknopf. Am PC eine kurze Liste, am Handy zwei Karten nebeneinander."""
-    zeilen = []
-    for p in sorted((p for p in projekte if p.get("startseite") and not p.get("archiv")), key=lambda p: p["startseite"]):
-        ton = neuester_ton(p)
-        if ton:
-            bild = stich(p, breite="45vw", spaeter=True)   # am PC ausgeblendet, dort lädt es nicht
-            zeilen.append(f'<li><a class="sp-play" href="{ton["url"]}" data-hoeren="{ton_daten(ton)}" aria-label="{e(p["titel"])}{T(" anhören")}">{PLAY}</a><a href="{ton["url"]}">{bild}<span>{e(p["titel"])}</span> {e(ton["titel"])}</a></li>')
-    return "<ul>\n" + "\n".join(zeilen) + "\n</ul>"
-
-
 def folge(p, f, stufe="h2", offen=False):
     unten = f'<details{" open" if offen else ""}>\n<summary>{T("Artikel lesen")}</summary>\n{artikel(f, anker=f["id"] + "-")}\n</details>'
     return f"""<article class="folge" id="{f["id"]}">
@@ -343,7 +336,7 @@ def folgen_archiv(liste):
 # ---------- Projektseiten ----------
 
 def projektseite(p, kategorien, projekte):
-    zurueck = (f"projekte.html#{p['kategorie']}", T("Projekte") + ": " + kategorien[p["kategorie"]]["titel"])
+    zurueck = (f"{p['kategorie']}.html", kategorien[p["kategorie"]]["titel"])
     rechts = ""
     inhalt = sprache.seite(p["id"]) if (Q / "seiten" / f"{p['id']}.html").exists() else ""
     # Eine Inhaltsdatei kann das Motiv in der Bühne durch etwas Eigenes ersetzen
@@ -437,7 +430,7 @@ def schreibe(pfad, titel, beschreibung, inhalt, skripte=(), aktiv="", klasse="",
     s = sprache.vorlage()
     if pfad == "mitmachen.html":   # nur diese Seite darf mit dem Dienst sprechen
         s = s.replace("media-src 'self';", f"media-src 'self'; connect-src {dienst()};")
-    for n in ("index", "projekte", "ueber-mich"):
+    for n in ("index", *BEREICHE, "ueber-mich"):
         s = s.replace(f"{{{{nav_{n}}}}}", ' aria-current="page"' if f"{n}.html" == pfad else ' aria-current="true"' if n == aktiv else "")
     if pfad in ("power-bi.html", "weltlage.html"):
         vorschau += f'\n<link rel="alternate" type="application/rss+xml" title="{e(titel)}" href="{pfad[:-5]}/feed.xml">'
@@ -485,27 +478,26 @@ def baue():
         if name == "404" and sprache.IST != "de":
             continue   # es gibt nur eine Fehlerseite, sie ist zweisprachig
         titel, beschreibung, inhalt = T(titel), T(beschreibung), sprache.seite(name)
-        inhalt = inhalt.replace("{{hand}}", hand(projekte)).replace("{{uebersicht}}", uebersicht(kategorien, projekte))
-        inhalt = inhalt.replace("{{neueste}}", zuletzt(projekte))
+        inhalt = inhalt.replace("{{hand}}", hand(kategorien, projekte)).replace("{{uebersicht}}", uebersicht(kategorien, projekte, name if name in BEREICHE else ""))
         if name == "404":
             inhalt = inhalt.replace("{{projektkarten}}", "\n".join(karte(p, w=urlparse(ADRESSE).path) for p in projekte if not p.get("archiv")))
         ohne = name in OHNE_VORSCHAU
-        schreibe(f"{name}.html", titel, beschreibung, angaben_einsetzen(inhalt, angaben), skripte, klasse=f"seite-{name}" + (" einseitig" if name in EINSEITIG else ""),
+        schreibe(f"{name}.html", titel, beschreibung, angaben_einsetzen(inhalt, angaben), skripte, klasse=f"seite-{name}" + (" seite-projekte" if name in BEREICHE else "") + (" einseitig" if name in EINSEITIG else ""),
                  vorschau="" if ohne else linkvorschau(f"{name}.html", titel, beschreibung),
                  robots='\n<meta name="robots" content="noindex">' if ohne else "")
     for p in projekte:
         bild, titel = p.get("vorschaubild", "vorschau"), f"{p['titel']}: KI-Werkstatt"
         skripte = p.get("skripte", []) + (["config", "player"] if p["vorlage"] == "podcast" else [])
-        schreibe(f"{p['id']}.html", titel, p["beschreibung"], projektseite(p, kategorien, projekte), skripte, "projekte",
+        schreibe(f"{p['id']}.html", titel, p["beschreibung"], projektseite(p, kategorien, projekte), skripte, p["kategorie"],
                  f"projekt vorlage-{p['vorlage']} seite-{p['id']}" + (" einseitig" if p["vorlage"] == "podcast" or p.get("einseitig") else ""), linkvorschau(f"{p['id']}.html", titel, p["beschreibung"], bild))
         if p["id"] in saetze:
             b = saetze[p["id"]]
             titel, text = f"{werkstatt.s(b['titel'])}: {T('Bausatz')}", T("Drei Fragen beantworten, Prompt mitnehmen. Dazu, was „{}“ gekostet hat und was schiefging.").format(p["titel"])
-            schreibe(f"bausatz/{p['id']}.html", titel, text, werkstatt.bausatz(p, b), ["bausatz"], "projekte", "seite-bausatz einseitig", linkvorschau(f"bausatz/{p['id']}.html", titel, text))
+            schreibe(f"bausatz/{p['id']}.html", titel, text, werkstatt.bausatz(p, b), ["bausatz"], p["kategorie"], "seite-bausatz einseitig", linkvorschau(f"bausatz/{p['id']}.html", titel, text))
         for i, f in enumerate(p.get("liste", [])):
             soll.add(f["url"])
             titel = f"{f['titel']}: {p['titel']}"
-            schreibe(f["url"], titel, f["kurz"], folgenseite(p, i), ["config", "player", "blaettern"], "projekte", "folgenseite einseitig",
+            schreibe(f["url"], titel, f["kurz"], folgenseite(p, i), ["config", "player", "blaettern"], p["kategorie"], "folgenseite einseitig",
                      linkvorschau(f["url"], titel, f["kurz"], bild))
             if not (ZIEL / "audio" / f["datei"]).exists():
                 print("Hinweis: nicht im Repo:", f["datei"])

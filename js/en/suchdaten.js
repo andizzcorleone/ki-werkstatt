@@ -2,12 +2,6 @@
 window.SUCHDATEN = [
 {
 "a": "Project",
-"t": "Power BI Update",
-"x": "Weekly podcast with short articles on Power BI and Microsoft Fabric.",
-"u": "power-bi.html"
-},
-{
-"a": "Project",
 "t": "Weltlage",
 "x": "A geopolitics podcast with a map, sources and a fact check.",
 "u": "weltlage.html"
@@ -26,12 +20,6 @@ window.SUCHDATEN = [
 },
 {
 "a": "Project",
-"t": "Lineage in 3D",
-"x": "Data lineage made easy to understand: from the source in the cloud through the semantic model to the tile in the report.",
-"u": "lineage.html"
-},
-{
-"a": "Project",
 "t": "Window Fullscreen",
 "x": "Browser extension for YouTube: the video fills the window, with the comments beside it.",
 "u": "fenster-vollbild.html"
@@ -44,14 +32,38 @@ window.SUCHDATEN = [
 },
 {
 "a": "Project",
+"t": "Power BI Update",
+"x": "Weekly podcast with short articles on Power BI and Microsoft Fabric.",
+"u": "power-bi.html"
+},
+{
+"a": "Project",
 "t": "Deadline Calendar",
 "x": "Which features in Power BI and Microsoft Fabric end when and what to do, also as a calendar subscription.",
 "u": "fristen.html"
 },
 {
+"a": "Project",
+"t": "Lineage in 3D",
+"x": "Data lineage made easy to understand: from the source in the cloud through the semantic model to the tile in the report.",
+"u": "lineage.html"
+},
+{
+"a": "Page",
+"t": "General",
+"x": "A podcast on world politics, games and small helpers, built with AI.",
+"u": "allgemein.html"
+},
+{
+"a": "Page",
+"t": "Power BI",
+"x": "Podcast, deadline calendar and lineage in 3D for Power BI and Microsoft Fabric.",
+"u": "power-bi-projekte.html"
+},
+{
 "a": "Page",
 "t": "Projects",
-"x": "All KI-Werkstatt projects, sorted by category.",
+"x": "All KI-Werkstatt projects, split into General and Power BI.",
 "u": "projekte.html"
 },
 {
@@ -179,6 +191,24 @@ window.SUCHDATEN = [
 "t": "Purview Data Governance",
 "x": "12 November 2027. Unified Catalog and classic data governance run only until this day. Data security and compliance in Purview stay.",
 "u": "fristen.html#frist-purview-governance"
+},
+{
+"a": "Episode, week 53 2026",
+"t": "Attack on Havana",
+"x": "What is known about the US attack on Cuba and why the island matters so much to Washington.",
+"u": "weltlage.html#folge-2026-kw53-havanna"
+},
+{
+"a": "Episode, week 52 2026",
+"t": "G20 in Miami: a summit at the golf resort",
+"x": "South Africa not invited, Putin by video, not a word on climate.",
+"u": "weltlage.html#folge-2026-kw52-g20"
+},
+{
+"a": "Episode, week 52 2026",
+"t": "The Barič explosion",
+"x": "What is known about the explosions at the Serbian explosives plant.",
+"u": "weltlage.html#folge-2026-kw52-baric"
 },
 {
 "a": "Episode, week 53 2026",
@@ -359,23 +389,5 @@ window.SUCHDATEN = [
 "t": "In practice: full-text search in DAX",
 "x": "TEXTCONTAINS checks whether a term occurs, TEXTSIMILARITY returns a relevance score. It needs a full-text index from compatibility level 1708. The index takes up memory and makes refreshes longer, so only use it for columns people really search.",
 "u": "power-bi/2026-kw48.html#abschnitt-4"
-},
-{
-"a": "Episode, week 53 2026",
-"t": "Attack on Havana",
-"x": "What is known about the US attack on Cuba and why the island matters so much to Washington.",
-"u": "weltlage.html#folge-2026-kw53-havanna"
-},
-{
-"a": "Episode, week 52 2026",
-"t": "G20 in Miami: a summit at the golf resort",
-"x": "South Africa not invited, Putin by video, not a word on climate.",
-"u": "weltlage.html#folge-2026-kw52-g20"
-},
-{
-"a": "Episode, week 52 2026",
-"t": "The Barič explosion",
-"x": "What is known about the explosions at the Serbian explosives plant.",
-"u": "weltlage.html#folge-2026-kw52-baric"
 }
 ];

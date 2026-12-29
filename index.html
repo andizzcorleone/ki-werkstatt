@@ -25,7 +25,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/stil.css?v=0f2639f7">
+<link rel="stylesheet" href="css/stil.css?v=2bf4fdd6">
 <link rel="preload" as="image" href="bilder/filz.webp" type="image/webp">
 <link rel="preload" as="image" href="bilder/leinen.webp" type="image/webp">
 <script src="js/thema.js?v=09e20350"></script>
@@ -37,7 +37,8 @@
   <a class="marke" href="index.html" aria-label="KI-Werkstatt, zur Startseite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>KI-Werkstatt</span></a>
   <nav aria-label="Seiten">
     <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Start</span></a>
-    <a href="projekte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2"/><path d="M6 7l-2 .6 3.500 13 6-1.600"/></svg><span>Projekte</span></a>
+    <a href="allgemein.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 2.600 4 5.500 4 8.500s-1 5.900-4 8.500c-3-2.600-4-5.500-4-8.500s1-5.900 4-8.500z"/></svg><span>Allgemein</span></a>
+    <a href="power-bi-projekte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.500h16M6 17v-5M12 17V4.500M18 17V9"/></svg><span>Power BI</span></a>
     <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
   </nav>
   <p class="sprachwahl" id="sprachwahl"><b>DE</b><a href="en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a></p>
@@ -50,48 +51,25 @@
     <h1>Mit KI gebaut</h1>
     <p class="lead">Zum Ausprobieren und Nachbauen, mit echten Kosten und allem, was schiefging. Nimm dir eine Karte.</p>
   </div>
-  <section class="neueste" aria-labelledby="neu-titel">
-  <h2 id="neu-titel">Neueste Folgen</h2>
-<ul>
-<li><a class="sp-play" href="power-bi/2026-kw53.html" data-hoeren="{&quot;id&quot;:&quot;2026-kw53&quot;,&quot;titel&quot;:&quot;Fabric Policies planen, zwei Ergebnisse aus einer DAX-Abfrage&quot;,&quot;url&quot;:&quot;power-bi/2026-kw53.html&quot;,&quot;datei&quot;:&quot;audio/daten-update-2026-kw53.mp3&quot;,&quot;dauer&quot;:734}" aria-label="Power BI Update anhören"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu-an" d="M7 4.500v15l12-7.500z"/><path class="zu-aus" d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/></svg></a><a href="power-bi/2026-kw53.html"><img src="bilder/motiv-power-bi-stich.webp" srcset="bilder/motiv-power-bi-stich-400.webp 400w, bilder/motiv-power-bi-stich-560.webp 560w, bilder/motiv-power-bi-stich.webp 720w" sizes="45vw" width="720" height="576" alt="" loading="lazy"><span>Power BI Update</span> Fabric Policies planen, zwei Ergebnisse aus einer DAX-Abfrage</a></li>
-<li><a class="sp-play" href="weltlage.html#folge-2026-kw53-havanna" data-hoeren="{&quot;id&quot;:&quot;2026-kw53-havanna&quot;,&quot;atlas&quot;:true,&quot;titel&quot;:&quot;Angriff auf Havanna&quot;,&quot;url&quot;:&quot;weltlage.html#folge-2026-kw53-havanna&quot;,&quot;datei&quot;:&quot;weltlage-atlas/audio/2026-kw53-havanna.mp3&quot;,&quot;dauer&quot;:762.0}" aria-label="Weltlage anhören"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu-an" d="M7 4.500v15l12-7.500z"/><path class="zu-aus" d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/></svg></a><a href="weltlage.html#folge-2026-kw53-havanna"><img src="bilder/motiv-weltlage-stich.webp" srcset="bilder/motiv-weltlage-stich-400.webp 400w, bilder/motiv-weltlage-stich-560.webp 560w, bilder/motiv-weltlage-stich.webp 720w" sizes="45vw" width="720" height="576" alt="" loading="lazy"><span>Weltlage</span> Angriff auf Havanna</a></li>
-</ul>
-</section>
   <div class="hand" id="hand">
-<a class="karte karte-gelb fest" href="power-bi.html">
+<span class="feld feld-1 feld-petrol" aria-hidden="true"></span>
+<div class="bereich bereich-1">
+<h2><a href="allgemein.html">Allgemein</a></h2>
+<a class="bereich-alle" href="allgemein.html" aria-label="Allgemein: Alle 5 ansehen">Alle 5 ansehen <span aria-hidden="true">→</span></a>
+<p class="bereich-neu"><a class="sp-play" href="weltlage.html#folge-2026-kw53-havanna" data-hoeren="{&quot;id&quot;:&quot;2026-kw53-havanna&quot;,&quot;atlas&quot;:true,&quot;titel&quot;:&quot;Angriff auf Havanna&quot;,&quot;url&quot;:&quot;weltlage.html#folge-2026-kw53-havanna&quot;,&quot;datei&quot;:&quot;weltlage-atlas/audio/2026-kw53-havanna.mp3&quot;,&quot;dauer&quot;:762.0}" aria-label="Weltlage anhören"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu-an" d="M7 4.500v15l12-7.500z"/><path class="zu-aus" d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/></svg></a><a href="weltlage.html#folge-2026-kw53-havanna"><small>Neueste Folge</small>Angriff auf Havanna</a></p>
+</div>
+<a class="karte karte-petrol platz-1" href="weltlage.html">
 <span class="schatten"></span>
 <span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
 <span class="vorn">
-<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-power-bi-stich.webp" srcset="bilder/motiv-power-bi-stich-400.webp 400w, bilder/motiv-power-bi-stich-560.webp 560w, bilder/motiv-power-bi-stich.webp 720w" sizes="(max-width: 51.99rem) 13rem, 18rem" width="720" height="576" alt="" loading="lazy"><img class="gemalt" data-src="bilder/motiv-power-bi.webp" width="720" height="576" alt=""></span><span class="hoer-knopf" data-hoeren="{&quot;id&quot;:&quot;2026-kw53&quot;,&quot;titel&quot;:&quot;Fabric Policies planen, zwei Ergebnisse aus einer DAX-Abfrage&quot;,&quot;url&quot;:&quot;power-bi/2026-kw53.html&quot;,&quot;datei&quot;:&quot;audio/daten-update-2026-kw53.mp3&quot;,&quot;dauer&quot;:734}" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu-an" d="M7 4.500v15l12-7.500z"/><path class="zu-aus" d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/></svg>Neueste Folge</span>
-<span class="karte-text"><strong>Power BI Update</strong><span>Jede Woche eine Folge und ein kurzer Artikel.</span></span>
-<span class="glanz"></span>
-</span>
-<span class="hinten" aria-hidden="true"><span class="muster"><b>KI</b></span></span>
-</span>
-</a>
-<a class="karte karte-gelb fest" href="weltlage.html">
-<span class="schatten"></span>
-<span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
-<span class="vorn">
-<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-weltlage-stich.webp" srcset="bilder/motiv-weltlage-stich-400.webp 400w, bilder/motiv-weltlage-stich-560.webp 560w, bilder/motiv-weltlage-stich.webp 720w" sizes="(max-width: 51.99rem) 13rem, 18rem" width="720" height="576" alt="" loading="lazy"><img class="gemalt" data-src="bilder/motiv-weltlage.webp" width="720" height="576" alt=""></span><span class="hoer-knopf" data-hoeren="{&quot;id&quot;:&quot;2026-kw53-havanna&quot;,&quot;atlas&quot;:true,&quot;titel&quot;:&quot;Angriff auf Havanna&quot;,&quot;url&quot;:&quot;weltlage.html#folge-2026-kw53-havanna&quot;,&quot;datei&quot;:&quot;weltlage-atlas/audio/2026-kw53-havanna.mp3&quot;,&quot;dauer&quot;:762.0}" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu-an" d="M7 4.500v15l12-7.500z"/><path class="zu-aus" d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/></svg>Neueste Folge</span>
+<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-weltlage-stich.webp" srcset="bilder/motiv-weltlage-stich-400.webp 400w, bilder/motiv-weltlage-stich-560.webp 560w, bilder/motiv-weltlage-stich.webp 720w" sizes="(max-width: 51.99rem) 13rem, 18rem" width="720" height="576" alt="" loading="lazy"><img class="gemalt" data-src="bilder/motiv-weltlage.webp" width="720" height="576" alt=""></span>
 <span class="karte-text"><strong>Weltlage</strong><span>Ein Konflikt, eine Karte, zwölf Minuten.</span></span>
 <span class="glanz"></span>
 </span>
 <span class="hinten" aria-hidden="true"><span class="muster"><b>KI</b></span></span>
 </span>
 </a>
-<a class="karte karte-petrol" href="fristen.html">
-<span class="schatten"></span>
-<span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
-<span class="vorn">
-<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-fristen-stich.webp" srcset="bilder/motiv-fristen-stich-400.webp 400w, bilder/motiv-fristen-stich-560.webp 560w, bilder/motiv-fristen-stich.webp 720w" sizes="(max-width: 51.99rem) 13rem, 18rem" width="720" height="576" alt="" loading="lazy"><img class="gemalt" data-src="bilder/motiv-fristen.webp" width="720" height="576" alt=""></span><span class="neu-marke">Neu</span>
-<span class="karte-text"><strong>Fristen­kalender</strong><span>Was in Power BI und Fabric wann ausläuft.</span></span>
-<span class="glanz"></span>
-</span>
-<span class="hinten" aria-hidden="true"><span class="muster"><b>KI</b></span></span>
-</span>
-</a>
-<a class="karte karte-rot" href="karten.html">
+<a class="karte karte-petrol platz-2" href="karten.html">
 <span class="schatten"></span>
 <span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
 <span class="vorn">
@@ -102,45 +80,40 @@
 <span class="hinten" aria-hidden="true"><span class="muster"><b>KI</b></span></span>
 </span>
 </a>
-<a class="karte karte-rot" href="obstsalat.html">
+<span class="feld feld-2 feld-gelb" aria-hidden="true"></span>
+<div class="bereich bereich-2">
+<h2><a href="power-bi-projekte.html">Power BI</a></h2>
+<a class="bereich-alle" href="power-bi-projekte.html" aria-label="Power BI: Alle 3 ansehen">Alle 3 ansehen <span aria-hidden="true">→</span></a>
+<p class="bereich-neu"><a class="sp-play" href="power-bi/2026-kw53.html" data-hoeren="{&quot;id&quot;:&quot;2026-kw53&quot;,&quot;titel&quot;:&quot;Fabric Policies planen, zwei Ergebnisse aus einer DAX-Abfrage&quot;,&quot;url&quot;:&quot;power-bi/2026-kw53.html&quot;,&quot;datei&quot;:&quot;audio/daten-update-2026-kw53.mp3&quot;,&quot;dauer&quot;:734}" aria-label="Power BI Update anhören"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu-an" d="M7 4.500v15l12-7.500z"/><path class="zu-aus" d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/></svg></a><a href="power-bi/2026-kw53.html"><small>Neueste Folge</small>Fabric Policies planen, zwei Ergebnisse aus einer DAX-Abfrage</a></p>
+</div>
+<a class="karte karte-gelb platz-3" href="power-bi.html">
 <span class="schatten"></span>
 <span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
 <span class="vorn">
-<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-obstsalat-stich.webp" srcset="bilder/motiv-obstsalat-stich-400.webp 400w, bilder/motiv-obstsalat-stich-560.webp 560w, bilder/motiv-obstsalat-stich.webp 720w" sizes="(max-width: 51.99rem) 13rem, 18rem" width="720" height="576" alt="" loading="lazy"><img class="gemalt" data-src="bilder/motiv-obstsalat.webp" width="720" height="576" alt=""></span>
-<span class="karte-text"><strong>Obstsalat</strong><span>Fliegendes Obst zerteilen, mit Webcam oder Finger.</span></span>
+<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-power-bi-stich.webp" srcset="bilder/motiv-power-bi-stich-400.webp 400w, bilder/motiv-power-bi-stich-560.webp 560w, bilder/motiv-power-bi-stich.webp 720w" sizes="(max-width: 51.99rem) 13rem, 18rem" width="720" height="576" alt="" loading="lazy"><img class="gemalt" data-src="bilder/motiv-power-bi.webp" width="720" height="576" alt=""></span>
+<span class="karte-text"><strong>Power BI Update</strong><span>Jede Woche eine Folge und ein kurzer Artikel.</span></span>
 <span class="glanz"></span>
 </span>
 <span class="hinten" aria-hidden="true"><span class="muster"><b>KI</b></span></span>
 </span>
 </a>
-<a class="karte karte-rot" href="lineage.html">
+<a class="karte karte-gelb platz-4" href="fristen.html">
 <span class="schatten"></span>
 <span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
 <span class="vorn">
-<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-lineage-stich.webp" srcset="bilder/motiv-lineage-stich-400.webp 400w, bilder/motiv-lineage-stich-560.webp 560w, bilder/motiv-lineage-stich.webp 720w" sizes="(max-width: 51.99rem) 13rem, 18rem" width="720" height="576" alt="" loading="lazy"><img class="gemalt" data-src="bilder/motiv-lineage.webp" width="720" height="576" alt=""></span>
-<span class="karte-text"><strong>Lineage in 3D</strong><span>Woher kommt die Zahl im Bericht? Ein Weg in drei Ebenen.</span></span>
+<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-fristen-stich.webp" srcset="bilder/motiv-fristen-stich-400.webp 400w, bilder/motiv-fristen-stich-560.webp 560w, bilder/motiv-fristen-stich.webp 720w" sizes="(max-width: 51.99rem) 13rem, 18rem" width="720" height="576" alt="" loading="lazy"><img class="gemalt" data-src="bilder/motiv-fristen.webp" width="720" height="576" alt=""></span><span class="neu-marke">Neu</span>
+<span class="karte-text"><strong>Fristen­kalender</strong><span>Was in Power BI und Fabric wann ausläuft.</span></span>
 <span class="glanz"></span>
 </span>
 <span class="hinten" aria-hidden="true"><span class="muster"><b>KI</b></span></span>
 </span>
 </a>
-<a class="karte karte-petrol" href="fenster-vollbild.html">
+<a class="karte karte-lila platz-5" href="ueber-mich.html">
 <span class="schatten"></span>
 <span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
 <span class="vorn">
-<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-fenster-vollbild-stich.webp" srcset="bilder/motiv-fenster-vollbild-stich-400.webp 400w, bilder/motiv-fenster-vollbild-stich-560.webp 560w, bilder/motiv-fenster-vollbild-stich.webp 720w" sizes="(max-width: 51.99rem) 13rem, 18rem" width="720" height="576" alt="" loading="lazy"><img class="gemalt" data-src="bilder/motiv-fenster-vollbild.webp" width="720" height="576" alt=""></span>
-<span class="karte-text"><strong>Fenster-­Vollbild</strong><span>Videos so groß wie das Browserfenster.</span></span>
-<span class="glanz"></span>
-</span>
-<span class="hinten" aria-hidden="true"><span class="muster"><b>KI</b></span></span>
-</span>
-</a>
-<a class="karte karte-petrol" href="ordner-aufraeumer.html">
-<span class="schatten"></span>
-<span class="koerper"><span class="lage"></span><span class="lage"></span><span class="lage"></span>
-<span class="vorn">
-<span class="karte-bild motiv"><img class="stich" src="bilder/motiv-ordner-aufraeumer-stich.webp" srcset="bilder/motiv-ordner-aufraeumer-stich-400.webp 400w, bilder/motiv-ordner-aufraeumer-stich-560.webp 560w, bilder/motiv-ordner-aufraeumer-stich.webp 720w" sizes="(max-width: 51.99rem) 13rem, 18rem" width="720" height="576" alt="" loading="lazy"><img class="gemalt" data-src="bilder/motiv-ordner-aufraeumer.webp" width="720" height="576" alt=""></span>
-<span class="karte-text"><strong>Ordner-Aufräumer</strong><span>Volle Downloads, mit einem Klick sortiert.</span></span>
+<span class="karte-foto motiv"><span class="gemalt"></span><img src="bilder/andreas.webp" width="546" height="568" alt=""></span>
+<span class="karte-text"><strong>Über mich</strong><span>Wer hier die Karten mischt.</span></span>
 <span class="glanz"></span>
 </span>
 <span class="hinten" aria-hidden="true"><span class="muster"><b>KI</b></span></span>
@@ -148,11 +121,7 @@
 </a>
   </div>
   <div class="tisch-leiste">
-    <button type="button" class="pfeil" id="vorige" aria-label="Vorherige Karte" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <span id="tisch-stand" role="status"></span>
-    <button type="button" class="pfeil" id="naechste" aria-label="Nächste Karte" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button type="button" id="aufraeumen" hidden>Karten neu austeilen</button>
-    <a href="projekte.html">Alle Projekte</a>
     <p id="tisch-hilfe"></p>
     <button type="button" id="intro-nochmal" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Intro</button>
   </div>
@@ -165,7 +134,7 @@
 <script src="js/suche.js?v=f42e4905"></script>
 <script src="js/weiter.js?v=e94f56e5"></script>
 <script src="js/sprache.js?v=80ec21d3"></script>
-<script src="js/tisch.js?v=95ca6084"></script>
+<script src="js/tisch.js?v=aff3764c"></script>
 <script src="js/intro.js?v=4dc851ab"></script>
 <script src="js/linse.js?v=5f5cf7e7"></script>
 </body>

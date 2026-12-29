@@ -5,12 +5,12 @@ Statische Website mit Podcasts, Projekten und Kartengenerator. Keine Abhängigke
 ## Struktur
 Vier Ebenen, die beim Wachsen gleich bleiben:
 
-1. **Startseite:** höchstens vier ausgewählte Karten und je Sendung eine Textzeile zur neuesten Folge.
-2. **Projekte:** alle Projekte nach Kategorie (Hören, Ausprobieren, Werkzeuge). Leere Kategorien erscheinen nicht.
+1. **Startseite:** zwei Felder, zuerst Allgemein, dann Power BI. Jedes zeigt die neueste Folge und zwei Karten.
+2. **Bereiche:** `allgemein.html` und `power-bi-projekte.html`, beide im Menü. `power-bi.html` bleibt die Seite des Podcasts. `projekte.html` zeigt weiter alles zusammen, steht aber nicht mehr im Menü.
 3. **Projektseite:** eine von drei Vorlagen, `podcast`, `anwendung` oder `beschreibung`.
 4. **Folge:** eigene Seite je Podcast-Folge. Auf der Projektseite stehen die neuesten fünf, ältere im Archiv.
 
-Die Navigation enthält nie einzelne Projekte. Farben gehören zur Kategorie, nicht zum Projekt.
+Die Navigation enthält die beiden Bereiche, nie einzelne Projekte. Farben gehören zum Bereich: Allgemein Petrol, Power BI Gelb. Welches Projekt wohin gehört, steht in `quelle/projekte.json` unter `kategorie`.
 Aufgenommen wird nur, was man hören, ausprobieren oder nachbauen kann.
 
 ## Ein Bildschirm am PC
@@ -34,7 +34,7 @@ Je Technologie ein `<li>` in `quelle/seiten/ueber-mich.html` und ein Zeichen in 
 3. Inhalt als `quelle/seiten/<id>.html` schreiben (bei `podcast` freiwillig).
 4. `python quelle/bauen.py` ausführen. Fehlende oder falsche Angaben werden gemeldet.
 
-Alle laufenden Projekte liegen auf der Startseite: am PC vier zugleich, am Handy eins, der Rest läuft im Karussell mit. `"startseite": 1` und höher legt die Reihenfolge fest und nimmt die Sendung in „Zuletzt erschienen“ auf, `"archiv": true` verschiebt ein Projekt ins Archiv. Skripte für eine Anwendung liegen in `js/` und stehen im Feld `skripte`.
+Auf der Startseite liegen je Bereich zwei Karten: zuerst die Sendung, dann das Projekt mit der kleinsten Zahl unter `"startseite"`. `"archiv": true` verschiebt ein Projekt ins Archiv. Skripte für eine Anwendung liegen in `js/` und stehen im Feld `skripte`.
 
 ## Bausatz und Kassenzettel
 Jedes Projekt braucht einen Eintrag in `quelle/bausatz.json`, daraus entsteht `bausatz/<id>.html`. Jeder Text steht als `[deutsch, englisch]`.
@@ -156,7 +156,7 @@ Skript in `quelle/aufraeumer/`, eine allgemeine und vorsichtige Fassung (Vorscha
 In `quelle/angaben.json` das Feld `"paypal"` ergänzen (nur der Name hinter `paypal.me/`) und neu bauen. Dann entstehen `unterstuetzen.html` (de/en), der Link in der Fußzeile, der Link an jeder Podcast-Folge und der Satz im Datenschutz. Ohne das Feld fehlt alles davon.
 
 ## „Neu“ und Darstellung
-`"neu": true` in `quelle/projekte.json` steht bei höchstens einem Projekt: Es bekommt die Marke „Neu“ und liegt auf der Startseite vorn. Beim nächsten Projekt umsetzen.
+`"neu": true` in `quelle/projekte.json` steht bei höchstens einem Projekt: Es bekommt die Marke „Neu“. Beim nächsten Projekt umsetzen.
 Hell und dunkel schaltet `js/thema.js` (Klasse `dunkel` an `html`), auch für den Atlas. Skripte mit eigener Zeichnung hören auf das Ereignis `themawechsel`.
 
 ## Ladezeit

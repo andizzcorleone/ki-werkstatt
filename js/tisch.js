@@ -1,57 +1,27 @@
-// Kartentisch: Karten ziehen, werfen und neu austeilen. Sind es mehr, als Platz haben (breit vier, schmal eine), laufen sie als Karussell im Kreis.
-// Karten mit der Klasse „fest“ (die Podcasts) stehen am Anfang und behalten breit ihren Platz. Schmal fehlen sie hier, dort liegen sie über dem Karussell.
+// Kartentisch: Karten ziehen, werfen und neu austeilen. Ihre Plätze gibt das Raster in css/stil.css vor, je Bereich zwei Karten.
+// Die letzte Karte wartet neben dem Tisch. Sie kommt nur für das Kartenhaus dazu. Schmal werden Karten nicht gezogen, dort scrollt der Finger.
 (function () {
   "use strict";
   var tisch = document.getElementById("tisch"), hand = document.getElementById("hand");
   var ruhig = matchMedia("(prefers-reduced-motion: reduce)"), schmal = matchMedia("(max-width: 51.99rem)");
-  var vorige = document.getElementById("vorige"), naechste = document.getElementById("naechste"), stand = document.getElementById("tisch-stand"), neu = document.getElementById("aufraeumen"), hilfe = document.getElementById("tisch-hilfe");
-  var karten = [].map.call(hand.children, function (el, i) {
+  var neu = document.getElementById("aufraeumen"), hilfe = document.getElementById("tisch-hilfe");
+  var karten = [].map.call(hand.querySelectorAll(".karte"), function (el, i) {
     return { el: el, i: i, x: 0, y: 0, r: 0, s: 1, kx: 0, ky: 0, vx: 0, vy: 0, vr: 0, z: { x: 0, y: 0, r: 0, s: 1, kx: 0, ky: 0 }, frei: false, warte: 0, seite: 1 };
   });
-  var n = karten.length, fest = hand.querySelectorAll(".fest").length, lauf = karten.slice(fest), N = lauf.length, vorn = 0, offen = 0, fokus = null, ebene = 10, laeuft = false, zuletzt = 0, griff = null, haus = null, halten = 0;
-  function mod(a) { return ((a % N) + N) % N; }
-  function feste() { return schmal.matches ? 0 : fest; }
-  // Platz auf dem Tisch, von links gezählt. -1: liegt schmal nicht im Karussell
-  function platz(k) { return k.i < fest ? (schmal.matches ? -1 : k.i) : feste() + mod(k.i - fest - vorn); }
-  function drehplaetze() { return plaetze() - feste(); }
-  function plaetze() { return schmal.matches ? 1 : Math.min(4, n); }
+  var PLAETZE = karten.length - 1, ebene = 10, laeuft = false, zuletzt = 0, griff = null, haus = null, halten = 0;
   function links(k) { return hand.offsetLeft + k.el.offsetLeft; }
-  function imBild(k) { var x = links(k) + k.x; return x > -k.el.offsetWidth && x < tisch.clientWidth; }
-
-  // seite 0 liegt auf dem Tisch, -1 und 1 warten links und rechts außerhalb
+  // seite 0 liegt auf dem Tisch, 1 wartet rechts außerhalb. Innen stehen die Karten eines Bereichs leicht zueinander gedreht
   function ruhelage(k) {
-    var p = plaetze(), b = k.el.offsetWidth, m = platz(k);
-    if (schmal.matches) return { x: k.seite * ((tisch.clientWidth + b) / 2 + 16), y: 0, r: k.seite * 5, s: 1, kx: 0, ky: 0 };
-    if (k.seite) return { x: k.seite < 0 ? -links(k) - b * 1.3 : tisch.clientWidth - links(k) + b * 0.3, y: 40, r: k.seite * 9, s: 1, kx: 0, ky: 0 };
-    var frei = hand.clientWidth - p * b, luecke = SCHIRM.matches ? frei / (p + 1) : frei / Math.max(1, p - 1), f = m - (p - 1) / 2; // Fächer: außen stärker gedreht und tiefer
-    return { x: m * (b + luecke) + (SCHIRM.matches ? luecke : 0), y: f * f * 7 - 6, r: f * 3.3, s: 1, kx: 0, ky: 0 };
+    if (k.seite) return { x: tisch.clientWidth - links(k) + k.el.offsetWidth * 0.3, y: 0, r: 9, s: 1, kx: 0, ky: 0 };
+    return { x: 0, y: 0, r: (k.i % 2 ? 1 : -1) * (schmal.matches ? 0.7 : 1.6), s: 1, kx: 0, ky: 0 };
   }
-  // Legt jede Karte auf ihren Platz. d: Drehrichtung, 1 weiter und -1 zurück
-  function ordne(d) {
-    hausWeg(); var p = plaetze(), namen = [];
+  // Legt jede Karte auf ihren Platz
+  function ordne() {
+    hausWeg();
     karten.forEach(function (k) {
-      var m = platz(k), alt = k.seite;
-      k.seite = m >= 0 && m < p ? 0 : d && !alt ? -d : schmal.matches ? (m <= N / 2 ? 1 : -1) : alt || 1;
-      k.z = ruhelage(k); k.frei = k.wurf = false; k.stapel = null; k.el.inert = !!k.seite; k.el.style.zIndex = k.seite ? 0 : m + 1;
-      if (k.seite && alt && k.seite !== alt) Object.assign(k, k.z, { vx: 0, vy: 0, vr: 0 }); // wechselt ungesehen die Seite
-      if (!k.seite) namen[m] = k.el.querySelector("strong").textContent.replace(/\u00ad/g, "");
+      k.seite = k.i < PLAETZE ? 0 : 1; k.z = ruhelage(k); k.frei = k.wurf = false; k.stapel = null; k.el.inert = !!k.seite; k.el.style.zIndex = k.seite ? 0 : k.i + 1;
     });
-    vorige.hidden = naechste.hidden = N <= drehplaetze(); neu.hidden = true;
-    stand.className = schmal.matches ? "" : "nur-vorlesen"; stand.textContent = schmal.matches ? vorn + 1 + " von " + N : d ? namen.join(", ") : "";
-    hilfe.textContent = schmal.matches ? "Wischen zum Blättern, tippen zum Öffnen" : "Du kannst die Karten ziehen und werfen";
-    if (fokus && !fokus.seite) { fokus.el.focus({ preventScroll: true }); fokus = null; }
-    start();
-  }
-  function drehe(d) { if (!haus && N > drehplaetze()) { offen = Math.max(-3, Math.min(3, offen + d)); weiter(); } }
-  // Eine Karte weiter. Fliegt die nächste gerade noch zur anderen Seite hinaus, wartet das Karussell auf sie.
-  function weiter() {
-    if (!offen || griff) return;
-    var d = Math.sign(offen), rein = lauf[mod(d > 0 ? vorn + drehplaetze() : vorn - 1)];
-    if (rein.seite !== d) {
-      if (imBild(rein) && !ruhig.matches) return start();
-      rein.seite = d; Object.assign(rein, ruhelage(rein), { vx: 0, vy: 0, vr: 0 });
-    }
-    offen -= d; vorn = mod(vorn + d); ordne(d);
+    neu.hidden = true; hilfe.textContent = schmal.matches ? "" : "Du kannst die Karten ziehen und werfen"; start();
   }
   function male(k) {
     k.el.style.transform = "translate3d(" + k.x.toFixed(2) + "px," + k.y.toFixed(2) + "px,0) rotate(" + k.r.toFixed(2) + "deg) rotateX(" + k.kx.toFixed(2) + "deg) rotateY(" + k.ky.toFixed(2) + "deg) scale(" + k.s.toFixed(4) + ")";
@@ -68,13 +38,11 @@
   function schritt(t) {
     if (haus) { laeuft = false; return; }
     var dt = Math.min(0.032, (t - zuletzt) / 1000) || 0.016, aktiv = !!griff; zuletzt = t;
-    if (offen) { weiter(); aktiv = true; }
     karten.forEach(function (k) {
       if (k.warte > 0) { k.warte -= dt; aktiv = true; return; }
       var w = 1 - Math.exp(-dt * 14);
       k.kx += (k.z.kx - k.kx) * w; k.ky += (k.z.ky - k.ky) * w; k.s += (k.z.s - k.s) * w;
       if (griff && griff.k === k) { k.r += (Math.max(-14, Math.min(14, griff.vx * 0.012)) - k.r) * w; }
-      else if (griff && griff.weit && schmal.matches) { /* Nachbarn folgen dem Finger, siehe pointermove */ }
       else if (k.frei) {
         var b = Math.exp(-dt * 2.6), g = grenzen(k);
         k.x += k.vx * dt; k.y += k.vy * dt; k.r += k.vr * dt; k.vx *= b; k.vy *= b; k.vr *= b;
@@ -105,7 +73,7 @@
     if (i === 1) { unten.frei = false; unten.vx = unten.vy = unten.vr = 0; Object.assign(unten.z, { x: unten.x, y: unten.y, r: unten.r }); }
     k.stapel = s; k.frei = false; Object.assign(k.z, { x: s.x - k.el.offsetLeft + i * 1.5, y: s.y - i * 2.5, r: s.r + (i % 2 ? 1.2 : -1) });
     s.karten.forEach(function (a) { leuchte(a); });
-    if (n > 4 && karten.every(function (a) { return a.seite || a.stapel === s; })) s.uhr = setTimeout(function () { baueHaus(k); }, 750);
+    if (karten.every(function (a) { return a.seite || a.stapel === s; })) s.uhr = setTimeout(function () { baueHaus(k); }, 750);
   }
   function leuchte(k) { k.el.classList.remove("funkelt"); void k.el.offsetWidth; k.el.classList.add("funkelt"); }
   function verlasse(k) {
@@ -118,15 +86,15 @@
   var NEIGUNG = 17;
   function baueHaus(oben) {
     if (haus || griff && griff.weit) return;
-    griff = null; offen = 0;
-    var da = schmal.matches ? lauf : karten, funf = da.filter(function (k) { return k !== oben && !k.seite; }).concat(da.filter(function (k) { return k !== oben && k.seite; })).slice(0, 4).concat(oben);
-    var h = oben.el.offsetHeight, b = oben.el.offsetWidth, s = schmal.matches ? 0.52 : 0.6, bog = NEIGUNG * Math.PI / 180, hoch = Math.cos(bog) * h * s, quer = Math.sin(bog) * h * s / 2, x = oben.el.offsetLeft + oben.x, y = oben.y;
+    griff = null;
+    var funf = karten.filter(function (k) { return k !== oben; }).slice(0, 4).concat(oben), grund = oben.el.offsetTop; // schmal liegen die Karten in zwei Reihen, das Haus steht in der Reihe der gehaltenen
+    var h = oben.el.offsetHeight, b = oben.el.offsetWidth, s = schmal.matches ? 0.8 : 0.6, bog = NEIGUNG * Math.PI / 180, hoch = Math.cos(bog) * h * s, quer = Math.sin(bog) * h * s / 2, x = oben.el.offsetLeft + oben.x, y = oben.y;
     var form = [[-quer, -hoch / 2, NEIGUNG, 0, -90, 0], [quer, -hoch / 2, -NEIGUNG, 0, 90, 0], [0, -hoch - 3, 0, 90, 0, 90], [-quer, -hoch * 1.5 - 6, NEIGUNG, 0, -90, 0], [quer, -hoch * 1.5 - 6, -NEIGUNG, 0, 90, 0]];
-    haus = { seit: performance.now(), steht: false, faellt: 0, s: s, fuss: h / 2 - 8, mitte: (hand.clientWidth - b) / 2, karten: funf.map(function (k, i) {
+    haus = { seit: performance.now(), steht: false, faellt: 0, s: s, grund: grund, fuss: h / 2 - 8 + grund, mitte: (hand.clientWidth - b) / 2, karten: funf.map(function (k, i) {
       clearTimeout(k.wende); k.el.classList.remove("verdeckt", "gezogen", "funkelt");
-      return { k: k, von: { x: k.x, y: k.y, r: k.r, s: k.s }, stapel: { x: x - k.el.offsetLeft, y: y - i * 2, r: 0, s: 1 }, form: form[i], ab: 1.15 + [0, 0.12, 0.75, 1.35, 1.47][i], i: i };
+      return { k: k, von: { x: k.x, y: k.y, r: k.r, s: k.s }, stapel: { x: x - k.el.offsetLeft, y: y - i * 2 + grund - k.el.offsetTop, r: 0, s: 1 }, form: form[i], ab: 1.15 + [0, 0.12, 0.75, 1.35, 1.47][i], i: i };
     }) };
-    if (!haus.boden) { haus.boden = document.createElement("span"); haus.boden.className = "hausboden"; hand.append(haus.boden); }
+    if (!haus.boden) { haus.boden = document.createElement("span"); haus.boden.className = "hausboden"; haus.boden.style.bottom = hand.clientHeight - grund - h - 19 + "px"; hand.append(haus.boden); }
     hand.classList.add("haus"); neu.hidden = true; hilfe.textContent = "Ein Kartenhaus! Tipp es an.";
     if (ruhig.matches) { haus.steht = true; maleHaus(9); } else requestAnimationFrame(hausSchritt);
   }
@@ -142,7 +110,7 @@
         e = glatt((t - c.ab) / 0.75); l = -Math.sin(e * Math.PI) * 50;
       }
       var o = 1 - e, w = function (x) { return (x * e).toFixed(2); };
-      c.k.el.style.transform = "translate3d(" + (a.x * o + (H.mitte - c.k.el.offsetLeft) * e).toFixed(2) + "px," + (a.y * o + H.fuss * e + l).toFixed(2) + "px," + (c.i * 2 * o).toFixed(2) + "px) rotateX(" + w(-13) + "deg) rotateY(" + w(winkel) + "deg) translate3d(" + w(f[0]) + "px," + w(f[1]) + "px,0) rotateZ(" + w(f[2]) + "deg) rotateX(" + w(f[3]) + "deg) rotateY(" + w(f[4]) + "deg) rotateZ(" + (a.r * o + f[5] * e).toFixed(2) + "deg) scale(" + (a.s * o + H.s * e).toFixed(4) + ")";
+      c.k.el.style.transform = "translate3d(" + (a.x * o + (H.mitte - c.k.el.offsetLeft) * e).toFixed(2) + "px," + (a.y * o + (H.fuss - c.k.el.offsetTop) * e + l).toFixed(2) + "px," + (c.i * 2 * o).toFixed(2) + "px) rotateX(" + w(-13) + "deg) rotateY(" + w(winkel) + "deg) translate3d(" + w(f[0]) + "px," + w(f[1]) + "px,0) rotateZ(" + w(f[2]) + "deg) rotateX(" + w(f[3]) + "deg) rotateY(" + w(f[4]) + "deg) rotateZ(" + (a.r * o + f[5] * e).toFixed(2) + "deg) scale(" + (a.s * o + H.s * e).toFixed(4) + ")";
     });
     H.boden.style.opacity = H.faellt ? 0 : glatt((t - 1.5) / 0.6);
   }
@@ -162,7 +130,7 @@
     if (ruhig.matches) { legeHin(); return; }
     var t = (performance.now() - haus.seit) / 1000, b = haus.karten[0].k.el.offsetWidth, weit = schmal.matches ? 0.28 : 0.95; haus.halt = t - 3.2; haus.faellt = t;
     haus.karten.forEach(function (c) {
-      c.fall = { x: haus.mitte - c.k.el.offsetLeft + [-1.5, 1.5, 0.1, -0.75, 0.8][c.i] * b * weit, y: 10 + [14, -8, 26, -18, 6][c.i], r: [-24, 17, 38, 11, -14][c.i] + Math.random() * 10 - 5, s: 1 };
+      c.fall = { x: haus.mitte - c.k.el.offsetLeft + [-1.5, 1.5, 0.1, -0.75, 0.8][c.i] * b * weit, y: 10 + [14, -8, 26, -18, 6][c.i] + haus.grund - c.k.el.offsetTop, r: [-24, 17, 38, 11, -14][c.i] + Math.random() * 10 - 5, s: 1 };
     });
   }
   function hausWeg() {
@@ -187,8 +155,8 @@
     if (ruhig.matches) return;
     karten.forEach(function (k) {
       if (k.seite) return;
-      var m = platz(k);
-      k.x = schmal.matches ? 0 : tisch.clientWidth / 2 - links(k) - k.el.offsetWidth / 2; k.y = tisch.clientHeight; k.r = (m - (plaetze() - 1) / 2) * 24; k.vx = k.vy = k.vr = 0;
+      var m = k.i;
+      k.x = tisch.clientWidth / 2 - links(k) - k.el.offsetWidth / 2; k.y = tisch.clientHeight; k.r = (m - (PLAETZE - 1) / 2) * 24; k.vx = k.vy = k.vr = 0;
       k.warte = m * 0.09; male(k);
       umdrehen(k, 0.7 + m * 0.16);
     });
@@ -200,20 +168,20 @@
     el.addEventListener("pointerdown", function (e) {
       if (e.button || k.seite || haus) return;
       griff = { k: k, id: e.pointerId, sx: e.clientX, sy: e.clientY, x: k.x, y: k.y, vx: 0, vy: 0, lx: e.clientX, ly: e.clientY, t: e.timeStamp, weit: false };
-      if (schmal.matches && N > 4) { clearTimeout(halten); halten = setTimeout(function () { if (!griff || griff.k !== k || griff.weit) return; leuchte(k); halten = setTimeout(function () { if (griff && griff.k === k && !griff.weit) baueHaus(k); }, 450); }, 350); }
+      if (schmal.matches) { clearTimeout(halten); halten = setTimeout(function () { if (!griff || griff.k !== k || griff.weit) return; leuchte(k); halten = setTimeout(function () { if (griff && griff.k === k && !griff.weit) baueHaus(k); }, 450); }, 350); }
     });
     el.addEventListener("pointermove", function (e) {
       if (griff && griff.k === k && griff.id === e.pointerId) {
         var dx = e.clientX - griff.sx, dy = e.clientY - griff.sy, dt = Math.max(1, e.timeStamp - griff.t) / 1000;
+        if (schmal.matches) { if (Math.hypot(dx, dy) > 7) { clearTimeout(halten); griff = null; } return; }
         if (!griff.weit && Math.hypot(dx, dy) > 7) {
           griff.weit = true; clearTimeout(halten); clearTimeout(warteOrdnen); verlasse(k); el.setPointerCapture(e.pointerId); el.classList.add("gezogen");
-          if (!schmal.matches) el.style.zIndex = ++ebene;
+          el.style.zIndex = ++ebene;
           k.z.s = 1.05; k.z.kx = k.z.ky = 0;
         }
         if (griff.weit) {
           griff.vx = griff.vx * 0.6 + (e.clientX - griff.lx) / dt * 0.4; griff.vy = griff.vy * 0.6 + (e.clientY - griff.ly) / dt * 0.4;
-          k.x = griff.x + dx; if (!schmal.matches) k.y = griff.y + dy; male(k); start();
-          if (schmal.matches && N > 1) karten.forEach(function (a) { if (a.seite) { a.x = a.z.x + dx; male(a); } });
+          k.x = griff.x + dx; k.y = griff.y + dy; male(k); start();
         }
         griff.lx = e.clientX; griff.ly = e.clientY; griff.t = e.timeStamp;
         return;
@@ -232,26 +200,18 @@
       if (!g.weit) return;
       k.gezogenBis = performance.now() + 80; k.z.s = ruhelage(k).s;
       if (e.timeStamp - g.t > 90) g.vx = g.vy = 0;
-      if (schmal.matches) {
-        var dx = k.x - g.x;
-        karten.forEach(function (a) { a.vx = g.vx; });
-        if (e.type === "pointerup" && (Math.abs(dx) > 70 || Math.abs(g.vx) > 450)) drehe(dx > 0 ? -1 : 1);
-        start();
-      } else {
-        k.frei = k.wurf = true; k.vx = ruhig.matches ? 0 : g.vx; k.vy = ruhig.matches ? 0 : g.vy; k.vr = ruhig.matches ? 0 : Math.max(-220, Math.min(220, g.vx * 0.09));
-        neu.hidden = false; if (ruhig.matches) { k.wurf = false; stapeln(k); if (k.stapel) Object.assign(k, { x: k.z.x, y: k.z.y, r: k.z.r }); } start();
-      }
+      k.frei = k.wurf = true; k.vx = ruhig.matches ? 0 : g.vx; k.vy = ruhig.matches ? 0 : g.vy; k.vr = ruhig.matches ? 0 : Math.max(-220, Math.min(220, g.vx * 0.09));
+      neu.hidden = false; if (ruhig.matches) { k.wurf = false; stapeln(k); if (k.stapel) Object.assign(k, { x: k.z.x, y: k.z.y, r: k.z.r }); } start();
     }
     el.addEventListener("pointerup", los); el.addEventListener("pointercancel", los);
     el.addEventListener("click", function (e) { if (k.gezogenBis > performance.now()) e.preventDefault(); });
     el.addEventListener("focus", function () { if (!schmal.matches && el.matches(":focus-visible")) el.style.zIndex = ++ebene; });
   });
-  vorige.addEventListener("click", function () { drehe(-1); }); naechste.addEventListener("click", function () { drehe(1); });
-  // Pfeiltasten wandern von Karte zu Karte und drehen am Rand weiter
+  // Pfeiltasten wandern von Karte zu Karte
   hand.addEventListener("keydown", function (e) {
     var d = { ArrowLeft: -1, ArrowRight: 1 }[e.key], k = d && karten.find(function (a) { return a.el === document.activeElement; }); if (!k) return;
-    e.preventDefault(); var ziel = platz(k) + d; fokus = karten.find(function (a) { return !a.seite && platz(a) === ziel; }) || lauf[mod(d > 0 ? vorn + drehplaetze() : vorn - 1)];
-    if (!fokus.seite) { fokus.el.focus({ preventScroll: true }); fokus = null; } else drehe(d);
+    var ziel = karten[k.i + d]; if (!ziel || ziel.seite) return;
+    e.preventDefault(); ziel.el.focus({ preventScroll: true });
   });
   neu.addEventListener("click", function () { ebene = 10; austeilen(); });
   function legeHin() { ordne(); karten.forEach(function (k) { Object.assign(k, k.z); male(k); }); }
@@ -260,16 +220,15 @@
   // Wer aus einem Projekt zurückkommt, findet dessen Karte vor sich
   var von = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url;
   var her = von && karten.find(function (a) { return new URL(a.el.href).pathname === new URL(von).pathname; });
-  if (her && her.i - fest >= drehplaetze()) vorn = her.i - fest - drehplaetze() + 1;
   // Die Seite klappt dabei in ihre Karte zurück, also liegen die Karten schon. Sonst werden sie ausgeteilt.
   if (document.documentElement.classList.contains("intro")) legeHin(); else if (her) legeHin(); else austeilen();
   // Für das Intro: Karten verdeckt an ihre Stelle im Film legen, von dort federn sie auf ihren Platz und drehen sich um
   window.TISCH = {
-    austeilen: function () { ebene = 10; vorn = 0; austeilen(); },
+    austeilen: function () { ebene = 10; austeilen(); },
     lande: function (orte) {
-      vorn = 0; ordne(); var r = hand.getBoundingClientRect();
+      ordne(); var r = hand.getBoundingClientRect();
       hand.classList.add("sofort"); setTimeout(function () { hand.classList.remove("sofort"); }, 200); // schon verdeckt ankommen, nicht erst umdrehen
-      (schmal.matches ? lauf : karten).forEach(function (k, i) {
+      karten.forEach(function (k, i) {
         var o = orte[i]; if (!o) { Object.assign(k, k.z); male(k); return; }
         k.x = o.x - r.left - k.el.offsetLeft - k.el.offsetWidth / 2; k.y = o.y - r.top - k.el.offsetTop - k.el.offsetHeight / 2; k.r = o.r; k.s = o.b / k.el.offsetWidth; k.vx = k.vy = k.vr = 0;
         k.warte = 0.32 + i * 0.07; k.el.style.zIndex = k.seite ? 0 : 20 - i; male(k); umdrehen(k, k.seite ? 1.8 : 0.62 + i * 0.13);

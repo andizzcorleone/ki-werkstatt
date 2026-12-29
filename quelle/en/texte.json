@@ -6,7 +6,6 @@
   "KI-Werkstatt, zur Startseite": "KI-Werkstatt, to the home page",
   "Seiten": "Pages",
   "Start": "Home",
-  "Projekte": "Projects",
   "Über mich": "About me",
   "Suchen": "Search",
   "Privates Projekt. Texte, Stimmen und Kartenbilder entstehen mit KI-Werkzeugen.": "A personal project. Texts, voices and card art are made with AI tools.",
@@ -15,7 +14,6 @@
   "KI-Werkstatt: Projekte zum Hören und Ausprobieren": "KI-Werkstatt: projects to listen to and try out",
   "Podcasts, kleine Anwendungen und andere Projekte, mit KI gebaut.": "Podcasts, small apps and other projects, built with AI.",
   "Projekte: KI-Werkstatt": "Projects: KI-Werkstatt",
-  "Alle Projekte der KI-Werkstatt, sortiert nach Kategorie.": "All KI-Werkstatt projects, sorted by category.",
   "Über mich: Andreas und die KI-Werkstatt": "About me: Andreas and the KI-Werkstatt",
   "Wer hinter der KI-Werkstatt steckt: Power BI, Fabric und KI-Projekte nach Feierabend.": "Who is behind the KI-Werkstatt: Power BI, Fabric and after-hours AI projects.",
   "Impressum: KI-Werkstatt": "Legal notice: KI-Werkstatt",
@@ -122,5 +120,12 @@
   "Fristen Power BI und Fabric": "Power BI and Fabric deadlines",
   "In 4 Wochen": "In 4 weeks",
   "Kalender drehen": "Rotate calendar",
-  "Fristenkalender": "Deadline calendar"
+  "Fristenkalender": "Deadline calendar",
+  "Alle Projekte der KI-Werkstatt, getrennt nach Allgemein und Power BI.": "All KI-Werkstatt projects, split into General and Power BI.",
+  "Allgemein": "General",
+  "Alle {} ansehen": "See all {}",
+  "Allgemein: KI-Werkstatt": "General: KI-Werkstatt",
+  "Podcast zur Weltpolitik, Spiele und kleine Helfer, mit KI gebaut.": "A podcast on world politics, games and small helpers, built with AI.",
+  "Power BI: KI-Werkstatt": "Power BI: KI-Werkstatt",
+  "Podcast, Fristenkalender und Lineage in 3D rund um Power BI und Microsoft Fabric.": "Podcast, deadline calendar and lineage in 3D for Power BI and Microsoft Fabric."
 }

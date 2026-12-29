@@ -6,7 +6,7 @@
   leiste.className = "ueb-leiste"; filter.className = "ueb-filter"; blatt.className = "ueb-blatt"; filter.setAttribute("role", "group"); filter.setAttribute("aria-label", "Kategorie");
   function knopf(text, tun) { var b = document.createElement("button"); b.type = "button"; b.textContent = text; b.addEventListener("click", tun); return b; }
   function art(id, text) { var b = knopf(text, function () { wahl = id; seite = 0; ordne(); }); b.dataset.art = id; filter.append(b); }
-  art("alle", "Alle"); abschnitte.forEach(function (a) { art(a.id, a.querySelector("h2").textContent); });
+  if (abschnitte.length > 1) art("alle", "Alle"); if (abschnitte.length > 1) abschnitte.forEach(function (a) { art(a.id, a.querySelector("h2").textContent); });
   var vor = knopf("Zurück", function () { seite--; ordne(); }), nach = knopf("Weiter", function () { seite++; ordne(); }), stand = document.createElement("span"); stand.setAttribute("role", "status");
   blatt.append(vor, stand, nach); leiste.append(filter, blatt); document.querySelector(".uebersicht-kopf").append(leiste);
   function ordne() {
