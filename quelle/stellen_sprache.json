@@ -86,6 +86,11 @@
     "nächstes",
     "szenario",
     "szenarien"
+   ],
+   [
+    "stromausfall",
+    "blackout",
+    "strom"
    ]
   ],
   "endungen": [
@@ -195,6 +200,12 @@
     "next",
     "scenario",
     "scenarios"
+   ],
+   [
+    "outage",
+    "blackout",
+    "electricity",
+    "grid"
    ]
   ],
   "endungen": [
@@ -217,7 +228,7 @@
    "What is the suspicion in Barič?",
    "What is the Bay of Pigs?",
    "How do Fabric policies work?",
-   "Why is Cuba so important?",
+   "When do R and Python visuals end?",
    "What role does Putin play?"
   ]
  }

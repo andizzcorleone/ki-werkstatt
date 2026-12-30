@@ -14,7 +14,7 @@
   var LEER = {}; S.leer.split(" ").forEach(function (w) { LEER[glatt(w)] = 1; });
   function glatt(s) { return s.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/[éèê]/g, "e").replace(/[íì]/g, "i").replace(/[áà]/g, "a").replace(/ó/g, "o").replace(/ç/g, "c"); }
   function stamm(w) { var a = w; S.endungen.some(function (x) { if (a.length - x.length >= 4 && a.slice(-x.length) === x) { a = a.slice(0, -x.length); return true; } return false; }); return a; }
-  function zerlege(s) { return glatt(s).replace(/power bi\b/g, "powerbi").split(/[^a-z0-9]+/).filter(Boolean); }
+  function zerlege(s) { return glatt(s).replace(/power ?bi\b/g, "pbi").split(/[^a-z0-9]+/).filter(Boolean); }
   var ANSCHLUSS = new RegExp("^(" + S.anschluss + ")\\b"), GRUND = new RegExp("\\b(" + S.gruende + ")\\b"), GRUSS = new RegExp("^(" + S.gruss + ")");
   var saetze = [], voll = {}, haeufig = {}, vorkommen = {};
   FOLGEN.forEach(function (f) { f.s.forEach(function (s) { vorkommen[s[2]] = (vorkommen[s[2]] || 0) + 1; }); });
