@@ -1,0 +1,924 @@
+{
+"saetze": [
+[
+5.3,
+"L",
+"Hallo und herzlich willkommen zum Daten-Update, deinem wöchentlichen Rückblick auf die wichtigsten Neuigkeiten rund um Power BI, Microsoft Fabric und modernes Data Engineering."
+],
+[
+15.8,
+"L",
+"Wir schreiben Kalenderwoche 52 im Dezember 2026."
+],
+[
+18.7,
+"L",
+"Ich bin Lena, und mit mir im Studio ist wie immer Max."
+],
+[
+21.9,
+"L",
+"Hallo Max!"
+],
+[
+23.4,
+"M",
+"Hallo Lena, hallo an alle da draußen!"
+],
+[
+25.7,
+"M",
+"Kurz vor den Feiertagen gibt es noch einmal einige Ankündigungen, die für die Planung im kommenden Jahr relevant sind."
+],
+[
+31.1,
+"L",
+"Ganz genau."
+],
+[
+32.5,
+"L",
+"Schauen wir direkt auf unsere drei Top-Themen der Woche."
+],
+[
+34.5,
+"L",
+"Erstens: OneLake Catalog Federation und Iceberg Path Rewriting sind allgemein verfügbar."
+],
+[
+41.1,
+"L",
+"Beides zielt darauf, Tabellen aus anderen Clouds ohne Kopie über OneLake zu lesen."
+],
+[
+46.1,
+"M",
+"Zweitens: Im Power BI Dezember-Update gibt es neben neuen Modellierungs-Funktionen eine wichtige Frist, denn R- und Python-Visuals werden im Mai 2027 abgekündigt."
+],
+[
+56.3,
+"L",
+"Und drittens: Mit Power BI Desktop for Apps startet eine neue Vorschau, mit der wir per Chat mit einem Agenten Apps auf Basis unserer semantischen Modelle bauen können."
+],
+[
+66.7,
+"M",
+"Dazu werfen wir einen genauen Blick auf Benchmarks von Project Osmos, besprechen eine knifflige Direct-Lake-Falle bei leeren Zeilen von SQLBI und schauen rüber zu Databricks."
+],
+[
+76.7,
+"M",
+"Lass uns gleich bei Power BI einsteigen!"
+],
+[
+79.2,
+"L",
+"Fangen wir mit Power BI Desktop for Apps an."
+],
+[
+82.3,
+"L",
+"Das ist jetzt als Vorschau verfügbar."
+],
+[
+83.8,
+"L",
+"Max, was verbirgt sich hinter diesem neuen Werkzeug?"
+],
+[
+88.0,
+"M",
+"Du aktivierst das Feature unter Optionen, Vorschaufeatures in Power BI Desktop und wählst dann auf der Startseite 'Report app'."
+],
+[
+95.0,
+"M",
+"Das öffnet eine separate Anwendung."
+],
+[
+95.9,
+"M",
+"Die Idee ist, dass du ein bestehendes semantisches Modell aus dem Power BI Service nimmst und daraus eine Fabric App für eine bestimmte Aufgabe baust."
+],
+[
+104.8,
+"M",
+"Du beschreibst per Prompt, was du brauchst, im Beispiel aus dem Blog eine Vertriebs-App mit Umsatz nach Land, Produkt und Zeitraum und einer Karte."
+],
+[
+111.7,
+"M",
+"Ein Agent baut daraus die erste Version, und zwar mit den Kennzahlen und Feldern aus deinem Modell."
+],
+[
+117.1,
+"L",
+"Braucht man dafür zwingend eine große Fabric-Kapazität, und wo werden diese Apps eigentlich abgelegt?"
+],
+[
+123.5,
+"M",
+"Nein."
+],
+[
+124.2,
+"M",
+"Du kannst diese Apps sowohl in Arbeitsbereichen auf Fabric-Kapazität als auch in Power BI Pro Workspaces veröffentlichen."
+],
+[
+131.2,
+"M",
+"Aber wichtig: App-Rechte und Modell-Rechte sind getrennt."
+],
+[
+133.6,
+"M",
+"Wer die App nutzt, braucht neben der App-Berechtigung auch Leserechte auf jedem verbundenen semantischen Modell."
+],
+[
+139.1,
+"M",
+"Für die Erstellung brauchst du Build-Rechte, und zwar auf jedem Modell, das du anbindest."
+],
+[
+143.0,
+"L",
+"Und wenn ich schon eine PBIX-Datei oder ein PBIP-Projekt in Power BI Desktop offen habe?"
+],
+[
+149.8,
+"M",
+"Dann gibt es in der Bericht- oder Modellansicht auf der Registerkarte Start den Eintrag 'New report app'."
+],
+[
+155.0,
+"M",
+"Nutzt der Bericht ein lokales Modell, hilft der Ablauf dabei, es vorher zu veröffentlichen."
+],
+[
+164.3,
+"M",
+"Ist er schon mit einem Modell im Service verbunden, startet die App direkt mit diesem Modell als Kontext."
+],
+[
+170.5,
+"M",
+"Du kannst außerdem eine Datei oder ein Bild hochladen, etwa eine Design-Vorlage, an der sich der Agent orientiert."
+],
+[
+179.1,
+"L",
+"Man kann das Ganze dann über den Chat verfeinern, im Bearbeitungsmodus einzelne Elemente auswählen, um dem Agenten genaueren Kontext zu geben, oder im Design-Bereich das Aussehen anpassen."
+],
+[
+184.4,
+"L",
+"Und der Blog rät ausdrücklich: Nach dem Veröffentlichen die App in Fabric selbst prüfen, statt sich auf die lokale Vorschau zu verlassen."
+],
+[
+191.5,
+"L",
+"Aber der Dezember bringt auch das monatliche Feature Summary für Power BI."
+],
+[
+196.0,
+"L",
+"Und da sticht eine Abkündigung sofort ins Auge."
+],
+[
+199.8,
+"M",
+"Richtig."
+],
+[
+200.4,
+"M",
+"R- und Python-Visuals, einschließlich R-basierter Custom Visuals, werden im Mai 2027 abgekündigt."
+],
+[
+207.5,
+"M",
+"Danach funktionieren sie in veröffentlichten Berichten im Power BI Service nicht mehr, auch in bestehenden Berichten."
+],
+[
+213.1,
+"M",
+"In Power BI Desktop soll ein Abkündigungshinweis an den Namen dieser Visuals erscheinen."
+],
+[
+217.8,
+"M",
+"Wer solche Visuals im Einsatz hat, sollte jetzt seine Berichte prüfen und Alternativen planen."
+],
+[
+222.9,
+"L",
+"Bis Mai sind das rund fünf Monate, also nicht allzu viel Zeit."
+],
+[
+226.4,
+"L",
+"Es gibt aber noch ein zweites Enddatum, das deutlich näher liegt: der Q&A Virtual Analyst auf iOS."
+],
+[
+229.6,
+"M",
+"Genau."
+],
+[
+233.4,
+"M",
+"Der Q&A Virtual Analyst auf Dashboards in der Power BI iOS-App für iPhone und iPad wird bereits am 22. Januar 2027 abgeschaltet."
+],
+[
+243.4,
+"M",
+"Das ist früher als der Februar-Termin aus der vorherigen Ankündigung."
+],
+[
+246.8,
+"M",
+"Alle anderen Q&A-Abkündigungen bleiben für Februar 2027 geplant, auch Q&A-Visuals in mobilen Berichten."
+],
+[
+251.4,
+"M",
+"Für Fragen in natürlicher Sprache verweist Microsoft auf Copilot in Berichten auf mobilen Geräten."
+],
+[
+254.5,
+"L",
+"Schauen wir auf die erfreulicheren Neuerungen im Reporting und Modeling."
+],
+[
+260.4,
+"L",
+"Was hat die allgemeine Verfügbarkeit erreicht?"
+],
+[
+267.1,
+"M",
+"Dynamische berechnete Spalten und berechnete Spalten in Direct Lake sind jetzt allgemein verfügbar."
+],
+[
+272.3,
+"M",
+"Außerdem ist die TMDL-Ansicht im Web GA, also die Tabular Model Definition Language direkt im Browser."
+],
+[
+279.3,
+"M",
+"Und für Entwickler relevant: CI/CD-Unterstützung für Berichte ist ebenfalls allgemein verfügbar."
+],
+[
+285.4,
+"L",
+"Im Reporting gibt es auch eine ganze Reihe kleinerer GA-Meldungen, oder?"
+],
+[
+289.4,
+"M",
+"Ja, zum Beispiel die Bearbeitung paginierter Berichte im Web, Veröffentlichen per Drag-and-drop in Arbeitsbereiche, das Umsortieren von Berichtsseiten ohne Ziehen und Gesamt- und Zwischensummen-Positionen in der Matrix."
+],
+[
+300.7,
+"M",
+"Die Power BI Mobile App bekommt unter iOS und iPadOS ein neues Aussehen, ebenfalls allgemein verfügbar."
+],
+[
+306.6,
+"M",
+"In der Vorschau sind ein schnellerer neuer Abfrage-Editor und das Workspace Monitoring für Fabric Spark."
+],
+[
+312.9,
+"M",
+"Und als 'Coming Soon' angekündigt: Organisations-Apps in SharePoint Online einbetten."
+],
+[
+317.8,
+"L",
+"Und für Entwickler gibt es Neuigkeiten rund um APIs und KI-Steuerung."
+],
+[
+322.2,
+"L",
+"Da gab es eine REST-API-Erweiterung für Copilot, richtig?"
+],
+[
+326.2,
+"M",
+"Genau."
+],
+[
+327.2,
+"M",
+"Noch in diesem Monat sollen Benutzer mit Schreibrechten über die Update Dataset REST-API programmatisch festlegen können, ob Benutzer mit reinen Leserechten über Copilot und die MCP-Tools von Microsoft auf einzelne semantische Modelle zugreifen dürfen."
+],
+[
+341.9,
+"M",
+"MCP steht für Model Context Protocol."
+],
+[
+345.0,
+"M",
+"Geplant ist außerdem eine Mandanten-Einstellung als Standardwert."
+],
+[
+348.9,
+"M",
+"Modelle ohne eigene Einstellung erben diesen Standard und wären eingeschränkt, wenn er auf Aus gestellt wird."
+],
+[
+358.7,
+"M",
+"Microsoft empfiehlt, Copilot auf diesen Modellen vorher explizit zu aktivieren."
+],
+[
+363.6,
+"L",
+"Und auch Copilot im Lesemodus von Berichten soll noch im Dezember Änderungen bekommen: Copilot nutzt dann standardmäßig Fabric IQ, mit der Option, zur bisherigen Variante zurückzuwechseln."
+],
+[
+377.4,
+"L",
+"Das Copilot-Fenster öffnet sich nach der ersten Nutzung automatisch wieder, und es gibt ein neues Symbol im Menüband."
+],
+[
+384.5,
+"L",
+"Dazu kommt das On-Premises Data Gateway vom Dezember mit Version 3000.346."
+],
+[
+393.4,
+"L",
+"Damit nutzen Aktualisierungen über das Gateway dieselbe Abfragelogik und Laufzeit wie die Dezember-Version von Power BI Desktop, also Version 2.161.732.0. Und der Amazon Redshift Connector in Data Factory wechselt auf den Amazon Redshift ODBC 2.x-Treiber."
+],
+[
+406.1,
+"M",
+"Der neue Connector ist seit April 2026 verfügbar und wird im Januar 2027 automatisch in den Regionen ausgerollt."
+],
+[
+413.6,
+"M",
+"Er bringt unter anderem Metadaten für externe Objekte und Lesezugriff auf Redshift Data Sharing."
+],
+[
+418.9,
+"M",
+"Wer früher testen will, aktiviert die Vorschaufeatures."
+],
+[
+422.5,
+"M",
+"Und zum Schluss die Termine: Das nächste große Feature-Update kommt im Februar 2027, die FabCon mit SQLCon findet vom 8. bis 12. März 2027 in Atlanta statt und die FabCon Sydney vom 6. bis 9. April 2027."
+],
+[
+437.6,
+"M",
+"Im Fabric-Bereich sind diese Woche zwei Open-Lakehouse-Themen allgemein verfügbar geworden."
+],
+[
+444.9,
+"M",
+"Zuerst die OneLake Catalog Federation."
+],
+[
+446.0,
+"M",
+"Das Prinzip lautet: Bring your catalog, not your data."
+],
+[
+448.3,
+"L",
+"Also keine Daten kopieren, sondern bestehende Metadatenkataloge anbinden."
+],
+[
+452.4,
+"L",
+"Wie funktioniert die Architektur dahinter?"
+],
+[
+456.4,
+"M",
+"Du erstellst in Fabric ein sogenanntes Mirrored Catalog Item."
+],
+[
+459.8,
+"M",
+"Dieses spiegelt Metadaten aus Katalogen wie AWS Glue Data Catalog, Google Lakehouse Runtime Catalog, Dremio oder CONNECT by AVEVA, auch Azure Monitor ist dabei."
+],
+[
+465.6,
+"M",
+"Das System nutzt das offene Apache Iceberg REST Catalog Protokoll."
+],
+[
+469.3,
+"M",
+"Im Hintergrund wird pro Tabelle ein OneLake Managed Shortcut angelegt."
+],
+[
+473.5,
+"M",
+"Über Format-Virtualisierung übersetzt OneLake die Iceberg-Metadaten in ein Delta-Lake-Transaktionsprotokoll, ohne die zugrunde liegenden Parquet-Dateien umzuschreiben."
+],
+[
+485.8,
+"L",
+"Und wie sieht es mit der Sicherheit aus?"
+],
+[
+487.3,
+"L",
+"Werden langlebige Zugangsdaten für den fremden Cloud-Speicher hinterlegt?"
+],
+[
+492.3,
+"M",
+"Nein."
+],
+[
+492.8,
+"M",
+"Die Geheimnisse liegen in den verwalteten Verbindungen von Fabric, das Item speichert nur einen Verweis darauf."
+],
+[
+497.8,
+"M",
+"Beim Lesen nutzt Catalog Federation Credential Vending."
+],
+[
+501.4,
+"M",
+"Wenn eine Fabric-Engine eine Tabelle liest, prüft OneLake zuerst die Fabric-Berechtigung und fragt dann beim Quellkatalog eine kurzlebige, minimal privilegierte Speicherberechtigung für genau diese Tabelle ab."
+],
+[
+514.5,
+"M",
+"Der Quellkatalog bleibt die Source of Truth."
+],
+[
+516.5,
+"M",
+"Wenn dort Rechte entzogen werden, greift das beim nächsten Lesevorgang."
+],
+[
+522.0,
+"L",
+"Und was passiert, wenn sich im Quellkatalog etwas ändert oder eine Tabelle Probleme macht?"
+],
+[
+525.0,
+"M",
+"Fabric synchronisiert regelmäßig und bei Bedarf: neue Tabellen bekommen Shortcuts, geänderte Schemas werden nachgezogen, gelöschte Tabellen als nicht verfügbar markiert."
+],
+[
+536.4,
+"M",
+"Ein Fehler betrifft nur die jeweilige Tabelle, der Rest synchronisiert weiter."
+],
+[
+542.9,
+"M",
+"Und ist die Quelle nicht erreichbar, schlägt das Lesen sichtbar fehl, statt still veraltete Daten zu liefern."
+],
+[
+543.4,
+"M",
+"Optional lässt sich OneLake-Caching für Speicherpfade wie S3, ADLS und GCS einschalten, um Netzwerkverkehr zu sparen."
+],
+[
+551.3,
+"L",
+"Dazu passt das zweite Feature, das zeitgleich GA geworden ist: Iceberg Path Rewriting für OneLake Shortcuts."
+],
+[
+559.3,
+"M",
+"Ja, das betrifft bestehende Apache Iceberg-Tabellen."
+],
+[
+562.4,
+"M",
+"In Iceberg-Metadaten stehen oft absolute Pfade, zum Beispiel auf S3."
+],
+[
+566.8,
+"M",
+"Wenn nun Reader wie Snowflake oder PyIceberg über einen OneLake-Shortcut darauf zugreifen, landen sie über diese Pfade wieder bei der ursprünglichen Ablage und scheitern ohne Zugang dorthin."
+],
+[
+577.1,
+"M",
+"OneLake schreibt diese absoluten Pfade jetzt beim Lesen in OneLake-Pfade um."
+],
+[
+583.8,
+"M",
+"Die Quelldateien bleiben unberührt."
+],
+[
+585.8,
+"L",
+"Und wo wir bei Multi-Cloud sind: Auch das Fabric Mirroring für Google BigQuery ist allgemein verfügbar."
+],
+[
+592.1,
+"L",
+"Unterstützte BigQuery-Tabellen werden fortlaufend in OneLake repliziert und stehen dort für Power BI und andere Fabric-Werkzeuge bereit."
+],
+[
+599.7,
+"M",
+"Im Blog stehen zwei Kundenstimmen."
+],
+[
+601.7,
+"M",
+"Galeries Lafayette nutzt Mirroring zusammen mit Direct Lake und berichtet von 83 Prozent weniger Hintergrundlast auf der Kapazität und 75 Prozent weniger monatlichen Rechenkosten."
+],
+[
+612.9,
+"M",
+"Microsoft betont aber selbst, dass diese Zahlen für diese eine Umsetzung gelten und keine Zusage für andere Workloads sind."
+],
+[
+619.0,
+"M",
+"Im Real-Time-Bereich gibt es Schema-aware Eventstreams in der Vorschau."
+],
+[
+626.1,
+"M",
+"Oft kommen in einem Stream verschiedene Event-Typen gemischt an, zum Beispiel Temperaturwerte, Zutrittsscans und Raumbelegungen eines IoT-Gateways."
+],
+[
+633.4,
+"M",
+"Fabric kann nun über ein Klassifizierungs-Feld, etwa eventType, die Event-Typen erkennen und für jeden ein eigenes Schema ableiten."
+],
+[
+642.4,
+"M",
+"Im SQL-Operator werden für die ausgewählten Typen automatisch Common Table Expressions erzeugt, und so lassen sich die Events in einem einzigen Eventstream in eigene Tabellen routen."
+],
+[
+653.7,
+"L",
+"Dazu kommt eine GA-Meldung für Business Events: Im Real-Time Hub kann man jetzt direkt aus einem Business Event heraus eine User Data Function als Publisher anlegen."
+],
+[
+667.7,
+"L",
+"Fabric verbindet sie mit dem Event Schema Set und erzeugt Beispielcode."
+],
+[
+669.5,
+"L",
+"Und beim Thema Governance: Fabric Policies sind in der Vorschau."
+],
+[
+674.1,
+"M",
+"Das ist für Administratoren interessant."
+],
+[
+674.5,
+"M",
+"Microsoft beschreibt die Policies als flexiblere Alternative zu Alles-oder-Nichts-Einstellungen auf Tenant-Ebene."
+],
+[
+681.4,
+"M",
+"Mit einem Policy Set auf einer Kapazität legst du fest, welche Items in welchen Arbeitsbereichen erstellt werden dürfen."
+],
+[
+689.4,
+"M",
+"Im Blogbeitrag wird ein Szenario mit rund 100 Kapazitäten gezeigt: Data-Engineering-Items nur in festgelegten Engineering-Workspaces, Activator-Items und Fabric Data Agents nur in Business-Automation-Workspaces."
+],
+[
+703.5,
+"M",
+"Das lässt sich per Vorlage und REST-API automatisieren."
+],
+[
+707.7,
+"L",
+"Worauf sollte man achten, wenn man das ausprobiert?"
+],
+[
+711.2,
+"M",
+"Zuerst muss die Mandanten-Einstellung für Policies in der Vorschau aktiv sein."
+],
+[
+715.3,
+"M",
+"Dann empfiehlt Microsoft, die Regeln auf einer Test-Kapazität zu prüfen, mit einem Benutzer, der die nötigen Rechte hat, damit ein fehlendes Recht nicht wie eine Policy-Sperre aussieht."
+],
+[
+728.4,
+"M",
+"Pro Bedingung sind bis zu 50 Workspace-IDs möglich."
+],
+[
+729.3,
+"M",
+"Wichtig auch: Beim Ersetzen werden bestehende Regeln überschrieben und nicht zusammengeführt."
+],
+[
+734.2,
+"L",
+"Und dann haben wir noch Project Osmos, den Data-Engineering-Agenten in Fabric, der in der Vorschau ist."
+],
+[
+745.4,
+"L",
+"Dazu gab es diese Woche Benchmark-Ergebnisse aus drei synthetischen Tests."
+],
+[
+747.2,
+"M",
+"Die Kernaussage: Zeilenzahlen allein reichen als Qualitätskriterium nicht aus."
+],
+[
+751.4,
+"M",
+"Bei der Kundenkonsolidierung hielt Osmos alle 400 bewusst platzierten, sehr ähnlichen Kundenpaare korrekt getrennt, alle 25 unabhängigen Prüfungen bestanden."
+],
+[
+761.9,
+"M",
+"Im Finanzabschluss dagegen stimmten zwar die Salden, aber fünf kritische Prüfungen schlugen fehl."
+],
+[
+768.0,
+"M",
+"Die Prüfwarteschlange enthielt 5.910 Zeilen statt der erwarteten 1.700 Fälle."
+],
+[
+775.0,
+"L",
+"Weil doppelt gelieferte Bankbuchungen als konkurrierende Kandidaten gezählt wurden."
+],
+[
+779.7,
+"L",
+"Dadurch wirkten gültige Treffer mehrdeutig."
+],
+[
+782.5,
+"L",
+"Microsoft betont übrigens, dass das ausgewählte, selbst durchgeführte Tests sind und keine Erfolgsquote des Produkts."
+],
+[
+790.1,
+"M",
+"Spannend ist auch der dritte Test zu Service-Margen."
+],
+[
+793.0,
+"M",
+"Dort schlugen drei von 102 Prüfungen fehl, aber der Grund lag im Prüfprogramm: Es erwartete ein Label, das in der Vorgabe nie definiert war."
+],
+[
+802.2,
+"M",
+"Microsoft hat den Test deshalb aus der Wertung genommen."
+],
+[
+804.9,
+"M",
+"Der erfolgreiche Lauf zur Kundenkonsolidierung dauerte übrigens rund 94 Minuten auf einer F64-Kapazität."
+],
+[
+812.2,
+"L",
+"Passend dazu gab es einen zweiten Osmos-Beitrag, wie man Aufgaben formuliert."
+],
+[
+817.9,
+"L",
+"Das Beispiel: Jemand bittet, die Bestellungen zu bereinigen und eine Umsatztabelle zu bauen, und am nächsten Morgen sind stornierte Bestellungen als Umsatz gezählt."
+],
+[
+826.8,
+"L",
+"Die Empfehlung lautet, das gewünschte Ergebnis, die Geschäftsregeln, Grenzen und die Validierung vorher festzulegen."
+],
+[
+834.7,
+"L",
+"Und wo eine Regel offen ist, soll der Agent die offene Entscheidung melden, statt selbst eine zu treffen."
+],
+[
+840.3,
+"L",
+"Gearbeitet wird mit Osmos übrigens aus einem Kommandozeilen-Client wie GitHub Copilot CLI, Claude Code oder Codex."
+],
+[
+849.0,
+"L",
+"Damit kommen wir zu unserem Praxisteil."
+],
+[
+851.6,
+"L",
+"SQLBI hat einen Artikel veröffentlicht, der sich mit leeren Zeilen und fehlenden Schlüsseln in Direct-Lake-Modellen beschäftigt."
+],
+[
+860.2,
+"L",
+"Max, was passiert da hinter den Kulissen?"
+],
+[
+863.1,
+"M",
+"Viele Entwickler kennen das Verhalten aus Import-Modellen: Wenn ein Fremdschlüssel in der Faktentabelle keinen Treffer in der Dimension hat, fügt die Engine eine Blank Row, also eine Leerzeile, in die Dimension ein."
+],
+[
+875.6,
+"M",
+"In Import-Modellen prüft die Engine diese referenzielle Integrität beim Datenladen."
+],
+[
+880.2,
+"M",
+"In Direct Lake auf OneLake gibt es aber gar keine referenzielle Integritätsprüfung beim sogenannten Framing!"
+],
+[
+886.9,
+"L",
+"Framing bedeutet ja, dass lediglich die Metadaten auf den aktuellen Versionsstand der Delta-Tabelle zeigen, ohne Daten zu kopieren."
+],
+[
+895.0,
+"L",
+"Was bedeutet das für DAX-Funktionen wie VALUES?"
+],
+[
+898.4,
+"M",
+"Genau da liegt die Falle: In einem Direct-Lake-Modell auf OneLake gibt VALUES auf der Spalte der Dimension auch dann die Leerzeile zurück, wenn jeder Schlüssel in den Fakten einen Treffer hat, solange 'Assume referential integrity' nicht aktiv ist."
+],
+[
+914.0,
+"M",
+"Das führt dazu, dass Slicer eine Leerzeile anzeigen, obwohl eine Matrix mit Kennzahlen diesen Blank gar nicht aufweist."
+],
+[
+921.0,
+"M",
+"Wer gewohnt war, VALUES und DISTINCT zu vergleichen, um Datenfehler aufzudecken, erlebt in Direct Lake eine Überraschung."
+],
+[
+928.0,
+"L",
+"Kann man das nicht über die Option 'Assume referential integrity', also 'Referenzielle Integrität voraussetzen', beheben?"
+],
+[
+937.7,
+"M",
+"Ja, aber Achtung: Das verhält sich in Direct Lake anders als in DirectQuery."
+],
+[
+941.7,
+"M",
+"In DirectQuery führt diese Option zu einem Inner Join, sodass Fakten ohne Dimensionsschlüssel ausgeblendet werden."
+],
+[
+948.6,
+"M",
+"In Direct Lake nicht."
+],
+[
+950.4,
+"M",
+"Sie entfernt lediglich die Leerzeile aus VALUES und damit aus den Slicern."
+],
+[
+955.7,
+"M",
+"Gibt es echte Datenfehler in den Delta-Tabellen, zeigt die Matrix weiterhin die Leerzeile an, aber der Nutzer kann sie im Slicer nicht mehr auswählen."
+],
+[
+965.5,
+"M",
+"Der Artikel zeigt außerdem, wie man echte Integritätsprobleme im Lake findet, dass ein erfolgreiches Framing trotzdem vor einem Abfragefehler stehen kann, und wie ein Unknown Member in der Dimension den Bericht repariert."
+],
+[
+979.2,
+"L",
+"Ein nützlicher Praxistipp."
+],
+[
+980.8,
+"L",
+"Schauen wir nun kurz über den Tellerrand zu Databricks."
+],
+[
+983.9,
+"M",
+"Databricks hat Search Optimization allgemein verfügbar gemacht."
+],
+[
+987.6,
+"M",
+"Das soll die Volltextsuche im Lakehouse beschleunigen."
+],
+[
+990.2,
+"M",
+"Details dazu stehen im Blogbeitrag, der Feed enthält nur die Ankündigung."
+],
+[
+994.5,
+"L",
+"Und die Databricks Decisions API ist jetzt allgemein verfügbar."
+],
+[
+998.5,
+"L",
+"Databricks wirbt damit, sie sei 28-mal schneller und zehnmal günstiger als Frontier-LLMs."
+],
+[
+1003.7,
+"L",
+"Das ist eine Herstellerangabe, die man für den eigenen Einsatz prüfen sollte."
+],
+[
+1009.6,
+"M",
+"Bei Fabric sieht man in dieser Woche jedenfalls deutlich die Richtung: Mit Catalog Federation und Iceberg Path Rewriting sollen Daten in offenen Formaten dort bleiben, wo sie sind, statt kopiert zu werden."
+],
+[
+1020.6,
+"L",
+"Das bringt uns zur letzten Kategorie für diese Woche und für dieses Jahr: Das solltest du diese Woche ausprobieren!"
+],
+[
+1028.1,
+"L",
+"Max, was steht ganz oben auf deinem Zettel?"
+],
+[
+1030.7,
+"M",
+"Zwei Dinge: Erstens, starte eine Bestandsaufnahme in deinem Power BI Mandanten und suche nach Berichten mit R- und Python-Visuals."
+],
+[
+1039.2,
+"M",
+"Bis Mai 2027 sind es rund fünf Monate, und Visuals umzubauen braucht Vorlauf."
+],
+[
+1044.8,
+"M",
+"Zweitens: Aktiviere in Power BI Desktop die Vorschau von Power BI Desktop for Apps."
+],
+[
+1050.8,
+"M",
+"Nimm ein bestehendes semantisches Modell, auf dem du Build-Rechte hast, und lass dir per Chat eine kleine App generieren."
+],
+[
+1057.3,
+"M",
+"Und wer Copilot-Zugriff auf Modelle steuert, sollte prüfen, welche Modelle schon eine explizite Einstellung haben."
+],
+[
+1063.5,
+"L",
+"Ein guter Plan für die ruhigen Tage zwischen den Jahren."
+],
+[
+1066.8,
+"L",
+"Damit schließen wir Folge 52 und verabschieden uns in eine kurze Pause."
+],
+[
+1071.5,
+"L",
+"Wir wünschen euch erholsame Feiertage und einen guten Start ins Jahr 2027!"
+],
+[
+1077.0,
+"M",
+"Frohe Feiertage an alle, danke fürs Zuhören über das gesamte Jahr und bis zum nächsten Daten-Update im neuen Jahr!"
+],
+[
+1083.6,
+"M",
+"Tschüss!"
+],
+[
+1084.3,
+"L",
+"Tschüss und bis zum nächsten Mal!"
+]
+]
+}

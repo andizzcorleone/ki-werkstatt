@@ -1,0 +1,1074 @@
+{
+"saetze": [
+[
+5.3,
+"L",
+"Hallo und herzlich willkommen zum Daten-Update!"
+],
+[
+8.3,
+"L",
+"Wir sind in Kalenderwoche fünfzig, im Dezember 2026."
+],
+[
+12.6,
+"L",
+"Ich bin Lena, und an meiner Seite ist wie immer Max."
+],
+[
+15.7,
+"L",
+"Heute geht es viel um Datenaktualität: im SQL Analytics Endpoint, beim Refresh von Semantic Models und im Notebook."
+],
+[
+23.6,
+"M",
+"Moin zusammen!"
+],
+[
+24.8,
+"M",
+"Dazu kommen ein paar Werkzeuge für die tägliche Praxis."
+],
+[
+28.8,
+"M",
+"Und zwei Themen aus der letzten Folge greifen wir noch einmal auf, weil sie für viele von euch Folgen bei Kosten und Architektur haben."
+],
+[
+35.0,
+"L",
+"Unsere drei Top-Themen: Erstens ist die neue Metadata Sync für den SQL Analytics Endpoint Generally Available, kurz GA, also allgemein verfügbar."
+],
+[
+44.8,
+"L",
+"Für bestehende Endpoints gibt es dazu Upgrade-APIs in der Preview."
+],
+[
+49.5,
+"L",
+"Zweitens schauen wir auf flexiblere Refresh-Pläne für Power BI mit dem Scheduler in Fabric."
+],
+[
+55.9,
+"L",
+"Und drittens vertiefen wir On-Demand Billing und die F0-Kapazität, beides in der Preview."
+],
+[
+61.8,
+"M",
+"Außerdem sprechen wir über Chris Webbs erste Gedanken zum Kombinieren von Semantic Views."
+],
+[
+67.1,
+"M",
+"Und in der Praxis-Rubrik klären wir, wie ein Fabric-Notebook an Daten aus einem lokalen SQL Server kommt und wie man in DAX mit leeren Datumswerten umgeht."
+],
+[
+76.1,
+"M",
+"Los geht's!"
+],
+[
+77.5,
+"L",
+"Starten wir mit Power BI und Semantic Models."
+],
+[
+80.8,
+"L",
+"Aus dem offiziellen Power BI Blog haben wir diese Woche keine neuen Beiträge vorliegen, dafür zwei Themen aus der Community."
+],
+[
+87.2,
+"L",
+"Das erste kommt von Guy in a Cube."
+],
+[
+90.1,
+"L",
+"In einem neuen Video geht es um die Planung von Refreshes."
+],
+[
+93.5,
+"L",
+"Viele kennen das: Man klickt sich durch Dutzende Zeitfenster, um die Daten aktuell zu halten."
+],
+[
+98.5,
+"L",
+"Das Video zeigt, wie das mit dem modernen Scheduler in Microsoft Fabric anders geht."
+],
+[
+103.4,
+"M",
+"Der wichtigste Unterschied: Man ist nicht mehr an das Dreißig-Minuten-Raster gebunden, sondern kann genaue Uhrzeiten festlegen."
+],
+[
+110.1,
+"M",
+"Ein Refresh um acht Uhr zehn statt um acht oder halb neun ist dann kein Problem."
+],
+[
+114.5,
+"M",
+"Für die Wiederholung gibt es Optionen nach Minuten, Stunden, Tagen, Wochen und Monaten."
+],
+[
+119.1,
+"L",
+"Und es bleibt nicht beim Zeitplan."
+],
+[
+121.3,
+"L",
+"Das Video stellt insgesamt drei Ansätze vor, oder?"
+],
+[
+124.0,
+"M",
+"Genau."
+],
+[
+124.5,
+"M",
+"Der erste sind flexible wiederkehrende Zeitpläne."
+],
+[
+127.3,
+"M",
+"Der zweite sind ereignisgesteuerte Refreshes, also ein Start, weil etwas passiert ist, und nicht, weil die Uhr es sagt."
+],
+[
+133.6,
+"M",
+"Der dritte ist bedingte Logik: Man verarbeitet nur das, was wirklich aktualisiert werden muss, und zwar dann, wenn es nötig ist."
+],
+[
+140.4,
+"M",
+"Dazu kommt die Orchestrierung von Anfang bis Ende mit Fabric Pipelines."
+],
+[
+144.4,
+"L",
+"Dahinter steckt ja eine Abwägung, die das Video auch anspricht: Wie oft aktualisiere ich, und was gibt meine Kapazität her?"
+],
+[
+151.4,
+"M",
+"Richtig."
+],
+[
+152.8,
+"M",
+"Meine Einordnung dazu: Überlegt zuerst, was den Refresh eigentlich auslösen soll."
+],
+[
+157.6,
+"M",
+"Wenn ein Bericht zu einer festen Uhrzeit aktuell sein muss, reicht oft ein genauer Zeitplan."
+],
+[
+162.8,
+"M",
+"Wenn das Semantic Model von einem Ladevorgang abhängt, passt eher eine Pipeline, in der der Refresh auf das Laden folgt."
+],
+[
+169.4,
+"M",
+"Und wenn sich oft gar nichts ändert, lohnt der Blick auf die bedingte Logik."
+],
+[
+171.4,
+"L",
+"Bleiben wir bei der Modellierung."
+],
+[
+173.6,
+"L",
+"Chris Webb hat am Sonntag einen Artikel über das Kombinieren von Fabric Semantic Views veröffentlicht."
+],
+[
+181.7,
+"L",
+"Es ist die Fortsetzung eines Beitrags von vor zwei Wochen, der viel Interesse ausgelöst hat."
+],
+[
+186.6,
+"L",
+"Wichtig vorab: Semantic Views sind noch nicht GA."
+],
+[
+190.2,
+"L",
+"In den Definitionen steht die Versionsnummer null Punkt zwei, mit dem Zusatz dev."
+],
+[
+194.4,
+"L",
+"Und Chris sagt selbst, noch nicht alle Antworten zu haben."
+],
+[
+198.2,
+"M",
+"Die Ausgangsfrage ist trotzdem sehr praktisch."
+],
+[
+200.4,
+"M",
+"Angenommen, ich möchte zwei Semantic Views kombinieren, und beide nutzen dieselbe Tabelle, zum Beispiel Product."
+],
+[
+206.7,
+"M",
+"Eine Semantic View darf aber keine doppelten Dataset-Definitionen enthalten."
+],
+[
+210.6,
+"M",
+"Ein Dataset ist hier übrigens einfach eine Tabelle."
+],
+[
+213.6,
+"M",
+"Wie löst man das?"
+],
+[
+215.6,
+"L",
+"Das Beispiel ist ein Lakehouse mit drei Tabellen: Sales als Faktentabelle, dazu Employee und Product als Dimensionen."
+],
+[
+223.7,
+"L",
+"Im ersten Beitrag lagen sie im Schema dbo."
+],
+[
+227.5,
+"L",
+"Und das hat für Verwirrung gesorgt."
+],
+[
+230.1,
+"M",
+"Ja, denn liegen Tabellen im Schema dbo, können Semantic Views Datasets ableiten, auch wenn sie gar nicht ausdrücklich definiert sind."
+],
+[
+238.1,
+"M",
+"Dieses Verhalten ist dokumentiert, könnte aber vor der allgemeinen Verfügbarkeit wieder verschwinden."
+],
+[
+243.3,
+"M",
+"Erklärt hat das Vivienne Vereen, PM für Semantic Views."
+],
+[
+247.2,
+"M",
+"Chris rät deshalb davon ab, sich darauf zu verlassen, und hat die drei Tabellen in ein eigenes Schema namens sales verschoben."
+],
+[
+253.7,
+"L",
+"Danach bekommt jede Tabelle ihre eigene kleine Semantic View: eine für Employee, eine für Product und eine für Sales."
+],
+[
+260.7,
+"L",
+"Auf der Semantic View für Sales liegt auch die Metrik SalesAmount, definiert als einfache Summe in DAX."
+],
+[
+268.0,
+"M",
+"Dahinter steckt eine Überlegung, die ich gut nachvollziehen kann: Metriken gehören auf die einfachste Semantic View, die alle dafür nötigen Datasets enthält."
+],
+[
+275.9,
+"M",
+"Die Summe über Sales braucht nur die Tabelle Sales, also liegt sie auch dort."
+],
+[
+280.2,
+"M",
+"Dann folgt eine vierte Semantic View."
+],
+[
+282.6,
+"M",
+"Sie definiert die Beziehungen zwischen den drei anderen, zum Beispiel von Sales zu Employee über die EmployeeID."
+],
+[
+288.9,
+"L",
+"Tabellen und Metriken auf der einen Seite, Beziehungen auf der anderen."
+],
+[
+293.8,
+"L",
+"Wer mit Semantic Views experimentiert, findet die Definitionen im Artikel."
+],
+[
+299.0,
+"L",
+"Behandelt das aber als erste Gedanken und nicht als fertigen Standard."
+],
+[
+303.5,
+"L",
+"So nennt es auch der Titel."
+],
+[
+305.7,
+"L",
+"Damit wechseln wir zu Microsoft Fabric und zu unserem Top-Thema."
+],
+[
+309.6,
+"L",
+"New Metadata Sync für den SQL Analytics Endpoint ist jetzt allgemein verfügbar."
+],
+[
+315.0,
+"L",
+"Kurz zur Einordnung: Jedes Lakehouse und jede gespiegelte Datenbank in Fabric hat so einen Endpoint."
+],
+[
+321.3,
+"L",
+"Jede Delta-Tabelle erscheint dort als SQL-Tabelle, die man mit T-SQL abfragen kann, ohne Daten zu kopieren."
+],
+[
+327.1,
+"L",
+"Die Metadata Sync hält diese SQL-Sicht aktuell."
+],
+[
+328.5,
+"M",
+"Und genau da hakte es in der Praxis."
+],
+[
+333.1,
+"M",
+"Der Ladevorgang ist fertig, aber der Bericht zeigt noch die Zahlen von gestern."
+],
+[
+335.9,
+"M",
+"Viele Teams rufen deshalb am Ende jedes Ladevorgangs eine REST-API auf, um die Metadaten aufzufrischen."
+],
+[
+339.9,
+"M",
+"Für Tabellen auf der neuen Metadata Sync braucht man diesen Routine-Aufruf nicht mehr."
+],
+[
+348.0,
+"L",
+"Was läuft denn unter der Haube anders?"
+],
+[
+350.9,
+"M",
+"Der SQL-Katalog wird aus den Delta-Transaktionsprotokollen aufgebaut, über eine Architektur mit External Tables."
+],
+[
+353.4,
+"M",
+"Schemaänderungen und Datenänderungen werden getrennt erkannt und getrennt aktualisiert."
+],
+[
+364.6,
+"M",
+"Ein Hintergrundprozess prüft regelmäßig auf neue Daten, typischerweise sind sie nach Sekunden abfragbar."
+],
+[
+368.6,
+"M",
+"Und wenn eine Abfrage schneller ist als dieser Prozess, merkt der Endpoint, dass die Tabelle veraltet ist, und aktualisiert sie zuerst."
+],
+[
+377.4,
+"L",
+"Microsoft nennt als Beispiel eine Pipeline, die morgens neue Bestellungen an eine Tabelle namens fact sales anhängt."
+],
+[
+383.7,
+"L",
+"Egal, ob der Hintergrundprozess schon gelaufen ist oder nicht: Der Bericht liest die neuen Zeilen, und die Pipeline braucht keinen eigenen Refresh-Schritt."
+],
+[
+393.8,
+"M",
+"Ein paar Fälle für einen gezielten Refresh bleiben."
+],
+[
+396.6,
+"M",
+"Etwa, wenn ein nachgelagerter Job genau in dem Moment starten muss, in dem sich eine Tabelle ändert."
+],
+[
+401.8,
+"M",
+"Für reine Datenänderungen gibt es dafür eine Stored Procedure, die eine einzelne Tabelle auffrischt."
+],
+[
+404.8,
+"M",
+"Bei Schemaänderungen, also neuen Tabellen oder Spalten, nimmt man weiter die REST-API und begrenzt den Aufruf auf die betroffenen Tabellen."
+],
+[
+414.5,
+"L",
+"Dazu kommen neue SQL-Funktionen."
+],
+[
+420.5,
+"L",
+"Lange Texte in Spalten vom Typ varchar max, zum Beispiel JSON-Dokumente oder Logs, werden nicht mehr bei acht Kilobyte abgeschnitten."
+],
+[
+425.7,
+"L",
+"Tabellen mit V2-Checkpoints lassen sich lesen."
+],
+[
+428.9,
+"L",
+"Und es gibt Time Travel: Mit einem Zusatz am SELECT-Statement fragt man eine Tabelle so ab, wie sie zu einem früheren Zeitpunkt aussah."
+],
+[
+438.1,
+"M",
+"Jetzt der wichtige Punkt für alle, die schon länger mit Fabric arbeiten: Neue Endpoints nutzen die neue Sync standardmäßig, auch in bestehenden Workspaces."
+],
+[
+448.4,
+"M",
+"Bestehende Endpoints bleiben dagegen auf der alten Version, bis ihr sie selbst umstellt."
+],
+[
+454.0,
+"M",
+"Die Einstellung im Workspace ändert daran nichts, sie gilt nur für neu erstellte Endpoints."
+],
+[
+459.9,
+"M",
+"In einem Workspace können also beide Versionen nebeneinander existieren."
+],
+[
+464.0,
+"L",
+"Für die Umstellung gibt es einen Weg in vier Schritten: Version prüfen, Bereitschaft bewerten, upgraden und jede Tabelle kontrollieren."
+],
+[
+470.2,
+"L",
+"Die Version sieht man im Portal in den Details des Endpoints."
+],
+[
+473.3,
+"L",
+"Steht dort Legacy, ist es noch die alte Sync."
+],
+[
+479.2,
+"L",
+"Wer viele Endpoints hat, fragt den Status per API ab."
+],
+[
+483.0,
+"L",
+"Insgesamt sind es drei neue REST-APIs, alle in der Preview."
+],
+[
+486.4,
+"M",
+"Die zweite API ist der Preflight, also die Prüfung vorab."
+],
+[
+487.1,
+"M",
+"Sie bewertet jede Tabelle, ohne etwas zu verändern, und nennt zu jedem Hindernis die Tabelle und eine Korrekturmaßnahme."
+],
+[
+498.0,
+"M",
+"Typische Befunde sind Multi-Part-Checkpoints, mehr als tausend Commits seit dem letzten Checkpoint oder Column Mapping nach ID."
+],
+[
+506.6,
+"M",
+"Nebenbei findet man so auch kaputte Pfade und Shortcuts."
+],
+[
+510.0,
+"L",
+"Das Upgrade selbst verändert dann tatsächlich Tabellen."
+],
+[
+513.4,
+"L",
+"Microsoft empfiehlt dafür ein geplantes Wartungsfenster."
+],
+[
+516.5,
+"L",
+"Jede Tabelle wird einzeln umgestellt, ein Problem bei einer Tabelle stoppt die anderen nicht."
+],
+[
+521.9,
+"L",
+"Aber schaut euch das Ergebnis genau an, Max, oder?"
+],
+[
+523.9,
+"M",
+"Unbedingt."
+],
+[
+524.6,
+"M",
+"Beim Ergebnis Partially Succeeded steht der Endpoint zwar schon auf der neuen Version."
+],
+[
+531.0,
+"M",
+"Die Tabellen, die nicht umgestellt wurden, bleiben aber auf der alten Sync und werden nicht automatisch synchronisiert."
+],
+[
+537.7,
+"M",
+"Wer nur auf den Status des Endpoints schaut, übersieht das."
+],
+[
+541.5,
+"M",
+"Man behebt dann die gemeldeten Fehler und schickt dieselbe Anfrage noch einmal."
+],
+[
+545.9,
+"M",
+"Es werden nur die Tabellen angefasst, die noch fehlen."
+],
+[
+548.7,
+"L",
+"Für die Überwachung danach gibt es eine Dynamic Management View, also eine Systemsicht, die man per T-SQL abfragt."
+],
+[
+557.0,
+"L",
+"Sie zeigt pro Tabelle, wann zuletzt synchronisiert wurde und ob der letzte Versuch blockiert war."
+],
+[
+562.6,
+"L",
+"Und noch ein Tipp aus dem Blog: Plant regelmäßige Tabellenwartung ein."
+],
+[
+567.0,
+"L",
+"Viele kleine Dateien oder viele Commits seit dem letzten Checkpoint können die Synchronisierung verlangsamen."
+],
+[
+574.3,
+"M",
+"Kommen wir zum Thema Kosten."
+],
+[
+575.8,
+"M",
+"On-Demand Billing und die Zero-Provisioned Capacity, kurz F0, hatten wir schon in der letzten Folge."
+],
+[
+582.1,
+"M",
+"Beides ist in der Preview."
+],
+[
+583.6,
+"M",
+"Bisher brauchte man für den Zugriff auf OneLake eine aktive Fabric-Kapazität."
+],
+[
+588.5,
+"M",
+"War sie pausiert oder gedrosselt, konnte das den Datenzugriff beeinträchtigen."
+],
+[
+592.8,
+"M",
+"Bei F0 gibt es vorab keine Gebühr für Rechenkapazität, abgerechnet wird ausschließlich nach Verbrauch."
+],
+[
+599.4,
+"L",
+"Und wer schon eine Kapazität ab F2 hat, kann einzelne Workloads herauslösen, zum Beispiel Data Warehouse oder Data Factory."
+],
+[
+606.5,
+"L",
+"Microsoft nennt das Billing Categories."
+],
+[
+610.2,
+"L",
+"Die gewählte Kategorie wird dann separat abgerechnet, gemessen in CU-Stunden."
+],
+[
+613.6,
+"L",
+"CU steht für Capacity Unit."
+],
+[
+617.1,
+"L",
+"Alles andere läuft weiter auf der festen Kapazität."
+],
+[
+620.0,
+"M",
+"Beim Preis bitte genau hinschauen."
+],
+[
+620.2,
+"M",
+"Er ist ein Vielfaches des Pay-as-you-go-Preises der jeweiligen Region und liegt je nach Kategorie beim Einfachen bis Dreifachen."
+],
+[
+629.1,
+"M",
+"Für OneLake gilt der einfache Satz."
+],
+[
+632.2,
+"M",
+"Außerdem wird der On-Demand-Verbrauch nicht geglättet, anders als bei Workloads auf einer festen Kapazität."
+],
+[
+638.3,
+"M",
+"Und Speicher wird weiterhin getrennt berechnet."
+],
+[
+641.5,
+"L",
+"Als Sicherung kann man pro Kategorie ein Limit in CU-Stunden setzen, über ein rollierendes Fenster von vierundzwanzig Stunden."
+],
+[
+648.5,
+"L",
+"Ist das Limit erreicht, werden neue Operationen vorübergehend pausiert."
+],
+[
+652.8,
+"L",
+"Laufende Operationen werden noch zu Ende geführt."
+],
+[
+654.3,
+"L",
+"Den Verbrauch sieht man in der Capacity Metrics App, im neuen Reiter On-demand compute."
+],
+[
+660.9,
+"M",
+"Microsofts Beispiel ist eine saisonale Aktion: Das Data Warehouse läuft für diese Zeit auf On-Demand und skaliert unabhängig, der Rest bleibt auf der Kapazität."
+],
+[
+669.1,
+"M",
+"Danach holt man die Kategorie wieder zurück."
+],
+[
+671.6,
+"M",
+"Übrigens: Das bisherige Autoscale Billing für Spark heißt jetzt On-Demand Billing für Apache Spark."
+],
+[
+679.9,
+"M",
+"Es bleibt allgemein verfügbar, und am Preis ändert sich nichts."
+],
+[
+683.2,
+"L",
+"Noch kurz zum zweiten Thema, das wir letzte Woche schon hatten: Business Events mit Eventstream veröffentlichen und verarbeiten, das ist allgemein verfügbar."
+],
+[
+686.6,
+"L",
+"Die Idee dahinter: Streaming-Daten sagen, was passiert ist."
+],
+[
+695.1,
+"L",
+"Ein Business Event sagt, warum es wichtig ist."
+],
+[
+697.9,
+"L",
+"Zum Beispiel, dass ein Lagerbestand aufgefüllt werden muss."
+],
+[
+701.7,
+"M",
+"Den gemeinsamen Vertrag bildet ein Event Schema Set, mit festen Feldnamen und Datentypen."
+],
+[
+707.5,
+"M",
+"Neue Abnehmer können das Ereignis nutzen, ohne dass der Absender angepasst werden muss."
+],
+[
+712.6,
+"M",
+"Im Real-Time Hub wählt man ein Event aus, fügt einen Consumer hinzu und landet direkt in einem Eventstream."
+],
+[
+719.7,
+"M",
+"Von dort geht es etwa ins Eventhouse oder zu Activator."
+],
+[
+723.3,
+"M",
+"Der Rat aus dem Blog: Fangt mit einer Bedingung und einem Abnehmer an."
+],
+[
+728.4,
+"L",
+"Kommen wir zur Praxis-Rubrik, diese Woche mit zwei Themen."
+],
+[
+732.1,
+"L",
+"Das erste stammt aus dem Blog Data Mozart."
+],
+[
+734.7,
+"L",
+"Die Frage dort: Kann mein Fabric-Notebook Daten aus unserem SQL Server im eigenen Rechenzentrum lesen?"
+],
+[
+741.0,
+"M",
+"Lange lautete die Antwort nein."
+],
+[
+743.6,
+"M",
+"Das On-premises Data Gateway funktionierte für Pipelines, für Dataflow Gen2 und für Mirroring, aber nicht für Notebooks."
+],
+[
+751.1,
+"M",
+"Der übliche Umweg war, die Daten erst per Pipeline zu laden und danach in Spark abzuholen."
+],
+[
+756.4,
+"M",
+"Im Februar kam dann eine Hintertür über eine REST-API dazu, mit einem Limit von neunzig Sekunden."
+],
+[
+762.4,
+"M",
+"Und seit dem November-Update gibt es eine eingebaute Funktion: das Modul notebookutils Punkt powerquery."
+],
+[
+769.7,
+"L",
+"Heißt das, Spark spricht jetzt direkt mit dem lokalen Server?"
+],
+[
+773.9,
+"M",
+"Streng genommen nein."
+],
+[
+775.5,
+"M",
+"Das Notebook schickt ein Skript in M, der Sprache von Power Query, und den Namen der Abfrage."
+],
+[
+780.9,
+"M",
+"Die Power Query Engine führt es aus, bei lokalen Quellen über das Gateway."
+],
+[
+785.2,
+"M",
+"Die Zugangsdaten und den Weg zum Gateway liefert eine vorhandene Fabric-Verbindung."
+],
+[
+789.4,
+"M",
+"Das Ergebnis kommt als PySpark DataFrame zurück."
+],
+[
+792.5,
+"M",
+"Power Query erreicht also das Gateway, und das Notebook bekommt nur das Ergebnis."
+],
+[
+797.4,
+"L",
+"Und es gibt eine Grenze, die man kennen sollte."
+],
+[
+803.0,
+"M",
+"Ja, einhundertachtzig Sekunden, also drei Minuten."
+],
+[
+804.4,
+"M",
+"Laut Artikel entscheidet dieses Limit die meisten Anwendungsfälle schon von allein."
+],
+[
+810.0,
+"M",
+"Meine Einschätzung: Für kleine Nachschlagetabellen passt das gut, für große Ladevorgänge würde ich es nicht einplanen."
+],
+[
+816.4,
+"M",
+"Der Artikel beschreibt auch andere Wege vom Notebook zum selben SQL Server, darunter pyodbc und JDBC."
+],
+[
+824.6,
+"L",
+"Das zweite Praxis-Thema kommt von SQLBI, als Artikel und als Video: Wie geht man in DAX mit leeren Datumswerten um?"
+],
+[
+833.8,
+"L",
+"Max, fang doch mal bei der Blank Row an."
+],
+[
+836.4,
+"M",
+"Die Blank Row ist eine leere Zeile, die Power BI in einer Dimension ergänzt, wenn in der Faktentabelle ein Schlüssel steht, den es dort nicht gibt."
+],
+[
+844.4,
+"M",
+"Auch ein leerer Schlüssel löst das aus."
+],
+[
+846.6,
+"M",
+"Bei Kunden ist die Lösung einfach: Man legt einen Platzhalter mit dem Schlüssel minus eins an, ersetzt die leeren Werte in der Faktentabelle und zeigt einen eigenen Text, etwa kein Kunde."
+],
+[
+857.6,
+"L",
+"Beim Datum klappt das nicht so leicht, wenn die Beziehung über eine DateTime-Spalte läuft."
+],
+[
+863.5,
+"L",
+"Datumswerte sind intern Gleitkommazahlen."
+],
+[
+866.1,
+"L",
+"Die Null ist der dreißigste Dezember 1899, minus eins ist der Tag davor."
+],
+[
+870.8,
+"L",
+"Jede Zahl ist also ein gültiges Datum und kein Platzhalter."
+],
+[
+875.0,
+"M",
+"Der Ausweg ist ein ganzzahliger Schlüssel für die Beziehung."
+],
+[
+878.3,
+"M",
+"Dann kann minus eins der Platzhalter sein, und die Datumsspalte bleibt in dieser Zeile leer."
+],
+[
+883.9,
+"M",
+"Das hat aber eine Nebenwirkung: Die Tabelle lässt sich nicht mehr als Datumstabelle markieren, weil die markierte Spalte keine leeren Werte enthalten darf."
+],
+[
+892.7,
+"L",
+"Die gute Nachricht laut SQLBI: Diese Markierung ist dann nützlich, wenn man die klassische Time Intelligence verwendet."
+],
+[
+899.7,
+"L",
+"Mit der neuen kalenderbasierten Time Intelligence hat man den Platzhalter besser im Griff."
+],
+[
+904.9,
+"L",
+"Wer offene Liefertermine oder andere leere Datumswerte im Modell hat, sollte sich den Artikel ansehen."
+],
+[
+911.4,
+"L",
+"Schauen wir kurz über den Tellerrand zu Databricks."
+],
+[
+914.2,
+"L",
+"Von den Beiträgen dort liegen uns nur die Anrisstexte vor, deshalb bleiben wir bei zwei kurzen Hinweisen."
+],
+[
+920.0,
+"L",
+"Der erste: Databricks beschreibt, wie man Iceberg-Tabellen aus dem Unity Catalog auf der Google Cloud liest."
+],
+[
+925.9,
+"L",
+"Die verwalteten Tabellen bestehen aus standardkonformen Apache-Iceberg-Metadaten und Parquet."
+],
+[
+931.7,
+"M",
+"Das passt zu einem Punkt aus dem OneLake-Beitrag von Microsoft."
+],
+[
+935.2,
+"M",
+"Azure Databricks kann verwaltete Tabellen aus dem Unity Catalog direkt in OneLake speichern und Daten aus OneLake lesen."
+],
+[
+941.1,
+"M",
+"Snowflake kann eigene Iceberg-Tabellen in OneLake ablegen."
+],
+[
+944.8,
+"M",
+"Diese Funktionen sind laut Microsoft allgemein verfügbar."
+],
+[
+947.6,
+"M",
+"Das Ziel ist jeweils, mit denselben Daten zu arbeiten, ohne weitere Kopien anzulegen."
+],
+[
+952.2,
+"L",
+"Der zweite Hinweis betrifft Lakebase Postgres auf Azure Databricks."
+],
+[
+955.8,
+"L",
+"Dort gibt es Branching, also Verzweigungen."
+],
+[
+959.0,
+"L",
+"Databricks beschreibt, wie Partner damit KI-Agenten auf echten Kundendaten entwickeln und Fehler suchen, und nennt das einen sicheren Weg."
+],
+[
+967.3,
+"M",
+"Bei echten Kundendaten würde ich trotzdem immer zuerst klären, wer darauf zugreifen darf."
+],
+[
+971.6,
+"M",
+"Wer das Thema gerade auf dem Tisch hat, findet den Link in den Shownotes."
+],
+[
+975.3,
+"L",
+"Damit sind wir bei unserer letzten Rubrik: Das solltest du diese Woche ausprobieren."
+],
+[
+979.3,
+"L",
+"Max, was empfiehlst du?"
+],
+[
+981.3,
+"M",
+"Schaut nach, welche eurer SQL Analytics Endpoints noch auf der alten Metadata Sync laufen."
+],
+[
+986.7,
+"M",
+"Das geht im Portal in den Details des Endpoints."
+],
+[
+989.7,
+"M",
+"Danach lasst ihr den Preflight laufen."
+],
+[
+992.1,
+"M",
+"Die API ist in der Preview, die Prüfung verändert aber keine Tabellen."
+],
+[
+996.5,
+"M",
+"Ihr bekommt eine Liste mit Hindernissen und seht, was vor einem Upgrade zu tun ist."
+],
+[
+1001.1,
+"M",
+"Und notiert euch gleich, welche Pipelines heute noch den Refresh per REST-API aufrufen."
+],
+[
+1006.3,
+"L",
+"Mein Tipp ist kleiner: Nehmt euch ein Semantic Model vor und fragt euch, ob der Refresh-Plan noch zum Bedarf passt."
+],
+[
+1013.2,
+"L",
+"Vielleicht reicht eine genaue Uhrzeit statt vieler Zeitfenster."
+],
+[
+1016.8,
+"L",
+"Und wer F0 oder On-Demand Billing testet, sollte sich vorher die Limits pro Kategorie ansehen."
+],
+[
+1022.9,
+"M",
+"Das war das Daten-Update für die Kalenderwoche fünfzig."
+],
+[
+1025.5,
+"M",
+"Alle Quellen findet ihr in den Shownotes."
+],
+[
+1028.0,
+"M",
+"Danke fürs Zuhören und bis nächste Woche!"
+],
+[
+1030.1,
+"L",
+"Vielen Dank und bis zum nächsten Mal."
+],
+[
+1032.4,
+"L",
+"Bleibt neugierig und habt eine gute Woche."
+],
+[
+1034.7,
+"L",
+"Tschüss!"
+]
+]
+}

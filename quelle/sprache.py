@@ -75,7 +75,7 @@ def vorlage():
 
 def umschalter(pfad, w, adresse):
     """DE | EN oben auf jeder Seite, führt zur selben Seite in der anderen Sprache."""
-    if pfad == "404.html":
+    if pfad in ("404.html", "fragen.html"):   # fragen: Prototyp, nur deutsch
         return ""
     tiefe = "../" * pfad.count("/")
     ziel = f"{tiefe}en/{pfad}" if IST == "de" else f"../{tiefe}{pfad}"
@@ -85,7 +85,7 @@ def umschalter(pfad, w, adresse):
 
 
 def andere(pfad, adresse):
-    if pfad == "404.html":
+    if pfad in ("404.html", "fragen.html"):   # fragen: Prototyp, nur deutsch
         return ""
     p = "" if pfad == "index.html" else pfad
     return "".join(f'\n<link rel="alternate" hreflang="{s}" href="{adresse}{o}{p}">' for s, o in (("de", ""), ("en", "en/"), ("x-default", "")))
@@ -116,7 +116,7 @@ def skripte(ziel):
         t = re.sub(r"""(src=")(bilder/)""", r"\1../\2", t).replace('"js/suchdaten.js"', '"../js/en/suchdaten.js"')
         (ziel / "js" / "en" / name).write_text("// Erzeugt von quelle/bauen.py aus js/" + name + "\n" + t, encoding="utf-8", newline="\n")
     for x in sorted((ziel / "js").glob("*.js")):
-        if x.name == "suchdaten.js":
+        if x.name in ("suchdaten.js", "stellen.js", "fragen.js", "kugel.js"):   # fragen: Prototyp, nur deutsch
             continue
         t = ((ziel / "js" / "en" / x.name) if x.name in SKRIPTE else x).read_text(encoding="utf-8")
         t = re.sub(r"(?m)(^|\s)//.*$|/\*.*?\*/", " ", t)

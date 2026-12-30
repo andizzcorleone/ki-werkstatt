@@ -19,6 +19,7 @@ from urllib.parse import urlparse
 import fristen
 import schichten
 import sprache
+import stellen
 import stempel
 import werkstatt
 from sprache import T
@@ -55,10 +56,11 @@ FEST = {
     "unterstuetzen": ("Unterstützen: KI-Werkstatt", "Freiwillig über PayPal.me unterstützen und sehen, was die Podcasts kosten.", []),
     "community-deck": ("Community-Deck: KI-Werkstatt", "Gestalte eine Karte und schick sie ein. 20 Plätze, kostenlos.", []),
     "mitmachen": ("Mitmachen: KI-Werkstatt", "Über Themen für neue Podcasts abstimmen und eine Nachricht schicken.", ["mitmachen"]),
+    "fragen": ("Frag die Folgen: KI-Werkstatt", "Eine Frage stellen und genau die passenden Stellen aus allen Podcastfolgen hören.", ["stellen", "kugel", "fragen"]),
     "404": ("Seite nicht gefunden: KI-Werkstatt", "Seite nicht gefunden", []),
 }
 BEREICHE = ("allgemein", "power-bi-projekte")   # Menüpunkte und Seiten, gleich den Kategorien in projekte.json
-EINSEITIG = ("index", *BEREICHE, "projekte", "ueber-mich", "impressum", "datenschutz", "unterstuetzen", "community-deck", "mitmachen", "404")  # am PC genau ein Bildschirm
+EINSEITIG = ("index", *BEREICHE, "projekte", "ueber-mich", "impressum", "datenschutz", "unterstuetzen", "community-deck", "mitmachen", "fragen", "404")  # am PC genau ein Bildschirm
 OHNE_VORSCHAU = ("impressum", "datenschutz", "404")
 
 
@@ -410,7 +412,7 @@ def dienst():
 
 
 def feste_seiten():
-    return {n: x for n, x in FEST.items() if (n != "unterstuetzen" or paypal()) and (n != "mitmachen" or dienst())}
+    return {n: x for n, x in FEST.items() if (n != "fragen" or sprache.IST == "de") and (n != "unterstuetzen" or paypal()) and (n != "mitmachen" or dienst())}
 
 
 def angaben_einsetzen(inhalt, angaben):
@@ -517,6 +519,8 @@ def baue():
     werkstatt.feeds(projekte, ADRESSE, angaben)
     fristen.schreibe(ZIEL, ADRESSE)
     sprache.skripte(ZIEL)
+    if sprache.IST == "de":
+        (ZIEL / "js/stellen.js").write_text(stellen.daten(), encoding="utf-8", newline="\n")
     (ZIEL / "js" / ("" if sprache.IST == "de" else "en") / "suchdaten.js").write_text(suchdaten(projekte), encoding="utf-8", newline="\n")
 
     print(f"{sprache.IST}: {len(feste_seiten())} feste Seiten, {len(projekte)} Projekte, {len(soll)} Folgen gebaut.")

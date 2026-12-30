@@ -1,0 +1,1019 @@
+{
+"saetze": [
+[
+5.3,
+"L",
+"Hallo und herzlich willkommen zum Daten-Update!"
+],
+[
+7.9,
+"L",
+"Wir werfen heute einen Blick auf die Kalenderwoche 49 im Jahr 2026."
+],
+[
+12.4,
+"L",
+"Ich bin Lena, und bei mir im Studio ist wie gewohnt Max."
+],
+[
+15.9,
+"L",
+"Wir haben die Entwicklungen vom 24. November bis zum 1. Dezember für euch gesichtet."
+],
+[
+21.2,
+"L",
+"Es gibt wieder einige Neuerungen, vor allem bei den Lizenzen, der Kapazitätssteuerung und der Governance."
+],
+[
+27.8,
+"L",
+"Max, worauf dürfen sich unsere Hörerinnen und Hörer heute ganz besonders freuen?"
+],
+[
+33.2,
+"M",
+"Hallo Lena, hallo an alle da draußen!"
+],
+[
+35.4,
+"M",
+"Diese Woche geht es vor allem um die Abrechnung."
+],
+[
+37.8,
+"M",
+"Das größte Thema ist das neue On-Demand-Billing für Fabric mitsamt der neuen Zero-Provisioned-Kapazität F0, beides in der Preview."
+],
+[
+46.5,
+"M",
+"Damit kann man in Fabric ohne vorab gebuchte Rechenkapazität starten."
+],
+[
+50.5,
+"M",
+"Dazu kommen Neuerungen beim Thema Sicherheit, die für eure tägliche Architekturarbeit relevant sind."
+],
+[
+55.8,
+"L",
+"Ganz genau."
+],
+[
+57.1,
+"L",
+"Um euch direkt die drei Top-Themen der Woche mitzugeben: Erstens führt Microsoft On-Demand-Billing und die neue F0-SKU in Fabric ein, womit ihr ohne vorab bezahlte Rechenkapazität starten könnt."
+],
+[
+69.7,
+"L",
+"Zweitens ist Outbound Access Protection für Power BI Semantic Models und interaktive Berichte nun offiziell Generally Available, kurz GA, ergänzt durch eine Preview für paginierte Berichte."
+],
+[
+81.9,
+"L",
+"Und drittens sind Business Events in Eventstream jetzt ebenfalls GA, um aus Datenströmen geschäftlich relevante Signale zu machen, die mehrere Teams wiederverwenden können."
+],
+[
+91.8,
+"M",
+"Dazu kommt in unserer Praxis-Ecke noch ein nützlicher Kniff von Chris Webb für robuste Daten-Pipelines mit Dataflows Gen2 und am Tellerrand ein Blick auf die offene semantische Spezifikation Apache Ossie."
+],
+[
+105.2,
+"M",
+"Lasst uns direkt einsteigen!"
+],
+[
+107.5,
+"L",
+"Starten wir mit Power BI."
+],
+[
+109.4,
+"L",
+"Hier steht diese Woche alles im Zeichen der Datensicherheit und Governance."
+],
+[
+114.2,
+"L",
+"Workspace Outbound Access Protection, abgekürzt OAP, ist jetzt allgemein verfügbar für Semantic Models und interaktive Power BI-Berichte in Fabric-Workspaces."
+],
+[
+125.7,
+"L",
+"OAP adressiert ein zentrales Problem großer Unternehmen: Wie verhindert man, dass Daten ungewollt an nicht freigegebene Ziele abfließen?"
+],
+[
+129.1,
+"L",
+"Max, wie funktioniert diese Absicherung auf Workspace-Ebene technisch?"
+],
+[
+134.6,
+"M",
+"Im Kern entscheiden mit OAP die Workspace-Admins, welche ausgehenden Verbindungen erlaubt sind."
+],
+[
+138.3,
+"M",
+"Wenn OAP im Workspace aktiviert ist, wird der ausgehende Datenverkehr standardmäßig geblockt."
+],
+[
+146.6,
+"M",
+"Admins müssen explizite Ausnahmeregeln, sogenannte Exception Rules, anlegen."
+],
+[
+150.2,
+"M",
+"Ein interaktiver Bericht kann zwar weiterhin standardmäßig ein Semantic Model im selben Workspace abfragen."
+],
+[
+154.9,
+"M",
+"Geht es aber über Workspace-Grenzen hinweg, muss im Berichts-Workspace eine Ausnahme vom Typ Power BI Semantic Model für den Modell-Workspace hinterlegt werden."
+],
+[
+165.6,
+"M",
+"Die Ausnahme gilt übrigens für den ganzen Berichts-Workspace, nicht für einzelne Berichte."
+],
+[
+169.7,
+"L",
+"Das trennt die Zuständigkeiten sehr sauber."
+],
+[
+173.8,
+"L",
+"Der Berichtsautor wählt sein Modell, der Modellentwickler seine Quellen, und der Administrator kontrolliert die Verbindungspfade."
+],
+[
+182.2,
+"L",
+"Aber wie sieht es mit den Datenquellen des Modells selbst aus?"
+],
+[
+189.5,
+"L",
+"Gilt diese Berechtigung dann automatisch durchgereicht?"
+],
+[
+190.0,
+"M",
+"Nein, genau das passiert eben nicht, und das ist der Kern des Konzepts."
+],
+[
+193.7,
+"M",
+"Jeder Workspace erzwingt seine eigene OAP-Policy völlig isoliert."
+],
+[
+198.6,
+"M",
+"Wenn ich im Berichts-Workspace den Zugriff auf ein Semantic Model erlaube, berechtigt das dieses Modell keineswegs automatisch, seine eigenen Quellen abzufragen."
+],
+[
+206.8,
+"M",
+"Dafür muss im Modell-Workspace eine separate Regel existieren, etwa für eine Azure SQL-Datenbank, ein Gateway oder ein Lakehouse."
+],
+[
+214.5,
+"M",
+"Selbst interne Fabric-Verbindungen haben da eine Besonderheit."
+],
+[
+218.2,
+"L",
+"Welche Besonderheit meinst du genau?"
+],
+[
+220.3,
+"L",
+"Man würde ja vermuten, innerhalb desselben Workspace sei ohnehin alles offen."
+],
+[
+224.3,
+"M",
+"Tatsächlich gelten Verbindungen über SQL oder ADLS Gen2, also Azure Data Lake Storage Gen2, technisch als externe Verbindungen."
+],
+[
+233.3,
+"M",
+"Das bedeutet: Selbst wenn dein Semantic Model auf ein Lakehouse oder Warehouse im identischen Workspace zugreift, brauchst du dafür eine explizite OAP-Ausnahmeregel!"
+],
+[
+243.0,
+"M",
+"Das ist ein Punkt, an dem man bei der Einführung schnell stolpern kann."
+],
+[
+246.2,
+"M",
+"Beim Direct Lake Modus über SQL-Endpunkte braucht man eine SQL-Regel, bei Direct Lake über OneLake die ADLS Gen2-Regel."
+],
+[
+254.1,
+"L",
+"Ein wichtiger Hinweis für die Praxis."
+],
+[
+256.3,
+"L",
+"Wo liegen denn die Grenzen von OAP bei interaktiven Berichten?"
+],
+[
+260.3,
+"L",
+"Schützt es wirklich vor jedem denkbaren Datenabfluss?"
+],
+[
+261.6,
+"M",
+"Nein, OAP greift nur für die Server-Verbindungen zum Semantic Model."
+],
+[
+264.2,
+"M",
+"Alles, was direkt im Browser des Nutzers gerendert wird – wie Bilder über ImageURLs oder externe Custom Visuals –, wird nicht von OAP abgefangen."
+],
+[
+277.1,
+"M",
+"Da greift die Policy schlicht nicht, weil der Request vom Client ausgeht."
+],
+[
+281.2,
+"M",
+"Dafür braucht ihr nach wie vor eure klassischen Netzwerk-Firewalls und Sicherheitsrichtlinien im Firmennetz."
+],
+[
+286.6,
+"M",
+"OAP regelt die Verbindungen, die der Dienst selbst aufbaut, also vom Bericht zum Modell und vom Modell zu seinen Quellen."
+],
+[
+294.5,
+"L",
+"Und passend dazu gibt es eine zweite Ankündigung im Power BI Blog: Paginated Reports unterstützen Outbound Access Protection jetzt als Preview."
+],
+[
+303.7,
+"L",
+"Paginierte Berichte kombinieren oft Daten aus Semantic Models und anderen Quellen mit externen Ressourcen wie Karten und Bildern, etwa für druckfertige Finanz- oder regulatorische Berichte."
+],
+[
+313.5,
+"L",
+"Was ändert sich hier?"
+],
+[
+316.0,
+"M",
+"Bei paginierten Berichten ist das besonders interessant, weil der Power BI Service die Anfragen beim Rendern selbst stellt."
+],
+[
+323.2,
+"M",
+"Wenn ein paginierter Report eine externe Bild-URL für ein Firmenlogo oder einen Kartendienst nutzt, lädt der Power BI Service dieses Bild herunter, nicht der Browser!"
+],
+[
+333.0,
+"M",
+"Schaltet man OAP im Workspace ein, wird dieser Request blockiert, es sei denn, der Admin erlaubt die Web-Destination."
+],
+[
+340.3,
+"M",
+"Auch Abfragen auf SQL Analytics Endpoints brauchen eine Regel, dafür nimmt man den SQL-Server-Connector."
+],
+[
+346.9,
+"M",
+"Für ein Semantic Model empfiehlt Microsoft den Analysis-Services-Connector mit einer XMLA-Verbindungszeichenfolge, damit die Verbindung vom Bericht zum Modell den OAP-Regeln des Workspace folgt."
+],
+[
+358.4,
+"M",
+"Liegt das Modell in einem anderen Workspace, regelt dessen eigene Policy wieder die Verbindung zu den Quellen."
+],
+[
+364.7,
+"L",
+"Was passiert denn zur Laufzeit, wenn eine Ressource blockiert wird?"
+],
+[
+367.1,
+"L",
+"Bricht der gesamte Bericht sofort mit einer Fehlermeldung ab?"
+],
+[
+371.3,
+"M",
+"Das hängt davon ab, was geblockt wird."
+],
+[
+373.7,
+"M",
+"Fehlt eine benötigte Datenquelle, kann der Bericht diese Daten nicht abrufen, und Power BI zeigt eine Fehlermeldung, dass der Bericht nicht gerendert werden kann."
+],
+[
+381.9,
+"M",
+"Wird dagegen nur ein externes Bild oder eine Karte blockiert, fehlt eventuell dieses Element, der Rest des Berichts kann aber trotzdem gerendert werden, sofern seine Datenquellen verfügbar sind."
+],
+[
+392.3,
+"M",
+"Eingebettete Bilder sind übrigens kein Problem, nur Bilder, die per URL referenziert werden."
+],
+[
+397.3,
+"M",
+"Das sollte man beim Testen genau prüfen, auch Parameter, Abonnements und Karten."
+],
+[
+402.3,
+"L",
+"Microsoft empfiehlt für den Rollout übrigens, zuerst Test-Workspaces zu nutzen und bestehende Verbindungen zu inventarisieren."
+],
+[
+409.9,
+"L",
+"Dafür können Admins auch die Fabric REST APIs nutzen, namentlich 'Get Outbound Cloud Connection Rules' und 'Set Outbound Cloud Connection Rules', oder auch Unterstützung durch Copilot anfordern."
+],
+[
+423.6,
+"L",
+"Die APIs sind laut Microsoft vor allem dann nützlich, wenn man OAP über viele Workspaces hinweg verwalten will."
+],
+[
+429.6,
+"L",
+"Außerdem rät Microsoft, für jede Ausnahme festzuhalten, warum es sie gibt und wem sie gehört."
+],
+[
+432.8,
+"M",
+"Absolut."
+],
+[
+436.1,
+"M",
+"Wer den Schalter ohne Vorbereitung umlegt, riskiert, dass Berichte nicht mehr öffnen oder Aktualisierungen fehlschlagen."
+],
+[
+443.2,
+"M",
+"Im Import-Modus scheitert dann der Refresh, bei DirectQuery die Abfrage und bei Direct Lake das Framing."
+],
+[
+449.8,
+"M",
+"Sorgfältiges Testen und Dokumentieren der Ausnahmen ist hier Pflicht."
+],
+[
+454.1,
+"L",
+"Kommen wir zu Microsoft Fabric."
+],
+[
+455.8,
+"L",
+"Hier gab es gleich zwei Ankündigungen rund um das Abrechnungsmodell: Die Einführung von On-Demand-Billing und der Fabric Zero-Provisioned Capacity, kurz F0, beides aktuell als Preview."
+],
+[
+467.4,
+"L",
+"Max, bisher musste man sich vor Projektbeginn für eine feste Kapazität wie F2, F8 oder F64 entscheiden."
+],
+[
+473.9,
+"L",
+"Wie bricht das neue Modell damit?"
+],
+[
+477.1,
+"M",
+"Es ändert die Reihenfolge der Entscheidungen."
+],
+[
+479.4,
+"M",
+"Bei einer F0-SKU buchst du null feste Capacity Units, also CUs."
+],
+[
+484.9,
+"M",
+"Es gibt keine Vorabkosten für Rechenkapazität."
+],
+[
+487.5,
+"M",
+"Speicher wird übrigens weiterhin getrennt von der Rechenleistung abgerechnet."
+],
+[
+491.2,
+"M",
+"Stattdessen wird rein verbrauchsabhängig abgerechnet, genau für die Operationen, die tatsächlich laufen."
+],
+[
+497.2,
+"M",
+"Das gilt jetzt für verschiedene Fabric-Workloads wie Data Warehouse oder Data Factory, aufgeteilt in sogenannte On-Demand-Billing-Kategorien."
+],
+[
+506.0,
+"M",
+"Das klassische F-SKU-Modell von F2 bis F8192 bleibt daneben bestehen."
+],
+[
+512.3,
+"M",
+"Und das zweite neue Szenario ist ein Hybrid-Modell ab F2."
+],
+[
+516.0,
+"L",
+"Hybrid bedeutet, ich behalte meine bestehende feste Kapazität, kann aber einzelne Spitzen auslagern?"
+],
+[
+522.2,
+"M",
+"Exakt."
+],
+[
+522.8,
+"M",
+"Stell dir vor, du hast eine feste F4- oder F8-Kapazität."
+],
+[
+523.6,
+"M",
+"Deine regulären Berichte und Pipelines laufen dort stabil."
+],
+[
+527.7,
+"M",
+"Jetzt hast du aber im Data Warehouse plötzliche Lastspitzen, Microsoft nennt als Beispiel eine saisonale Aktion."
+],
+[
+537.6,
+"M",
+"Bisher konkurrierte diese Last mit allem anderen um die feste Kapazität und konnte zu Drosselung, also Throttling, führen."
+],
+[
+544.2,
+"M",
+"Im Hybrid-Modell aktivierst du On-Demand-Billing gezielt nur für die Kategorie Data Warehouse."
+],
+[
+549.9,
+"M",
+"Diese Last läuft dann über ein eigenes Azure-Meter unabhängig von deinem gemeinsamen CU-Pool."
+],
+[
+552.8,
+"M",
+"Sie kann von der Kapazität nicht gedrosselt werden und drosselt selbst nichts anderes."
+],
+[
+560.1,
+"M",
+"Wenn die Nachfrage wieder abflacht, kann der Admin die Kategorie zurück auf die gemeinsame Kapazität holen."
+],
+[
+565.1,
+"L",
+"Das klingt verlockend, aber wie sieht es mit den Kosten aus?"
+],
+[
+569.0,
+"L",
+"Data Mozart hat dazu einen Blogartikel veröffentlicht mit dem Titel: F0 ist günstiger, bis es das plötzlich nicht mehr ist!"
+],
+[
+576.7,
+"L",
+"Worauf müssen Teams bei der Preiskalkulation achten?"
+],
+[
+580.5,
+"M",
+"Das ist der entscheidende Haken, den man verstehen muss: Bei On-Demand-Billing gibt es kein Smoothing!"
+],
+[
+586.7,
+"M",
+"Bei festen Kapazitäten wird Last geglättet, also gesmoothed."
+],
+[
+590.8,
+"M",
+"Bei On-Demand wird der Verbrauch direkt in CU-Stunden ohne jede Glättung gemessen."
+],
+[
+596.0,
+"M",
+"Zudem liegt der Preis je nach Kategorie bei einem Multiplikator zwischen dem einfachen und dem dreifachen des regulären Pay-as-you-go CU-Preises."
+],
+[
+604.4,
+"M",
+"Data Mozart zeigt anhand von vier Praxisfällen, wo On-Demand Geld spart und wo es teurer wird als eine feste Kapazität."
+],
+[
+611.7,
+"M",
+"Wichtig ist auch: Die Kategorien entsprechen Workloads, nicht einzelnen Items."
+],
+[
+616.5,
+"M",
+"Data Warehouse umfasst also zum Beispiel alle Warehouses."
+],
+[
+620.1,
+"L",
+"Deshalb sind die Governance- und Spend-Controls so wichtig, die Microsoft direkt mitliefert."
+],
+[
+625.2,
+"L",
+"Kapazitäts-Administratoren können strikte Nutzungslimits in CU-Stunden über ein rollierendes 24-Stunden-Fenster pro Kategorie festlegen."
+],
+[
+633.7,
+"L",
+"Was passiert genau, wenn dieses Limit erreicht wird?"
+],
+[
+636.9,
+"M",
+"Sobald das 24-Stunden-Limit erreicht ist, werden neue Operationen in dieser Kategorie vorübergehend pausiert."
+],
+[
+643.8,
+"M",
+"Bereits laufende Prozesse, sogenannte In-Flight-Operationen, laufen noch sauber zu Ende."
+],
+[
+649.5,
+"M",
+"Sobald das rollierende Zeitfenster wieder Raum gibt, wird die Abrechnung und Ausführung automatisch fortgesetzt."
+],
+[
+657.5,
+"M",
+"Man kann das Ganze auch in der Capacity Metrics App im neuen Reiter 'On-Demand Compute' detailliert überwachen."
+],
+[
+665.0,
+"M",
+"Ein wichtiger Hinweis von Data Mozart zur Hybrid-Kapazität: Eine Kategorie zu deaktivieren und ihr Limit auf 0 zu setzen ist nicht dasselbe."
+],
+[
+673.2,
+"M",
+"Deaktiviert läuft sie wieder auf der Kapazität."
+],
+[
+676.3,
+"M",
+"Aktiviert mit Limit 0 ist sie blockiert und fällt nicht auf die Kapazität zurück."
+],
+[
+681.3,
+"M",
+"Bei einer F0-Kapazität lässt sich On-Demand übrigens gar nicht abschalten."
+],
+[
+686.6,
+"M",
+"Wer wieder feste CUs will, wechselt auf eine bezahlte SKU."
+],
+[
+690.4,
+"L",
+"Und diese Abrechnungslogik greift auch für OneLake selbst!"
+],
+[
+694.3,
+"L",
+"In einem separaten Beitrag wurde On-Demand-Billing für OneLake Compute vorgestellt."
+],
+[
+699.1,
+"L",
+"Bisher brauchte jeder Lese- oder Schreibzugriff auf OneLake eine aktive Fabric-Kapazität."
+],
+[
+704.9,
+"L",
+"Wenn die Kapazität pausiert oder gedrosselt war, war auch der Zugriff auf die Daten im Lake blockiert."
+],
+[
+710.8,
+"L",
+"Mit On-Demand-Billing werden OneLake-Transaktionen nun getrennt von der Kapazität nach Verbrauch abgerechnet, und zwar zum selben CU-Preis wie bei Fabric Pay-as-you-go."
+],
+[
+721.0,
+"L",
+"On-Demand-Billing ist dabei standardmäßig aktiviert."
+],
+[
+724.7,
+"L",
+"Mit F0 kommt man ohne monatliche Kapazitätsgebühr an OneLake und zahlt nur die genutzte OneLake-Rechenleistung und den Speicher."
+],
+[
+732.2,
+"L",
+"Zwischen F0 und anderen SKUs kann man später wechseln."
+],
+[
+736.7,
+"M",
+"Das ist vor allem für Multi-Cloud-Architekturen interessant."
+],
+[
+739.7,
+"M",
+"Microsoft positioniert OneLake damit als offenen Data Lake."
+],
+[
+743.5,
+"M",
+"Man kann die Daten in OneLake halten und die Rechen-Engine wählen, die am besten passt, also neben Fabric zum Beispiel Databricks oder Snowflake."
+],
+[
+751.7,
+"M",
+"Microsoft hat dieses Jahr die bidirektionale Interoperabilität eingeführt: Azure Databricks kann verwaltete Unity-Catalog-Tabellen nativ in OneLake speichern und Daten aus OneLake lesen, beides allgemein verfügbar."
+],
+[
+764.3,
+"M",
+"Und Snowflake kann von Snowflake verwaltete Iceberg-Tabellen nativ in OneLake speichern und Iceberg-Daten in beide Richtungen lesen, ebenfalls GA."
+],
+[
+773.4,
+"M",
+"Mit On-Demand-Billing muss man dafür keine Fabric-Kapazität mehr nur für Lese- und Schreibzugriffe vorhalten."
+],
+[
+779.1,
+"L",
+"Eine interessante Entwicklung für offene Datenplattformen."
+],
+[
+782.4,
+"L",
+"Microsoft erwähnt übrigens auch das Lifecycle Management, mit dem man selten genutzte Daten in kühlere Speicherstufen verschieben und so Speicherkosten senken kann."
+],
+[
+792.6,
+"L",
+"Aber wir haben in Fabric noch ein weiteres wichtiges GA-Feature: Das Veröffentlichen und Konsumieren von Business Events mit Eventstream ist jetzt allgemein verfügbar!"
+],
+[
+801.7,
+"L",
+"Bisher ging es in Eventstream oft um rohe Telemetriedaten."
+],
+[
+806.0,
+"L",
+"Was zeichnet ein echtes Business Event aus?"
+],
+[
+809.2,
+"M",
+"Ein Streaming-Datum sagt dir, was passiert ist."
+],
+[
+812.3,
+"M",
+"Ein Business Event erklärt, warum es geschäftlich relevant ist, etwa: eine Station ist voll, der Lagerbestand muss aufgefüllt werden oder ein Deal braucht eine Freigabe."
+],
+[
+822.7,
+"M",
+"Microsoft setzt dafür auf sogenannte Event Schema Sets."
+],
+[
+826.2,
+"M",
+"Das ist ein gemeinsamer Vertrag über Feldnamen und Datentypen."
+],
+[
+830.6,
+"M",
+"Nehmen wir ein Bike-Sharing-Netz, das laufend die Verfügbarkeit an seinen Stationen meldet: Eventstream filtert auf Datensätze ohne freie Stellplätze und publiziert das Event 'StationFullDetected' mit Stations-ID, Ort und Verfügbarkeit."
+],
+[
+845.4,
+"M",
+"Das Betriebsteam priorisiert damit das Umverteilen der Räder, Analysten verfolgen wiederkehrende Engpässe."
+],
+[
+851.1,
+"M",
+"Keiner braucht dafür eine weitere Kopie des gesamten Telemetriestroms."
+],
+[
+855.9,
+"L",
+"Und das Konsumieren startet man direkt im Real-Time Hub."
+],
+[
+861.6,
+"L",
+"Man wählt dort einfach ein Geschäftsereignis aus, klickt auf 'Add Consumer', wählt Eventstream zur Datenverarbeitung und leitet das gefilterte Signal an ein Eventhouse für KQL-Analysen oder an den Activator für eine konfigurierte Reaktion weiter."
+],
+[
+874.3,
+"L",
+"Man kann Business Events auch als Quelle zu einem bestehenden Eventstream hinzufügen."
+],
+[
+874.9,
+"L",
+"Wählt man mehrere Events aus, müssen sie zum selben Event Schema Set gehören."
+],
+[
+882.5,
+"L",
+"Publisher und Consumer sind damit architektonisch sauber entkoppelt."
+],
+[
+884.5,
+"M",
+"Ganz genau."
+],
+[
+888.9,
+"M",
+"Der Publisher kümmert sich nur um die Erkennung der Bedingung, die konsumierenden Teams entscheiden, wie sie das Signal verarbeiten."
+],
+[
+896.3,
+"M",
+"Ein schönes Beispiel aus dem Vertrieb: Eine Anwendung oder User Data Function prüft einen vorgeschlagenen Rabatt und publiziert ein Event, dass eine Freigabe nötig ist, mit Deal-ID, Auftragswert und Begründung."
+],
+[
+907.5,
+"M",
+"Das Event selbst genehmigt den Deal natürlich nicht."
+],
+[
+910.3,
+"M",
+"Microsoft empfiehlt, mit einer Bedingung und einem Consumer zu starten, die Payloads in der Data Preview im Real-Time Hub zu prüfen und erst dann auf weitere Teams auszuweiten."
+],
+[
+920.2,
+"L",
+"Damit kommen wir zu unserer Rubrik Praxis und Community-Tipps."
+],
+[
+924.3,
+"L",
+"Diese Woche hat Chris Webb auf seinem Blog Crossjoin einen nützlichen Trick geteilt, der sich mit der Fehlerbehandlung bei Action Sequences in Dataflows Gen2 beschäftigt."
+],
+[
+934.6,
+"L",
+"Dataflows Gen2 können ja über Power Query M und sogenannte AlertActions beispielsweise E-Mails via Outlook verschicken, etwa für Benachrichtigungen oder Report Bursting, worüber Chris zwei Wochen zuvor geschrieben hatte."
+],
+[
+947.7,
+"M",
+"Genau."
+],
+[
+949.3,
+"M",
+"Und wer das schon mal ausprobiert hat, kennt vielleicht das Problem: Man bündelt mehrere Aktionen mit der Funktion Action.Sequence in einer Liste."
+],
+[
+959.1,
+"M",
+"Was passiert aber, wenn die erste E-Mail-Adresse ungültig ist, weil jemand einen Tippfehler im Textfeld hatte?"
+],
+[
+964.8,
+"M",
+"In Chris' Test schlug der Refresh des Dataflows fehl und nicht eine einzige E-Mail geht raus, selbst wenn die restlichen Adressen völlig valide waren."
+],
+[
+973.2,
+"L",
+"Für transaktionale Workloads mag so ein Totalabbruch sinnvoll sein, aber bei Berichtsverteilern oder Benachrichtigungen will man natürlich, dass alle fehlerfreien Empfänger ihre E-Mail trotzdem erhalten."
+],
+[
+986.4,
+"L",
+"Wie lautet Chris Webbs Lösung in M?"
+],
+[
+988.4,
+"M",
+"Die Lösung ist einfach, wenn man sie kennt: Man ummantelt jede einzelne Aktion innerhalb der Sequenz mit der M-Funktion Action.Try."
+],
+[
+995.2,
+"M",
+"Statt also direkt AlertAction.Send an Action.Sequence zu übergeben, packt man jedes AlertAction.Send in ein Action.Try."
+],
+[
+1004.5,
+"M",
+"Wenn dann eine Adresse ungültig ist, fängt Action.Try den Fehler auf der Ebene der Einzelaktion ab."
+],
+[
+1010.8,
+"M",
+"Chris bedankt sich für den Hinweis übrigens bei Curt Hagenlocher, erwähnt wird es auch in Ben Gribaudos Beitrag zu Actions."
+],
+[
+1017.4,
+"L",
+"Und was bedeutet das konkret für die Ausführung des Dataflows?"
+],
+[
+1021.1,
+"L",
+"Läuft der Refresh dann ohne Fehler durch?"
+],
+[
+1024.2,
+"M",
+"Ganz genau!"
+],
+[
+1025.1,
+"M",
+"In Chris' Beispiel läuft der Refresh ohne Fehler durch."
+],
+[
+1028.4,
+"M",
+"Die E-Mail an die ungültige Adresse wird nicht verschickt, die an die gültige Adresse geht aber raus."
+],
+[
+1033.7,
+"M",
+"Für Benachrichtigungen und Berichtsverteiler ist das ein Muster, das man kennen sollte."
+],
+[
+1038.2,
+"L",
+"Jetzt werfen wir noch einen Blick über den Tellerrand."
+],
+[
+1041.3,
+"L",
+"Das Team von Guy in a Cube hat in einem aktuellen Video ein interessantes Projekt aufgegriffen: Apache Ossie."
+],
+[
+1047.6,
+"L",
+"Dabei geht es darum, dass die semantische Schicht – also Definitionen von Kennzahlen und wie Tabellen verknüpft sind – im jeweiligen Tool festsitzt, in dem man sie gebaut hat, zum Beispiel in einem Power BI Semantic Model."
+],
+[
+1060.7,
+"M",
+"Richtig."
+],
+[
+1061.4,
+"M",
+"Im Video heißt es: Ein KI-Agent ist nur so gut wie die Bedeutung, die man ihm mitgibt."
+],
+[
+1062.9,
+"M",
+"Was ist Umsatz?"
+],
+[
+1066.7,
+"M",
+"Wie hängen die Tabellen zusammen?"
+],
+[
+1069.7,
+"M",
+"Und wenn vier Tools vier verschiedene Definitionen von Umsatz haben, wird es schwierig."
+],
+[
+1074.5,
+"M",
+"Apache Ossie ist eine offene Spezifikation, um semantische Modelle so zu beschreiben, dass Tools sie teilen können."
+],
+[
+1081.2,
+"M",
+"Man kann es sich vorstellen wie Delta und Iceberg, nur für semantische Modelle."
+],
+[
+1085.5,
+"L",
+"Das klingt fast zu schön, um wahr zu sein."
+],
+[
+1088.2,
+"L",
+"Im Video erklärt Marthe zuerst, was Ossie ist, und konvertiert dann ein echtes Power BI Modell in Ossie-YAML und übersetzt DAX nach SQL."
+],
+[
+1097.1,
+"L",
+"Wo liegen denn aktuell noch die Grenzen dieser Konvertierung?"
+],
+[
+1100.5,
+"M",
+"Das Video zeigt ganz offen, was mitkommt und was nicht."
+],
+[
+1103.3,
+"M",
+"Row-Level Security, also RLS, Hierarchien und Sortierreihenfolgen bleiben bei der Konvertierung auf der Strecke."
+],
+[
+1109.6,
+"M",
+"Und aufwendigere DAX-Logik lässt sich noch nicht übersetzen, das 'noch' betont das Video ausdrücklich."
+],
+[
+1115.2,
+"M",
+"Der Titel sagt es ja auch: Ossie löst das Problem, aber eben nur größtenteils."
+],
+[
+1120.0,
+"L",
+"Ein spannendes Vorhaben, das man definitiv auf dem Radar behalten sollte, auch wenn es für den Produktivbetrieb im Enterprise-Umfeld sicher noch Reifezeit benötigt."
+],
+[
+1130.5,
+"L",
+"Damit sind wir fast am Ende unserer Sendung für die Kalenderwoche 49 angekommen."
+],
+[
+1135.5,
+"L",
+"Max, was ist deine konkrete Empfehlung?"
+],
+[
+1140.1,
+"L",
+"Was sollten unsere Hörerinnen und Hörer diese Woche unbedingt in ihren Umgebungen ausprobieren?"
+],
+[
+1142.9,
+"M",
+"Wenn ihr Fabric nutzt, werft unbedingt einen Blick auf die Preview von On-Demand-Billing und die F0-Kapazität."
+],
+[
+1149.1,
+"M",
+"Richtet euch in einer Testumgebung eine F0-Kapazität ein, um Workloads mit schwankender Last zu evaluieren, und setzt von Anfang an Spend-Limits für das rollierende 24-Stunden-Fenster."
+],
+[
+1159.1,
+"M",
+"Und für alle Power BI Administratoren: Prüft eure Workspace Outbound Access Policies, insbesondere wenn ihr getrennte Workspaces für Semantic Models und Berichte betreibt."
+],
+[
+1168.7,
+"L",
+"Dem kann ich mich nur anschließen."
+],
+[
+1170.0,
+"L",
+"Alle Links zu den Blogbeiträgen und Ressourcen findet ihr wie gewohnt in unseren Shownotes."
+],
+[
+1175.3,
+"L",
+"Vielen Dank fürs Zuhören!"
+],
+[
+1176.5,
+"L",
+"Wenn euch der Podcast gefällt, lasst uns gerne eine Bewertung da und teilt die Folge mit euren Kollegen."
+],
+[
+1182.0,
+"L",
+"Bis zum nächsten Mal beim Daten-Update!"
+]
+]
+}

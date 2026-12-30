@@ -97,6 +97,12 @@ window.SUCHDATEN = [
 "u": "community-deck.html"
 },
 {
+"a": "Seite",
+"t": "Frag die Folgen",
+"x": "Eine Frage stellen und genau die passenden Stellen aus allen Podcastfolgen hören.",
+"u": "fragen.html"
+},
+{
 "a": "Bausatz",
 "t": "Dein eigener Fach-Podcast",
 "x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",

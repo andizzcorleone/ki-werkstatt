@@ -1,0 +1,884 @@
+{
+"saetze": [
+[
+5.3,
+"L",
+"Hallo und herzlich willkommen zum Daten-Update, eurem wöchentlichen Podcast zu Power BI, Microsoft Fabric und Data Analytics!"
+],
+[
+12.8,
+"L",
+"Es ist Kalenderwoche 53, und das ist unsere letzte Folge im Jahr 2026."
+],
+[
+16.9,
+"L",
+"Ich bin Lena, und bei mir ist Max."
+],
+[
+19.0,
+"M",
+"Hallo zusammen!"
+],
+[
+21.1,
+"M",
+"Es ist die Zeit zwischen den Jahren, und das merkt man auch an den Blogs."
+],
+[
+26.2,
+"M",
+"In unseren Quellen sind diese Woche nur fünf Beiträge erschienen."
+],
+[
+28.1,
+"M",
+"Die Folge ist deshalb etwas kürzer, und wir nehmen uns für zwei Themen mehr Zeit."
+],
+[
+33.3,
+"L",
+"Das erste Thema sind Fabric Policies."
+],
+[
+35.2,
+"L",
+"Die hatten wir letzte Woche schon kurz erwähnt."
+],
+[
+38.0,
+"L",
+"Der Blogbeitrag von Microsoft steht jetzt mit Datum vom 28. Dezember erneut im Fabric Blog."
+],
+[
+45.1,
+"L",
+"Neue Funktionen sind nicht dazugekommen, aber der Beitrag ist eine gute Anleitung für die Planung."
+],
+[
+49.3,
+"L",
+"Die gehen wir heute Schritt für Schritt durch."
+],
+[
+52.0,
+"M",
+"Das zweite Thema kommt von Chris Webb."
+],
+[
+54.7,
+"M",
+"Es geht um DAX-Abfragen, die mehrere Ergebnisse auf einmal zurückgeben, und um die Frage, wann das Kapazität sparen kann."
+],
+[
+61.7,
+"L",
+"Und zum Schluss schauen wir kurz zu Databricks."
+],
+[
+64.3,
+"L",
+"Los geht's!"
+],
+[
+65.6,
+"L",
+"Wir starten mit Power BI."
+],
+[
+67.3,
+"L",
+"Im Power BI Blog haben wir in dieser Woche keinen neuen Beitrag gefunden."
+],
+[
+74.7,
+"L",
+"Also nutzen wir die Zeit für eine Grundlage: Was passiert eigentlich, wenn ein Bericht seine Daten holt?"
+],
+[
+78.0,
+"M",
+"Das beschreibt Chris Webb am Anfang des Beitrags."
+],
+[
+80.7,
+"M",
+"Ein Power-BI-Bericht erzeugt pro Visual eine eigene DAX-Abfrage."
+],
+[
+85.7,
+"M",
+"Und wenn der Bericht gerendert wird, laufen diese Abfragen in der Regel parallel."
+],
+[
+89.8,
+"L",
+"Hast du dazu ein Beispiel?"
+],
+[
+91.7,
+"M",
+"Ja, das Beispiel im Beitrag ist ein Bericht mit zwei Visuals, einer Matrix und einem Säulendiagramm."
+],
+[
+98.4,
+"M",
+"Die Matrix zeigt das Measure Sales Amount nach Kalenderjahr und nach Beruf der Kunden."
+],
+[
+103.9,
+"M",
+"Das Säulendiagramm zeigt dasselbe Measure, aber nur nach Beruf."
+],
+[
+107.9,
+"L",
+"Dasselbe Measure und dasselbe Feld Beruf in beiden Visuals."
+],
+[
+111.7,
+"L",
+"Zeigen sie dann nicht teilweise dasselbe?"
+],
+[
+114.1,
+"M",
+"Nein, und das betont Chris Webb auch."
+],
+[
+114.8,
+"M",
+"Bei den angezeigten Daten gibt es keine Überschneidung."
+],
+[
+119.8,
+"M",
+"Die Matrix hat die Werte pro Jahr und Beruf und dazu eine Gesamtsumme je Jahr und über alles."
+],
+[
+125.6,
+"M",
+"Das Diagramm hat die Werte pro Beruf über alle Jahre."
+],
+[
+129.0,
+"M",
+"Power BI schickt also zwei Abfragen los, für jedes Visual eine."
+],
+[
+132.9,
+"L",
+"Das behalten wir im Kopf, denn genau hier setzt später unser Praxisteil an."
+],
+[
+137.5,
+"L",
+"Jetzt zu Microsoft Fabric und zu den Policies, die als Vorschau verfügbar sind."
+],
+[
+139.5,
+"L",
+"Max, welches Problem sollen sie lösen?"
+],
+[
+145.0,
+"M",
+"In Fabric arbeiten Datenteams und Fachanwender auf einer gemeinsamen Plattform."
+],
+[
+150.2,
+"M",
+"Administratoren müssen entscheiden, welche Funktionen verfügbar sind, wer sie nutzen darf und wo."
+],
+[
+156.1,
+"M",
+"Policies helfen, diese Entscheidungen technisch umzusetzen."
+],
+[
+159.4,
+"M",
+"Konkret geht es im Beitrag um Regeln dafür, welche Items angelegt werden dürfen."
+],
+[
+164.1,
+"L",
+"Und Microsoft rät, das vor dem Ausrollen zu planen."
+],
+[
+167.8,
+"L",
+"Welche Gründe nennt der Beitrag?"
+],
+[
+168.8,
+"M",
+"Vier Stück."
+],
+[
+170.4,
+"M",
+"Erstens kann man neue Funktionen bewerten, bevor alle sie nutzen, und mit den Teams anfangen, die sich dafür am besten eignen."
+],
+[
+176.7,
+"M",
+"Zweitens lässt sich festlegen, wo experimentiert wird."
+],
+[
+180.1,
+"M",
+"Dann konkurrieren Tests nicht mit wichtigen Produktions-Workloads um Capacity Units."
+],
+[
+185.0,
+"L",
+"Drittens geht es um Wiederverwendung."
+],
+[
+187.4,
+"L",
+"Wenn klar ist, wo Daten aufbereitet und veröffentlicht werden, können Teams auf gemeinsamen Ergebnissen aufbauen, statt Kopien anzulegen."
+],
+[
+194.8,
+"L",
+"Und viertens wird die Verwaltung wiederholbar, weil Zuständigkeiten und Regelmuster früh feststehen."
+],
+[
+203.0,
+"M",
+"Dazu gehört ein praktischer Rat: Einigt euch auf Verantwortliche für die Arbeitsbereiche und auf die erlaubten Item-Typen, bevor ihr die erste Regel schreibt."
+],
+[
+211.1,
+"L",
+"Gut, dann zur Technik."
+],
+[
+213.1,
+"L",
+"Was ist ein Policy Set?"
+],
+[
+216.2,
+"M",
+"Ein Policy Set ist selbst ein Item in Fabric."
+],
+[
+217.5,
+"M",
+"Darin stehen die Regeln."
+],
+[
+221.6,
+"M",
+"Wenn du es auf einer Kapazität aktivierst, gelten sie für diese Kapazität."
+],
+[
+222.9,
+"M",
+"Die Richtlinie heißt Allow item creation und kennt drei Einstellungen."
+],
+[
+226.6,
+"L",
+"Allow all lässt alles zu, was die Richtlinie abdeckt, solange die vorhandenen Rechte und Einstellungen es erlauben."
+],
+[
+233.3,
+"L",
+"Blocked sperrt alles, was die Richtlinie abdeckt."
+],
+[
+236.8,
+"M",
+"Und Advanced ist die Variante dazwischen."
+],
+[
+239.0,
+"M",
+"Erlaubt ist nur, was zu einer Allow-Regel passt."
+],
+[
+241.9,
+"M",
+"Passt keine Regel, wird das Anlegen blockiert."
+],
+[
+244.7,
+"L",
+"Wie werden mehrere Regeln und Bedingungen miteinander kombiniert?"
+],
+[
+249.2,
+"M",
+"Zwischen den Regeln gilt ein Oder."
+],
+[
+251.2,
+"M",
+"Es reicht, wenn eine Regel vollständig passt."
+],
+[
+254.1,
+"M",
+"Innerhalb einer Regel gilt ein Und, da müssen alle Bedingungen erfüllt sein."
+],
+[
+258.1,
+"M",
+"Und innerhalb einer Bedingung gibt es AnyOf."
+],
+[
+261.2,
+"M",
+"Da reicht ein Treffer aus der Liste, zum Beispiel ein Arbeitsbereich von mehreren."
+],
+[
+265.8,
+"L",
+"Wichtig ist auch, was Policies nicht tun."
+],
+[
+268.7,
+"L",
+"Sie geben niemandem Zugriff auf einen Arbeitsbereich."
+],
+[
+276.1,
+"L",
+"Und sie setzen die Einstellung nicht außer Kraft, die regelt, ob Benutzer überhaupt Fabric-Items anlegen können."
+],
+[
+279.6,
+"M",
+"Genau."
+],
+[
+283.2,
+"M",
+"Und ohne aktive Einschränkung bleibt alles, wie es ist, dann gelten die vorhandenen Rechte und Einstellungen."
+],
+[
+286.1,
+"M",
+"Schauen wir auf das Beispiel: eine Organisation mit rund 100 Fabric-Kapazitäten, verteilt auf Geschäftsbereiche, Regionen und Umgebungen."
+],
+[
+294.5,
+"L",
+"Sie will zwei Arten von Arbeit unterstützen."
+],
+[
+297.1,
+"L",
+"Im Engineering nehmen Data Engineers Daten auf, bereiten sie auf und veröffentlichen sie, und zwar in festgelegten Arbeitsbereichen."
+],
+[
+305.5,
+"L",
+"In der Business Automation legen freigegebene Teams Activator-Items und Fabric Data Agents an, ebenfalls in eigenen Arbeitsbereichen."
+],
+[
+314.6,
+"M",
+"Dafür genügen zwei Allow-Regeln pro Kapazität, eine für jede Gruppe."
+],
+[
+318.0,
+"M",
+"Und so sieht das Ergebnis aus: Ein freigegebenes Engineering-Item lässt sich im Engineering-Arbeitsbereich anlegen, in der Business Automation nicht."
+],
+[
+326.0,
+"M",
+"Bei Activator und Data Agents ist es umgekehrt."
+],
+[
+327.8,
+"L",
+"Und was ist mit allem anderen, zum Beispiel einem Warehouse?"
+],
+[
+330.9,
+"M",
+"In diesem Beispiel steht das Warehouse in keiner der beiden Regeln."
+],
+[
+334.9,
+"M",
+"Deshalb ist es überall blockiert."
+],
+[
+337.8,
+"M",
+"Und in einem Arbeitsbereich, der auf keiner der beiden Listen steht, sind alle Item-Typen aus dem Beispiel gesperrt."
+],
+[
+343.2,
+"L",
+"Das kann im Alltag überraschen."
+],
+[
+345.9,
+"L",
+"Wer einen neuen Arbeitsbereich anlegt, muss also daran denken, ihn in die Liste aufzunehmen."
+],
+[
+348.4,
+"M",
+"Ja, der Beitrag nennt das ausdrücklich unter Wartung."
+],
+[
+353.3,
+"M",
+"Das Verzeichnis und die betroffenen Regeln müssen aktualisiert werden, wenn Arbeitsbereiche neu entstehen oder umziehen."
+],
+[
+356.1,
+"L",
+"Bei 100 Kapazitäten will das niemand von Hand pflegen."
+],
+[
+362.6,
+"L",
+"Wie sieht die Automatisierung aus?"
+],
+[
+366.1,
+"M",
+"Zwei Dinge liegen in der Quellcodeverwaltung: die Vorlage mit den beiden Regeln und ein Verzeichnis, welche Arbeitsbereiche auf welcher Kapazität zu welcher Gruppe gehören."
+],
+[
+372.7,
+"M",
+"Die Vorlage beschreibt das Muster, das Verzeichnis liefert die IDs."
+],
+[
+379.3,
+"L",
+"Und dann läuft für jede Kapazität dieselbe Folge von Schritten."
+],
+[
+381.2,
+"L",
+"Erst wird ermittelt, welche Kapazitäten dran sind."
+],
+[
+385.1,
+"L",
+"Dann wird das aktive Policy Set gelesen, damit man den aktuellen Stand kennt."
+],
+[
+387.8,
+"L",
+"Danach wird ein passendes Set wiederverwendet oder neu angelegt."
+],
+[
+392.1,
+"M",
+"Anschließend werden die Regeln aus Vorlage und Verzeichnis gebaut und vollständig geschrieben."
+],
+[
+395.4,
+"M",
+"Vollständig ist hier wichtig, denn beim Ersetzen werden vorhandene Regeln überschrieben und nicht zusammengeführt."
+],
+[
+406.0,
+"M",
+"Zum Schluss wird bei Bedarf aktiviert und das Ergebnis protokolliert, egal ob Erfolg oder Fehler."
+],
+[
+411.4,
+"L",
+"Bei Bedarf heißt: Ein Set, das schon aktiv ist, muss nach einer Änderung nicht erneut aktiviert werden."
+],
+[
+417.2,
+"M",
+"Richtig."
+],
+[
+418.2,
+"M",
+"Und daraus folgt ein Sicherheitshinweis."
+],
+[
+420.2,
+"M",
+"Wer das Policy Set bearbeiten darf, kann Regeln ändern, die bereits aktiv sind."
+],
+[
+426.1,
+"M",
+"Deshalb sollte der Schreibzugriff eingeschränkt sein."
+],
+[
+429.3,
+"L",
+"Welche Rechte braucht man sonst noch?"
+],
+[
+431.2,
+"M",
+"Zuerst muss die Mandanten-Einstellung Policies, mit dem Zusatz Preview, eingeschaltet sein."
+],
+[
+436.8,
+"M",
+"Die Identität für die Automatisierung braucht das Recht, Policy Sets anzulegen und zu ändern."
+],
+[
+442.4,
+"M",
+"Zum Aktivieren sind Rechte als Kapazitätsadministrator nötig und Lesezugriff auf das Set."
+],
+[
+447.4,
+"L",
+"Dann gibt es noch Grenzen."
+],
+[
+448.6,
+"L",
+"Pro Bedingung sind bis zu 50 Arbeitsbereichs-IDs möglich, längere Listen muss man aufteilen."
+],
+[
+456.2,
+"L",
+"Und insgesamt sind es höchstens 50 Regeln für diese Richtlinie auf Kapazitätsebene."
+],
+[
+461.4,
+"M",
+"Und eine Falle nennt der Beitrag auch."
+],
+[
+461.8,
+"M",
+"Wenn eine Liste leer ist, darf man die Bedingung für den Arbeitsbereich nicht einfach weglassen."
+],
+[
+470.9,
+"M",
+"Denk an die Und-Verknüpfung: Ohne diese Bedingung würde die Regel nicht mehr nach Arbeitsbereich einschränken."
+],
+[
+474.9,
+"L",
+"Und wie testet man das am besten?"
+],
+[
+477.4,
+"M",
+"Auf einer Testkapazität und mit einem Benutzer, der alle nötigen Rechte hat."
+],
+[
+481.5,
+"M",
+"Sonst hält man ein fehlendes Recht für eine Sperre durch die Policy."
+],
+[
+485.8,
+"M",
+"Bei der Automatisierung gilt außerdem: warten, bis asynchrone Vorgänge fertig sind, bevor der nächste Schritt startet."
+],
+[
+492.8,
+"L",
+"Und bitte vorher Bescheid sagen."
+],
+[
+494.9,
+"L",
+"Der Beitrag rät, die Einschränkungen und den Weg für Ausnahmen zu erklären, bevor die Regeln aktiv werden."
+],
+[
+500.4,
+"L",
+"Für die Umsetzung verweist Microsoft auf die Anleitung zur REST-API und auf neue Skills namens skills for fabric policies."
+],
+[
+509.5,
+"L",
+"Damit kommen wir zum Praxisteil und zurück zu Chris Webb."
+],
+[
+513.0,
+"L",
+"Der Beitrag ist vom 27. Dezember."
+],
+[
+515.6,
+"L",
+"Worum geht es?"
+],
+[
+516.7,
+"M",
+"Eine einzelne DAX-Abfrage kann mehrere EVALUATE-Anweisungen enthalten und liefert dann mehrere Ergebnistabellen zurück."
+],
+[
+521.9,
+"M",
+"Neu ist das nicht."
+],
+[
+524.4,
+"M",
+"Chris Webb vermutet, dass es schon so ist, seit es DAX gibt."
+],
+[
+527.4,
+"L",
+"Und warum hat das bisher kaum jemand beachtet?"
+],
+[
+530.4,
+"M",
+"Weil nur wenige Leute überhaupt DAX-Abfragen von Hand schreiben."
+],
+[
+532.3,
+"M",
+"Die meisten nutzen Daten über Power-BI-Berichte oder Excel."
+],
+[
+535.6,
+"M",
+"Aber inzwischen kann man sich mit KI-Unterstützung eigene Oberflächen für Power BI bauen, Stichwort Vibe Coding."
+],
+[
+543.1,
+"M",
+"Und dann entscheidet man selbst, welche Abfragen losgeschickt werden."
+],
+[
+546.0,
+"L",
+"Also genau das, was sonst der Bericht übernimmt."
+],
+[
+549.1,
+"L",
+"Und der Vorteil?"
+],
+[
+550.7,
+"M",
+"Zwei Ergebnisse aus einer Abfrage können manchmal günstiger sein als zwei einzelne Abfragen, gerechnet in Capacity Units, und auch effizienter."
+],
+[
+558.8,
+"M",
+"Die Betonung liegt auf manchmal."
+],
+[
+559.0,
+"M",
+"Eine allgemeine Regel ist das nicht."
+],
+[
+561.0,
+"L",
+"Im Beitrag gibt es dazu Messwerte aus DAX Studio, mit eingeschalteten Server Timings."
+],
+[
+563.0,
+"L",
+"Wie sehen die aus?"
+],
+[
+566.6,
+"M",
+"Das semantische Modell läuft im DirectQuery-Modus."
+],
+[
+569.1,
+"M",
+"Die Abfrage für die Matrix braucht 2,9 Sekunden und ebenso 2,9 Sekunden CPU-Zeit."
+],
+[
+573.8,
+"M",
+"Die Abfrage für das Säulendiagramm braucht 1 Sekunde und 1 Sekunde CPU-Zeit."
+],
+[
+577.4,
+"M",
+"Beide kommen mit je einer Abfrage an die Storage Engine aus."
+],
+[
+581.4,
+"L",
+"Einzeln sind das zusammen 3,9 Sekunden CPU-Zeit."
+],
+[
+585.0,
+"L",
+"Und wenn man beide EVALUATE-Anweisungen in eine Abfrage packt?"
+],
+[
+587.5,
+"M",
+"Dann kommen dieselben Daten zurück, in zwei Ergebnistabellen."
+],
+[
+592.5,
+"M",
+"Den Vergleich der Messwerte lest ihr am besten direkt im Beitrag nach."
+],
+[
+595.4,
+"M",
+"Uns lag für diese Folge nur ein Auszug vor, und der endet genau an dieser Stelle."
+],
+[
+599.2,
+"M",
+"Deshalb nennen wir hier keine Zahl."
+],
+[
+603.9,
+"L",
+"Was kann man trotzdem mitnehmen?"
+],
+[
+605.8,
+"M",
+"Wer eine eigene Anwendung auf einem semantischen Modell baut, sollte beide Wege messen: einmal getrennt und einmal zusammen."
+],
+[
+609.9,
+"M",
+"Interessant ist das vor allem, wenn mehrere Teile einer Seite dasselbe Measure und dieselben Felder verwenden, wie in diesem Beispiel."
+],
+[
+617.8,
+"L",
+"Und zwar mit dem eigenen Modell, denn ein einzelnes Beispiel lässt sich nicht einfach übertragen."
+],
+[
+623.2,
+"L",
+"Jetzt der kurze Blick über den Tellerrand."
+],
+[
+625.2,
+"L",
+"Im Databricks-Blog gab es drei Beiträge."
+],
+[
+628.5,
+"L",
+"Uns liegt davon jeweils nur der Anriss vor, deshalb sagen wir nur, worum es geht."
+],
+[
+632.0,
+"M",
+"Einer davon heißt Deconstructing Lakebase und ist vom 28. Dezember."
+],
+[
+637.2,
+"M",
+"Er beruht auf einem Vortrag von der Konferenz PGConf.EU 2026 und nimmt Databricks Lakebase auseinander."
+],
+[
+645.7,
+"M",
+"Wer mit Lakebase arbeitet, sollte ihn sich vormerken."
+],
+[
+648.6,
+"L",
+"Einen Tag später kam ein Kundenbeispiel."
+],
+[
+649.9,
+"L",
+"Eine Handelsfirma, die auf eigene Rechnung handelt, nutzt Dashboards als wichtigstes Mittel, um den Überblick zu behalten, Minute für Minute."
+],
+[
+658.9,
+"L",
+"Laut Überschrift laufen diese Echtzeit-Dashboards auf 100-mal mehr Daten."
+],
+[
+663.2,
+"L",
+"Das ist eine Angabe des Anbieters."
+],
+[
+665.3,
+"M",
+"Und vom 23. Dezember gibt es einen Beitrag zu Gesprächen von Mina Alaghband, Field Chief Customer Officer bei Databricks."
+],
+[
+673.4,
+"M",
+"Die Überschrift spricht von der Lücke zwischen Raketen und Wirklichkeit."
+],
+[
+678.6,
+"M",
+"Die Beiträge findet ihr alle im Databricks-Blog."
+],
+[
+681.2,
+"M",
+"Bleibt unsere letzte Rubrik: Das solltest du diese Woche ausprobieren!"
+],
+[
+685.6,
+"M",
+"Wenn du Fabric-Kapazitäten verwaltest, nutze die ruhigen Tage für eine Liste."
+],
+[
+690.9,
+"M",
+"Welche Arbeitsbereiche gibt es, wer ist verantwortlich, und welche Item-Typen werden dort wirklich gebraucht?"
+],
+[
+695.9,
+"M",
+"Mit dieser Liste kannst du dann auf einer Testkapazität die ersten zwei Regeln prüfen."
+],
+[
+701.1,
+"L",
+"Und wenn du lieber mit DAX arbeitest: Öffne DAX Studio, schalte die Server Timings ein und schreibe zwei EVALUATE-Anweisungen in eine Abfrage."
+],
+[
+710.9,
+"L",
+"Vergleiche das mit den beiden einzelnen Abfragen und schau dir Dauer, CPU-Zeit und die Abfragen an die Storage Engine an."
+],
+[
+719.5,
+"M",
+"Das war die Kalenderwoche 53 und damit unser Jahr 2026."
+],
+[
+724.5,
+"M",
+"Danke, dass ihr dabei wart, und kommt gut ins neue Jahr!"
+],
+[
+727.8,
+"L",
+"Danke fürs Zuhören beim Daten-Update."
+],
+[
+730.4,
+"L",
+"Wenn euch die Folge gefallen hat, empfehlt sie gern weiter."
+],
+[
+733.8,
+"L",
+"Bis zum nächsten Mal!"
+]
+]
+}
