@@ -280,7 +280,7 @@ def spieler(p, f, w=""):
     return f"""<div class="spieler" data-folge="{f["id"]}" data-titel="{e(f["titel"])}" data-url="{f["url"]}" data-sendung="{e(p["sendung"])}" data-dauer="{sekunden(f["dauer"])}" data-welle="{f.get("welle", "")}" data-kapitel="{kapitel}">
 <audio controls preload="none" src="{w}audio/{e(f["datei"])}" data-datei="{e(f["datei"])}" aria-label="{T("Folge KW {} anhören").format(f["kw"])}"></audio>
 <p class="audio-fehler" hidden>{T("Das Audio konnte nicht geladen werden. Bitte lade die Seite neu.")}</p>
-<p class="ki">{e(p["stimmen"])}{" This episode is in German." if f["deutscher_ton"] else ""}{f' <a href="{w}unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else ""} <a href="{w}{p["id"]}/feed.xml">{T("RSS-Feed")}</a>{f' <a href="{w}fristen.html">{T("Fristenkalender")}</a>' if p["id"] == "power-bi" else ""}{werkstatt.themenlink(p["sendung"], lies_angaben().get("email", ""))}</p>
+<p class="ki">{e(p["stimmen"])}{" This episode is in German." if f["deutscher_ton"] else ""}{f' <a href="{w}unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else ""} <a href="{w}fragen.html">{T("Frag die Folgen")}</a> <a href="{w}{p["id"]}/feed.xml">{T("RSS-Feed")}</a>{f' <a href="{w}fristen.html">{T("Fristenkalender")}</a>' if p["id"] == "power-bi" else ""}{werkstatt.themenlink(p["sendung"], lies_angaben().get("email", ""))}</p>
 </div>"""
 
 
@@ -342,7 +342,7 @@ def projektseite(p, kategorien, projekte):
     rechts = ""
     inhalt = sprache.seite(p["id"]) if (Q / "seiten" / f"{p['id']}.html").exists() else ""
     # Eine Inhaltsdatei kann das Motiv in der Bühne durch etwas Eigenes ersetzen
-    inhalt = schichten.einsetzen(inhalt).replace("{{podcast-hilfe}}", (f'<br><a href="unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else "") + f' <a href="weltlage/feed.xml">{T("RSS-Feed")}</a>' + werkstatt.themenlink("Weltlage", lies_angaben().get("email", "")))
+    inhalt = schichten.einsetzen(inhalt).replace("{{podcast-hilfe}}", (f'<br><a href="unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else "") + f' <a href="fragen.html">{T("Frag die Folgen")}</a> <a href="weltlage/feed.xml">{T("RSS-Feed")}</a>' + werkstatt.themenlink("Weltlage", lies_angaben().get("email", "")))
     inhalt = fristen.einsetzen(inhalt, projekte, ADRESSE)
     if "{{email}}" in inhalt:
         inhalt = angaben_einsetzen(inhalt, lies_angaben())
@@ -412,7 +412,7 @@ def dienst():
 
 
 def feste_seiten():
-    return {n: x for n, x in FEST.items() if (n != "fragen" or sprache.IST == "de") and (n != "unterstuetzen" or paypal()) and (n != "mitmachen" or dienst())}
+    return {n: x for n, x in FEST.items() if (n != "unterstuetzen" or paypal()) and (n != "mitmachen" or dienst())}
 
 
 def angaben_einsetzen(inhalt, angaben):
@@ -516,11 +516,12 @@ def baue():
     for k in werkstatt.deck()["karten"]:
         titel = f"{werkstatt.platzname(k['platz'])}: KI-Werkstatt"
         schreibe(f"deck/{k['platz']}.html", titel, k["name"], werkstatt.deckseite(k), klasse="seite-deck einseitig", vorschau=linkvorschau(f"deck/{k['platz']}.html", titel, k["name"], "deck/" + k["platz"]))
+    titel, text = f"{werkstatt.s(saetze['fragen']['titel'])}: {T('Bausatz')}", T("Drei Fragen beantworten, Prompt mitnehmen. Dazu, was „{}“ gekostet hat und was schiefging.").format(T("Frag die Folgen"))
+    schreibe("bausatz/fragen.html", titel, text, werkstatt.bausatz({"id": "fragen", "titel": T("Frag die Folgen")}, saetze["fragen"]), ["bausatz"], "", "seite-bausatz einseitig", linkvorschau("bausatz/fragen.html", titel, text))
     werkstatt.feeds(projekte, ADRESSE, angaben)
     fristen.schreibe(ZIEL, ADRESSE)
     sprache.skripte(ZIEL)
-    if sprache.IST == "de":
-        (ZIEL / "js/stellen.js").write_text(stellen.daten(), encoding="utf-8", newline="\n")
+    (ZIEL / "js" / ("" if sprache.IST == "de" else "en") / "stellen.js").write_text(stellen.daten(), encoding="utf-8", newline="\n")
     (ZIEL / "js" / ("" if sprache.IST == "de" else "en") / "suchdaten.js").write_text(suchdaten(projekte), encoding="utf-8", newline="\n")
 
     print(f"{sprache.IST}: {len(feste_seiten())} feste Seiten, {len(projekte)} Projekte, {len(soll)} Folgen gebaut.")

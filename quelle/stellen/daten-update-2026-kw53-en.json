@@ -11,32 +11,32 @@
 "It's week 53, and this is our last episode of 2026."
 ],
 [
-17.1,
+19.4,
 "L",
 "I'm Lena, and Max is here with me."
 ],
 [
-19.4,
+22.0,
 "M",
 "Hello everyone!"
 ],
 [
-21.9,
+23.2,
 "M",
 "It's that quiet time between Christmas and New Year, and you can tell from the blogs."
 ],
 [
-23.2,
+28.4,
 "M",
 "Our sources published only five posts this week."
 ],
 [
-28.4,
+31.3,
 "M",
 "So this episode is a bit shorter, and we're taking more time for two topics."
 ],
 [
-35.7,
+35.8,
 "L",
 "The first topic is Fabric policies."
 ],
@@ -51,7 +51,7 @@
 "Microsoft's blog post is now back on the Fabric blog, dated December 28. No new features have been added, but the post is a good guide to planning."
 ],
 [
-50.2,
+49.6,
 "L",
 "So today we'll go through it step by step."
 ],
@@ -61,7 +61,7 @@
 "The second topic comes from Chris Webb."
 ],
 [
-54.4,
+54.5,
 "M",
 "It's about DAX queries that return several results at once, and about when that can save capacity."
 ],
@@ -86,7 +86,7 @@
 "We didn't find any new post on the Power BI blog this week."
 ],
 [
-72.0,
+71.1,
 "L",
 "So let's use the time for some basics: what actually happens when a report fetches its data?"
 ],
@@ -96,7 +96,7 @@
 "Chris Webb describes that at the start of the post."
 ],
 [
-80.5,
+80.6,
 "M",
 "A Power BI report generates a separate DAX query for each visual."
 ],
@@ -116,7 +116,7 @@
 "Yes, the example in the post is a report with two visuals, a matrix and a column chart."
 ],
 [
-94.8,
+97.1,
 "M",
 "The matrix shows the Sales Amount measure by calendar year and by customer occupation."
 ],
@@ -136,22 +136,22 @@
 "Don't they partly show the same thing, then?"
 ],
 [
-112.8,
+113.2,
 "M",
 "No, and Chris Webb points that out too."
 ],
 [
-115.4,
+115.5,
 "M",
 "There's no overlap in the data they display."
 ],
 [
-117.4,
+117.8,
 "M",
 "The matrix has the values per year and occupation, plus a total for each year and a grand total."
 ],
 [
-123.8,
+123.9,
 "M",
 "The chart has the values per occupation across all years."
 ],
@@ -171,12 +171,12 @@
 "Now to Microsoft Fabric and to policies, which are available in preview."
 ],
 [
-143.6,
+140.7,
 "L",
 "Max, what problem are they meant to solve?"
 ],
 [
-144.3,
+143.6,
 "M",
 "In Fabric, data teams and business users work on one shared platform."
 ],
@@ -211,37 +211,37 @@
 "Four of them."
 ],
 [
-167.9,
+168.0,
 "M",
 "First, you can assess new features before everyone uses them, and start with the teams best suited to that."
 ],
 [
-173.3,
+170.4,
 "M",
 "Second, you can define where experiments happen."
 ],
 [
-178.1,
+173.4,
 "M",
 "That way, tests don't compete with important production workloads for capacity units."
 ],
 [
-180.2,
+178.2,
 "L",
 "Third, it's about reuse."
 ],
 [
-183.1,
+180.2,
 "L",
 "If it's clear where data is prepared and published, teams can build on shared results instead of making copies."
 ],
 [
-189.4,
+186.4,
 "L",
 "And fourth, administration becomes repeatable, because ownership and rule patterns are agreed early."
 ],
 [
-194.9,
+192.5,
 "M",
 "There's a practical piece of advice that goes with it: agree on who owns the workspaces and on the approved item types before you write your first rule."
 ],
@@ -251,27 +251,27 @@
 "Good, on to the technical side."
 ],
 [
-205.2,
+202.8,
 "L",
 "What is a policy set?"
 ],
 [
-208.2,
+205.2,
 "M",
 "A policy set is itself an item in Fabric."
 ],
 [
-209.6,
+208.2,
 "M",
 "It holds the rules."
 ],
 [
-213.2,
+209.7,
 "M",
 "When you activate it on a capacity, they apply to that capacity."
 ],
 [
-215.9,
+213.3,
 "M",
 "The policy is called Allow item creation, and it has three settings."
 ],
@@ -281,42 +281,42 @@
 "Allow all permits everything the policy covers, as long as the existing permissions and settings allow it."
 ],
 [
-226.3,
+223.6,
 "L",
 "Blocked stops everything the policy covers."
 ],
 [
-228.6,
+226.4,
 "M",
 "And Advanced is the option in between."
 ],
 [
-231.1,
+228.6,
 "M",
 "Only what matches an allow rule is permitted."
 ],
 [
-233.9,
+231.1,
 "M",
 "If no rule matches, creation is blocked."
 ],
 [
-237.1,
+234.0,
 "L",
 "How are several rules and conditions combined?"
 ],
 [
-238.9,
+237.1,
 "M",
 "Between rules, it's an or."
 ],
 [
-241.3,
+239.0,
 "M",
 "It's enough if one rule matches completely."
 ],
 [
-243.3,
+241.4,
 "M",
 "Within a rule, it's an and, so all conditions have to be met."
 ],
@@ -326,17 +326,17 @@
 "And within a condition, there's AnyOf."
 ],
 [
-248.2,
+248.3,
 "M",
 "There, one match from the list is enough, for example one workspace out of several."
 ],
 [
-253.0,
+253.1,
 "L",
 "It's also important what policies don't do."
 ],
 [
-255.9,
+256.0,
 "L",
 "They don't give anyone access to a workspace."
 ],
@@ -346,7 +346,7 @@
 "And they don't override the setting that controls whether users can create Fabric items in the first place."
 ],
 [
-265.7,
+265.8,
 "M",
 "Exactly."
 ],
@@ -366,12 +366,12 @@
 "It wants to support two kinds of work."
 ],
 [
-284.1,
+284.2,
 "L",
 "In engineering, data engineers ingest, transform and publish data in designated workspaces."
 ],
 [
-290.6,
+290.7,
 "L",
 "In business automation, approved teams create Activator items and Fabric data agents, also in workspaces of their own."
 ],
@@ -381,12 +381,12 @@
 "Two allow rules per capacity are enough for that, one for each group."
 ],
 [
-301.7,
+303.2,
 "M",
 "And this is the result: an approved engineering item can be created in the engineering workspace, but not in business automation."
 ],
 [
-311.4,
+311.5,
 "M",
 "For Activator and data agents, it's the other way round."
 ],
@@ -396,12 +396,12 @@
 "And what about everything else, a warehouse for example?"
 ],
 [
-318.3,
+318.4,
 "M",
 "In this example, the warehouse isn't in either of the two rules."
 ],
 [
-321.9,
+322.0,
 "M",
 "So it's blocked everywhere."
 ],
@@ -411,12 +411,12 @@
 "And in a workspace that's on neither of the two lists, all the item types from the example are blocked."
 ],
 [
-329.8,
+329.9,
 "L",
 "That can come as a surprise in daily work."
 ],
 [
-332.3,
+334.2,
 "L",
 "So if you create a new workspace, you have to remember to add it to the list."
 ],
@@ -431,92 +431,92 @@
 "The inventory and the affected rules have to be updated when workspaces are created or reassigned."
 ],
 [
-346.1,
+346.2,
 "L",
 "With 100 capacities, nobody wants to maintain that by hand."
 ],
 [
-351.6,
+349.7,
 "L",
 "What does the automation look like?"
 ],
 [
-353.7,
+351.7,
 "M",
 "Two things are kept in source control: the template with the two rules, and an inventory of which workspaces on which capacity belong to which group."
 ],
 [
-364.3,
+360.4,
 "M",
 "The template describes the pattern, the inventory supplies the IDs."
 ],
 [
-367.7,
+364.3,
 "L",
 "And then the same sequence of steps runs for each capacity."
 ],
 [
-370.9,
+367.8,
 "L",
 "First, you determine which capacities are included."
 ],
 [
-375.3,
+371.3,
 "L",
 "Then the active policy set is read, so you know the current state."
 ],
 [
-379.6,
+375.3,
 "L",
 "After that, a suitable set is reused or a new one is created."
 ],
 [
-383.9,
+379.6,
 "M",
 "Next, the rules are built from the template and the inventory, and written in full."
 ],
 [
-390.0,
+384.0,
 "M",
 "In full matters here, because replacing rules overwrites the existing ones instead of merging them."
 ],
 [
-395.5,
+390.0,
 "M",
 "Finally, the set is activated if needed and the outcome is recorded, whether it succeeded or failed."
 ],
 [
-401.4,
+395.5,
 "L",
 "If needed means: a set that's already active doesn't have to be reactivated after a change."
 ],
 [
-402.9,
+401.4,
 "M",
 "Right."
 ],
 [
-405.6,
+403.0,
 "M",
 "And that leads to a security note."
 ],
 [
-411.2,
+405.6,
 "M",
 "Anyone who can edit the policy set can change rules that are already active."
 ],
 [
-414.4,
+411.2,
 "M",
 "That's why write access should be restricted."
 ],
 [
-416.7,
+414.4,
 "L",
 "What other permissions do you need?"
 ],
 [
-416.9,
+416.7,
 "M",
 "First, the tenant setting called Policies, labelled preview, has to be on."
 ],
@@ -526,7 +526,7 @@
 "The identity used for automation needs permission to create and update policy sets."
 ],
 [
-427.6,
+428.0,
 "M",
 "To activate them, you need capacity administrator privileges and read access to the set."
 ],
@@ -536,12 +536,12 @@
 "Then there are limits."
 ],
 [
-435.2,
+435.4,
 "L",
 "Up to 50 workspace IDs are possible per condition, so longer lists have to be split."
 ],
 [
-441.7,
+441.8,
 "L",
 "And in total, there can be no more than 50 rules for this policy at capacity level."
 ],
@@ -571,12 +571,12 @@
 "On a test capacity, and with a user who has all the necessary permissions."
 ],
 [
-465.5,
+468.7,
 "M",
 "Otherwise you might mistake a missing permission for a policy block."
 ],
 [
-472.5,
+472.8,
 "M",
 "And for the automation: wait until asynchronous operations have finished before starting the next step."
 ],
@@ -586,7 +586,7 @@
 "And please tell people beforehand."
 ],
 [
-479.4,
+481.2,
 "L",
 "The post advises explaining the restrictions and the process for exceptions before the rules go live."
 ],
@@ -621,7 +621,7 @@
 "Chris Webb suspects it's been that way since DAX was invented."
 ],
 [
-514.8,
+514.9,
 "L",
 "And why has hardly anyone paid attention to it until now?"
 ],
@@ -631,112 +631,112 @@
 "Because only a few people write DAX queries by hand at all."
 ],
 [
-521.6,
+522.6,
 "M",
 "Most use data through Power BI reports or Excel."
 ],
 [
-522.6,
+526.3,
 "M",
 "But now you can build your own front ends for Power BI with the help of AI, known as vibe coding."
 ],
 [
-531.1,
+532.9,
 "M",
 "And then you decide yourself which queries are sent."
 ],
 [
-532.9,
+535.5,
 "L",
 "So exactly what the report normally does for you."
 ],
 [
-535.5,
+538.5,
 "L",
 "And the benefit?"
 ],
 [
-538.5,
+540.0,
 "M",
 "Two results from one query can sometimes be cheaper than two separate queries, in terms of capacity units, and more efficient too."
 ],
 [
-545.7,
+547.4,
 "M",
 "The emphasis is on sometimes."
 ],
 [
-547.4,
+551.0,
 "M",
 "It's not a general rule."
 ],
 [
-551.0,
+553.6,
 "L",
 "The post has measurements from DAX Studio, with Server Timings switched on."
 ],
 [
-553.7,
+555.3,
 "L",
 "What do they look like?"
 ],
 [
-555.3,
+557.0,
 "M",
 "The semantic model runs in DirectQuery mode."
 ],
 [
-557.0,
+559.9,
 "M",
 "The query for the matrix takes 2.9 seconds, and also 2.9 seconds of CPU time."
 ],
 [
-559.9,
+565.8,
 "M",
 "The query for the column chart takes 1 second, and 1 second of CPU time."
 ],
 [
-565.8,
+570.4,
 "M",
 "Each of them needs just a single storage engine query."
 ],
 [
-570.4,
+573.5,
 "L",
 "Separately, that adds up to 3.9 seconds of CPU time."
 ],
 [
-573.4,
+577.2,
 "L",
 "And if you put both EVALUATE statements into one query?"
 ],
 [
-577.2,
+580.5,
 "M",
 "Then the same data comes back, in two result tables."
 ],
 [
-580.4,
+583.7,
 "M",
 "For the comparison of the timings, it's best to read the post itself."
 ],
 [
-585.6,
+587.5,
 "M",
 "We only had an excerpt for this episode, and it ends at exactly this point."
 ],
 [
-589.8,
+592.2,
 "M",
 "So we won't give a number here."
 ],
 [
-592.2,
+594.0,
 "L",
 "What can we take away from it anyway?"
 ],
 [
-593.9,
+596.2,
 "M",
 "If you're building your own application on top of a semantic model, measure both ways: once separately and once together."
 ],
@@ -746,7 +746,7 @@
 "It's especially interesting when several parts of a page use the same measure and the same fields, as in this example."
 ],
 [
-609.6,
+609.7,
 "L",
 "And do it with your own model, because you can't simply transfer a single example."
 ],
@@ -761,7 +761,7 @@
 "There were three posts on the Databricks blog."
 ],
 [
-620.0,
+619.9,
 "L",
 "We only have the teaser for each of them, so we'll just say what they're about."
 ],
@@ -786,7 +786,7 @@
 "A proprietary trading firm uses dashboards as its main way to keep track of things, minute by minute."
 ],
 [
-646.7,
+646.8,
 "L",
 "According to the headline, these real-time dashboards run on 100 times more data."
 ],
@@ -796,7 +796,7 @@
 "That's a vendor claim."
 ],
 [
-653.7,
+653.8,
 "M",
 "And from December 23, there's a post about conversations held by Mina Alaghband, Field Chief Customer Officer at Databricks."
 ],
@@ -836,17 +836,17 @@
 "And if you prefer working with DAX: open DAX Studio, switch on Server Timings and write two EVALUATE statements in one query."
 ],
 [
-692.8,
+693.0,
 "L",
 "Compare that with the two separate queries, and look at duration, CPU time and the storage engine queries."
 ],
 [
-699.6,
+699.7,
 "M",
 "That was week 53, and with it our year 2026."
 ],
 [
-701.3,
+704.0,
 "M",
 "Thanks for being with us, and have a great start to the new year!"
 ],
@@ -861,7 +861,7 @@
 "If you enjoyed the episode, feel free to recommend it."
 ],
 [
-711.9,
+712.1,
 "L",
 "Until next time!"
 ]

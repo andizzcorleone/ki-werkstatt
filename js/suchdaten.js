@@ -151,6 +151,12 @@ window.SUCHDATEN = [
 "u": "bausatz/fristen.html"
 },
 {
+"a": "Bausatz",
+"t": "Deine eigene Tonsuche",
+"x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
+"u": "bausatz/fragen.html"
+},
+{
 "a": "Frist",
 "t": "Eigenständiger Copilot in Power BI",
 "x": "15. Januar 2027. Der Copilot auf der Startseite, in Teams und in der mobilen App entfällt, ebenso der Copilot in Arbeitsbereichs-Apps. Der Copilot im Bericht bleibt.",

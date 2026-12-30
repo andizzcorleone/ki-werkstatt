@@ -42,7 +42,7 @@ def s(paar):
 
 def bausaetze(projekte):
     d = lies("bausatz.json")
-    fehlt = {p["id"] for p in projekte if not p.get("archiv")} ^ set(d)
+    fehlt = ({p["id"] for p in projekte if not p.get("archiv")} | {"fragen"}) ^ set(d)   # „Frag die Folgen“ gehört zu beiden Podcasts und ist kein eigenes Projekt
     if fehlt:
         sys.exit("bausatz.json und projekte.json passen nicht zusammen: " + ", ".join(sorted(fehlt)))
     for i, b in d.items():

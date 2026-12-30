@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-wurzel="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#17312f">
+<meta name="description" content="Answer three questions, take the prompt. Plus what “Ask the episodes” cost and what went wrong.">
+<title>Your own audio search: Kit</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="KI-Werkstatt">
+<meta property="og:title" content="Your own audio search: Kit">
+<meta property="og:description" content="Answer three questions, take the prompt. Plus what “Ask the episodes” cost and what went wrong.">
+<meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/en/bausatz/fragen.html">
+<meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KI-Werkstatt: Built with AI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://andizzcorleone.github.io/ki-werkstatt/bausatz/fragen.html">
+<link rel="alternate" hreflang="en" href="https://andizzcorleone.github.io/ki-werkstatt/en/bausatz/fragen.html">
+<link rel="alternate" hreflang="x-default" href="https://andizzcorleone.github.io/ki-werkstatt/bausatz/fragen.html">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/stil.css?v=7e608613">
+<link rel="preload" as="image" href="../../bilder/filz.webp" type="image/webp">
+<link rel="preload" as="image" href="../../bilder/leinen.webp" type="image/webp">
+<script src="../../js/thema.js?v=09e20350"></script>
+<script src="../../js/uebergang.js?v=5716357e"></script>
+</head>
+<body class="seite-bausatz einseitig">
+<a class="sprung" href="#inhalt">Skip to content</a>
+<header class="kopf">
+  <a class="marke" href="../index.html" aria-label="KI-Werkstatt, to the home page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>KI-Werkstatt</span></a>
+  <nav aria-label="Pages">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Home</span></a>
+    <a href="../allgemein.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 2.600 4 5.500 4 8.500s-1 5.900-4 8.500c-3-2.600-4-5.500-4-8.500s1-5.900 4-8.500z"/></svg><span>General</span></a>
+    <a href="../power-bi-projekte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.500h16M6 17v-5M12 17V4.500M18 17V9"/></svg><span>Power BI</span></a>
+    <a href="../ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>About me</span></a>
+  </nav>
+  <p class="sprachwahl" id="sprachwahl"><a href="../../bausatz/fragen.html" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a><b>EN</b></p>
+  <button type="button" class="themaknopf" id="themaknopf" aria-label="Dark appearance" title="Dark appearance" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mond" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/><g class="sonne"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></g></svg></button>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search</span></button>
+</header>
+<main id="inhalt">
+<section class="werkstueck" aria-label="Kit">
+<form class="papier bs-fragen" id="bausatz" data-vorlage="Build a single HTML page that lets me search {ton}. It is {menge}. {text}
+
+- Store the text of every sentence and the second it starts.
+- Search only in the browser, without a server and without a language model.
+- Reduce words to their stem, catch typos and skip filler words.
+- Merge hits that are close together into one passage.
+- One click plays exactly that passage, one button plays all passages in a row.
+- If there is no hit, say so. Don&#x27;t make up an answer.
+
+Finally, check 20 random sentences: does the audio really start there?" autocomplete="off">
+<p class="zurueck"><a href="../fragen.html"><span aria-hidden="true">←</span> Ask the episodes</a></p>
+<h1>Your own audio search</h1>
+<p class="lead">Three answers, then you take the prompt with you. Your input stays in the browser.</p>
+<label class="bs-text"><b>What do you want to search?</b><input name="ton" maxlength="60" value="recordings of my talks" autocomplete="off"></label>
+<fieldset><legend>How much audio is it?</legend><div class="wahl"><label><input type="radio" name="menge" value="about one hour of audio" checked><span>One hour</span></label><label><input type="radio" name="menge" value="about ten hours of audio"><span>Ten hours</span></label></div></fieldset>
+<fieldset><legend>Do you have the text already?</legend><div class="wahl"><label><input type="radio" name="text" value="There is no text yet. First suggest a transcription that runs on my computer." checked><span>No</span></label><label><input type="radio" name="text" value="I already have the text, only the time marks per sentence are missing."><span>Yes</span></label></div></fieldset>
+</form>
+<div class="papier bs-ergebnis">
+<h2>Your prompt</h2>
+<pre id="prompt" tabindex="0">Build a single HTML page that lets me search recordings of my talks. It is about one hour of audio. There is no text yet. First suggest a transcription that runs on my computer.
+
+- Store the text of every sentence and the second it starts.
+- Search only in the browser, without a server and without a language model.
+- Reduce words to their stem, catch typos and skip filler words.
+- Merge hits that are close together into one passage.
+- One click plays exactly that passage, one button plays all passages in a row.
+- If there is no hit, say so. Don&#x27;t make up an answer.
+
+Finally, check 20 random sentences: does the audio really start there?</pre>
+<p class="bs-knoepfe"><button type="button" class="haupt" id="kopieren" hidden>Copy prompt</button> <span id="bs-meldung" role="status">For ChatGPT, Claude, Gemini and others.</span></p>
+<h3>How to tell if it works</h3>
+<ol><li>Listen to five hits. Does the audio start at the beginning of the sentence?</li><li>Search for something nobody said. Nothing should show up.</li></ol>
+<p class="bs-dank" id="bs-dank" hidden>Did it help? <a href="../community-deck.html">Add your card to the deck</a></p>
+</div>
+<div class="zettel">
+<h2>Receipt</h2>
+<p class="zettel-stand">Ask the episodes<br>December 2026</p>
+<dl>
+<div><dt>Programming</dt><dd>in the Claude plan, not measured</dd></div>
+<div><dt>Time marks per episode</dt><dd>about $0.03</dd></div>
+<div><dt>Language model for the search</dt><dd>none</dd></div>
+<div class="summe"><dt>Cost per question</dt><dd>€0</dd></div>
+</dl>
+<h3>What went wrong</h3>
+<p>The first attempt estimated sentence starts from text length. One in four samples was off by a sentence.</p>
+<h3>What I learned</h3>
+<p>Not every question needs a chatbot. Often it is enough to find the right spot.</p>
+</div>
+</section>
+</main>
+<footer class="fuss">
+  <p>A personal project. Texts, voices and card art are made with AI tools.</p>
+  <p><a href="../community-deck.html">Community deck</a> <a href="../unterstuetzen.html">Support</a> <a href="../impressum.html">Legal notice</a> <a href="../datenschutz.html">Privacy</a></p>
+</footer>
+<script src="../../js/en/suche.js?v=9a9fdc6a"></script>
+<script src="../../js/en/weiter.js?v=df67d36b"></script>
+<script src="../../js/sprache.js?v=80ec21d3"></script>
+<script src="../../js/en/bausatz.js?v=235d62ef"></script>
+</body>
+</html>

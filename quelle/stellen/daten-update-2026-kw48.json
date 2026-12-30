@@ -1,37 +1,37 @@
 {
 "saetze": [
 [
-5.3,
+5.5,
 "L",
 "Hallo und herzlich willkommen zum Daten-Update für die Kalenderwoche 48 im November 2026!"
 ],
 [
-10.5,
+15.0,
 "L",
 "Ich bin Lena, und neben mir sitzt wie immer Max."
 ],
 [
-13.3,
+19.8,
 "L",
 "Wir schauen heute auf eine vollgepackte Woche zurück, denn die Microsoft Ignite hat die Datenwelt mit echten Paukenschlägen durchgeschüttelt."
 ],
 [
-22.4,
+22.5,
 "M",
 "Hi Lena, hallo an alle da draußen!"
 ],
 [
-23.5,
+30.5,
 "M",
 "Ich habe selten eine Ignite erlebt, die so viele grundlegende Weichenstellungen für uns Entwickler und Architekten im Gepäck hatte."
 ],
 [
-31.1,
+31.6,
 "M",
 "Man merkt richtig, wie Microsoft die Plattformen Power BI, Fabric und Azure immer enger zusammenschweißt."
 ],
 [
-37.2,
+37.8,
 "M",
 "Wir haben eine Menge handfeste Neuigkeiten auf dem Tisch."
 ],
@@ -56,22 +56,22 @@
 "Und drittens zieht mit Fabric HorizonDB ein vollwertiges, serverloses PostgreSQL für operative und analytische Workloads direkt in Fabric ein."
 ],
 [
-72.4,
+70.4,
 "M",
 "Dazu kommen gravierende Änderungen bei den Copilot-Lizenzen und Tenant-Einstellungen sowie spannende Praxis-Tipps zu DAX."
 ],
 [
-79.4,
+72.4,
 "M",
 "Lasst uns direkt einsteigen, Lena."
 ],
 [
-80.4,
+79.4,
 "M",
 "Wo fangen wir an?"
 ],
 [
-82.0,
+82.2,
 "L",
 "Starten wir bei Power BI."
 ],
@@ -86,7 +86,7 @@
 "Bisher haben wir in Power BI Desktop vor allem Berichte gebaut."
 ],
 [
-95.3,
+96.3,
 "L",
 "Jetzt können wir ein veröffentlichtes Semantic Model als Basis nehmen und daraus mithilfe natürlicher Sprache und eines KI-Agenten eine echte Anwendung generieren lassen."
 ],
@@ -106,37 +106,37 @@
 "Bei Fabric Apps, die dahinterstecken, geht es um mehr: Sie unterstützen Benutzereingaben, können geteilte Zustände speichern und operative Arbeitsabläufe abbilden."
 ],
 [
-123.2,
+123.3,
 "M",
 "Denk an Planungsszenarien, wo Teams Zielwerte direkt eingeben, kommentieren und freigeben."
 ],
 [
-128.7,
+128.8,
 "M",
 "Und das Ganze basiert direkt auf den zertifizierten semantischen Modellen, denen das Unternehmen ohnehin schon vertraut."
 ],
 [
-133.9,
+134.4,
 "L",
 "Genau."
 ],
 [
-134.4,
+134.9,
 "L",
 "Du kannst die generierte App über einen Design-Bereich und direkte Bearbeitungen anpassen, lokal in der Vorschau ansehen und dann nach Microsoft Fabric veröffentlichen."
 ],
 [
-144.3,
+144.6,
 "L",
 "Für die Optik gibt es neue Fabric Visuals, die ein einheitliches Design bei Typografie, Farben und Abständen mitbringen."
 ],
 [
-151.5,
+152.1,
 "L",
 "Sie unterstützen sofort Kreuzfilterung, Quickinfos und Barrierefreiheit mit Screenreadern."
 ],
 [
-154.4,
+157.6,
 "L",
 "Und wichtig für die Lizenzierung: Das Feature ist nicht nur für Fabric-Kapazitäten gedacht, sondern kommt in den nächsten Wochen für Power BI Pro und später auch für Premium Per User."
 ],
@@ -161,7 +161,7 @@
 "Das ist eine offene semantische Schicht, die auf dem Standard Apache Ossie aufbaut, der sich aktuell im Incubator-Status befindet."
 ],
 [
-189.1,
+186.6,
 "L",
 "Richtig."
 ],
@@ -171,22 +171,22 @@
 "Damit trennt Microsoft die Geschäftsdefinitionen von der eigentlichen Rechenengine."
 ],
 [
-194.7,
+195.0,
 "L",
 "Man definiert Kennzahlen und Metriken einmal zentral im OneLake in einem offenen Format."
 ],
 [
-200.0,
+200.5,
 "L",
 "Die Measures können weiterhin in DAX formuliert werden, sodass auch komplexe Vorjahresvergleiche oder rollierende Durchschnitte erhalten bleiben."
 ],
 [
-208.6,
+209.0,
 "L",
 "Aber diese Kennzahlen sind dann nicht mehr nur in Power BI nutzbar, sondern perspektivisch über Apache Ossie auch auf Plattformen wie Snowflake."
 ],
 [
-217.9,
+218.0,
 "M",
 "Chris Webb hat dazu auf seinem Blog schon ein tolles Experiment gezeigt."
 ],
@@ -206,7 +206,7 @@
 "Bisherige Composite Models hatten oft Performance-Engpässe, weil das physische Modell zum Flaschenhals wurde."
 ],
 [
-243.7,
+240.0,
 "M",
 "Semantic Views trennen die Modellierungslogik viel eleganter ab."
 ],
@@ -216,52 +216,52 @@
 "Ein weiteres kritisches Thema im November-Feature-Summary von Power BI betrifft Microsoft Copilot."
 ],
 [
-253.4,
+250.6,
 "L",
 "Hier rollt eine echte Konsolidierungswelle an."
 ],
 [
-256.9,
+253.4,
 "L",
 "Microsoft stellt die eigenständigen Power-BI-Copilot-Erlebnisse im Web, in Microsoft Teams und auf Mobilgeräten zum Ende Januar 2027 ein."
 ],
 [
-265.3,
+263.7,
 "L",
 "Stattdessen wird alles im zentralen Microsoft Copilot gebündelt."
 ],
 [
-267.5,
+267.6,
 "M",
 "Genau, und Administratoren müssen jetzt ganz genau hinhören: Am 8. Dezember 2026 ändert sich die Standardeinstellung im Fabric Admin Portal."
 ],
 [
-279.3,
+275.9,
 "M",
 "Der Schalter für Microsoft Copilot wird standardmäßig auf Ein gesetzt, während das alte, eigenständige Power BI Copilot standardmäßig auf Aus geschaltet wird."
 ],
 [
-284.7,
+284.8,
 "M",
 "Bestehende Admin-Konfigurationen bleiben zwar erhalten, aber wer bisher auf den Standard vertraut hat, sollte diesen Tenant-Schalter vor dem 8. Dezember dringend überprüfen."
 ],
 [
-298.1,
+292.4,
 "L",
 "Hinzu kommt, dass der app-bezogene Copilot in den Power BI Workspace Apps im Januar 2027 komplett entfernt wird."
 ],
 [
-307.9,
+301.4,
 "L",
 "Berichts-Copilot in Power BI Desktop und im Power BI Service bleibt aber natürlich erhalten."
 ],
 [
-309.2,
+308.0,
 "L",
 "Positiv ist: Nutzer mit einfacher Copilot-Basislizenz können über Fabric IQ Berichte abfragen und semantische Modelle nutzen, ohne dass sie zwingend eine teure Microsoft 365 Copilot Premium-Lizenz benötigen."
 ],
 [
-323.6,
+323.7,
 "L",
 "Work IQ für E-Mails und Dokumente bleibt allerdings der Premium-Variante vorbehalten."
 ],
@@ -276,27 +276,27 @@
 "Mein heimlicher Liebling: Der Standardmodus für Datumsschnitte, also Date Slicer, ist jetzt standardmäßig der Date Picker."
 ],
 [
-345.5,
+345.6,
 "M",
 "Endlich muss man das nicht mehr für jeden Datumsfilter mühsam von Hand umstellen."
 ],
 [
-349.6,
+349.5,
 "M",
 "Auch Kartentrenddiagramme und Stil-Vorlagen sind jetzt offiziell GA."
 ],
 [
-354.4,
+354.6,
 "L",
 "Damit schlagen wir die Brücke zu Microsoft Fabric."
 ],
 [
-357.3,
+360.3,
 "L",
 "Hier gab es zur Ignite eine wahre Flut an Neuigkeiten."
 ],
 [
-360.4,
+364.6,
 "L",
 "Fangen wir mit der Technologie an, die auch hinter den Power-BI-Apps steht: Fabric Apps und das Open-Source-Entwicklerkit Rayfin sind jetzt offiziell allgemein verfügbar!"
 ],
@@ -311,7 +311,7 @@
 "Rayfin ist ein Open-Source Software Development Kit und Command Line Interface, basierend auf TypeScript."
 ],
 [
-378.9,
+377.8,
 "M",
 "Das Geniale daran: Frontend und Backend leben im selben Projekt."
 ],
@@ -336,42 +336,42 @@
 "Und für IT-Administratoren gibt es im OneLake Governance Hub eine zentrale Ansicht aller Apps im Mandanten."
 ],
 [
-412.0,
+409.8,
 "L",
 "Dort sieht man jede erstellte Anwendung, kann Content Security Policies vergeben und Apps bei Bedarf sperren oder freigeben."
 ],
 [
-415.9,
+412.1,
 "L",
 "Das verhindert den gefürchteten Wildwuchs von Schatten-IT durch KI-Agenten."
 ],
 [
-423.1,
+415.9,
 "M",
 "Passend zu modernen Apps hat Microsoft eine ganz neue Datenbank-Engine vorgestellt: Microsoft Fabric HorizonDB in der Public Preview."
 ],
 [
-426.3,
+423.2,
 "M",
 "Das ist ein serverloses PostgreSQL direkt in Fabric."
 ],
 [
-429.3,
+426.5,
 "M",
 "Warum braucht man das neben dem Fabric Data Warehouse?"
 ],
 [
-432.7,
+429.3,
 "L",
 "Weil KI-Agenten und moderne Web-Apps ganz andere Anforderungen haben."
 ],
 [
-436.6,
+433.9,
 "L",
 "HorizonDB fährt innerhalb von Sekunden hoch, wenn eine Anfrage kommt, und pausiert automatisch nach fünf Minuten Inaktivität, um Kosten zu sparen."
 ],
 [
-445.0,
+441.8,
 "L",
 "Das Beste sind aber die translytischen Fähigkeiten: PostgreSQL-Abfragen können transparent auf das Fabric Data Warehouse durchgereicht werden, Tabellen werden automatisch im Delta-Format nach OneLake gespiegelt, und über Synced Tables fließen angereicherte Daten per Reverse ETL mit niedriger Latenz zurück in die operative Datenbank."
 ],
@@ -381,7 +381,7 @@
 "Ein einziger PostgreSQL-Endpunkt für operative Transaktionen und analytische Abfragen gegen den gesamten OneLake, ohne manuelle Datenpipelines zu bauen – das spart enorm viel Architekturaufwand."
 ],
 [
-474.5,
+474.6,
 "M",
 "Und wer viele Datenbanken betreut, bekommt mit dem jetzt allgemein verfügbaren Database Hub in Fabric endlich eine zentrale Übersicht zur Verwaltung."
 ],
@@ -406,12 +406,12 @@
 "Das ist ein echter Paukenschlag für alle Enterprise-Kunden, die viel Geld und Zeit in Purview investiert haben."
 ],
 [
-509.1,
+509.2,
 "M",
 "Microsoft argumentiert, dass ein isolierter Metadatenkatalog neben der eigentlichen Datenplattform zu viel Reibung erzeugt."
 ],
 [
-516.4,
+515.3,
 "M",
 "Governance soll direkt dort stattfinden, wo die Daten liegen und verarbeitet werden."
 ],
@@ -421,12 +421,12 @@
 "Wichtig zur Beruhigung: Die Sicherheits- und Compliance-Komponenten von Purview, wie Information Protection und Data Loss Prevention, bleiben bestehen."
 ],
 [
-532.6,
+527.4,
 "M",
 "Aber das reine Metadaten- und Governance-Management wandert komplett in den OneLake-Katalog."
 ],
 [
-535.7,
+532.6,
 "L",
 "Um Nicht-Microsoft-Quellen abzudecken, hat Microsoft gleichzeitig eine strategische Partnerschaft mit Atlan bekannt gegeben."
 ],
@@ -441,22 +441,22 @@
 "Werfen wir noch einen Blick auf das Fabric Data Warehouse, denn auch da gibt es handfeste Neuigkeiten für SQL-Entwickler."
 ],
 [
-560.1,
+560.4,
 "M",
 "Skalare benutzerdefinierte Funktionen, also User-Defined Functions oder UDFs in T-SQL, sind jetzt allgemein verfügbar."
 ],
 [
-571.2,
+567.9,
 "M",
 "Während der Vorschau gab es ja schon Expression Block Inlining."
 ],
 [
-574.4,
+571.3,
 "M",
 "Mit der GA-Version kommen zeitabhängige Funktionen wie GETDATE oder SYSDATETIME, die Unterstützung für Zeitzonen mit AT TIME ZONE und NEWID für eindeutige Zeilen-IDs hinzu."
 ],
 [
-582.7,
+582.8,
 "L",
 "Und das ohne manuelle Syntaxänderungen, weil der Query Optimizer die Ressourcen für Schleifen und Verzweigungen jetzt viel genauer kalkuliert."
 ],
@@ -466,12 +466,12 @@
 "Außerdem meldet Microsoft für das Fabric Data Warehouse eine Leistungssteigerung von satten 70 Prozent in Branchen-Benchmarks über das letzte Jahr hinweg, unter anderem dank eines komplett neu gebauten verteilten Daten-Shuffles."
 ],
 [
-604.9,
+605.0,
 "L",
 "Und der Metadaten-Sync für die SQL Analytics Endpoints von Lakehouses ist nun ebenfalls allgemein verfügbar."
 ],
 [
-612.5,
+612.7,
 "M",
 "Richtig, Tabellen im Lakehouse sind im SQL Analytics Endpoint nun sekundenschnell sichtbar, inklusive Unterstützung für Time Travel."
 ],
@@ -481,17 +481,17 @@
 "Und für Data Engineers: In Fabric Notebooks kann man über NotebookUtils nun Power Query M-Abfragen ausführen, und in Materialized Lake Views gibt es endlich optimierte inkrementelle Refreshes für Updates und Deletes."
 ],
 [
-634.3,
+634.4,
 "M",
 "Man sieht: Die Plattform reift in rasantem Tempo."
 ],
 [
-638.0,
+638.2,
 "L",
 "Kommen wir zu unserer Praxis-Rubrik."
 ],
 [
-640.2,
+640.8,
 "L",
 "Die Kollegen von SQLBI haben sich diese Woche ein Feature vorgeknöpft, das seit September in der Vorschau schlummert, aber jetzt so richtig Fahrt aufnimmt: Volltextsuche direkt in DAX!"
 ],
@@ -511,7 +511,7 @@
 "Das Problem dabei: Sucht man nach 'phone', findet CONTAINSSTRING auch 'headphones' oder 'microphone', weil einfach nur nach der Zeichenkette gesucht wird."
 ],
 [
-675.3,
+673.4,
 "M",
 "Das liefert oft völlig irrelevante Treffer."
 ],
@@ -526,22 +526,22 @@
 "Wie funktioniert der technisch, Max?"
 ],
 [
-683.6,
+684.1,
 "M",
 "Der Index wird über eine Spalteneigenschaft namens fullTextIndexingBehavior gesteuert."
 ],
 [
-689.5,
+689.6,
 "M",
 "Voraussetzung ist ein Datenmodell mit Kompatibilitätsgrad 1708 oder höher in den Modi Import, Dual oder Direct Lake."
 ],
 [
-694.9,
+696.8,
 "M",
 "Man kann die Eigenschaft auf Full, Explicit oder Off setzen."
 ],
 [
-698.7,
+701.3,
 "M",
 "Ist der Index aktiv, zerlegt die Engine den Text in Wörter, sogenannte Token, und wendet linguistisches Stemming an."
 ],
@@ -561,27 +561,27 @@
 "Und wie greift man in Measures darauf zu?"
 ],
 [
-720.2,
+720.3,
 "L",
 "SQLBI stellt zwei neue DAX-Funktionen vor: TEXTCONTAINS und TEXTSIMILARITY."
 ],
 [
-723.7,
+727.2,
 "L",
 "TEXTCONTAINS liefert einfach wahr oder falsch zurück, ob der Begriff vorkommt, und verzeiht dabei sogar Tippfehler."
 ],
 [
-733.6,
+734.0,
 "L",
 "Und TEXTSIMILARITY berechnet einen Relevanzwert als Score, womit man Suchergebnisse nach Genauigkeit sortieren kann."
 ],
 [
-738.5,
+741.0,
 "M",
 "Ganz genau."
 ],
 [
-741.0,
+741.7,
 "M",
 "Aber Achtung für die Praxis: Ein Volltextindex ist kein Freifahrtschein."
 ],
@@ -596,27 +596,27 @@
 "Man sollte ihn also gezielt nur auf den Textspalten aktivieren, auf denen Anwender wirklich Freitextsuchen und Relevanz-Rankings benötigen."
 ],
 [
-760.4,
+760.6,
 "L",
 "Ein sehr wertvoller Hinweis."
 ],
 [
-762.1,
+772.6,
 "L",
 "Blicken wir kurz über den Microsoft-Tellerrand zu den Marktbegleitern."
 ],
 [
-766.4,
+776.8,
 "L",
 "Bei Databricks gab es diese Woche ebenfalls eine spannende Entwicklung im Bereich der KI-Agenten für Data Engineering: Genie ZeroOps ist in die Public Beta gestartet."
 ],
 [
-776.2,
+783.8,
 "M",
 "Das passt haargenau in den aktuellen Branchentrend."
 ],
 [
-779.8,
+785.4,
 "M",
 "Genie ZeroOps ist ein autonomer Agent, der Datenpipelines überwacht, Fehlerursachen untersucht und Pipeline-Probleme selbstständig behebt."
 ],
@@ -636,7 +636,7 @@
 "Und eine zweite Randnotiz aus dem Databricks-Blog: PostgreSQL 19 hat die allgemeine Verfügbarkeit erreicht und steht ab sofort auch auf Databricks Lakebase zur Verfügung."
 ],
 [
-816.0,
+816.5,
 "L",
 "Es ist bemerkenswert, wie stark Postgres derzeit in allen großen Cloud-Ökosystemen als Standard für operative und hybride Daten workloads verankert wird – egal ob bei Databricks oder mit HorizonDB in Fabric."
 ],
@@ -651,17 +651,17 @@
 "Damit sind wir auch schon am Ende unserer Folge angelangt."
 ],
 [
-840.5,
+835.9,
 "L",
 "Max, was ist deine Empfehlung: Was sollten unsere Hörerinnen und Hörer diese Woche unbedingt ausprobieren?"
 ],
 [
-842.2,
+842.3,
 "M",
 "Zwei ganz konkrete Dinge: Erstens, liebe Fabric- und Power-BI-Admins, geht sofort in euer Tenant-Adminportal und prüft die Einstellung für Microsoft Copilot vor dem Stichtag am 8. Dezember 2026."
 ],
 [
-855.3,
+855.4,
 "M",
 "Und zweitens für die Entwickler: Ladet euch die aktuellen Desktop-Bits herunter, schaut euch Power BI Desktop for Apps an und testet bei Textsuch-Problemen den Volltextindex mit TEXTCONTAINS in DAX."
 ],
@@ -676,7 +676,7 @@
 "Dem kann ich mich nur anschließen."
 ],
 [
-871.0,
+871.5,
 "L",
 "Alle Details und Ankündigungen der Ignite findet ihr wie gewohnt zum Nachlesen in unseren Shownotes."
 ],
@@ -691,17 +691,17 @@
 "Wir wünschen euch eine erfolgreiche Woche."
 ],
 [
-887.1,
+885.7,
 "L",
 "Bis zum nächsten Mal!"
 ],
 [
-887.8,
+887.1,
 "M",
 "Macht's gut, bleibt neugierig und baut coole Datenlösungen."
 ],
 [
-890.5,
+890.6,
 "M",
 "Ciao!"
 ]

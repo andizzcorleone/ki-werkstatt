@@ -41,7 +41,7 @@ def geruest(h):
     """Tags mit Klassen, ids und Platzhaltern in ihrer Reihenfolge, ohne Texte. Muss in beiden Sprachen gleich sein."""
     aus = []
     for m in re.finditer(r"<(/?\w+)([^>]*)>|(\{\{[^}]+\}\}|<!--.*?-->)", h):
-        attribute = re.sub(r'(aria-label|title|alt|data-anfang|href)="[^"]*"', r"\1", m[2] or "")
+        attribute = re.sub(r'(aria-label|title|alt|data-anfang|href|placeholder)="[^"]*"', r"\1", m[2] or "")
         aus.append(m[3] or f"<{m[1]}{attribute}>")
     return aus
 
@@ -75,7 +75,7 @@ def vorlage():
 
 def umschalter(pfad, w, adresse):
     """DE | EN oben auf jeder Seite, führt zur selben Seite in der anderen Sprache."""
-    if pfad in ("404.html", "fragen.html"):   # fragen: Prototyp, nur deutsch
+    if pfad == "404.html":
         return ""
     tiefe = "../" * pfad.count("/")
     ziel = f"{tiefe}en/{pfad}" if IST == "de" else f"../{tiefe}{pfad}"
@@ -85,7 +85,7 @@ def umschalter(pfad, w, adresse):
 
 
 def andere(pfad, adresse):
-    if pfad in ("404.html", "fragen.html"):   # fragen: Prototyp, nur deutsch
+    if pfad == "404.html":
         return ""
     p = "" if pfad == "index.html" else pfad
     return "".join(f'\n<link rel="alternate" hreflang="{s}" href="{adresse}{o}{p}">' for s, o in (("de", ""), ("en", "en/"), ("x-default", "")))
@@ -97,7 +97,7 @@ def pfade(s, ziel):
         return s
     s = re.sub(rf'((?:src|href|poster)=")((?:\.\./)*)({GETEILT})', r"\1\2../\3", s)
     s = re.sub(r'srcset="[^"]*"', lambda m: re.sub(rf'(["\s])((?:\.\./)*)(?={GETEILT})', r"\1\2../", m[0]), s)
-    return re.sub(r'(src="[./]*js/)(\w+\.js)', lambda m: m[1] + ("en/" if m[2] in SKRIPTE or m[2] == "suchdaten.js" else "") + m[2], s)
+    return re.sub(r'(src="[./]*js/)(\w+\.js)', lambda m: m[1] + ("en/" if m[2] in SKRIPTE or m[2] in ("suchdaten.js", "stellen.js") else "") + m[2], s)
 
 
 def skripte(ziel):
@@ -116,7 +116,7 @@ def skripte(ziel):
         t = re.sub(r"""(src=")(bilder/)""", r"\1../\2", t).replace('"js/suchdaten.js"', '"../js/en/suchdaten.js"')
         (ziel / "js" / "en" / name).write_text("// Erzeugt von quelle/bauen.py aus js/" + name + "\n" + t, encoding="utf-8", newline="\n")
     for x in sorted((ziel / "js").glob("*.js")):
-        if x.name in ("suchdaten.js", "stellen.js", "fragen.js", "kugel.js"):   # fragen: Prototyp, nur deutsch
+        if x.name in ("suchdaten.js", "stellen.js"):
             continue
         t = ((ziel / "js" / "en" / x.name) if x.name in SKRIPTE else x).read_text(encoding="utf-8")
         t = re.sub(r"(?m)(^|\s)//.*$|/\*.*?\*/", " ", t)

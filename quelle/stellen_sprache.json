@@ -1,0 +1,224 @@
+{
+ "de": {
+  "leer": "aber alle allem allen aller alles als also am an andere anderen auch auf aus bei beim bin bis bitte da dabei dafür damit dann daran darauf darin darüber das dass dein deine dem den denn der deren des dessen die dies diese diesem diesen dieser dieses doch dort du durch eigentlich ein eine einem einen einer eines einfach er es etwas euch euer für gab ganz geht gegen genau gibt gerade habe haben hat hatte hatten hier ich ihm ihn ihnen ihr ihre ihren ihrer im immer in ins ist ja jede jeder jetzt kann kannst kein keine können könnte mache machen macht man mehr mein meine mich mir mit muss müssen nach nicht nichts noch nun nur ob oder ohne sagt schon sehr sein seine seinen seiner seit sich sie sind so soll sollte sollten sonst über um und uns unser unter viel viele vom von vor war waren warum was welche welchem welchen welcher welches wenn wer werde werden wie wieder wieso will wir wird wirklich wo wofür woher wohl worum wurde wurden während zu zum zur zwischen folge folgen sagen erzähl erzähle lohnt lohnen rolle spielt spielen wem wen gehört besteht funktionieren gut besser funktioniert frage fragen thema läuft passiert passierte bedeutet heißt heute wichtig",
+  "verwandt": [
+   [
+    "usa",
+    "amerika",
+    "amerikanisch",
+    "vereinigte staaten",
+    "washington"
+   ],
+   [
+    "kosten",
+    "kostet",
+    "preis",
+    "abrechnung",
+    "teuer",
+    "dollar",
+    "euro",
+    "billing",
+    "kapazität"
+   ],
+   [
+    "ki",
+    "copilot",
+    "sprachmodell",
+    "agent",
+    "agenten"
+   ],
+   [
+    "schnell",
+    "schneller",
+    "beschleunigen",
+    "performance",
+    "langsam"
+   ],
+   [
+    "ende",
+    "entfällt",
+    "abschalten",
+    "abgeschaltet",
+    "eingestellt",
+    "auslaufen"
+   ],
+   [
+    "krieg",
+    "angriff",
+    "invasion",
+    "bomben"
+   ],
+   [
+    "sicherheit",
+    "governance",
+    "policy",
+    "policies",
+    "richtlinie"
+   ],
+   [
+    "bericht",
+    "report",
+    "visual"
+   ],
+   [
+    "russland",
+    "moskau",
+    "putin"
+   ],
+   [
+    "china",
+    "peking"
+   ],
+   [
+    "öl",
+    "erdöl",
+    "treibstoff",
+    "energie"
+   ],
+   [
+    "flüchtling",
+    "migration",
+    "auswanderung"
+   ],
+   [
+    "zukunft",
+    "ausblick",
+    "nächstes",
+    "szenario",
+    "szenarien"
+   ]
+  ],
+  "endungen": [
+   "innen",
+   "ern",
+   "est",
+   "en",
+   "er",
+   "em",
+   "es",
+   "st",
+   "te",
+   "e",
+   "s",
+   "n",
+   "t"
+  ],
+  "frageworte": "warum wieso welche welcher welches welchen welchem worum wofur woher",
+  "warum": "warum wieso weshalb wozu",
+  "gruende": "weil|deshalb|darum|Grund|Gründe|denn|wichtig\\w*|Interesse\\w*|Schlüssel|strategisch\\w*|liegt",
+  "anschluss": "Das|Dies|Diese|Dieser|Er|Sie|Es|Damit|Dabei|Dazu|Und|Aber|Doch|Denn|Genau|Ja|Nein|Deshalb|So",
+  "gruss": "Vielen Dank|Danke fürs|Frohe |Tschüss|Bis zum nächsten|Alle Links",
+  "ideen": [
+   "Welcher Verdacht besteht in Barič?",
+   "Was ändert sich bei Copilot?",
+   "Was ist die Schweinebucht?",
+   "Wie wird DirectQuery schneller?",
+   "Was können KI-Agenten?"
+  ]
+ },
+ "en": {
+  "leer": "a about above after again all also am an and any are as at be because been before being both but by can come could did do does doing down each every few for from further get give go had has have having he her here him his how i if in into is it its just like make many may me might more most much must my new no not now of off on once one only or other our out over own play plays role said same say says she should so some such take tell than that the their them then there these they thing this those through to too under until up us use very want was way we well were what when where which while who whom whose why will with work works would you your episode episodes important happen happens happened mean means belong belongs exist exists explain",
+  "verwandt": [
+   [
+    "usa",
+    "american",
+    "america",
+    "washington"
+   ],
+   [
+    "cost",
+    "costs",
+    "price",
+    "pricing",
+    "billing",
+    "expensive",
+    "dollar",
+    "capacity"
+   ],
+   [
+    "ai",
+    "copilot",
+    "model",
+    "agent",
+    "agents"
+   ],
+   [
+    "fast",
+    "faster",
+    "speed",
+    "performance",
+    "slow"
+   ],
+   [
+    "end",
+    "ends",
+    "retired",
+    "retirement",
+    "deprecated",
+    "removed"
+   ],
+   [
+    "war",
+    "attack",
+    "strike",
+    "invasion",
+    "bombs"
+   ],
+   [
+    "security",
+    "governance",
+    "policy",
+    "policies"
+   ],
+   [
+    "report",
+    "reports",
+    "visual"
+   ],
+   [
+    "russia",
+    "moscow",
+    "putin"
+   ],
+   [
+    "china",
+    "beijing"
+   ],
+   [
+    "oil",
+    "fuel",
+    "energy"
+   ],
+   [
+    "future",
+    "outlook",
+    "next",
+    "scenario",
+    "scenarios"
+   ]
+  ],
+  "endungen": [
+   "ations",
+   "ation",
+   "ing",
+   "ies",
+   "ed",
+   "es",
+   "s",
+   "y",
+   "e"
+  ],
+  "frageworte": "why what which who whom whose how when where",
+  "warum": "why",
+  "gruende": "because|reason|reasons|therefore|important|matters?|interest\\w*|strategic\\w*|key",
+  "anschluss": "This|That|These|Those|It|He|She|They|And|But|So|Exactly|Yes|No|Right|Which",
+  "gruss": "Thank|Thanks|Happy |Goodbye|See you|Until next|All links",
+  "ideen": [
+   "What is the suspicion in Barič?",
+   "What is the Bay of Pigs?",
+   "How do Fabric policies work?",
+   "Why is Cuba so important?",
+   "What role does Putin play?"
+  ]
+ }
+}

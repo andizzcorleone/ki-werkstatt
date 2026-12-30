@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-wurzel="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#17312f">
+<meta name="description" content="Ask a question and hear exactly the matching passages from all podcast episodes.">
+<title>Ask the episodes: KI-Werkstatt</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="KI-Werkstatt">
+<meta property="og:title" content="Ask the episodes: KI-Werkstatt">
+<meta property="og:description" content="Ask a question and hear exactly the matching passages from all podcast episodes.">
+<meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/en/fragen.html">
+<meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KI-Werkstatt: Built with AI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://andizzcorleone.github.io/ki-werkstatt/fragen.html">
+<link rel="alternate" hreflang="en" href="https://andizzcorleone.github.io/ki-werkstatt/en/fragen.html">
+<link rel="alternate" hreflang="x-default" href="https://andizzcorleone.github.io/ki-werkstatt/fragen.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/stil.css?v=7e608613">
+<link rel="preload" as="image" href="../bilder/filz.webp" type="image/webp">
+<link rel="preload" as="image" href="../bilder/leinen.webp" type="image/webp">
+<script src="../js/thema.js?v=09e20350"></script>
+<script src="../js/uebergang.js?v=5716357e"></script>
+</head>
+<body class="seite-fragen einseitig">
+<a class="sprung" href="#inhalt">Skip to content</a>
+<header class="kopf">
+  <a class="marke" href="index.html" aria-label="KI-Werkstatt, to the home page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>KI-Werkstatt</span></a>
+  <nav aria-label="Pages">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Home</span></a>
+    <a href="allgemein.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 2.600 4 5.500 4 8.500s-1 5.900-4 8.500c-3-2.600-4-5.500-4-8.500s1-5.900 4-8.500z"/></svg><span>General</span></a>
+    <a href="power-bi-projekte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.500h16M6 17v-5M12 17V4.500M18 17V9"/></svg><span>Power BI</span></a>
+    <a href="ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>About me</span></a>
+  </nav>
+  <p class="sprachwahl" id="sprachwahl"><a href="../fragen.html" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a><b>EN</b></p>
+  <button type="button" class="themaknopf" id="themaknopf" aria-label="Dark appearance" title="Dark appearance" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mond" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/><g class="sonne"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></g></svg></button>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search</span></button>
+</header>
+<main id="inhalt">
+<section class="frag" id="frag">
+<div class="frag-links">
+<h1>Ask the episodes</h1>
+<p class="lead">Ask a question and hear exactly the passages that match.</p>
+<form class="frag-form" id="frag-form" role="search">
+<input type="search" id="frag-feld" placeholder="What would you like to know?" aria-label="Your question to the episodes" autocomplete="off" enterkeyhint="search" maxlength="120">
+<button class="haupt" type="submit">Ask</button>
+</form>
+<div class="frag-ideen" id="frag-ideen" role="group" aria-label="Example questions"></div>
+<div class="frag-stand" id="frag-stand" hidden><p role="status"></p><button type="button" class="haupt"></button></div>
+<ol class="frag-treffer" id="frag-treffer"></ol>
+<div class="frag-mehr" id="frag-mehr" hidden></div>
+<p class="frag-klein">The search runs only in your browser. No chatbot: you hear what was actually said. <a href="bausatz/fragen.html">Kit and receipt</a></p>
+<noscript><p>The search needs JavaScript. All episodes are at <a href="weltlage.html">Weltlage</a> and <a href="power-bi.html">Power BI Update</a>.</p></noscript>
+</div>
+<div class="frag-rechts">
+<div class="frag-buehne" id="frag-buehne">
+<canvas class="frag-kugel" aria-hidden="true"></canvas>
+<canvas class="frag-marken" aria-hidden="true"></canvas>
+<img class="frag-bild" src="../bilder/motiv-power-bi.webp" width="720" height="576" alt="" loading="lazy">
+<div class="frag-text" id="frag-text" hidden><p class="frag-woher"></p><p class="frag-satz"></p></div>
+<div class="frag-leiste" id="frag-leiste" hidden></div>
+</div>
+<div class="frag-spuren" id="frag-spuren"></div>
+</div>
+</section>
+</main>
+<footer class="fuss">
+  <p>A personal project. Texts, voices and card art are made with AI tools.</p>
+  <p><a href="community-deck.html">Community deck</a> <a href="unterstuetzen.html">Support</a> <a href="impressum.html">Legal notice</a> <a href="datenschutz.html">Privacy</a></p>
+</footer>
+<script src="../js/en/suche.js?v=9a9fdc6a"></script>
+<script src="../js/en/weiter.js?v=df67d36b"></script>
+<script src="../js/sprache.js?v=80ec21d3"></script>
+<script src="../js/en/stellen.js?v=55df0c98"></script>
+<script src="../js/en/kugel.js?v=b4f8d61a"></script>
+<script src="../js/en/fragen.js?v=93228ca6"></script>
+</body>
+</html>

@@ -218,8 +218,9 @@
     "aria-label=\"Treffer\"": "aria-label=\"Results\"",
     "\"Projekt\"": "\"Project\"",
     "\"Seite\"": "\"Page\"",
-    "(treffer.length === 1 ? \" Treffer\" : \" Treffer\")": "(treffer.length === 1 ? \" result\" : \" results\")",
-    "\"Nichts gefunden. Versuche einen kürzeren Begriff.\"": "\"Nothing found. Try a shorter term.\""
+    "\"Nichts gefunden. Versuche einen kürzeren Begriff.\"": "\"Nothing found. Try a shorter term.\"",
+    "\"In den Folgen anhören\"": "\"Listen in the episodes\"",
+    "(n === 1 ? \" Treffer\" : \" Treffer\")": "(n === 1 ? \" result\" : \" results\")"
   },
   "tisch.js": {
     "\"Du kannst die Karten ziehen und werfen\"": "\"You can drag and throw the cards\"",
@@ -287,5 +288,26 @@
     "\"Spätere\"": "\"Later\"",
     "\"Kopiert\"": "\"Copied\"",
     "\"Adresse kopieren\"": "\"Copy address\""
+  },
+  "kugel.js": {},
+  "fragen.js": {
+    "\"1 Stelle\"": "\"1 passage\"",
+    "\" Stellen\"": "\" passages\"",
+    "\"1 Folge\"": "\"1 episode\"",
+    "\" Folgen\"": "\" episodes\"",
+    "\", gesucht nach „\"": "\", searched for “\"",
+    "r.ersatz + \"“\"": "r.ersatz + \"”\"",
+    "\"Dazu wurde in keiner Folge etwas gesagt. Versuche ein anderes Stichwort.\"": "\"No episode mentions this. Try another word.\"",
+    "\"Alle hören, \"": "\"Play all, \"",
+    "\" Min.\"": "\" min\"",
+    "\"Vorige\"": "\"Previous\"",
+    "\"Weitere\"": "\"More\"",
+    "\"Ganze Folge\"": "\"Full episode\"",
+    "\"Ganze Folge ab hier\"": "\"Full episode from here\"",
+    "\"Nächste Stelle\"": "\"Next passage\"",
+    "\"Abspielen\"": "\"Play\"",
+    "\"Stelle \"": "\"Passage \"",
+    "\" von \"": "\" of \"",
+    "\"Ton nicht geladen\"": "\"Audio not loaded\""
   }
 }

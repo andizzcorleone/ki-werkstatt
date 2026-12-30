@@ -6,12 +6,12 @@
 "Hallo und herzlich willkommen zum Daten-Update für die Kalenderwoche 51 im Dezember 2026!"
 ],
 [
-10.8,
+11.9,
 "L",
 "Schön, dass du wieder eingeschaltet hast."
 ],
 [
-13.4,
+14.9,
 "L",
 "Ich bin Lena und an meiner Seite sitzt wie gewohnt Max."
 ],
@@ -31,32 +31,32 @@
 "Ja, kurz vor dem Jahresende kommt noch einiges zusammen."
 ],
 [
-27.9,
+28.0,
 "M",
 "Es gibt Neuigkeiten zu Fabric-Kapazitäten, eine Umstellung bei Copilot in Power BI und handfeste Performance-Tipps für die Modellierung."
 ],
 [
-36.4,
+36.5,
 "L",
 "Genau, und um das Ganze kurz zu umreißen: Erstens bringt Microsoft mit F0 eine Zero-Provisioned-Kapazität und On-Demand-Billing in Microsoft Fabric."
 ],
 [
-45.6,
+45.4,
 "L",
 "Zweitens wird der eigenständige Power BI Copilot abgekündigt und geht vollständig im neuen Microsoft Copilot auf."
 ],
 [
-52.8,
+53.2,
 "L",
 "Und drittens sind die SQL Pool Insights mit vNode-Auslastung im Fabric Warehouse jetzt allgemein verfügbar."
 ],
 [
-59.9,
+60.0,
 "M",
 "Dazu haben wir im Praxisteil eine Beobachtung von Chris Webb, wie eine unscheinbare Modelleinstellung DirectQuery-Abfragen beschleunigen kann."
 ],
 [
-68.4,
+68.6,
 "M",
 "Also lasst uns direkt einsteigen!"
 ],
@@ -66,7 +66,7 @@
 "Starten wir bei Power BI, und da gibt es eine grundlegende strategische Weichenstellung bei den KI-Werkzeugen."
 ],
 [
-77.9,
+80.8,
 "L",
 "Microsoft hat angekündigt, dass der eigenständige Standalone Power BI Copilot zum 15. Januar 2027 vollständig in Rente geschickt wird."
 ],
@@ -76,7 +76,7 @@
 "An seine Stelle tritt Microsoft Copilot in Power BI und Microsoft Fabric, der sich aktuell in der Preview befindet."
 ],
 [
-96.3,
+96.5,
 "M",
 "Das klingt erst mal nach einem reinen Namensspiel, hat aber handfeste Konsequenzen für Admins und Endanwender."
 ],
@@ -91,7 +91,7 @@
 "Genauso betrifft das den App-Scoped Copilot, den viele aus der Navigation von Workspace-Apps kennen."
 ],
 [
-117.3,
+117.9,
 "M",
 "Wer innerhalb eines Berichts arbeitet, behält seinen Berichts-Copilot, der bleibt unberührt."
 ],
@@ -101,7 +101,7 @@
 "Wichtig ist vor allem der Zeitplan: Bereits am 18. Dezember 2026 dreht sich der Standard um."
 ],
 [
-127.5,
+129.6,
 "L",
 "Ab diesem Datum wird Microsoft Copilot in Power BI und Fabric standardmäßig aktiviert sein, während der bisherige Standalone Copilot standardmäßig deaktiviert wird."
 ],
@@ -111,7 +111,7 @@
 "Wenn Mandanten-Administratoren die Schalter bereits manuell konfiguriert haben, bleibt deren Wahl bestehen."
 ],
 [
-144.8,
+145.2,
 "L",
 "Alle anderen sollten jetzt zügig die Tenant-Einstellungen prüfen."
 ],
@@ -126,12 +126,12 @@
 "Microsoft erweitert die Preview auf Nutzer ohne Copilot-Premium-Lizenz."
 ],
 [
-156.0,
+156.1,
 "M",
 "Diese Stufe heißt Starter, also Basic."
 ],
 [
-158.7,
+158.8,
 "M",
 "Damit steht Fabric IQ innerhalb von Power BI und Fabric zur Verfügung: Man kann Berichte über ihren Namen finden, per Link oder Anhang referenzieren und Fragen zu Daten in einem Semantic Model stellen."
 ],
@@ -161,42 +161,42 @@
 "Und für Modellierer ändert sich auch etwas: Die Einstellung Approved for Copilot an semantischen Modellen und die zugehörige Tenant- und Workspace-Einstellung werden ebenfalls zurückgezogen."
 ],
 [
-216.9,
+216.8,
 "L",
 "Den Termin dafür will Microsoft noch bekanntgeben."
 ],
 [
-220.0,
+219.7,
 "L",
 "Stattdessen nutzt man künftig die Modelleinstellung Copilot and Microsoft's MCP tools."
 ],
 [
-225.4,
+222.3,
 "L",
 "Damit steuert man den Copilot-Zugriff für Nutzer mit Lesezugriff und ob Modelle und zugehörige Berichte in den Copilot-Suchergebnissen auftauchen."
 ],
 [
-233.9,
+234.0,
 "L",
 "Für Admins heißt die Tenant-Einstellung übrigens: Users can access Microsoft Copilot in Power BI and Microsoft Fabric."
 ],
 [
-241.8,
+241.7,
 "L",
 "Außerdem sollte man prüfen, ob Fabric data available in Microsoft Copilot aktiviert ist."
 ],
 [
-247.2,
+247.8,
 "L",
 "Aber bleiben wir beim Entwickler-Workflow."
 ],
 [
-249.9,
+250.3,
 "L",
 "Da gibt es eine Neuerung für Power BI Desktop: den Agentic Analytics Launcher mit Visual Studio Code."
 ],
 [
-257.0,
+257.1,
 "M",
 "Darauf habe ich gewartet!"
 ],
@@ -206,7 +206,7 @@
 "Im August kam ja die Visual-Studio-Code-Integration für Power BI Desktop, und das Erkennen und Neuladen externer PBIP-Änderungen ist jetzt allgemein verfügbar, also GA."
 ],
 [
-268.9,
+269.7,
 "M",
 "Zur Erinnerung: PBIP steht für Power BI Project, das dateibasierte Format."
 ],
@@ -216,22 +216,22 @@
 "Jetzt gibt es im Home-Menüband von Desktop und im Flyout am Projektnamen die Schaltfläche Open in VS Code."
 ],
 [
-280.4,
+282.4,
 "L",
 "Und was passiert genau, wenn man da draufklickt?"
 ],
 [
-282.4,
+285.2,
 "L",
 "Wird einfach nur der Ordner geöffnet?"
 ],
 [
-287.1,
+287.2,
 "M",
 "Es geht einen Schritt weiter."
 ],
 [
-288.5,
+288.8,
 "M",
 "Wenn Visual Studio Code installiert ist, startet das Projekt direkt zusammen mit GitHub Copilot und dem Power BI Authoring Plugin."
 ],
@@ -241,7 +241,7 @@
 "Der Clou ist, dass der aktuelle Kontext des Berichts und des semantischen Modells mit übergeben wird."
 ],
 [
-300.9,
+302.2,
 "M",
 "Man muss im Editor nicht mehr mühsam nach den Dateien suchen."
 ],
@@ -261,7 +261,7 @@
 "Im Blogpost wird gezeigt, wie Copilot ein Ringdiagramm mit Umsatz nach Kategorie einfügt, ohne andere Visuals zu überdecken."
 ],
 [
-326.1,
+326.9,
 "L",
 "Damit rücken Desktop und Entwickler-Werkzeuge enger zusammen."
 ],
@@ -281,7 +281,7 @@
 "Wer noch mit PBIX arbeitet, speichert die Datei einfach als Power BI Project."
 ],
 [
-345.6,
+345.7,
 "M",
 "Einen Preview- oder GA-Status für den Launcher selbst nennt der Beitrag übrigens nicht."
 ],
@@ -296,7 +296,7 @@
 "Hier gibt es eine Ankündigung, die für viele Teams das Kostenmodell verändern kann: On-Demand-Abrechnung und die neue F0-Kapazität, beides als Preview."
 ],
 [
-361.0,
+361.1,
 "L",
 "Max, als ich F0 gelesen habe, dachte ich erst an einen Tippfehler."
 ],
@@ -316,97 +316,97 @@
 "F0 ist eine sogenannte Zero-Provisioned-Kapazität, also ohne vorab gebuchte Rechenkapazität und ohne Vorabkosten dafür."
 ],
 [
-374.0,
+378.0,
 "M",
 "Stattdessen laufen die Workloads ausschließlich über die neue On-Demand-Abrechnung."
 ],
 [
-382.7,
+383.1,
 "M",
 "Microsoft nennt als Einsatzzwecke Evaluierung, Entwicklung und frühe Launch-Phasen sowie Workloads, deren Kapazitätsbedarf noch nicht planbar ist."
 ],
 [
-392.3,
+392.9,
 "L",
 "Aber das On-Demand-Modell gibt es nicht nur isoliert bei F0, sondern auch als Hybrid-Variante für bestehende Kapazitäten ab F2, richtig?"
 ],
 [
-392.9,
+401.3,
 "M",
 "Ganz genau."
 ],
 [
-401.2,
+402.6,
 "M",
 "Man kann einzelne Arbeitslasten, die sogenannten Billing Categories wie Data Warehouse oder Data Factory, gezielt auf On-Demand umstellen."
 ],
 [
-402.3,
+410.7,
 "M",
 "Diese Einstellung gilt dann für alle Workspaces der Kapazität, der Rest bleibt auf der fest provisionierten Kapazität."
 ],
 [
-410.7,
+416.8,
 "M",
 "Das Beispiel im Blogpost: Eine Organisation stellt während einer saisonalen Verkaufsaktion die Kategorie Data Warehouse auf On-Demand."
 ],
 [
-418.6,
+424.6,
 "M",
 "Rechenintensive Abfragen skalieren dann unabhängig, ohne dass die Kapazität vergrößert werden muss."
 ],
 [
-424.5,
+429.8,
 "M",
 "Wenn die Nachfrage wieder sinkt, holt der Admin die Kategorie zurück in die gemeinsame Kapazität."
 ],
 [
-429.8,
+434.4,
 "M",
 "Und das klassische Modell mit F2 bis F8192 bleibt natürlich daneben bestehen."
 ],
 [
-434.3,
+439.9,
 "L",
 "Wie sieht es denn mit der Abrechnung und Kostenkontrolle aus?"
 ],
 [
-439.9,
+443.3,
 "L",
 "Normalerweise glättet Fabric ja die Last über Smoothing."
 ],
 [
-443.3,
+447.3,
 "L",
 "Gilt das hier auch?"
 ],
 [
-444.5,
+448.8,
 "M",
 "Wichtiger Punkt: Bei On-Demand gibt es kein Smoothing!"
 ],
 [
-448.8,
+452.2,
 "M",
 "Die Nutzung wird ungeglättet in Capacity Unit Hours, also CU-Stunden, gemessen."
 ],
 [
-452.2,
+456.9,
 "M",
 "Der Preis basiert auf einem Multiplikator des Pay-as-you-go-Preises der jeweiligen Region, je nach Kategorie zwischen dem Ein- und Dreifachen."
 ],
 [
-461.3,
+464.2,
 "M",
 "Speicher wird separat berechnet."
 ],
 [
-464.1,
+466.5,
 "M",
 "Zur Absicherung können Admins Ausgabenlimits in CU-Stunden für ein rollierendes 24-Stunden-Fenster festlegen."
 ],
 [
-466.5,
+472.3,
 "M",
 "Wird das Limit erreicht, pausieren neue Operationen, laufende laufen zu Ende, und sobald das Zeitfenster es wieder zulässt, geht es automatisch weiter."
 ],
@@ -421,12 +421,12 @@
 "Und überwachen kann man das Ganze in der Capacity Metrics App über einen neuen Reiter namens On-demand compute, je Billing Category."
 ],
 [
-497.9,
+496.4,
 "L",
 "Dazu kommen Events im Real-Time Hub: Ein Zusammenfassungs-Event liefert einen rollierenden 24-Stunden-Schnappschuss je Kategorie samt Limit."
 ],
 [
-506.2,
+500.3,
 "L",
 "Damit kann man zum Beispiel im Activator einen Alarm auslösen, wenn eine Kategorie sich ihrem Limit nähert."
 ],
@@ -436,7 +436,7 @@
 "Passend zum Thema Rechenleistung gibt es noch eine GA-Meldung aus dem Data Warehouse: SQL Pool Insights zeigt nun die vNode-Auslastung."
 ],
 [
-521.1,
+521.2,
 "M",
 "Endlich!"
 ],
@@ -446,7 +446,7 @@
 "Bisher sagte einem der Pressure-Indikator nur Ja oder Nein, also ob ein Pool mindestens eine Minute lang am Limit war."
 ],
 [
-528.3,
+528.4,
 "M",
 "Man sah aber weder den Verlauf dorthin noch, wie viel Luft an einem normalen Tag blieb."
 ],
@@ -456,37 +456,37 @@
 "In der Systemsicht queryinsights.sql_pool_insights gibt es jetzt drei neue Spalten: vnodes_used, max_vnodes_available und includes_cache_vnodes."
 ],
 [
-541.6,
+543.8,
 "M",
 "Eine vNode ist dabei eine Recheneinheit, die einen Teil einer verteilten Abfrage ausführt."
 ],
 [
-543.8,
+548.6,
 "L",
 "Damit sieht man, wie viel Spielraum noch vorhanden war."
 ],
 [
-548.6,
+551.5,
 "L",
 "Besonders praktisch finde ich, dass man diese Sicht per T-SQL mit exec_requests_history verknüpfen kann, über Pool und Zeitraum."
 ],
 [
-557.8,
+559.2,
 "L",
 "Das Beispiel im Blogpost: Der morgendliche Dashboard-Refresh dauert zwölf statt der üblichen vier Minuten."
 ],
 [
-564.1,
+565.1,
 "L",
 "Der Pool lag in dem Zeitfenster bei rund 95 Prozent, und die Abfrage zeigt ein neues Ad-hoc-Notebook, das zur selben Zeit mehrere große Scans gefahren hat."
 ],
 [
-577.2,
+576.2,
 "L",
 "Das Team verschiebt das Notebook hinter den Refresh, und am nächsten Tag sind es wieder vier Minuten."
 ],
 [
-578.8,
+579.9,
 "M",
 "Und über das Flag includes_cache_vnodes sieht man, ob vNodes mitgezählt werden, die nach Abfragen für schnellere Lesezugriffe warmgehalten werden."
 ],
@@ -496,17 +496,17 @@
 "Verfügbar ist das in jedem Fabric Data Warehouse und SQL Analytics Endpoint, ohne dass man etwas einschalten muss."
 ],
 [
-594.7,
+595.4,
 "M",
 "Man braucht die Workspace-Rolle Contributor oder höher, oder Viewer mit Monitor-Berechtigung."
 ],
 [
-600.4,
+600.6,
 "M",
 "Der Tipp aus dem Beitrag: auf Trends achten, nicht auf einzelne Zeilen."
 ],
 [
-601.9,
+604.7,
 "M",
 "Ein Pool, der jeden Nachmittag am Limit ist, ist das Signal zum Handeln."
 ],
@@ -516,7 +516,7 @@
 "Schauen wir auf die Echtzeit- und Integrationsschiene."
 ],
 [
-611.9,
+610.9,
 "L",
 "Bei den Eventstreams gibt es eine neue Vorschau: Azure Event Hubs Shortcuts."
 ],
@@ -536,7 +536,7 @@
 "Also das Shortcut-Prinzip, übertragen auf Streaming."
 ],
 [
-632.9,
+633.0,
 "M",
 "Der Event Hub und seine Zugriffskontrollen bleiben beim Kunden in Azure."
 ],
@@ -551,17 +551,17 @@
 "Wichtig: Die Null-Kopie gilt für den Default Stream, Verarbeitung und Ziele können Events weiterhin übertragen und speichern."
 ],
 [
-653.9,
+649.8,
 "L",
 "Und was muss man für die Preview beachten?"
 ],
 [
-656.4,
+653.9,
 "L",
 "Es gibt da ja sicher ein paar Bedingungen."
 ],
 [
-658.3,
+658.4,
 "M",
 "Einige."
 ],
@@ -576,7 +576,7 @@
 "Event Hub und Fabric-Workspace müssen im selben Microsoft-Entra-Mandanten liegen, und der Namespace braucht öffentlichen Netzwerkzugriff."
 ],
 [
-671.6,
+672.1,
 "M",
 "Ein Namespace wird genau einem Workspace zugeordnet, und pro Event Hub gibt es einen genehmigten Shortcut."
 ],
@@ -596,7 +596,7 @@
 "Und Anfordern und Genehmigen sind getrennt: In Azure braucht der Anfragende Azure Event Hubs Data Receiver plus die Aktion für Shortcut-Anfragen, die Genehmigung erfolgt im Azure-Portal."
 ],
 [
-699.0,
+699.4,
 "M",
 "Mit Azure Event Hubs Data Owner wird die Anfrage automatisch genehmigt."
 ],
@@ -611,7 +611,7 @@
 "Viele Fragen von Endanwendern ähneln sich ja, nur Region oder Zeitraum ändern sich."
 ],
 [
-711.9,
+713.4,
 "L",
 "Statt jedes Mal eine neue Abfrage per Natural Language to SQL oder DAX zu generieren, macht man aus Beispielabfragen parametrisierte Vorlagen."
 ],
@@ -621,42 +621,42 @@
 "Passt eine Frage zu einer Vorlage, füllt der Agent die Parameter und führt die Abfrage direkt aus."
 ],
 [
-726.4,
+727.8,
 "L",
 "Laut Microsoft sinkt die Latenz dann um 20 bis 30 Prozent, und dieselbe Frage liefert immer dieselbe Abfrage."
 ],
 [
-735.1,
+735.5,
 "L",
 "Unterstützt sind SQL-Quellen wie Lakehouse, Warehouse, SQL-Datenbank und Mirrored Database, außerdem Power BI Semantic Models und Eventhouse-KQL-Datenbanken."
 ],
 [
-742.4,
+746.6,
 "M",
 "Das klingt praktisch."
 ],
 [
-746.6,
+747.8,
 "M",
 "Entweder baut man die Templates mit Build with AI direkt im Agenten, oder man nutzt den Context Authoring Skill aus den Fabric Skills, zum Beispiel in Copilot CLI oder einem anderen Coding-Assistenten."
 ],
 [
-759.4,
+759.7,
 "M",
 "Der Skill führt die Vorlage mit Beispielwerten aus, damit man das Ergebnis vor dem Veröffentlichen prüfen kann."
 ],
 [
-765.1,
+765.2,
 "M",
 "Passt eine Frage nicht, greift der Agent wieder auf die normale Generierung zurück."
 ],
 [
-766.6,
+769.6,
 "M",
 "Die Template-Abfragen laufen mit der Identität und den Berechtigungen des jeweiligen Nutzers."
 ],
 [
-769.6,
+774.0,
 "M",
 "Zum Ausprobieren stellt man den Agenten auf die Preview-Runtime um."
 ],
@@ -671,42 +671,42 @@
 "Für Semantic Models und Berichte ist OAP bereits allgemein verfügbar, für Paginated Reports in Preview."
 ],
 [
-795.3,
+795.7,
 "L",
 "Neu allgemein verfügbar ist OAP jetzt für Real-Time Intelligence, also Eventhouse, KQL Querysets, Activator, Real-Time Dashboards und Fabric Maps, sowie für Graph."
 ],
 [
-807.9,
+808.4,
 "L",
 "In Preview gibt es OAP für Mirrored Catalogs und Snowflake-Datenbanken."
 ],
 [
-808.4,
+813.4,
 "L",
 "Geplant sind unter anderem Ontology, AWS Mirrored Databricks und Data Build Tool Jobs."
 ],
 [
-815.5,
+820.3,
 "M",
 "Und passend dazu: IQ Sharing unterstützt jetzt in der Preview das Teilen von Ontologien über Organisationsgrenzen hinweg."
 ],
 [
-820.3,
+827.8,
 "M",
 "TomTom und der Verkehrstechnik-Anbieter Kapsch haben das auf der Microsoft Ignite 2026 gezeigt: Ein Data Agent sollte Tempolimit, Straßenklasse und Anzahl der Abschnitte des Airport Boulevard in Austin ermitteln."
 ],
 [
-837.5,
+840.5,
 "M",
 "Nur mit den rohen Kartentabellen fand er weniger Abschnitte, mit der Ontologie alle."
 ],
 [
-844.6,
+845.4,
 "M",
 "Beim Teilen werden nur die Ontologie-Metadaten in den Empfänger-Mandanten kopiert, als schreibgeschützte Ontologie."
 ],
 [
-851.5,
+851.6,
 "M",
 "Die Daten selbst bleiben beim Anbieter."
 ],
@@ -716,12 +716,12 @@
 "Zur Praxis: Das zugehörige Lakehouse muss man mit teilen."
 ],
 [
-858.0,
+858.4,
 "L",
 "Auf Senderseite braucht es die Tenant-Einstellungen Enable Share Item und External data sharing, beim Empfänger Enable Share Subscription Item."
 ],
 [
-865.7,
+868.1,
 "L",
 "E-Mails verschickt IQ Sharing nicht, den Link zur Freigabe schickt man selbst."
 ],
@@ -741,7 +741,7 @@
 "Chris Webb hat diese Woche einen Blogbeitrag veröffentlicht, der mich wirklich aufhorchen ließ."
 ],
 [
-891.3,
+884.2,
 "L",
 "Es geht um eine Eigenschaft an semantischen Modellen, die man leicht übersieht: Value Filter Behavior."
 ],
@@ -761,7 +761,7 @@
 "Marco Russo und Alberto Ferrari haben ausführlich über die Auswirkungen auf die Ergebnisse von DAX-Abfragen geschrieben."
 ],
 [
-907.1,
+907.2,
 "M",
 "Ältere Modelle verwenden Coalesced, bei neueren Modellen ist Independent der Standard."
 ],
@@ -771,7 +771,7 @@
 "Bisher dachte man ja, das sei vor allem für intuitive Abfrageergebnisse relevant."
 ],
 [
-917.4,
+917.1,
 "L",
 "Was hat Chris Webb nun herausgefunden?"
 ],
@@ -781,7 +781,7 @@
 "Er hat gezeigt, dass die Einstellung Independent in DirectQuery messbar schneller sein kann."
 ],
 [
-924.6,
+924.7,
 "M",
 "In seinem Test mit der Contoso-Beispieldatenbank auf SQL Server hatte er eine Matrix mit zwei Measures, eines davon mit REMOVEFILTERS, dazu mehrere Zeilenfelder und einen Slicer."
 ],
@@ -811,12 +811,12 @@
 "Warum passiert das?"
 ],
 [
-957.1,
+957.2,
 "L",
 "Wie erklärt Chris das technisch?"
 ],
 [
-960.2,
+960.3,
 "M",
 "Der Grund ist Fusion."
 ],
@@ -826,12 +826,12 @@
 "Die Einstellung Independent eröffnet mehr Gelegenheiten, Teilabfragen zusammenzufassen, sodass weniger SQL-Abfragen an die Quelle gehen."
 ],
 [
-967.8,
+969.0,
 "M",
 "Weniger Abfragen bedeuten nicht nur bessere Performance für einzelne Nutzer."
 ],
 [
-972.2,
+973.0,
 "M",
 "Weil die Zahl der Verbindungen zur Quelle bei DirectQuery manchmal der Engpass ist, kann es auch bei vielen gleichzeitigen Nutzern helfen."
 ],
@@ -841,7 +841,7 @@
 "Wer DirectQuery-Modelle pflegt, sollte also prüfen, ob Independent die Abfragen beschleunigt, und dabei kontrollieren, ob die Ergebnisse weiterhin stimmen."
 ],
 [
-987.7,
+987.8,
 "M",
 "Bei neueren Modellen ist die Einstellung womöglich schon gesetzt."
 ],
@@ -851,12 +851,12 @@
 "Noch ein zweiter Praxis-Tipp aus der Community: Nikola Ilic von Data Mozart hat sich wieder Project Osmos angeschaut."
 ],
 [
-999.5,
+998.9,
 "L",
 "Ein Leser hatte seinen ersten Test als starre Automatisierung mit imperativem PySpark kritisiert."
 ],
 [
-1005.1,
+1005.0,
 "L",
 "Also hat er gefragt: Baut Osmos auch Materialized Lake Views, wenn man darum bittet?"
 ],
@@ -866,12 +866,12 @@
 "Und die kurze Antwort lautet: Ja, Osmos baut echte Materialized Lake Views, und sie funktionieren."
 ],
 [
-1016.3,
+1016.4,
 "M",
 "Er hat dafür einen kleinen Piloten gemacht: eine Bronze-Tabelle, zwei Views und eine Qualitätsregel."
 ],
 [
-1021.9,
+1022.2,
 "M",
 "Der Charme von Materialized Lake Views: Man schreibt ein SELECT pro Tabelle, legt die Datenqualitätsregeln in die Definition, und das Lakehouse kümmert sich um Aktualisierung und Abhängigkeiten."
 ],
@@ -881,7 +881,7 @@
 "Im ersten Lauf steckten die beiden echten Fehler nämlich im PySpark-Code, ein Zeitstempel-Problem und ein instabiler Schlüssel."
 ],
 [
-1039.3,
+1039.4,
 "M",
 "Voraussetzungen sind ein Lakehouse mit aktivierten Schemas und Fabric Runtime 1.3 oder höher."
 ],
@@ -891,47 +891,47 @@
 "Blicken wir noch kurz über den Tellerrand."
 ],
 [
-1048.0,
+1047.9,
 "L",
 "Guy in a Cube hat ein Video zu Semantic Views in Fabric veröffentlicht."
 ],
 [
-1052.1,
+1063.1,
 "L",
 "Damit sollen Teams Metriken, Schema, Geschäftskontext und KI-taugliche Metadaten näher an den Daten definieren, direkt im Lakehouse, und über Shortcuts wiederverwendbar machen."
 ],
 [
-1062.3,
+1067.5,
 "L",
 "Und auch bei Databricks gab es Neuigkeiten rund um Entwickler-Tools und Governance."
 ],
 [
-1067.5,
+1068.3,
 "M",
 "Ganz genau."
 ],
 [
-1067.8,
+1072.0,
 "M",
 "Databricks hat die Genie Code CLI allgemein verfügbar gemacht."
 ],
 [
-1071.4,
+1075.4,
 "M",
 "Das ist ein lokaler Coding-Agent für Daten und KI."
 ],
 [
-1075.4,
+1081.4,
 "M",
 "Man sieht diese Woche bei beiden Anbietern, dass Agenten in Kommandozeile und Editor eine größere Rolle spielen."
 ],
 [
-1081.4,
+1083.0,
 "L",
 "Dazu kommt Governance: Cloud Secrets, die bisher meist in Secret-Managern der Cloud verwaltet werden, lassen sich jetzt im Unity Catalog sichtbar machen und steuern."
 ],
 [
-1090.4,
+1090.6,
 "L",
 "Und Lakehouse RT kann analytische Abfragen jetzt direkt auf dem Postgres-Speicher von Lakebase ausführen."
 ],
@@ -941,7 +941,7 @@
 "Operative Speicher und analytische Abfragen rücken also weiter zusammen."
 ],
 [
-1097.6,
+1101.5,
 "M",
 "Das ist ein Trend, den wir im Auge behalten."
 ],
@@ -951,7 +951,7 @@
 "Damit sind wir fast am Ende unserer Sendung."
 ],
 [
-1106.8,
+1106.2,
 "L",
 "Max, was ist dein 'Das solltest du diese Woche ausprobieren' für unsere Hörerinnen und Hörer?"
 ],
@@ -961,27 +961,27 @@
 "Zwei konkrete Aufgaben für die Woche: Erstens, prüft bis zum 18. Dezember eure Tenant-Einstellungen zum neuen Microsoft Copilot in Power BI und Fabric, damit euch der Standard-Wechsel nicht überrascht."
 ],
 [
-1123.0,
+1123.2,
 "M",
 "Und zweitens, öffnet ein PBIP-Projekt in Power BI Desktop und probiert Open in VS Code aus, sofern ihr Zugang zu GitHub Copilot habt."
 ],
 [
-1132.2,
+1132.4,
 "L",
 "Dem kann ich mich nur anschließen."
 ],
 [
-1132.4,
+1134.4,
 "L",
 "Alle Links zu den Artikeln und Ankündigungen findet ihr wie immer unten in den Shownotes."
 ],
 [
-1139.0,
+1139.7,
 "L",
 "Wenn euch die Folge gefallen hat, abonniert uns gerne in der Podcast-App eures Vertrauens und lasst eine Bewertung da."
 ],
 [
-1145.9,
+1146.0,
 "M",
 "Vielen Dank fürs Zuhören, eine erfolgreiche Woche und bis zum nächsten Daten-Update!"
 ],

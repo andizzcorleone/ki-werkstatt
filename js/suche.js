@@ -39,6 +39,7 @@
       if (worte.every(function (w) { return t.includes(w) || x.includes(w); })) worte.forEach(function (w) { p += t.includes(w) ? 3 : 1; });
       return { d: d, p: p };
     }).filter(function (r) { return r.p > 0; }).sort(function (a, b) { return b.p - a.p; }).slice(0, 12);
+    var n = treffer.length; if (worte.length) treffer.push({ d: { a: "Podcasts", t: "In den Folgen anhören", x: feld.value.trim(), u: "fragen.html#frage=" + encodeURIComponent(feld.value.trim()) } });
     liste.textContent = "";
     treffer.forEach(function (r, i) {
       var li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("span"), b = document.createElement("b"), x = document.createElement("small");
@@ -49,7 +50,7 @@
       a.addEventListener("click", function () { dialog.close(); });
       li.addEventListener("pointermove", function () { if (wahl !== i) markiere(i); });
     });
-    stand.textContent = treffer.length ? (worte.length ? treffer.length + (treffer.length === 1 ? " Treffer" : " Treffer") : "") : "Nichts gefunden. Versuche einen kürzeren Begriff.";
+    stand.textContent = n ? (worte.length ? n + (n === 1 ? " Treffer" : " Treffer") : "") : "Nichts gefunden. Versuche einen kürzeren Begriff.";
     markiere(0);
   }
   function oeffne() {

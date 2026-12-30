@@ -61,6 +61,13 @@ Keine echten Namen ohne ausdrücklichen Wunsch, keine Werbung. 20 Plätze (Zehn 
 ## Mitmachen
 Abstimmung und Zuschriften laufen über einen getrennten Dienst (`claudesplayground/01_Business/18_werkstatt-dienst`). Erst mit `"dienst": "https://…"` in `quelle/angaben.json` entstehen `mitmachen.html`, der Link in der Fußzeile und der Absatz im Datenschutz. Themen: `quelle/mitmachen.json`. Freigegebene Zuschriften von Hand in `quelle/zuschriften.json` eintragen (`name`, `text`), gezeigt werden die letzten drei.
 
+## Frag die Folgen
+`fragen.html` durchsucht alle gesprochenen Sätze beider Podcasts im Browser und spielt genau diese Stellen ab, ohne Sprachmodell und ohne Verbindung nach außen. Die Seite gehört zu beiden Podcasts und ist deshalb kein Projekt mit eigener Karte. Wege dorthin: Startseite, Schnellsuche, Weltlage, Power BI Update.
+- `quelle/stellen_zeiten.py` berechnet die Satzzeiten des Power BI Updates (nur auf dem Laptop, rund 0,03 $ je Fassung) und legt sie in `quelle/stellen/` ab. Die Weltlage bringt ihre Zeiten aus dem Atlas mit.
+- `py -3.14 quelle/stellen.py` ergänzt fehlende Wellenformen der Weltlage. `bauen.py` schreibt daraus `js/stellen.js` und `js/en/stellen.js`.
+- Füllwörter, verwandte Begriffe und Beispielfragen stehen je Sprache in `quelle/stellen_sprache.json`.
+- `js/fragen.js` sucht und spielt, `js/kugel.js` ist der kleine Globus.
+
 ## Neue Folge ergänzen
 1. MP3 nach `audio/` legen, zum Beispiel `daten-update-2027-kw02.mp3`. Jahr und Woche im Dateinamen bestimmen Adresse und Reihenfolge.
 2. In `quelle/folgen.json` einen Eintrag ergänzen. Kapitel stehen als `[Sekunde, Titel]` unter `kapitel`, sie sind freiwillig. Genauere Titel für Spotify und Apple stehen je Sprache in `quelle/kapitel.json` (höchstens 40 Zeichen, so viele wie Kapitel). Fehlen sie, gelten die Namen aus dem Player. Das gilt auch für neue Weltlage-Folgen, dort mit der Kennung der Folge.

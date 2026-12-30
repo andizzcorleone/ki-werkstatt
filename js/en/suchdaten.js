@@ -97,6 +97,12 @@ window.SUCHDATEN = [
 "u": "community-deck.html"
 },
 {
+"a": "Page",
+"t": "Ask the episodes",
+"x": "Ask a question and hear exactly the matching passages from all podcast episodes.",
+"u": "fragen.html"
+},
+{
 "a": "Kit",
 "t": "Your own expert podcast",
 "x": "A prompt to take away and the project’s receipt.",
@@ -143,6 +149,12 @@ window.SUCHDATEN = [
 "t": "Your own deadline calendar",
 "x": "A prompt to take away and the project’s receipt.",
 "u": "bausatz/fristen.html"
+},
+{
+"a": "Kit",
+"t": "Your own audio search",
+"x": "A prompt to take away and the project’s receipt.",
+"u": "bausatz/fragen.html"
 },
 {
 "a": "Deadline",

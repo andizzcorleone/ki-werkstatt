@@ -2,8 +2,7 @@
 // zeigt den Satz zum Mitlesen und fliegt bei der Weltlage zum Ort. Alles läuft im Browser, es wird nichts verschickt.
 (function () {
   "use strict";
-  var $ = function (id) { return document.getElementById(id); }, FOLGEN = window.STELLEN, feld = $("frag-feld"), liste = $("frag-treffer"), stand = $("frag-stand"), buehne = $("frag-buehne"), textfeld = $("frag-text"), leiste = $("frag-leiste"), spuren = $("frag-spuren"), mehr = $("frag-mehr");
-  var IDEEN = ["Warum ist Kuba so wichtig?", "Was ändert sich bei Copilot?", "Welcher Verdacht besteht in Barič?", "Wie wird DirectQuery schneller?", "Was ist die Schweinebucht?"];
+  var $ = function (id) { return document.getElementById(id); }, S = window.STELLEN, FOLGEN = S.folgen, feld = $("frag-feld"), liste = $("frag-treffer"), stand = $("frag-stand"), buehne = $("frag-buehne"), textfeld = $("frag-text"), leiste = $("frag-leiste"), spuren = $("frag-spuren"), mehr = $("frag-mehr");
   var JE = innerWidth >= 832 && innerHeight < 800 ? 3 : 4, HOECHSTENS = 8, treffer = [], blatt = 0, aktiv = -1, ganz = false, worte = [], ton = new Audio(), wunsch = null, geladen = null, satzNr = -1;
   function el(tag, klasse, text) { var n = document.createElement(tag); if (klasse) n.className = klasse; if (text != null) n.textContent = text; if (tag === "button") n.type = "button"; return n; }
   function zeit(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
@@ -11,11 +10,11 @@
   function symbol(b, z, name) { if (b.dataset.z === z + name) return; b.dataset.z = z + name; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ZEICHEN[z] + '"/></svg>'; b.setAttribute("aria-label", name); }
 
   /* ---------- Sprache: Wörter auf ihren Stamm kürzen ---------- */
-  var LEER = {}; ("aber alle allem allen aller alles als also am an andere anderen auch auf aus bei beim bin bis bitte da dabei dafür damit dann daran darauf darin darüber das dass dein deine dem den denn der deren des dessen die dies diese diesem diesen dieser dieses doch dort du durch eigentlich ein eine einem einen einer eines einfach er es etwas euch euer für gab ganz geht gegen genau gibt gerade habe haben hat hatte hatten hier ich ihm ihn ihnen ihr ihre ihren ihrer im immer in ins ist ja jede jeder jetzt kann kannst kein keine können könnte mache machen macht man mehr mein meine mich mir mit muss müssen nach nicht nichts noch nun nur ob oder ohne sagt schon sehr sein seine seinen seiner seit sich sie sind so soll sollte sollten sonst über um und uns unser unter viel viele vom von vor war waren warum was welche welchem welchen welcher welches wenn wer werde werden wie wieder wieso will wir wird wirklich wo wofür woher wohl worum wurde wurden während zu zum zur zwischen folge folgen sagen erzähl erzähle lohnt lohnen rolle spielt spielen wem wen gehört besteht funktionieren gut besser funktioniert frage fragen thema läuft passiert passierte bedeutet heißt heute wichtig").split(" ").forEach(function (w) { LEER[glatt(w)] = 1; });
-  var VERWANDT = [["usa", "amerika", "amerikanisch", "vereinigte staaten", "washington"], ["kosten", "kostet", "preis", "abrechnung", "teuer", "dollar", "euro", "billing", "kapazität"], ["ki", "copilot", "sprachmodell", "agent", "agenten"], ["schnell", "schneller", "beschleunigen", "performance", "langsam"], ["ende", "entfällt", "abschalten", "abgeschaltet", "eingestellt", "auslaufen"], ["krieg", "angriff", "invasion", "bomben"], ["sicherheit", "governance", "policy", "policies", "richtlinie"], ["bericht", "report", "visual"], ["russland", "moskau", "putin"], ["china", "peking"], ["öl", "erdöl", "treibstoff", "energie"], ["flüchtling", "migration", "auswanderung"], ["zukunft", "ausblick", "nächstes", "szenario", "szenarien"]];
+  var LEER = {}; S.leer.split(" ").forEach(function (w) { LEER[glatt(w)] = 1; });
   function glatt(s) { return s.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/[éèê]/g, "e").replace(/[íì]/g, "i").replace(/[áà]/g, "a").replace(/ó/g, "o").replace(/ç/g, "c"); }
-  function stamm(w) { var a = w; ["innen", "ern", "est", "en", "er", "em", "es", "st", "te", "e", "s", "n", "t"].some(function (x) { if (a.length - x.length >= 4 && a.slice(-x.length) === x) { a = a.slice(0, -x.length); return true; } return false; }); return a; }
-  function zerlege(s) { return glatt(s).split(/[^a-z0-9]+/).filter(Boolean); }
+  function stamm(w) { var a = w; S.endungen.some(function (x) { if (a.length - x.length >= 4 && a.slice(-x.length) === x) { a = a.slice(0, -x.length); return true; } return false; }); return a; }
+  function zerlege(s) { return glatt(s).replace(/power bi\b/g, "powerbi").split(/[^a-z0-9]+/).filter(Boolean); }
+  var ANSCHLUSS = new RegExp("^(" + S.anschluss + ")\\b"), GRUND = new RegExp("\\b(" + S.gruende + ")\\b"), GRUSS = new RegExp("^(" + S.gruss + ")");
   var saetze = [], voll = {}, haeufig = {}, vorkommen = {};
   FOLGEN.forEach(function (f) { f.s.forEach(function (s) { vorkommen[s[2]] = (vorkommen[s[2]] || 0) + 1; }); });
   FOLGEN.forEach(function (f, fi) { f.s.forEach(function (s, i) {
@@ -31,7 +30,7 @@
   }
   function begriffe(frage) { // je Suchwort: Gewichte aller passenden Wörter
     var roh = zerlege(frage), wichtig = roh.filter(function (w) { return !LEER[w] && (w.length > 1 || /\d/.test(w)); }), ersatz = "";
-    if (!wichtig.length) wichtig = roh.filter(function (w) { return w.length > 3 && !/^(warum|wieso|welche[rsnm]?|worum|wofur|woher)$/.test(w); });
+    if (!wichtig.length) wichtig = roh.filter(function (w) { return w.length > 3 && (" " + S.frageworte + " ").indexOf(" " + w + " ") < 0; });
     wichtig = wichtig.reduce(function (r, w) { // DirectLake: getrennt suchen, wenn beide Teile vorkommen
       if (w.length > 7 && !WORTSCHATZ.some(function (x) { return passt(stamm(w), x) >= .6; })) for (var i = 3; i < w.length - 2; i++) if (haeufig[stamm(w.slice(0, i))] && haeufig[stamm(w.slice(i))]) return r.concat(w.slice(0, i), w.slice(i));
       return r.concat(w);
@@ -39,10 +38,10 @@
     var aus = wichtig.map(function (w) {
       var q = stamm(w), g = {}, n = 0; WORTSCHATZ.forEach(function (x) { var p = passt(q, x); if (p) { g[x] = p; n += haeufig[x]; } });
       if (!n && q.length > 4) { var best = q.length > 7 ? 2 : 1, wort = ""; WORTSCHATZ.forEach(function (x) { var a = abstand(q, x, x[0] === q[0] ? best : 1); if (x.length < 5) a = 9; if (a <= best && (!wort || a < best || haeufig[x] > haeufig[wort])) { best = a; wort = x; } }); if (wort) { g[wort] = .9; n = haeufig[wort]; ersatz = voll[wort] || wort; } }
-      VERWANDT.forEach(function (r) { if (r.some(function (x) { return stamm(glatt(x)) === q; })) r.forEach(function (x) { if (x.indexOf(" ") > 0) return; var y = stamm(glatt(x)); if (haeufig[y] && !g[y]) { g[y] = .45; n += haeufig[y] / 2; } }); });
+      S.verwandt.forEach(function (r) { if (r.some(function (x) { return stamm(glatt(x)) === q; })) r.forEach(function (x) { if (x.indexOf(" ") > 0) return; var y = stamm(glatt(x)); if (haeufig[y] && !g[y]) { g[y] = .45; n += haeufig[y] / 2; } }); });
       return { q: q, g: g, n: n };
     });
-    return { b: aus, ersatz: ersatz, warum: /\b(warum|wieso|weshalb|wozu)\b/.test(glatt(frage)) };
+    return { b: aus, ersatz: ersatz, warum: roh.some(function (w) { return S.warum.split(" ").indexOf(w) >= 0; }) };
   }
   function suche(frage) {
     var e = begriffe(frage), b = e.b.filter(function (x) { return x.n; }), fehlt = e.b.length - b.length; worte = []; b.forEach(function (x) { Object.keys(x.g).forEach(function (w) { worte.push(w); }); });
@@ -58,11 +57,11 @@
       var m = b.map(function (_, i) { return Math.max.apply(null, s.funde.map(function (x) { return x.p[i]; })); }), voll = 0; m.forEach(function (x, i) { voll += x * b[i].idf; });
       s.anteil = voll / summe; s.punkte = voll * .6 + Math.min(3, s.funde.length - 1) * .35 + Math.max.apply(null, s.funde.map(function (x) { return x.p.reduce(function (a, y, i) { return a + y * b[i].idf; }, 0); })) * .9;
       var f = FOLGEN[s.f]; s.kern = s.funde.slice().sort(function (x, y) { return y.p.reduce(function (a, z, i) { return a + z * b[i].idf; }, 0) - x.p.reduce(function (a, z, i) { return a + z * b[i].idf; }, 0); })[0].s.i;
-      if (s.abNr > 0 && vorkommen[f.s[s.abNr - 1][2]] < 3 && (/^(Das|Dies|Diese|Dieser|Er|Sie|Es|Damit|Dabei|Dazu|Und|Aber|Doch|Denn|Genau|Ja|Nein|Deshalb|So)\b/.test(f.s[s.abNr][2]) || f.s[s.abNr][2].length < 40)) s.abNr--; // mit dem Satz davor beginnen, wenn er gebraucht wird
+      if (s.abNr > 0 && vorkommen[f.s[s.abNr - 1][2]] < 3 && ANSCHLUSS.test(f.s[s.abNr][2])) s.abNr--; // mit dem Satz davor beginnen, wenn er gebraucht wird
       function ende(i) { return i + 1 < f.s.length ? f.s[i + 1][0] : f.d; }
       while (s.bisNr + 1 < f.s.length && ende(s.bisNr) - f.s[s.abNr][0] < 14) s.bisNr++; s.ab = f.s[s.abNr][0]; s.bis = ende(s.bisNr);
-      var teil = f.s.slice(s.abNr, s.bisNr + 1).map(function (x) { return x[2]; }).join(" "); if (e.warum && /\b(weil|deshalb|darum|Grund|Gründe|denn|wichtig\w*|Interesse\w*|Schlüssel|strategisch\w*|liegt)\b/.test(teil)) s.punkte *= 1.35;
-      if (/^(Vielen Dank|Danke fürs|Frohe |Tschüss|Bis zum nächsten|Alle Links)/.test(f.s[s.kern][2]) || s.abNr < 9 && f.p === "b") s.punkte *= .7; // Begrüßung, Vorschau und Verabschiedung sind selten die Antwort
+      var teil = f.s.slice(s.abNr, s.bisNr + 1).map(function (x) { return x[2]; }).join(" "); if (e.warum && GRUND.test(teil)) s.punkte *= 1.35;
+      if (GRUSS.test(f.s[s.kern][2]) || s.abNr < 9 && f.p === "b") s.punkte *= .7; // Begrüßung, Vorschau und Verabschiedung sind selten die Antwort
     });
     var beste = Math.max.apply(null, stellen.map(function (s) { return s.anteil; })); stellen = stellen.filter(function (s) { return s.anteil >= (b.length < 2 ? .4 : beste > .75 ? .66 : .45); }).sort(function (x, y) { return y.punkte - x.punkte || x.f - y.f; });
     var gut = stellen.length ? stellen[0].punkte * .45 : 0; return { t: stellen.filter(function (s) { return s.punkte >= gut; }).slice(0, HOECHSTENS), ersatz: e.ersatz, fehlt: fehlt };
@@ -79,10 +78,15 @@
   }
   /* ---------- Spuren: jede Folge als Wellenform, Treffer leuchten ---------- */
   var reihen = FOLGEN.map(function (f, fi) {
-    var r = el("div", "frag-spur"), n = el("span", "frag-spur-name"), c = el("canvas"); n.append(el("b", "", (f.p === "w" ? "Weltlage" : "Power BI") + " " + f.kw), " " + f.t); r.append(n, c); r.title = f.t; spuren.append(r);
+    var r = el("div", "frag-spur"), n = el("span", "frag-spur-name"), c = el("canvas"); n.append(el("b", "", f.p === "w" ? "Weltlage " + f.k : "Power BI " + S.kw + " " + f.kw)); if (f.p === "b") n.append(el("i", "", f.k)); r.append(n, c); r.title = f.t; spuren.append(r);
     c.addEventListener("click", function (e) { var x = e.offsetX / c.clientWidth * f.d, s = treffer.findIndex(function (s) { return s.f === fi && x > s.ab - f.d * .012 && x < s.bis + f.d * .012; }); if (s >= 0) spiele(s); });
     return { r: r, c: c, f: f, w: f.w.split("").map(function (z) { return parseInt(z, 36) / 35; }) };
   });
+  function waehleSpuren() { // höchstens neun: Folgen mit Treffern, dazu die neuesten
+    var an = {}, n = 0; function dazu(i) { if (n < 9 && !an[i]) { an[i] = 1; n++; } } treffer.forEach(function (s) { dazu(s.f); });
+    FOLGEN.map(function (f, i) { return i; }).sort(function (a, b) { return FOLGEN[b].j - FOLGEN[a].j; }).forEach(dazu); reihen.forEach(function (x, i) { x.r.hidden = !an[i]; });
+  }
+  waehleSpuren();
   function maleSpuren() { var stil = getComputedStyle(spuren); reihen.forEach(function (x, fi) {
     var c = x.c, b = c.clientWidth, h = c.clientHeight, d = Math.min(2, devicePixelRatio || 1), g = c.getContext("2d"); if (!b) return; if (c.width !== Math.round(b * d) || c.height !== Math.round(h * d)) { c.width = Math.round(b * d); c.height = Math.round(h * d); } g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, b, h);
     var meine = treffer.filter(function (s) { return s.f === fi; }), n = x.w.length, w = b / n, i; x.r.classList.toggle("leer", treffer.length > 0 && !meine.length); x.r.classList.toggle("an", aktiv >= 0 && treffer[aktiv].f === fi);
@@ -97,13 +101,13 @@
     halte(); aktiv = -1; ganz = false; blatt = 0; var r = suche(frage); treffer = r.t; var n = treffer.length, p = stand.children[0], b = stand.children[1], folgen = {}, laenge = 0;
     treffer.forEach(function (s) { folgen[s.f] = 1; laenge += s.bis - s.ab; }); stand.hidden = !frage.trim(); b.hidden = n < 2; $("frag").classList.toggle("sucht", !!frage.trim()); textfeld.hidden = leiste.hidden = true; buehne.classList.remove("spricht", "studio"); if (!n) kugel.frei();
     p.textContent = n ? (n === 1 ? "1 Stelle" : n + " Stellen") + " in " + (Object.keys(folgen).length === 1 ? "1 Folge" : Object.keys(folgen).length + " Folgen") + (r.ersatz ? ", gesucht nach „" + r.ersatz + "“" : "") : "Dazu wurde in keiner Folge etwas gesagt. Versuche ein anderes Stichwort.";
-    b.textContent = "Alle hören, " + zeit(laenge) + " Min."; zeigeListe(); zeigeOrte(); maleSpuren();
+    b.textContent = "Alle hören, " + zeit(laenge) + " Min."; zeigeListe(); zeigeOrte(); waehleSpuren(); maleSpuren();
     if (!spaeter) try { history.replaceState(null, "", frage.trim() ? "#frage=" + encodeURIComponent(frage.trim()) : location.pathname + location.search); } catch (e) { /* ohne Adresse */ }
   }
   function zeigeListe() {
     liste.textContent = ""; treffer.slice(blatt * JE, blatt * JE + JE).forEach(function (s, k) {
       var i = blatt * JE + k, f = FOLGEN[s.f], li = el("li", i === aktiv ? "an" : ""), b = el("button", "frag-karte"), z = el("i", "sp-play"), kopf = el("small"), t = el("span"); symbolBild(z, i === aktiv && !ton.paused); z.setAttribute("aria-hidden", "true");
-      var o = ortBei(f, s.ab); kopf.append(el("b", "", f.p === "w" ? "Weltlage" : "Power BI Update"), " KW " + f.kw + (o && o[4] ? ", " + o[4] : "") + ", " + zeit(s.ab)); hervor(t, f.s[s.kern][2]); b.append(z, kopf, t); li.append(b); liste.append(li); b.addEventListener("click", function () { if (i === aktiv) wechsle(); else spiele(i); });
+      var o = ortBei(f, s.ab); kopf.append(el("b", "", f.p === "w" ? "Weltlage" : "Power BI Update"), " " + S.kw + " " + f.kw + (o && o[4] ? ", " + o[4] : "") + ", " + zeit(s.ab)); hervor(t, f.s[s.kern][2]); b.append(z, kopf, t); li.append(b); liste.append(li); b.addEventListener("click", function () { if (i === aktiv) wechsle(); else spiele(i); });
     });
     var n = Math.ceil(treffer.length / JE); mehr.hidden = n < 2; mehr.textContent = ""; if (n < 2) return;
     [["Vorige", -1], ["Weitere", 1]].forEach(function (x) { var b = el("button", "", x[0]); b.disabled = blatt + x[1] < 0 || blatt + x[1] >= n; b.addEventListener("click", function () { blatt += x[1]; zeigeListe(); }); mehr.append(b); }); mehr.insertBefore(el("span", "", blatt + 1 + " von " + n), mehr.lastChild);
@@ -125,7 +129,7 @@
   function zeigeSatz(t) {
     var f = FOLGEN[geladen], n = 0; while (n + 1 < f.s.length && f.s[n + 1][0] <= t + .05) n++; var s = f.s[n], ende = n + 1 < f.s.length ? f.s[n + 1][0] : f.d, satz = textfeld.children[1];
     if (n !== satzNr) {
-      satzNr = n; var o = ortBei(f, s[0]); textfeld.children[0].textContent = (f.p === "w" ? "Weltlage" : { L: "Lena", M: "Max" }[s[1]] + ", Power BI Update") + " KW " + f.kw; hervor(satz, s[2]);
+      satzNr = n; var o = ortBei(f, s[0]); textfeld.children[0].textContent = (f.p === "w" ? "Weltlage" : { L: "Lena", M: "Max" }[s[1]] + ", Power BI Update") + " " + S.kw + " " + f.kw; hervor(satz, s[2]);
       satz.classList.toggle("lang", s[2].length > 130); if (o) kugel.flug(o[1], o[2], o[3], o[4]);
       // jedes Wort bekommt seinen Zeitpunkt, so liest man mit
       var teile = []; [].slice.call(satz.childNodes).forEach(function (k) { if (k.nodeType === 3) { var h = document.createDocumentFragment(); k.textContent.split(/(\s+)/).forEach(function (w) { if (!w) return; if (/\S/.test(w)) { var x = el("span", "", w); teile.push(x); h.append(x); } else h.append(w); }); k.replaceWith(h); } else teile.push(k); });
@@ -151,7 +155,7 @@
   /* ---------- Eingabe ---------- */
   var warte; feld.addEventListener("input", function () { clearTimeout(warte); warte = setTimeout(function () { zeige(feld.value); }, 220); });
   $("frag-form").addEventListener("submit", function (e) { e.preventDefault(); clearTimeout(warte); zeige(feld.value); if (matchMedia("(pointer: coarse)").matches) feld.blur(); });
-  IDEEN.forEach(function (t) { var b = el("button", "", t); b.addEventListener("click", function () { feld.value = t; zeige(t); }); $("frag-ideen").append(b); });
+  S.ideen.forEach(function (t) { var b = el("button", "", t); b.addEventListener("click", function () { feld.value = t; zeige(t); }); $("frag-ideen").append(b); });
   function ausAdresse() { var m = location.hash.match(/^#frage=(.+)$/); if (!m) return; try { feld.value = decodeURIComponent(m[1]).slice(0, 120); zeige(feld.value, true); } catch (e) { /* unlesbare Adresse */ } }
   addEventListener("hashchange", ausAdresse); ausAdresse(); window.FRAGEN = { suche: suche };
 })();

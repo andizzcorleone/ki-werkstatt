@@ -6,22 +6,22 @@
 "Hello and welcome to the Power BI Update, your weekly review of the most important news on Power BI, Microsoft Fabric and modern data engineering."
 ],
 [
-12.8,
+14.4,
 "L",
 "It's week 52, December 2026."
 ],
 [
-15.5,
+18.6,
 "L",
 "I'm Lena, and with me in the studio, as always, is Max."
 ],
 [
-18.5,
+22.2,
 "L",
 "Hi Max!"
 ],
 [
-22.1,
+22.8,
 "M",
 "Hi Lena, and hello to everyone out there!"
 ],
@@ -31,27 +31,27 @@
 "Just before the holidays there are a few more announcements that matter for planning next year."
 ],
 [
-28.6,
+29.1,
 "L",
 "Exactly."
 ],
 [
-29.1,
+32.6,
 "L",
 "Let's go straight to our three top topics of the week."
 ],
 [
-32.3,
+33.3,
 "L",
 "First: OneLake Catalog Federation and Iceberg Path Rewriting are generally available."
 ],
 [
-37.4,
+38.6,
 "L",
 "Both are about reading tables from other clouds through OneLake without copying them."
 ],
 [
-43.1,
+43.2,
 "M",
 "Second: alongside new modelling features, the Power BI December update contains an important deadline, because R and Python visuals will be retired in May 2027."
 ],
@@ -66,7 +66,7 @@
 "We'll also take a close look at the Project Osmos benchmarks, talk about a tricky Direct Lake trap with blank rows from SQLBI, and glance over at Databricks."
 ],
 [
-70.5,
+70.6,
 "M",
 "Let's jump right in with Power BI!"
 ],
@@ -96,7 +96,7 @@
 "That opens a separate application."
 ],
 [
-89.2,
+89.5,
 "M",
 "The idea is that you take an existing semantic model from the Power BI service and build a Fabric app for a specific task from it."
 ],
@@ -111,117 +111,117 @@
 "The example in the blog is a sales app with revenue by country, product and period, plus a map."
 ],
 [
-104.1,
+104.2,
 "M",
 "An agent then builds the first version, using the measures and fields from your model."
 ],
 [
-111.3,
+108.4,
 "L",
 "Do you need a large Fabric capacity for that, and where are these apps actually stored?"
 ],
 [
-114.1,
+111.8,
 "M",
 "No."
 ],
 [
-114.6,
+114.1,
 "M",
 "You can publish these apps to workspaces on Fabric capacity as well as to Power BI Pro workspaces."
 ],
 [
-121.3,
+120.2,
 "M",
 "But this is important: app permissions and model permissions are separate."
 ],
 [
-124.5,
+124.6,
 "M",
 "Anyone using the app needs read access to every connected semantic model in addition to the app permission."
 ],
 [
-133.6,
+130.1,
 "M",
 "To create one, you need build permission, on every model you connect."
 ],
 [
-140.6,
+133.6,
 "L",
 "And what if I already have a PBIX file or a PBIP project open in Power BI Desktop?"
 ],
 [
-145.0,
+140.6,
 "M",
 "Then there's an entry called 'New report app' on the Home tab in report or model view."
 ],
 [
-148.8,
+145.0,
 "M",
 "If the report uses a local model, the workflow helps you publish it first."
 ],
 [
-153.5,
+148.8,
 "M",
 "If it's already connected to a model in the service, the app starts with that model as its context."
 ],
 [
-158.3,
+153.5,
 "M",
 "You can also upload a file or an image, such as a design template for the agent to follow."
 ],
 [
-167.7,
+158.4,
 "L",
 "You can then refine the whole thing in the chat, select individual elements in edit mode to give the agent more precise context, or adjust the look in the design area."
 ],
 [
-175.5,
+167.7,
 "L",
 "And the blog explicitly advises: after publishing, check the app in Fabric itself instead of relying on the local preview."
 ],
 [
-182.8,
+175.6,
 "L",
 "But December also brings the monthly feature summary for Power BI."
 ],
 [
-184.0,
+179.8,
 "L",
 "And one retirement stands out immediately."
 ],
 [
-190.6,
+182.8,
 "M",
 "Right."
 ],
 [
-191.1,
+184.0,
 "M",
 "R and Python visuals, including R-based custom visuals, will be retired in May 2027."
 ],
 [
-195.5,
+190.6,
 "M",
 "After that, they will no longer work in published reports in the Power BI service, and that includes existing reports."
 ],
 [
-204.1,
+198.3,
 "M",
 "In Power BI Desktop, a retirement notice is supposed to appear next to the names of these visuals."
 ],
 [
-209.2,
+204.1,
 "M",
 "If you use visuals like these, check your reports now and plan alternatives."
 ],
 [
-213.3,
+209.2,
 "L",
 "That's around five months until May, so not a lot of time."
 ],
 [
-217.3,
+214.0,
 "L",
 "But there's a second end date that is much closer: the Q&A virtual analyst on iOS."
 ],
@@ -236,7 +236,7 @@
 "The Q&A virtual analyst on dashboards in the Power BI iOS app for iPhone and iPad will be switched off on January 22, 2027."
 ],
 [
-228.3,
+232.0,
 "M",
 "That's earlier than the February date in the previous announcement."
 ],
@@ -251,17 +251,17 @@
 "For questions in natural language, Microsoft points to Copilot in reports on mobile devices."
 ],
 [
-247.9,
+248.5,
 "L",
 "Let's look at the more pleasant news in reporting and modelling."
 ],
 [
-248.5,
+251.7,
 "L",
 "What has reached general availability?"
 ],
 [
-251.7,
+254.8,
 "M",
 "Dynamic calculated columns and calculated columns in Direct Lake are now generally available."
 ],
@@ -271,27 +271,27 @@
 "TMDL view on the web is GA as well, so that's the Tabular Model Definition Language right in your browser."
 ],
 [
-263.7,
+267.5,
 "M",
 "And relevant for developers: CI/CD support for reports is also generally available."
 ],
 [
-269.1,
+273.3,
 "L",
 "There's also a whole range of smaller GA announcements in reporting, isn't there?"
 ],
 [
-273.3,
+277.8,
 "M",
 "Yes, for example editing paginated reports on the web, publishing to workspaces by drag and drop, reordering report pages without dragging, and the positions of totals and subtotals in the matrix."
 ],
 [
-289.8,
+289.9,
 "M",
 "The Power BI mobile app gets a new look on iOS and iPadOS, also generally available."
 ],
 [
-293.7,
+295.6,
 "M",
 "In preview there are a faster new query editor and workspace monitoring for Fabric Spark."
 ],
@@ -301,17 +301,17 @@
 "And announced as 'coming soon': embedding org apps in SharePoint Online."
 ],
 [
-302.6,
+305.5,
 "L",
 "And for developers there's news about APIs and controlling AI."
 ],
 [
-305.2,
+309.6,
 "L",
 "There was a REST API extension for Copilot, right?"
 ],
 [
-313.1,
+313.2,
 "M",
 "Exactly."
 ],
@@ -321,17 +321,17 @@
 "Before the end of this month, users with write permission should be able to use the Update Dataset REST API to define in code whether users with read-only permission may access individual semantic models through Copilot and Microsoft's MCP tools."
 ],
 [
-326.0,
+328.2,
 "M",
 "MCP stands for Model Context Protocol."
 ],
 [
-328.2,
+331.1,
 "M",
 "A tenant setting is also planned as the default."
 ],
 [
-331.1,
+333.6,
 "M",
 "Models without a setting of their own inherit this default and would be restricted if it is switched off."
 ],
@@ -341,7 +341,7 @@
 "Microsoft recommends explicitly enabling Copilot on those models beforehand."
 ],
 [
-343.1,
+343.2,
 "L",
 "Copilot in the reading view of reports is also due to change in December: Copilot will then use Fabric IQ by default, with the option to switch back to the previous version."
 ],
@@ -361,12 +361,12 @@
 "With it, refreshes through the gateway use the same query logic and runtime as the December version of Power BI Desktop, which is version 2.161.732.0. And the Amazon Redshift connector in Data Factory is switching to the Amazon Redshift ODBC 2.x driver."
 ],
 [
-384.0,
+387.0,
 "M",
 "The new connector has been available since April 2026 and will be rolled out automatically across the regions in January 2027."
 ],
 [
-394.4,
+394.7,
 "M",
 "Among other things, it brings metadata for external objects and read access to Redshift data sharing."
 ],
@@ -381,17 +381,17 @@
 "And finally, the dates: the next big feature update comes in February 2027, FabCon with SQLCon takes place in Atlanta from March 8 to 12, 2027, and FabCon Sydney from April 6 to 9, 2027."
 ],
 [
-417.9,
+418.1,
 "M",
 "On the Fabric side, two open lakehouse topics have become generally available this week."
 ],
 [
-423.3,
+422.9,
 "M",
 "First, OneLake Catalog Federation."
 ],
 [
-424.9,
+425.0,
 "M",
 "The principle is: bring your catalog, not your data."
 ],
@@ -401,7 +401,7 @@
 "So no copying data, but connecting existing metadata catalogs instead."
 ],
 [
-432.5,
+434.4,
 "L",
 "How does the architecture behind it work?"
 ],
@@ -411,7 +411,7 @@
 "In Fabric you create what is called a mirrored catalog item."
 ],
 [
-438.5,
+440.1,
 "M",
 "It mirrors metadata from catalogs such as AWS Glue Data Catalog, Google Lakehouse Runtime Catalog, Dremio or CONNECT by AVEVA, and Azure Monitor is included too."
 ],
@@ -421,7 +421,7 @@
 "The system uses the open Apache Iceberg REST catalog protocol."
 ],
 [
-454.3,
+454.4,
 "M",
 "In the background, one OneLake managed shortcut is created per table."
 ],
@@ -431,32 +431,32 @@
 "Through format virtualisation, OneLake translates the Iceberg metadata into a Delta Lake transaction log without rewriting the underlying Parquet files."
 ],
 [
-465.0,
+466.7,
 "L",
 "And what about security?"
 ],
 [
-466.6,
+468.5,
 "L",
 "Are long-lived credentials for the other cloud's storage kept somewhere?"
 ],
 [
-470.7,
+472.6,
 "M",
 "No."
 ],
 [
-472.6,
+473.2,
 "M",
 "The secrets live in Fabric's managed connections, and the item only stores a reference to them."
 ],
 [
-478.3,
+478.4,
 "M",
 "For reading, Catalog Federation uses credential vending."
 ],
 [
-481.5,
+481.6,
 "M",
 "When a Fabric engine reads a table, OneLake first checks the Fabric permission and then asks the source catalog for a short-lived, least-privilege storage credential for exactly that table."
 ],
@@ -471,7 +471,7 @@
 "If permissions are revoked there, it takes effect on the next read."
 ],
 [
-497.2,
+497.3,
 "L",
 "And what happens when something changes in the source catalog or a table causes problems?"
 ],
@@ -501,12 +501,12 @@
 "That fits well with the second feature that went GA at the same time: Iceberg Path Rewriting for OneLake shortcuts."
 ],
 [
-534.5,
+533.7,
 "M",
 "Yes, this is about existing Apache Iceberg tables."
 ],
 [
-537.5,
+537.9,
 "M",
 "Iceberg metadata often contains absolute paths, for example to S3."
 ],
@@ -516,7 +516,7 @@
 "When readers such as Snowflake or PyIceberg access them through a OneLake shortcut, those paths lead them back to the original storage, and they fail if they have no access there."
 ],
 [
-552.7,
+552.8,
 "M",
 "OneLake now rewrites these absolute paths to OneLake paths at read time."
 ],
@@ -531,12 +531,12 @@
 "And while we're on multi-cloud: Fabric mirroring for Google BigQuery is generally available too."
 ],
 [
-565.7,
+570.5,
 "L",
 "Supported BigQuery tables are continuously replicated to OneLake and are ready there for Power BI and other Fabric tools."
 ],
 [
-574.5,
+574.6,
 "M",
 "The blog quotes two customers."
 ],
@@ -546,7 +546,7 @@
 "Galeries Lafayette uses mirroring together with Direct Lake and reports 83 percent less background load on the capacity and 75 percent lower monthly compute costs."
 ],
 [
-586.3,
+586.4,
 "M",
 "But Microsoft itself stresses that these figures apply to this one implementation and are no promise for other workloads."
 ],
@@ -556,12 +556,12 @@
 "In the real-time area, there are schema-aware eventstreams in preview."
 ],
 [
-597.4,
+597.5,
 "M",
 "Often, different event types arrive mixed in one stream, for example temperature readings, access scans and room occupancy from an IoT gateway."
 ],
 [
-607.3,
+607.4,
 "M",
 "Fabric can now use a classification field, such as eventType, to recognise the event types and derive a separate schema for each."
 ],
@@ -571,27 +571,27 @@
 "In the SQL operator, common table expressions are generated automatically for the selected types, so events can be routed to their own tables within a single eventstream."
 ],
 [
-625.5,
+625.6,
 "L",
 "There's also a GA announcement for business events: in the Real-Time hub you can now create a user data function as a publisher straight from a business event."
 ],
 [
-628.8,
+635.4,
 "L",
 "Fabric connects it to the event schema set and generates sample code."
 ],
 [
-635.3,
+639.5,
 "L",
 "And on governance: Fabric policies are in preview."
 ],
 [
-639.5,
+643.5,
 "M",
 "That's interesting for administrators."
 ],
 [
-643.5,
+645.3,
 "M",
 "Microsoft describes the policies as a more flexible alternative to all-or-nothing settings at tenant level."
 ],
@@ -606,7 +606,7 @@
 "The blog post shows a scenario with around 100 capacities: data engineering items only in designated engineering workspaces, Activator items and Fabric data agents only in business automation workspaces."
 ],
 [
-667.9,
+668.0,
 "M",
 "This can be automated with a template and the REST API."
 ],
@@ -616,7 +616,7 @@
 "What should you watch out for when trying this?"
 ],
 [
-673.1,
+673.2,
 "M",
 "First, the tenant setting for policies in preview has to be on."
 ],
@@ -641,7 +641,7 @@
 "And then we have Project Osmos, the data engineering agent in Fabric, which is in preview."
 ],
 [
-701.4,
+701.5,
 "L",
 "This week there were benchmark results from three synthetic tests."
 ],
@@ -651,32 +651,32 @@
 "The key message: row counts alone are not enough as a quality criterion."
 ],
 [
-710.7,
+710.8,
 "M",
 "In the customer consolidation test, Osmos correctly kept apart all 400 deliberately placed, very similar pairs of customers, and all 25 independent checks passed."
 ],
 [
-721.3,
+721.7,
 "M",
 "In the financial close, on the other hand, the balances were right, but five critical checks failed."
 ],
 [
-727.0,
+727.1,
 "M",
 "The review queue contained 5,910 rows instead of the expected 1,700 cases."
 ],
 [
-728.1,
+733.5,
 "L",
 "Because bank transactions that had been delivered twice were counted as competing candidates."
 ],
 [
-733.4,
+738.7,
 "L",
 "That made valid matches look ambiguous."
 ],
 [
-738.7,
+741.8,
 "L",
 "Microsoft stresses, by the way, that these are selected tests it ran itself, not a success rate for the product."
 ],
@@ -686,7 +686,7 @@
 "The third test, on service margins, is interesting too."
 ],
 [
-751.2,
+751.3,
 "M",
 "Three of 102 checks failed there, but the reason was in the checking program: it expected a label that had never been defined in the specification."
 ],
@@ -696,7 +696,7 @@
 "That's why Microsoft took the test out of the scoring."
 ],
 [
-761.3,
+761.8,
 "M",
 "The successful customer consolidation run, by the way, took around 94 minutes on an F64 capacity."
 ],
@@ -706,7 +706,7 @@
 "There was a second Osmos post that fits in here, on how to phrase tasks."
 ],
 [
-771.9,
+772.0,
 "L",
 "The example: someone asks the agent to clean up the orders and build a revenue table, and the next morning cancelled orders have been counted as revenue."
 ],
@@ -731,7 +731,7 @@
 "That brings us to our practical section."
 ],
 [
-802.8,
+802.9,
 "L",
 "SQLBI has published an article on blank rows and missing keys in Direct Lake models."
 ],
@@ -771,12 +771,12 @@
 "That's exactly the trap: in a Direct Lake model on OneLake, VALUES on the dimension column returns the blank row even if every key in the facts has a match, as long as 'Assume referential integrity' is not enabled."
 ],
 [
-854.1,
+854.2,
 "M",
 "As a result, slicers show a blank row even though a matrix with measures doesn't show that blank at all."
 ],
 [
-860.0,
+860.1,
 "M",
 "If you're used to comparing VALUES and DISTINCT to uncover data errors, you're in for a surprise in Direct Lake."
 ],
@@ -791,12 +791,12 @@
 "Yes, but be careful: it behaves differently in Direct Lake than in DirectQuery."
 ],
 [
-872.0,
+875.0,
 "M",
 "In DirectQuery, this option leads to an inner join, so facts without a dimension key are hidden."
 ],
 [
-880.6,
+880.7,
 "M",
 "Not in Direct Lake."
 ],
@@ -821,7 +821,7 @@
 "A useful practical tip."
 ],
 [
-905.7,
+906.2,
 "L",
 "Now let's take a quick look beyond our own backyard, at Databricks."
 ],
@@ -831,12 +831,12 @@
 "Databricks has made Search Optimization generally available."
 ],
 [
-913.7,
+914.0,
 "M",
 "It's meant to speed up full-text search in the lakehouse."
 ],
 [
-916.7,
+916.8,
 "M",
 "The details are in the blog post, the feed only contains the announcement."
 ],
@@ -846,12 +846,12 @@
 "And the Databricks Decisions API is now generally available."
 ],
 [
-924.2,
+924.3,
 "L",
 "Databricks advertises it as 28 times faster and ten times cheaper than frontier LLMs."
 ],
 [
-931.1,
+931.2,
 "L",
 "That's a vendor claim you should check for your own use."
 ],
@@ -876,7 +876,7 @@
 "Two things."
 ],
 [
-955.4,
+955.7,
 "M",
 "First, start taking stock in your Power BI tenant and look for reports with R and Python visuals."
 ],
@@ -886,17 +886,17 @@
 "It's around five months until May 2027, and rebuilding visuals takes lead time."
 ],
 [
-967.3,
+967.7,
 "M",
 "Second: enable the Power BI Desktop for Apps preview in Power BI Desktop."
 ],
 [
-972.6,
+973.0,
 "M",
 "Take an existing semantic model on which you have build permission, and have a small app generated by chat."
 ],
 [
-978.7,
+978.8,
 "M",
 "And if you manage Copilot access to models, check which models already have an explicit setting."
 ],
