@@ -125,7 +125,7 @@
   },
  "fragen": {
   "stand": ["Dezember 2026", "December 2026"],
-  "zeilen": [[["Programmieren", "Programming"], ["im Claude-Abo, nicht einzeln gemessen", "in the Claude plan, not measured"]], [["Zeitmarken je Folge", "Time marks per episode"], ["rund 0,03 $", "about $0.03"]], [["Sprachmodell bei der Suche", "Language model for the search"], ["keins", "none"]]],
+  "zeilen": [[["Programmieren", "Programming"], ["im Claude-Abo, nicht einzeln gemessen", "in the Claude plan, not measured"]], [["Zeitmarken je Folge und Sprache", "Time marks per episode and language"], ["rund 0,03 $", "about $0.03"]], [["Sprachmodell bei der Suche", "Language model for the search"], ["keins", "none"]]],
   "summe": [["Kosten je Frage", "Cost per question"], ["0 €", "€0"]],
   "schief": ["Der erste Versuch schätzte die Satzanfänge nach der Textlänge. Jede vierte Stichprobe lag einen Satz daneben.", "The first attempt estimated sentence starts from text length. One in four samples was off by a sentence."],
   "gelernt": ["Nicht jede Frage braucht einen Chatbot. Oft reicht es, die richtige Stelle zu finden.", "Not every question needs a chatbot. Often it is enough to find the right spot."],
