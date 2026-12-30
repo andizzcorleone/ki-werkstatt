@@ -17,6 +17,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import fristen
+import netz
 import schichten
 import sprache
 import stellen
@@ -343,7 +344,7 @@ def projektseite(p, kategorien, projekte):
     inhalt = sprache.seite(p["id"]) if (Q / "seiten" / f"{p['id']}.html").exists() else ""
     # Eine Inhaltsdatei kann das Motiv in der Bühne durch etwas Eigenes ersetzen
     inhalt = schichten.einsetzen(inhalt).replace("{{podcast-hilfe}}", (f'<br><a href="unterstuetzen.html">{T("Podcast unterstützen")}</a>' if paypal() else "") + f' <a href="fragen.html">{T("Frag die Folgen")}</a> <a href="weltlage/feed.xml">{T("RSS-Feed")}</a>' + werkstatt.themenlink("Weltlage", lies_angaben().get("email", "")))
-    inhalt = fristen.einsetzen(inhalt, projekte, ADRESSE)
+    inhalt = netz.einsetzen(fristen.einsetzen(inhalt, projekte, ADRESSE))
     if "{{email}}" in inhalt:
         inhalt = angaben_einsetzen(inhalt, lies_angaben())
     m = re.match(r"<!-- Bühne -->\n(.*?)<!-- Ende Bühne -->\n", inhalt, re.S)
@@ -521,6 +522,7 @@ def baue():
     werkstatt.feeds(projekte, ADRESSE, angaben)
     fristen.schreibe(ZIEL, ADRESSE)
     sprache.skripte(ZIEL)
+    netz.schreibe(ZIEL)
     (ZIEL / "js" / ("" if sprache.IST == "de" else "en") / "stellen.js").write_text(stellen.daten(), encoding="utf-8", newline="\n")
     (ZIEL / "js" / ("" if sprache.IST == "de" else "en") / "suchdaten.js").write_text(suchdaten(projekte), encoding="utf-8", newline="\n")
 

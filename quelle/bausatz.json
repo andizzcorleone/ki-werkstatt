@@ -133,5 +133,170 @@
   "felder": [{"id": "ton", "frage": ["Was willst du durchsuchen?", "What do you want to search?"], "vorgabe": ["Aufnahmen meiner Vorträge", "recordings of my talks"]}, {"id": "menge", "frage": ["Wie viel Ton ist es?", "How much audio is it?"], "wahl": [[["Eine Stunde", "One hour"], ["rund eine Stunde Ton", "about one hour of audio"]], [["Zehn Stunden", "Ten hours"], ["rund zehn Stunden Ton", "about ten hours of audio"]]]}, {"id": "text", "frage": ["Gibt es den Text schon?", "Do you have the text already?"], "wahl": [[["Nein", "No"], ["Es gibt noch keinen Text. Schlag mir zuerst eine Mitschrift vor, die auf meinem Rechner läuft.", "There is no text yet. First suggest a transcription that runs on my computer."]], [["Ja", "Yes"], ["Den Text habe ich schon, es fehlen nur die Zeitmarken je Satz.", "I already have the text, only the time marks per sentence are missing."]]]}],
   "prompt": ["Baue eine einzelne HTML-Seite, mit der ich {ton} durchsuchen kann. Es ist {menge}. {text}\n\n- Speichere je Satz den Text und die Sekunde, an der er beginnt.\n- Suche nur im Browser, ohne Server und ohne Sprachmodell.\n- Kürze Wörter auf ihren Stamm, erkenne Tippfehler und lass Füllwörter weg.\n- Fasse Treffer, die nah beieinander liegen, zu einer Stelle zusammen.\n- Ein Klick spielt genau diese Stelle ab, ein Knopf alle Stellen nacheinander.\n- Gibt es keinen Treffer, sag das. Erfinde keine Antwort.\n\nPrüfe zum Schluss 20 zufällige Sätze: Beginnt der Ton wirklich dort?", "Build a single HTML page that lets me search {ton}. It is {menge}. {text}\n\n- Store the text of every sentence and the second it starts.\n- Search only in the browser, without a server and without a language model.\n- Reduce words to their stem, catch typos and skip filler words.\n- Merge hits that are close together into one passage.\n- One click plays exactly that passage, one button plays all passages in a row.\n- If there is no hit, say so. Don't make up an answer.\n\nFinally, check 20 random sentences: does the audio really start there?"],
   "probe": [["Fünf Treffer anhören. Beginnt der Ton am Satzanfang?", "Listen to five hits. Does the audio start at the beginning of the sentence?"], ["Nach etwas suchen, das nie gesagt wurde. Es darf nichts erscheinen.", "Search for something nobody said. Nothing should show up."]]
- }
+ },
+  "zeitungsnetz": {
+    "stand": [
+      "Dezember 2026",
+      "December 2026"
+    ],
+    "zeilen": [
+      [
+        [
+          "Programmieren",
+          "Programming"
+        ],
+        [
+          "im Claude-Abo, nicht einzeln gemessen",
+          "in the Claude plan, not measured"
+        ]
+      ],
+      [
+        [
+          "Kartenbild und Stich",
+          "Card picture and engraving"
+        ],
+        [
+          "nicht gemessen",
+          "not measured"
+        ]
+      ],
+      [
+        [
+          "Daten von GDELT",
+          "Data from GDELT"
+        ],
+        [
+          "0 €, 3 GB geladen",
+          "€0, 3 GB downloaded"
+        ]
+      ],
+      [
+        [
+          "Ausgewertete Titel",
+          "Headlines analysed"
+        ],
+        [
+          "7.534",
+          "7,534"
+        ]
+      ]
+    ],
+    "summe": [
+      [
+        "Kosten je Nutzung",
+        "Cost per use"
+      ],
+      [
+        "0 €",
+        "€0"
+      ]
+    ],
+    "schief": [
+      "Aus acht Testdateien schloss die KI, dass Spiegel, FAZ und taz fehlen. Im ganzen Jahr waren alle drei da.",
+      "From eight test files, the AI concluded that Spiegel, FAZ and taz were missing. In the full year, all three were there."
+    ],
+    "gelernt": [
+      "Über Lücken in Daten erst urteilen, wenn genug davon da sind. Eine Stichprobe bleibt trotzdem eine Stichprobe.",
+      "Judge gaps in data only once you have enough of it. Even then, a sample stays a sample."
+    ],
+    "titel": [
+      "Dein eigenes Themennetz",
+      "Your own topic network"
+    ],
+    "felder": [
+      {
+        "id": "texte",
+        "frage": [
+          "Welche Texte?",
+          "Which texts?"
+        ],
+        "vorgabe": [
+          "die Titel meiner Lesezeichen",
+          "the titles of my bookmarks"
+        ]
+      },
+      {
+        "id": "menge",
+        "frage": [
+          "Wie viele sind es?",
+          "How many are there?"
+        ],
+        "wahl": [
+          [
+            [
+              "Hunderte",
+              "Hundreds"
+            ],
+            [
+              "einige Hundert. Nimm Begriffe, die mindestens dreimal vorkommen.",
+              "a few hundred. Use terms that appear at least three times."
+            ]
+          ],
+          [
+            [
+              "Tausende",
+              "Thousands"
+            ],
+            [
+              "mehrere Tausend. Nimm Begriffe, die mindestens zehnmal vorkommen.",
+              "several thousand. Use terms that appear at least ten times."
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "vergleich",
+        "frage": [
+          "Was willst du vergleichen?",
+          "What do you want to compare?"
+        ],
+        "wahl": [
+          [
+            [
+              "Quellen",
+              "Sources"
+            ],
+            [
+              "Ein Filter zeigt, welche Quelle worüber schreibt.",
+              "A filter shows which source writes about what."
+            ]
+          ],
+          [
+            [
+              "Zeiträume",
+              "Periods"
+            ],
+            [
+              "Ein Filter zeigt, wann ein Thema wichtig war.",
+              "A filter shows when a topic mattered."
+            ]
+          ],
+          [
+            [
+              "Nichts",
+              "Nothing"
+            ],
+            [
+              "Einen Filter brauche ich nicht.",
+              "I don't need a filter."
+            ]
+          ]
+        ]
+      }
+    ],
+    "prompt": [
+      "Baue eine einzelne HTML-Seite mit einem Netz aus Begriffen im Stil von VOSviewer. Grundlage: {texte}. Es sind {menge}\n\n- Zähle, wie viele Texte einen Begriff nennen. Füllwörter und Allerweltswörter fallen weg.\n- Verbinde zwei Begriffe, wenn sie im selben Text stehen.\n- Gewichte die Verbindung mit der Assoziationsstärke, damit häufige Wörter nicht alles anziehen.\n- Rechne Lage und Gruppen vorab und speichere nur Begriffe und Zahlen, nicht die Texte.\n- Ein Klick auf einen Begriff hebt seine Nachbarn hervor.\n- {vergleich}\n\nPrüfe vorher, ob ich die Texte auswerten darf, und nenne die Quelle auf der Seite.",
+      "Build a single HTML page with a network of terms in the style of VOSviewer. Source: {texte}. There are {menge}\n\n- Count how many texts mention each term. Drop filler words and catch-all words.\n- Connect two terms when they appear in the same text.\n- Weight each connection by association strength, so frequent words don't pull in everything.\n- Compute positions and groups in advance, and store only terms and numbers, not the texts.\n- A click on a term highlights its neighbours.\n- {vergleich}\n\nFirst check whether I am allowed to analyse the texts, and name the source on the page."
+    ],
+    "probe": [
+      [
+        "Zwei verbundene Begriffe suchen. Stehen sie wirklich im selben Text?",
+        "Pick two connected terms. Do they really appear in the same text?"
+      ],
+      [
+        "Steht in der Mitte ein Allerweltswort? Dann gehört es auf die Liste der Füllwörter.",
+        "Is there a catch-all word in the middle? Then it belongs on the list of filler words."
+      ]
+    ]
+  }
 }

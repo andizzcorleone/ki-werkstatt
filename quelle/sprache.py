@@ -16,6 +16,7 @@ TEXTE = json.loads((Q / "en" / "texte.json").read_text(encoding="utf-8"))
 SKRIPTE = json.loads((Q / "en" / "skripte.json").read_text(encoding="utf-8"))
 MONATE = dict(zip("Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split(),
                   "January February March April May June July August September October November December".split()))
+ERZEUGT = ("suchdaten.js", "stellen.js", "netzdaten.js", "netzfolgen.js")   # vom Bauskript je Sprache geschrieben
 GETEILT = r"(?:bilder|downloads|css|js|audio|film|schrift|weltlage-atlas/schrift)/|favicon\.svg"   # liegt nur einmal im Hauptordner
 _benutzt = set()
 
@@ -97,7 +98,7 @@ def pfade(s, ziel):
         return s
     s = re.sub(rf'((?:src|href|poster)=")((?:\.\./)*)({GETEILT})', r"\1\2../\3", s)
     s = re.sub(r'srcset="[^"]*"', lambda m: re.sub(rf'(["\s])((?:\.\./)*)(?={GETEILT})', r"\1\2../", m[0]), s)
-    return re.sub(r'(src="[./]*js/)(\w+\.js)', lambda m: m[1] + ("en/" if m[2] in SKRIPTE or m[2] in ("suchdaten.js", "stellen.js") else "") + m[2], s)
+    return re.sub(r'(src="[./]*js/)(\w+\.js)', lambda m: m[1] + ("en/" if m[2] in SKRIPTE or m[2] in ERZEUGT else "") + m[2], s)
 
 
 def skripte(ziel):
@@ -116,7 +117,7 @@ def skripte(ziel):
         t = re.sub(r"""(src=")(bilder/)""", r"\1../\2", t).replace('"js/suchdaten.js"', '"../js/en/suchdaten.js"')
         (ziel / "js" / "en" / name).write_text("// Erzeugt von quelle/bauen.py aus js/" + name + "\n" + t, encoding="utf-8", newline="\n")
     for x in sorted((ziel / "js").glob("*.js")):
-        if x.name in ("suchdaten.js", "stellen.js"):
+        if x.name in ERZEUGT:
             continue
         t = ((ziel / "js" / "en" / x.name) if x.name in SKRIPTE else x).read_text(encoding="utf-8")
         t = re.sub(r"(?m)(^|\s)//.*$|/\*.*?\*/", " ", t)

@@ -89,6 +89,34 @@
       "gegenstand": "globus"
     },
     {
+      "id": "zeitungsnetz",
+      "titel": "Zeitungsnetz",
+      "kategorie": "allgemein",
+      "vorlage": "anwendung",
+      "einseitig": true,
+      "motiv": "netz",
+      "bild": "motiv-zeitungsnetz",
+      "trennung": "Zeitungs|netz",
+      "karte": "Worüber 14 Medien 2026 geschrieben haben.",
+      "stand": "Jahrgang 2026",
+      "beschreibung": "Ein Jahr Schlagzeilen als Netz: Themen, Zeitungen und die Folgen der Weltlage.",
+      "lead": "Ein Jahr Schlagzeilen als Netz. Wähle eine Zeitung und sieh, worüber sie schreibt.",
+      "skripte": [
+        "netzdaten",
+        "netzfolgen",
+        "zeitungsnetz"
+      ],
+      "neu": true,
+      "en": {
+        "titel": "News Network",
+        "trennung": "News Net|work",
+        "karte": "What 14 German media wrote about in 2026.",
+        "stand": "2026 edition",
+        "beschreibung": "A year of headlines as a network: topics, newspapers and the Weltlage episodes.",
+        "lead": "A year of German headlines as a network. Pick a newspaper and see what it writes about."
+      }
+    },
+    {
       "id": "karten",
       "titel": "Kartengenerator",
       "trennung": "Karten|generator",
@@ -263,7 +291,6 @@
         "klein": "Every deadline links to Microsoft's announcement. Private project, not offered by Microsoft."
       },
       "gegenstand": "kalender",
-      "neu": true,
       "startseite": 2
     },
     {

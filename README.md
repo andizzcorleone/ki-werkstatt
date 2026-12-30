@@ -174,3 +174,12 @@ Zielwerte: Hauptinhalt sichtbar in 1,0 s (PC), 1,5 s (Handy, 10 Mbit/s) und 2,5 
 - Der Intro-Film startet nicht von selbst bei 2G, 3G oder unter 3 Mbit/s (`js/uebergang.js`).
 - Atlas: Regionen laden nach, Titelbild und Karte vorab (Ersetzungen in `atlas_web/web_bauen.py`).
 - Weltkugel: Die NASA-Bilder liegen nur lokal in `quelle/erde/` (Adressen oben in `quelle/erde.py`), nach einem frischen Klonen vor `erde.py` neu laden. Wolken und Stadtlichter lädt die Seite erst nach dem Aufbau.
+
+## Zeitungsnetz
+
+`zeitungsnetz.html` zeigt, worüber 14 deutsche Medien im Jahr 2026 geschrieben haben, im Stil von VOSviewer (`js/zeitungsnetz.js`, reines Canvas, keine fremde Bibliothek).
+
+- `quelle/netz.json`: Begriffe, Lage, Gruppen und Zahlen eines Jahrgangs, gerechnet aus Artikeltiteln von [GDELT](https://www.gdeltproject.org/). Titel werden nicht gespeichert. GDELT verlangt Nennung und Link, beides steht unter dem Netz. Englische Begriffe: `quelle/en/netz.json`, fehlt einer, bricht der Bau ab.
+- `quelle/netz.py` baut daraus `js/netzdaten.js` und zählt in den Texten der Weltlage, welche Begriffe eine Folge nennt (`js/netzfolgen.js`). Neue Folgen erscheinen dadurch beim nächsten Bau von selbst als gelbe Karte im Netz. Wörter, die im Podcast etwas anderes meinen, stehen in `MEHRDEUTIG`.
+- Adressen: `zeitungsnetz.html#folge=<ID>` und `#begriff=<Name>`. Vom Begriff führt „Stellen anhören“ zu „Frag die Folgen“, von jeder Folge der Weltlage ein Link ins Netz.
+- Wie oft ein Titel das Thema einer Folge nennt, steht unter `folgen` in `netz.json`. Für neue Folgen darf die Angabe fehlen.

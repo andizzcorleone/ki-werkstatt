@@ -8,6 +8,12 @@ window.SUCHDATEN = [
 },
 {
 "a": "Projekt",
+"t": "Zeitungsnetz",
+"x": "Ein Jahr Schlagzeilen als Netz: Themen, Zeitungen und die Folgen der Weltlage.",
+"u": "zeitungsnetz.html"
+},
+{
+"a": "Projekt",
 "t": "Kartengenerator",
 "x": "Rahmen, Motiv und Texte wählen und die Karte als Bild speichern.",
 "u": "karten.html"
@@ -155,6 +161,12 @@ window.SUCHDATEN = [
 "t": "Deine eigene Tonsuche",
 "x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
 "u": "bausatz/fragen.html"
+},
+{
+"a": "Bausatz",
+"t": "Dein eigenes Themennetz",
+"x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
+"u": "bausatz/zeitungsnetz.html"
 },
 {
 "a": "Frist",

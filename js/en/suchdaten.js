@@ -8,6 +8,12 @@ window.SUCHDATEN = [
 },
 {
 "a": "Project",
+"t": "News Network",
+"x": "A year of headlines as a network: topics, newspapers and the Weltlage episodes.",
+"u": "zeitungsnetz.html"
+},
+{
+"a": "Project",
 "t": "Card Generator",
 "x": "Choose a frame, a picture and texts, and save the card as an image.",
 "u": "karten.html"
@@ -155,6 +161,12 @@ window.SUCHDATEN = [
 "t": "Your own audio search",
 "x": "A prompt to take away and the project’s receipt.",
 "u": "bausatz/fragen.html"
+},
+{
+"a": "Kit",
+"t": "Your own topic network",
+"x": "A prompt to take away and the project’s receipt.",
+"u": "bausatz/zeitungsnetz.html"
 },
 {
 "a": "Deadline",

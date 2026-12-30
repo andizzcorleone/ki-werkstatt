@@ -1,0 +1,19 @@
+<section class="zn" id="zn" aria-label="Netz der Themen">
+<div class="zn-rechts">
+<div class="zn-werkzeug papier">
+<div class="zn-ansicht" id="zn-ansicht" role="group" aria-label="Ansicht"></div>
+<button type="button" class="zn-schalter" id="zn-folgen" aria-pressed="false"><i aria-hidden="true"></i>Weltlage-Folgen</button>
+<input type="search" id="zn-suche" list="zn-liste" placeholder="Begriff suchen" aria-label="Begriff suchen" autocomplete="off"><datalist id="zn-liste"></datalist>
+<label class="zn-wahl">Zeitung <select id="zn-wahl"></select></label>
+<div class="zn-zeitungen" id="zn-zeitungen" role="group" aria-label="Zeitung"></div>
+</div>
+<div class="zn-raum" id="zn-raum">
+<canvas id="zn-bild" role="img" aria-label="Netz aus Begriffen. Verbunden ist, was im selben Artikeltitel steht. Jeden Begriff gibt es auch über das Suchfeld als Text."></canvas>
+<div class="zn-zoom" id="zn-zoom" role="group" aria-label="Zoom"></div>
+<div class="zn-legende" id="zn-legende" hidden><span></span><i></i><span></span></div>
+</div>
+<p class="zn-quelle">Stichprobe: {{netz-zahl}} Artikeltitel aus {{netz-medien}} Medien, 1. Januar bis {{netz-bis}}, eine Viertelstunde je Tag. Daten: <a href="https://www.gdeltproject.org/" rel="noopener">The GDELT Project</a></p>
+</div>
+<div class="zn-info papier leer" id="zn-info" aria-live="polite"></div>
+<noscript><p>Für das Netz muss JavaScript eingeschaltet sein.</p></noscript>
+</section>

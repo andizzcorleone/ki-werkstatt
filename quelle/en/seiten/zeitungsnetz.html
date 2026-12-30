@@ -1,0 +1,19 @@
+<section class="zn" id="zn" aria-label="Network of topics">
+<div class="zn-rechts">
+<div class="zn-werkzeug papier">
+<div class="zn-ansicht" id="zn-ansicht" role="group" aria-label="View"></div>
+<button type="button" class="zn-schalter" id="zn-folgen" aria-pressed="false"><i aria-hidden="true"></i>Weltlage episodes</button>
+<input type="search" id="zn-suche" list="zn-liste" placeholder="Find a term" aria-label="Find a term" autocomplete="off"><datalist id="zn-liste"></datalist>
+<label class="zn-wahl">Newspaper <select id="zn-wahl"></select></label>
+<div class="zn-zeitungen" id="zn-zeitungen" role="group" aria-label="Newspaper"></div>
+</div>
+<div class="zn-raum" id="zn-raum">
+<canvas id="zn-bild" role="img" aria-label="Network of terms. Terms are connected when they appear in the same headline. Every term is also available as text through the search field."></canvas>
+<div class="zn-zoom" id="zn-zoom" role="group" aria-label="Zoom"></div>
+<div class="zn-legende" id="zn-legende" hidden><span></span><i></i><span></span></div>
+</div>
+<p class="zn-quelle">Sample: {{netz-zahl}} German headlines from {{netz-medien}} media, 1 January to {{netz-bis}}, a quarter of an hour per day. Data: <a href="https://www.gdeltproject.org/" rel="noopener">The GDELT Project</a></p>
+</div>
+<div class="zn-info papier leer" id="zn-info" aria-live="polite"></div>
+<noscript><p>The network needs JavaScript.</p></noscript>
+</section>
