@@ -1,0 +1,2 @@
+# Spieldateien nie umwandeln: Die privaten Teile verweisen auf ihre genauen Bytes
+skitag-spiel/** -text

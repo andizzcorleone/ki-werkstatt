@@ -77,6 +77,12 @@ Abstimmung und Zuschriften laufen über einen getrennten Dienst (`claudesplaygro
 ## Obstsalat
 `js/obstsalat.js` ist das ganze Spiel. Mit Webcam vergleicht es je zwei verkleinerte Kamerabilder und wertet Bewegung im Umkreis des Obsts, ohne Bibliothek und ohne Netzwerk. Das Feld `"einseitig": true` in `quelle/projekte.json` hält eine Anwendung am PC auf einem Bildschirm.
 
+## Skitag
+`skitag.html` ist die Projektseite, das Spiel selbst liegt fertig gebaut in `skitag-spiel/` (eigene CSP, keine fremden Server). Gebaut wird es außerhalb dieses Repositorys, hier nichts von Hand ändern.
+
+- `skitag-spiel/privat/` enthält verschlüsselte Dateien (PBKDF2-SHA-256 mit 1 Mio. Runden, AES-256-GCM). Sie beziehen sich auf die genauen Bytes von `skitag-spiel/spiele/`, deshalb steht der Ordner in `.gitattributes` auf `-text`. Nach jedem neuen Bau müssen sie neu erzeugt werden.
+- Kennwörter und unverschlüsselte private Inhalte gehören nie in dieses Repository.
+
 ## Lineage in 3D
 `js/lineage.js` zeichnet die Ebenen selbst auf Canvas, ohne Bibliothek. Das Beispiel ist erfunden und steht oben in der Datei (`QUELLEN`, `TABELLEN`, `BEZIEHUNGEN`, `KACHELN`). Kommen Elemente dazu, braucht `MISCHUNG` ebenso viele Plätze. Echte Modelle oder Berichte aus Projekten gehören nicht hierher.
 

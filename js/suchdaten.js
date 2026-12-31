@@ -8,6 +8,12 @@ window.SUCHDATEN = [
 },
 {
 "a": "Projekt",
+"t": "Skitag",
+"x": "Skispiel im Browser: 12 Berge in Tirol aus amtlichen Höhendaten, mit Pisten, Liften und Tricks.",
+"u": "skitag.html"
+},
+{
+"a": "Projekt",
 "t": "Zeitungsnetz",
 "x": "Ein Jahr Schlagzeilen als Netz: Themen, Zeitungen und die Folgen der Weltlage.",
 "u": "zeitungsnetz.html"
@@ -125,6 +131,12 @@ window.SUCHDATEN = [
 "t": "Ein Kartenset aus echten Momenten",
 "x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
 "u": "bausatz/karten.html"
+},
+{
+"a": "Bausatz",
+"t": "Dein eigener Hausberg",
+"x": "Prompt zum Mitnehmen und der Kassenzettel des Projekts.",
+"u": "bausatz/skitag.html"
 },
 {
 "a": "Bausatz",

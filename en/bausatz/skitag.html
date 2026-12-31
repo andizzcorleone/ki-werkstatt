@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-wurzel="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#17312f">
+<meta name="description" content="Answer three questions, take the prompt. Plus what “Ski Day” cost and what went wrong.">
+<title>Your own home mountain: Kit</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="KI-Werkstatt">
+<meta property="og:title" content="Your own home mountain: Kit">
+<meta property="og:description" content="Answer three questions, take the prompt. Plus what “Ski Day” cost and what went wrong.">
+<meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/en/bausatz/skitag.html">
+<meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KI-Werkstatt: Built with AI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://andizzcorleone.github.io/ki-werkstatt/bausatz/skitag.html">
+<link rel="alternate" hreflang="en" href="https://andizzcorleone.github.io/ki-werkstatt/en/bausatz/skitag.html">
+<link rel="alternate" hreflang="x-default" href="https://andizzcorleone.github.io/ki-werkstatt/bausatz/skitag.html">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/stil.css?v=a7445e80">
+<link rel="preload" as="image" href="../../bilder/filz.webp" type="image/webp">
+<link rel="preload" as="image" href="../../bilder/leinen.webp" type="image/webp">
+<script src="../../js/thema.js?v=09e20350"></script>
+<script src="../../js/uebergang.js?v=5716357e"></script>
+</head>
+<body class="seite-bausatz einseitig">
+<a class="sprung" href="#inhalt">Skip to content</a>
+<header class="kopf">
+  <a class="marke" href="../index.html" aria-label="KI-Werkstatt, to the home page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>KI-Werkstatt</span></a>
+  <nav aria-label="Pages">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Home</span></a>
+    <a href="../allgemein.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 2.600 4 5.500 4 8.500s-1 5.900-4 8.500c-3-2.600-4-5.500-4-8.500s1-5.900 4-8.500z"/></svg><span>General</span></a>
+    <a href="../power-bi-projekte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.500h16M6 17v-5M12 17V4.500M18 17V9"/></svg><span>Power BI</span></a>
+    <a href="../ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>About me</span></a>
+  </nav>
+  <p class="sprachwahl" id="sprachwahl"><a href="../../bausatz/skitag.html" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a><b>EN</b></p>
+  <button type="button" class="themaknopf" id="themaknopf" aria-label="Dark appearance" title="Dark appearance" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mond" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/><g class="sonne"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></g></svg></button>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search</span></button>
+</header>
+<main id="inhalt">
+<section class="werkstueck" aria-label="Kit">
+<form class="papier bs-fragen" id="bausatz" data-vorlage="Build a small 3D browser game with three.js. Place: {berg}. You go down {geraet}. The goal is {ziel}.
+
+- First look for free elevation data for the place. Tell me the source, licence and file size, and ask before downloading anything.
+- Build a terrain of at most two by two kilometres from it and check the elevation at three points.
+- Controls: arrow keys, and two thumbs on a phone.
+- Calculate with elapsed time, not with the number of frames.
+- Measure the frames per second and tell me the value.
+- List all sources on the page and add that it is not suitable for navigation." autocomplete="off">
+<p class="zurueck"><a href="../skitag.html"><span aria-hidden="true">←</span> Ski Day</a></p>
+<h1>Your own home mountain</h1>
+<p class="lead">Three answers, then you take the prompt with you. Your input stays in the browser.</p>
+<label class="bs-text"><b>Which mountain?</b><input name="berg" maxlength="60" value="the sledging hill in our town" autocomplete="off"></label>
+<fieldset><legend>How do you get down?</legend><div class="wahl"><label><input type="radio" name="geraet" value="on skis, with turns and braking" checked><span>Skis</span></label><label><input type="radio" name="geraet" value="on a sledge, steering with your feet"><span>Sledge</span></label><label><input type="radio" name="geraet" value="on a bike, with steering and braking"><span>Bike</span></label></div></fieldset>
+<fieldset><legend>What is the goal?</legend><div class="wahl"><label><input type="radio" name="ziel" value="the fastest time to the finish" checked><span>Best time</span></label><label><input type="radio" name="ziel" value="points for gates and clean turns"><span>Points</span></label></div></fieldset>
+</form>
+<div class="papier bs-ergebnis">
+<h2>Your prompt</h2>
+<pre id="prompt" tabindex="0">Build a small 3D browser game with three.js. Place: the sledging hill in our town. You go down on skis, with turns and braking. The goal is the fastest time to the finish.
+
+- First look for free elevation data for the place. Tell me the source, licence and file size, and ask before downloading anything.
+- Build a terrain of at most two by two kilometres from it and check the elevation at three points.
+- Controls: arrow keys, and two thumbs on a phone.
+- Calculate with elapsed time, not with the number of frames.
+- Measure the frames per second and tell me the value.
+- List all sources on the page and add that it is not suitable for navigation.</pre>
+<p class="bs-knoepfe"><button type="button" class="haupt" id="kopieren" hidden>Copy prompt</button> <span id="bs-meldung" role="status">For ChatGPT, Claude, Gemini and others.</span></p>
+<h3>How to tell if it works</h3>
+<ol><li>Go down once with and once without braking. Does the steep part feel faster?</li><li>Hold your phone sideways. Can you reach everything with your thumbs?</li></ol>
+<p class="bs-dank" id="bs-dank" hidden>Did it help? <a href="../community-deck.html">Add your card to the deck</a></p>
+</div>
+<div class="zettel">
+<h2>Receipt</h2>
+<p class="zettel-stand">Ski Day<br>December 2026</p>
+<dl>
+<div><dt>Programming</dt><dd>in the Claude plan, not measured</dd></div>
+<div><dt>Elevation data and maps</dt><dd>€0, freely available</dd></div>
+<div><dt>Runs with a way to the finish</dt><dd>246</dd></div>
+<div><dt>Game files</dt><dd>134 MB for 12 mountains</dd></div>
+<div class="summe"><dt>Cost per run</dt><dd>€0</dd></div>
+</dl>
+<h3>What went wrong</h3>
+<p>The other skiers jerked through their turns, and you were suddenly sitting in the lift without boarding.</p>
+<h3>What I learned</h3>
+<p>Still pictures don&#x27;t show stutter. The AI only found the faults once it measured the movement.</p>
+</div>
+</section>
+</main>
+<footer class="fuss">
+  <p>A personal project. Texts, voices and card art are made with AI tools.</p>
+  <p><a href="../community-deck.html">Community deck</a> <a href="../unterstuetzen.html">Support</a> <a href="../impressum.html">Legal notice</a> <a href="../datenschutz.html">Privacy</a></p>
+</footer>
+<script src="../../js/en/suche.js?v=9a9fdc6a"></script>
+<script src="../../js/en/weiter.js?v=df67d36b"></script>
+<script src="../../js/sprache.js?v=80ec21d3"></script>
+<script src="../../js/en/bausatz.js?v=235d62ef"></script>
+</body>
+</html>

@@ -89,6 +89,27 @@
       "gegenstand": "globus"
     },
     {
+      "id": "skitag",
+      "titel": "Skitag",
+      "kategorie": "allgemein",
+      "vorlage": "anwendung",
+      "einseitig": true,
+      "motiv": "ski",
+      "bild": "motiv-skitag",
+      "karte": "Echte Pisten in Tirol im Browser hinunterfahren.",
+      "stand": "Läuft im Browser",
+      "beschreibung": "Skispiel im Browser: 12 Berge in Tirol aus amtlichen Höhendaten, mit Pisten, Liften und Tricks.",
+      "lead": "Ein Skitag am Bildschirm: echte Berge, echte Pisten, deine Bestzeit.",
+      "neu": true,
+      "en": {
+        "titel": "Ski Day",
+        "karte": "Ski real runs in Tyrol in your browser.",
+        "stand": "Runs in your browser, in German",
+        "beschreibung": "Ski game in the browser: 12 mountains in Tyrol from official elevation data, with runs, lifts and tricks.",
+        "lead": "A day of skiing on your screen: real mountains, real runs, your best time."
+      }
+    },
+    {
       "id": "zeitungsnetz",
       "titel": "Zeitungsnetz",
       "kategorie": "allgemein",
@@ -106,7 +127,6 @@
         "netzfolgen",
         "zeitungsnetz"
       ],
-      "neu": true,
       "en": {
         "titel": "News Network",
         "trennung": "News Net|work",

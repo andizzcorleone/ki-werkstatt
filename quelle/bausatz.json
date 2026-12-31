@@ -44,6 +44,171 @@
     "prompt": ["Erfinde {anzahl} Spielkarten für: {anlass}.\nTon: {ton}.\n\nFrage mich zuerst nach fünf echten Momenten, einen nach dem anderen. Erfinde keine Erlebnisse dazu.\nMach dann aus den Momenten die Karten, jede mit genau diesen Feldern:\n- Name (höchstens 24 Zeichen)\n- Art, zum Beispiel Person, Ort oder Ereignis (höchstens 18)\n- Wirkung im Spiel (höchstens 110)\n- Spruch (höchstens 80)\n- Kosten von 0 bis 9 und Punkte von 0 bis 5\n\nZähle die Zeichen nach und kürze, was zu lang ist.", "Invent {anzahl} playing cards for: {anlass}.\nTone: {ton}.\n\nFirst ask me for five real moments, one at a time. Do not make up experiences.\nThen turn the moments into cards, each with exactly these fields:\n- Name (24 characters at most)\n- Type, for example person, place or event (18 at most)\n- Effect in the game (110 at most)\n- Saying (80 at most)\n- Cost from 0 to 9 and points from 0 to 5\n\nCount the characters and shorten whatever is too long."],
     "probe": [["Die Längen passen genau in den Kartengenerator. Trag eine Karte ein.", "The lengths fit the card generator exactly. Enter one card."], ["Lies die Karten jemandem vor, der dabei war. Lacht die Person?", "Read the cards to someone who was there. Do they laugh?"]]
   },
+  "skitag": {
+    "stand": [
+      "Dezember 2026",
+      "December 2026"
+    ],
+    "zeilen": [
+      [
+        [
+          "Programmieren",
+          "Programming"
+        ],
+        [
+          "im Claude-Abo, nicht einzeln gemessen",
+          "in the Claude plan, not measured"
+        ]
+      ],
+      [
+        [
+          "Höhendaten und Karten",
+          "Elevation data and maps"
+        ],
+        [
+          "0 €, frei verfügbar",
+          "€0, freely available"
+        ]
+      ],
+      [
+        [
+          "Pisten mit Weg ins Ziel",
+          "Runs with a way to the finish"
+        ],
+        [
+          "246",
+          "246"
+        ]
+      ],
+      [
+        [
+          "Spieldateien",
+          "Game files"
+        ],
+        [
+          "134 MB für 12 Berge",
+          "134 MB for 12 mountains"
+        ]
+      ]
+    ],
+    "summe": [
+      [
+        "Kosten je Abfahrt",
+        "Cost per run"
+      ],
+      [
+        "0 €",
+        "€0"
+      ]
+    ],
+    "schief": [
+      "Die anderen Skifahrer zuckten beim Schwingen, und im Lift saß man plötzlich, ohne einzusteigen.",
+      "The other skiers jerked through their turns, and you were suddenly sitting in the lift without boarding."
+    ],
+    "gelernt": [
+      "Standbilder zeigen kein Ruckeln. Erst als die KI Bewegungen maß, fand sie die Fehler.",
+      "Still pictures don't show stutter. The AI only found the faults once it measured the movement."
+    ],
+    "titel": [
+      "Dein eigener Hausberg",
+      "Your own home mountain"
+    ],
+    "felder": [
+      {
+        "id": "berg",
+        "frage": [
+          "Welcher Berg?",
+          "Which mountain?"
+        ],
+        "vorgabe": [
+          "der Rodelhang bei uns im Ort",
+          "the sledging hill in our town"
+        ]
+      },
+      {
+        "id": "geraet",
+        "frage": [
+          "Womit geht es hinunter?",
+          "How do you get down?"
+        ],
+        "wahl": [
+          [
+            [
+              "Ski",
+              "Skis"
+            ],
+            [
+              "auf Ski, mit Schwüngen und Bremsen",
+              "on skis, with turns and braking"
+            ]
+          ],
+          [
+            [
+              "Schlitten",
+              "Sledge"
+            ],
+            [
+              "auf dem Schlitten, Lenken mit den Füßen",
+              "on a sledge, steering with your feet"
+            ]
+          ],
+          [
+            [
+              "Fahrrad",
+              "Bike"
+            ],
+            [
+              "auf dem Fahrrad, mit Lenken und Bremsen",
+              "on a bike, with steering and braking"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "ziel",
+        "frage": [
+          "Worum geht es?",
+          "What is the goal?"
+        ],
+        "wahl": [
+          [
+            [
+              "Bestzeit",
+              "Best time"
+            ],
+            [
+              "die schnellste Zeit bis ins Ziel",
+              "the fastest time to the finish"
+            ]
+          ],
+          [
+            [
+              "Punkte",
+              "Points"
+            ],
+            [
+              "Punkte für Tore und saubere Schwünge",
+              "points for gates and clean turns"
+            ]
+          ]
+        ]
+      }
+    ],
+    "prompt": [
+      "Baue ein kleines 3D-Spiel für den Browser mit three.js. Ort: {berg}. Man fährt {geraet}. Ziel ist {ziel}.\n\n- Suche zuerst freie Höhendaten für den Ort. Nenne mir Quelle, Lizenz und Dateigröße und frage, bevor du etwas lädst.\n- Baue daraus ein Gelände von höchstens zwei mal zwei Kilometern und prüfe die Höhe an drei Punkten.\n- Steuerung mit Pfeiltasten und am Handy mit zwei Daumen.\n- Rechne mit der vergangenen Zeit, nicht mit der Zahl der Bilder.\n- Miss Bilder je Sekunde und nenne mir den Wert.\n- Nenne alle Quellen auf der Seite und schreibe dazu, dass sie nicht zum Navigieren taugt.",
+      "Build a small 3D browser game with three.js. Place: {berg}. You go down {geraet}. The goal is {ziel}.\n\n- First look for free elevation data for the place. Tell me the source, licence and file size, and ask before downloading anything.\n- Build a terrain of at most two by two kilometres from it and check the elevation at three points.\n- Controls: arrow keys, and two thumbs on a phone.\n- Calculate with elapsed time, not with the number of frames.\n- Measure the frames per second and tell me the value.\n- List all sources on the page and add that it is not suitable for navigation."
+    ],
+    "probe": [
+      [
+        "Einmal mit und einmal ohne Bremsen hinunter. Fühlt sich der steile Teil schneller an?",
+        "Go down once with and once without braking. Does the steep part feel faster?"
+      ],
+      [
+        "Am Handy quer halten. Erreichst du alles mit den Daumen?",
+        "Hold your phone sideways. Can you reach everything with your thumbs?"
+      ]
+    ]
+  },
   "obstsalat": {
     "stand": ["Dezember 2026", "December 2026"],
     "zeilen": [[["Programmieren", "Programming"], ["im Claude-Abo, nicht einzeln gemessen", "in the Claude plan, not measured"]], [["Bibliotheken", "Libraries"], ["keine", "none"]]],

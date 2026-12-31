@@ -8,6 +8,12 @@ window.SUCHDATEN = [
 },
 {
 "a": "Project",
+"t": "Ski Day",
+"x": "Ski game in the browser: 12 mountains in Tyrol from official elevation data, with runs, lifts and tricks.",
+"u": "skitag.html"
+},
+{
+"a": "Project",
 "t": "News Network",
 "x": "A year of headlines as a network: topics, newspapers and the Weltlage episodes.",
 "u": "zeitungsnetz.html"
@@ -125,6 +131,12 @@ window.SUCHDATEN = [
 "t": "A card set from real moments",
 "x": "A prompt to take away and the project’s receipt.",
 "u": "bausatz/karten.html"
+},
+{
+"a": "Kit",
+"t": "Your own home mountain",
+"x": "A prompt to take away and the project’s receipt.",
+"u": "bausatz/skitag.html"
 },
 {
 "a": "Kit",

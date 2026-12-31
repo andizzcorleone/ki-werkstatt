@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de" data-wurzel="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#17312f">
+<meta name="description" content="Drei Fragen beantworten, Prompt mitnehmen. Dazu, was „Skitag“ gekostet hat und was schiefging.">
+<title>Dein eigener Hausberg: Bausatz</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="KI-Werkstatt">
+<meta property="og:title" content="Dein eigener Hausberg: Bausatz">
+<meta property="og:description" content="Drei Fragen beantworten, Prompt mitnehmen. Dazu, was „Skitag“ gekostet hat und was schiefging.">
+<meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/bausatz/skitag.html">
+<meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KI-Werkstatt: Mit KI gebaut">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://andizzcorleone.github.io/ki-werkstatt/bausatz/skitag.html">
+<link rel="alternate" hreflang="en" href="https://andizzcorleone.github.io/ki-werkstatt/en/bausatz/skitag.html">
+<link rel="alternate" hreflang="x-default" href="https://andizzcorleone.github.io/ki-werkstatt/bausatz/skitag.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../schrift/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../weltlage-atlas/schrift/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/stil.css?v=a7445e80">
+<link rel="preload" as="image" href="../bilder/filz.webp" type="image/webp">
+<link rel="preload" as="image" href="../bilder/leinen.webp" type="image/webp">
+<script src="../js/thema.js?v=09e20350"></script>
+<script src="../js/uebergang.js?v=5716357e"></script>
+</head>
+<body class="seite-bausatz einseitig">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <a class="marke" href="../index.html" aria-label="KI-Werkstatt, zur Startseite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>KI-Werkstatt</span></a>
+  <nav aria-label="Seiten">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Start</span></a>
+    <a href="../allgemein.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 2.600 4 5.500 4 8.500s-1 5.900-4 8.500c-3-2.600-4-5.500-4-8.500s1-5.900 4-8.500z"/></svg><span>Allgemein</span></a>
+    <a href="../power-bi-projekte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.500h16M6 17v-5M12 17V4.500M18 17V9"/></svg><span>Power BI</span></a>
+    <a href="../ueber-mich.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-5 4-7 8-7s7.400 2 8 7"/></svg><span>Über mich</span></a>
+  </nav>
+  <p class="sprachwahl" id="sprachwahl"><b>DE</b><a href="../en/bausatz/skitag.html" hreflang="en" lang="en" aria-label="English version">EN</a></p>
+  <button type="button" class="themaknopf" id="themaknopf" aria-label="Dunkle Darstellung" title="Dunkle Darstellung" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mond" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/><g class="sonne"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></g></svg></button>
+  <button type="button" class="suchknopf" id="suchknopf" hidden aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Suchen</span></button>
+</header>
+<main id="inhalt">
+<section class="werkstueck" aria-label="Bausatz">
+<form class="papier bs-fragen" id="bausatz" data-vorlage="Baue ein kleines 3D-Spiel für den Browser mit three.js. Ort: {berg}. Man fährt {geraet}. Ziel ist {ziel}.
+
+- Suche zuerst freie Höhendaten für den Ort. Nenne mir Quelle, Lizenz und Dateigröße und frage, bevor du etwas lädst.
+- Baue daraus ein Gelände von höchstens zwei mal zwei Kilometern und prüfe die Höhe an drei Punkten.
+- Steuerung mit Pfeiltasten und am Handy mit zwei Daumen.
+- Rechne mit der vergangenen Zeit, nicht mit der Zahl der Bilder.
+- Miss Bilder je Sekunde und nenne mir den Wert.
+- Nenne alle Quellen auf der Seite und schreibe dazu, dass sie nicht zum Navigieren taugt." autocomplete="off">
+<p class="zurueck"><a href="../skitag.html"><span aria-hidden="true">←</span> Skitag</a></p>
+<h1>Dein eigener Hausberg</h1>
+<p class="lead">Drei Antworten, dann nimmst du den Prompt mit. Deine Eingaben bleiben im Browser.</p>
+<label class="bs-text"><b>Welcher Berg?</b><input name="berg" maxlength="60" value="der Rodelhang bei uns im Ort" autocomplete="off"></label>
+<fieldset><legend>Womit geht es hinunter?</legend><div class="wahl"><label><input type="radio" name="geraet" value="auf Ski, mit Schwüngen und Bremsen" checked><span>Ski</span></label><label><input type="radio" name="geraet" value="auf dem Schlitten, Lenken mit den Füßen"><span>Schlitten</span></label><label><input type="radio" name="geraet" value="auf dem Fahrrad, mit Lenken und Bremsen"><span>Fahrrad</span></label></div></fieldset>
+<fieldset><legend>Worum geht es?</legend><div class="wahl"><label><input type="radio" name="ziel" value="die schnellste Zeit bis ins Ziel" checked><span>Bestzeit</span></label><label><input type="radio" name="ziel" value="Punkte für Tore und saubere Schwünge"><span>Punkte</span></label></div></fieldset>
+</form>
+<div class="papier bs-ergebnis">
+<h2>Dein Prompt</h2>
+<pre id="prompt" tabindex="0">Baue ein kleines 3D-Spiel für den Browser mit three.js. Ort: der Rodelhang bei uns im Ort. Man fährt auf Ski, mit Schwüngen und Bremsen. Ziel ist die schnellste Zeit bis ins Ziel.
+
+- Suche zuerst freie Höhendaten für den Ort. Nenne mir Quelle, Lizenz und Dateigröße und frage, bevor du etwas lädst.
+- Baue daraus ein Gelände von höchstens zwei mal zwei Kilometern und prüfe die Höhe an drei Punkten.
+- Steuerung mit Pfeiltasten und am Handy mit zwei Daumen.
+- Rechne mit der vergangenen Zeit, nicht mit der Zahl der Bilder.
+- Miss Bilder je Sekunde und nenne mir den Wert.
+- Nenne alle Quellen auf der Seite und schreibe dazu, dass sie nicht zum Navigieren taugt.</pre>
+<p class="bs-knoepfe"><button type="button" class="haupt" id="kopieren" hidden>Prompt kopieren</button> <span id="bs-meldung" role="status">Für ChatGPT, Claude, Gemini und andere.</span></p>
+<h3>Daran merkst du, ob es klappt</h3>
+<ol><li>Einmal mit und einmal ohne Bremsen hinunter. Fühlt sich der steile Teil schneller an?</li><li>Am Handy quer halten. Erreichst du alles mit den Daumen?</li></ol>
+<p class="bs-dank" id="bs-dank" hidden>Hat es geholfen? <a href="../community-deck.html">Leg deine Karte ins Deck</a></p>
+</div>
+<div class="zettel">
+<h2>Kassenzettel</h2>
+<p class="zettel-stand">Skitag<br>Dezember 2026</p>
+<dl>
+<div><dt>Programmieren</dt><dd>im Claude-Abo, nicht einzeln gemessen</dd></div>
+<div><dt>Höhendaten und Karten</dt><dd>0 €, frei verfügbar</dd></div>
+<div><dt>Pisten mit Weg ins Ziel</dt><dd>246</dd></div>
+<div><dt>Spieldateien</dt><dd>134 MB für 12 Berge</dd></div>
+<div class="summe"><dt>Kosten je Abfahrt</dt><dd>0 €</dd></div>
+</dl>
+<h3>Was schiefging</h3>
+<p>Die anderen Skifahrer zuckten beim Schwingen, und im Lift saß man plötzlich, ohne einzusteigen.</p>
+<h3>Was ich gelernt habe</h3>
+<p>Standbilder zeigen kein Ruckeln. Erst als die KI Bewegungen maß, fand sie die Fehler.</p>
+</div>
+</section>
+</main>
+<footer class="fuss">
+  <p>Privates Projekt. Texte, Stimmen und Kartenbilder entstehen mit KI-Werkzeugen.</p>
+  <p><a href="../community-deck.html">Community-Deck</a> <a href="../unterstuetzen.html">Unterstützen</a> <a href="../impressum.html">Impressum</a> <a href="../datenschutz.html">Datenschutz</a></p>
+</footer>
+<script src="../js/suche.js?v=7d885952"></script>
+<script src="../js/weiter.js?v=e94f56e5"></script>
+<script src="../js/sprache.js?v=80ec21d3"></script>
+<script src="../js/bausatz.js?v=53a860e6"></script>
+</body>
+</html>

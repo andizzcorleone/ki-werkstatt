@@ -1,0 +1,29 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Skitag</title><link rel="icon" href="../../favicon.svg"><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0b2140;color:#fff;font:600 20px system-ui}</style></head><body><p>Einen Moment …</p><script>
+// Entschlüsselt die privaten Dateien der Website im Browser: PBKDF2-SHA-256, dann AES-256-GCM (Gegenstück: tresor.mjs).
+// Gemerkt wird nur der fertige Schlüssel, nicht auslesbar, in der IndexedDB dieses Geräts. Nie das Kennwort.
+const tresor=(()=>{
+  const ort='../privat/',db=f=>new Promise((ja,nein)=>{const r=indexedDB.open('skitag-privat',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onerror=()=>nein(r.error);r.onsuccess=()=>{const t=r.result.transaction('s','readwrite'),a=f(t.objectStore('s'));t.oncomplete=()=>{r.result.close();ja(a?.result)};t.onerror=()=>nein(t.error)}});
+  const hole=async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error(r.status);return r};
+  return {
+    schluessel:()=>db(s=>s.get('k')),merke:k=>db(s=>s.put(k,'k')),zu:()=>db(s=>s.delete('k')),
+    async ableiten(wort){const i=await(await hole(ort+'info.json')).json(),roh=await crypto.subtle.importKey('raw',new TextEncoder().encode(wort.normalize('NFC')),'PBKDF2',false,['deriveKey']);
+      return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(i.salz),c=>c.charCodeAt(0)),iterations:i.runden},roh,{name:'AES-GCM',length:256},false,['decrypt'])},
+    async lade(nr,k){const b=new Uint8Array(await(await hole(ort+nr+'.bin')).arrayBuffer()),klar=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:new TextEncoder().encode('skitag-'+nr)},k,b.subarray(12));
+      return new Uint8Array(await new Response(new Blob([klar]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}};
+})();
+
+(async()=>{
+  const wurzel='../',nr=new URLSearchParams(location.search).get('d'),k=await tresor.schluessel().catch(()=>null);
+  if(!k||!/^[1-4]$/.test(nr))return location.replace(wurzel+'index.html');
+  // Aufbau: Länge des Kopfs (4 Byte), Kopf als JSON, Rest. Spiele sind nur als Unterschied zur öffentlichen Datei abgelegt.
+  const b=await tresor.lade(nr,k),n=new DataView(b.buffer).getUint32(0),kopf=JSON.parse(new TextDecoder().decode(b.subarray(4,4+n))),rest=b.subarray(4+n);let html=rest;
+  if(kopf.basis){
+    const o=new Uint8Array(await(await fetch(kopf.basis+'.html?v='+kopf.v)).arrayBuffer());html=new Uint8Array(kopf.n);let z=0,r=0;
+    for(const [a,l] of kopf.teile){html.set(a<0?rest.subarray(r,r+=l):o.subarray(a,a+l),z);z+=l}
+    const p=[...new Uint8Array(await crypto.subtle.digest('SHA-256',html))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    if(p!==kopf.sha)return location.replace(kopf.basis+'.html'+location.hash);
+    globalThis.TEILEN=new URL(kopf.basis+'.html',location.href).href;
+  }
+  const text=new TextDecoder().decode(html);document.open();document.write(text);document.close();
+})().catch(e=>{document.body.textContent='Das hat nicht geklappt: '+e.message});
+</script></body></html>
