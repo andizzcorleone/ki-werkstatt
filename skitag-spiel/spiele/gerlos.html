@@ -4,7 +4,7 @@
 <meta name="openski-mountain" content="zillertal-gerlos">
 <meta name="description" content="Skitag: echte Berge, echte Pisten, deine Bestzeit.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23ff6a1f%22 d=%22M1 21 9 6l4 8 3-5 7 12z%22/%3E%3C/svg%3E">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wblt1SYg9a/WdEuYJzQnLtEIwZ0uzalOcTzy32D9Y1c=' 'sha256-k9JMS5oOjLYUcfduxFrl9ZkdcrlMulnAbyOA/D4u870='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wblt1SYg9a/WdEuYJzQnLtEIwZ0uzalOcTzy32D9Y1c=' 'sha256-NCpeP35GJuVnXN9ziO+R56hO7D9tVmF4MRh11z4RLzw='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Zillertal Arena: Gerlos · Isskogel · Fußalm · Skitag</title><style>/* required styles */
 
 .leaflet-pane,
@@ -1500,7 +1500,7 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 </pre></details>
-<p id="buildId">OpenSki · Build dfb6149a</p>
+<p id="buildId">OpenSki · Build f29a0579</p>
 </dialog>
 <script>(() => {
   var __create = Object.create;
@@ -65405,6 +65405,42 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
   var wuerfler = /* @__PURE__ */ __name((k) => () => ((k = Math.imul(k, 1664525) + 1013904223 | 0) >>> 0) / 4294967296, "wuerfler");
   var { min: min11, max: max12, floor: floor4, hypot: hypot5, sqrt: sqrt6, PI: PI8 } = Math;
   var bauliste = [];
+  var nachher = [];
+  function aufwaermen(renderer, scene, camera, ziel2) {
+    const alt3 = [], formen2 = /* @__PURE__ */ new Map(), vorher2 = renderer.getRenderTarget();
+    scene.traverse((o) => {
+      alt3.push([o, o.visible, o.frustumCulled, o.count]);
+      if (o.isLight) return;
+      o.visible = true;
+      o.frustumCulled = false;
+      const g = o.geometry;
+      if (!g || !(o.isMesh || o.isPoints || o.isLine)) return;
+      if (o.isInstancedMesh) o.count = Math.min(1, o.instanceMatrix.count);
+      if (!formen2.has(g)) {
+        formen2.set(g, { ...g.drawRange, n: g.instanceCount });
+        g.setDrawRange(0, 3);
+        if (g.isInstancedBufferGeometry) g.instanceCount = 1;
+      }
+    });
+    try {
+      renderer.setRenderTarget(ziel2);
+      renderer.render(scene, camera);
+    } catch (e) {
+      console.warn("Aufw\xE4rmen", e);
+    } finally {
+      for (const [g, r] of formen2) {
+        g.setDrawRange(r.start, r.count);
+        if (g.isInstancedBufferGeometry) g.instanceCount = r.n;
+      }
+      for (const [o, v2, f2, n2] of alt3) {
+        o.visible = v2;
+        o.frustumCulled = f2;
+        if (o.isInstancedMesh) o.count = n2;
+      }
+      renderer.setRenderTarget(vorher2);
+    }
+  }
+  __name(aufwaermen, "aufwaermen");
   function* fuegeStueck(l2) {
     let n2 = 0;
     for (const g of l2) n2 += g.attributes.position.count;
@@ -66829,7 +66865,22 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     return b;
   }
   __name(puffer2, "puffer");
-  function stimmen(d2) {
+  function nachUndNach(ctx, sek3, f2) {
+    const b = ctx.createBuffer(1, Math.round(sek3 * RATE), RATE), g = f2(b.getChannelData(0));
+    return new Promise((ok) => {
+      const t = /* @__PURE__ */ __name(() => {
+        const e = performance.now() + 2;
+        let r;
+        do
+          r = g.next();
+        while (!r.done && performance.now() < e);
+        r.done ? ok(b) : setTimeout(t, 24);
+      }, "t");
+      setTimeout(t, 24);
+    });
+  }
+  __name(nachUndNach, "nachUndNach");
+  function* stimmen(d2) {
     const n2 = d2.length, vokale = [[730, 1090], [570, 840], [440, 1020], [300, 870], [270, 2290], [530, 1840], [490, 1350]];
     for (let s2 = 0; s2 < 11; s2++) {
       const tief = s2 % 2 ? 105 + Math.random() * 35 : 185 + Math.random() * 50, laut = 0.35 + Math.random() * 0.65;
@@ -66857,9 +66908,11 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
           }
           d2[i] += y * laut * Math.sin(Math.PI * k / len);
         }
+        yield;
       }
     }
     normiere(d2, 0.8);
+    yield;
     nahtlos(d2);
   }
   __name(stimmen, "stimmen");
@@ -66877,7 +66930,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     }
   }
   __name(nahtlos, "nahtlos");
-  function musik(d2, viertel) {
+  function* musik(d2, viertel) {
     const f2 = /* @__PURE__ */ __name((n2) => 440 * 2 ** ((n2 - 69) / 12), "f"), akk = { G: [43, 59, 62, 67], D: [38, 57, 60, 66], C: [48, 60, 64, 67], E: [40, 59, 64, 67], A: [45, 57, 61, 64] }, folge = "GGDDDDGGCCGGADGG".split(""), mel = [[74, 2], [71, 1], [74, 1], [79, 2], [78, 1], [76, 1], [74, 1], [72, 3], [72, 2], [69, 1], [72, 1], [78, 2], [76, 1], [74, 1], [72, 1], [71, 3], [76, 2], [72, 1], [76, 1], [79, 1], [81, 1], [79, 2], [74, 1], [71, 3], [73, 1], [76, 1], [81, 1], [78, 1], [76, 1], [74, 1], [74, 1], [71, 1], [74, 1], [79, 3]];
     const ton2 = /* @__PURE__ */ __name((t2, l2, n2, laut, art) => {
       const a = Math.round(t2 * RATE), len = Math.round(l2 * RATE), w2 = f2(n2) / RATE;
@@ -66896,16 +66949,22 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
         d2[a + i] += y * laut * e;
       }
     }, "ton");
-    folge.forEach((a, t2) => {
+    for (const [t2, a] of folge.entries()) {
       const k = akk[a], o = t2 * 3 * viertel;
       ton2(o, viertel * 0.9, k[0] + (t2 % 2 ? 7 : 0) - (k[0] > 45 && t2 % 2 ? 12 : 0), 0.5, 1);
-      for (const s2 of [1, 2]) for (const n2 of k.slice(1)) ton2(o + s2 * viertel, viertel * 0.45, n2, 0.13, 2);
-    });
+      yield;
+      for (const s2 of [1, 2]) for (const n2 of k.slice(1)) {
+        ton2(o + s2 * viertel, viertel * 0.45, n2, 0.13, 2);
+        yield;
+      }
+    }
     let t = 0;
     for (const [n2, l2] of mel) {
       ton2(t * viertel, l2 * viertel * 0.93, n2, 0.3);
+      yield;
       ton2(t * viertel, l2 * viertel * 0.93, n2 - (n2 % 12 === 7 || n2 % 12 === 2 ? 5 : 4) + (n2 % 12 === 9 ? 1 : 0), 0.12);
       t += l2;
+      yield;
     }
     normiere(d2, 0.7);
   }
@@ -66944,7 +67003,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     B3 = { ctx, alles, rausch: rausch2, lift: kanal(summe, "lowpass", 420), ski: kanal(r, "bandpass", 2300, 0.6), stimmen: null, musik: null, wartet: false, kanal };
   }
   __name(bau2, "bau");
-  function huette() {
+  async function huette() {
     B3.wartet = true;
     const { ctx, kanal } = B3, los = /* @__PURE__ */ __name((b, f2, q) => {
       const s2 = ctx.createBufferSource();
@@ -66953,13 +67012,9 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       s2.start();
       return kanal(s2, "lowpass", f2, q);
     }, "los");
-    setTimeout(() => {
-      B3.stimmen = los(puffer2(ctx, 6, stimmen), 2600);
-    }, 30);
-    setTimeout(() => {
-      const v2 = 60 / 152;
-      B3.musik = los(puffer2(ctx, 48 * v2, (d2) => musik(d2, v2)), 1500);
-    }, 400);
+    B3.stimmen = los(await nachUndNach(ctx, 6, stimmen), 2600);
+    const v2 = 60 / 152;
+    B3.musik = los(await nachUndNach(ctx, 48 * v2, (d2) => musik(d2, v2)), 1500);
   }
   __name(huette, "huette");
   function ruf(ctx, pan, laut) {
@@ -66989,7 +67044,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
   }
   __name(ruf, "ruf");
   function stossTon() {
-    if (!B3) return;
+    if (!B3 || B3.ctx.state !== "running") return;
     const { ctx } = B3, s2 = ctx.createBufferSource(), f2 = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime;
     s2.buffer = B3.rausch;
     f2.type = "lowpass";
@@ -67015,7 +67070,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     const l2 = q.lift, lv = l2 ? fern(l2.d, l2.station ? 26 : 17) * (l2.station ? 0.17 : 0.1) : 0;
     an5(B3.lift.g, lv > 15e-4 ? lv : 0);
     if (l2) pan(B3.lift, l2);
-    if (l2 && !l2.station && l2.d < 45 && t > naechsteRolle) {
+    if (l2 && !l2.station && l2.d < 45 && t > naechsteRolle && ctx.state === "running") {
       naechsteRolle = t + klemme12(l2.takt, 3, 12) * (0.8 + Math.random() * 0.4);
       const g = ctx.createGain(), f3 = ctx.createBiquadFilter(), p2 = ctx.createStereoPanner?.();
       f3.type = "bandpass";
@@ -68098,11 +68153,11 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
   var huetten = [];
   var schlangen = [];
   var terrassenBau = bauliste;
-  function terrassenWeiter(frisch2, x2, z2) {
+  function terrassenWeiter(frisch2, x2, z2, steht) {
     if (!terrassenBau.length) return;
-    const ende = performance.now() + (frisch2 ? 450 : 1.7), d2 = /* @__PURE__ */ __name((a) => {
+    const ende = performance.now() + (frisch2 ? 450 : steht ? 3 : 0.9), d2 = /* @__PURE__ */ __name((a) => {
       const w2 = Math.hypot(a.x - x2, a.z - z2);
-      return w2 > (frisch2 ? 300 : a.weit ?? 1e3) ? 1e9 : w2;
+      return w2 > (frisch2 ? 300 : a.weit ?? 650) ? 1e9 : w2;
     }, "d");
     do {
       if (!terrassenBau.lauf) {
@@ -68248,8 +68303,8 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
           if (kipp) n2.rotateX(kipp);
           receiveSun(n2, light, "modelMatrix[3].y-2.");
           n2.userData.weit = 260;
-          scene.add(n2);
           tr.netze.push(n2);
+          nachher.push({ bild: tx, dann: /* @__PURE__ */ __name(() => scene.add(n2), "dann") });
         }, "tafel");
         if (h.n) tafel3(schildBild(h.n), 2.1, 0.42, 0, F3.schild.y, F3.schild.z);
         tafel3(karteBild(h.b), 0.62, 0.98, F3.karte.x, F3.karte.y + 0.55 - oben + land5.height(...lok(F3.karte.x, F3.karte.z)) - y0, F3.karte.z, -0.2);
@@ -68257,6 +68312,18 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
         tr.steh = F3.steh.map(([x2, z2, r]) => [...lok(x2, z2), Math.sin(r), Math.cos(r)]);
         for (const p2 of [...tr.sitze, ...tr.steh]) p2.push(aus2(JACKEN), wuerfel2(0.9, 1.04), Math.random());
       } });
+    }
+    if (huetten.length) {
+      const a = new Mesh(fuegeFlink([polster(9067061, 0, 0, 0, 0.01, 0.01, 0.01, 1e-3)]), werkLack()), b = new Mesh(new PlaneGeometry(0.01, 0.01), new MeshLambertMaterial({ map: new DataTexture(new Uint8Array([120, 90, 60, 255]), 1, 1), side: DoubleSide }));
+      b.material.map.colorSpace = SRGBColorSpace;
+      b.material.map.needsUpdate = true;
+      werkstoff(a, light, "modelMatrix[3].y");
+      receiveSun(b, light, "modelMatrix[3].y-2.");
+      for (const o of [a, b]) {
+        o.visible = false;
+        o.name = "Muster";
+        scene.add(o);
+      }
     }
     if (huetten.length) {
       const je = 16, p2 = new Float32Array(huetten.length * je * 3), z2 = new Float32Array(huetten.length * je);
@@ -68574,7 +68641,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
         vorher2 = null;
       }
       if (dt) arbeite(1.2);
-      terrassenWeiter(frisch2, c.x, c.z);
+      terrassenWeiter(frisch2, c.x, c.z, s2 && s2.v < 0.5);
       if (sek3 > suche) {
         suche = sek3 + 1;
         kandidaten(c);
@@ -87731,6 +87798,10 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
     const values = uniforms(opt);
     const renderer = new WebGLRenderer({ canvas, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" });
     {
+      const g = renderer.getContext();
+      renderer.capabilities.maxTextures = g.getParameter(g.MAX_COMBINED_TEXTURE_IMAGE_UNITS);
+    }
+    {
       const g = renderer.getContext(), ziel3 = renderer.setRenderTarget.bind(renderer);
       let n2 = 0;
       renderer.setRenderTarget = (...a) => {
@@ -88389,6 +88460,13 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
       racers?.update(state, dt);
       if (vorab) return;
       {
+        const t = nachher.shift();
+        if (t) {
+          renderer.initTexture(t.bild);
+          t.dann();
+        }
+      }
+      {
         const pr2 = preview ? 4 : bild4.proben;
         if (ziel2.samples !== pr2) {
           ziel2.samples = pr2;
@@ -88429,8 +88507,12 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
       vorab = true;
       zeichne(s2);
       vorab = false;
+      for (const t of nachher.splice(0)) {
+        renderer.initTexture(t.bild);
+        t.dann();
+      }
       return renderer.compileAsync(scene, camera).catch(() => {
-      });
+      }).then(() => aufwaermen(renderer, scene, camera, ziel2));
     };
     return zeichne;
   }
@@ -88485,13 +88567,22 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
       spray.start();
     }
     __name(init2, "init");
+    let geweckt = -1e9;
+    const schlaeft = /* @__PURE__ */ __name(() => !!ctx && ctx.state !== "running" && ctx.state !== "closed", "schlaeft");
     function unlock() {
       init2();
-      if (ctx?.state === "suspended") ctx.resume();
+      if (schlaeft()) ctx.resume()?.catch(() => {
+      });
     }
     __name(unlock, "unlock");
+    for (const art of ["touchend", "pointerup", "click", "keydown"]) window.addEventListener(art, (e) => {
+      if (e.isTrusted && schlaeft()) {
+        geweckt = performance.now();
+        unlock();
+      }
+    }, { capture: true, passive: true });
     function chime(freq, delay = 0) {
-      if (!ctx || !enabled) return;
+      if (!ctx || !enabled || schlaeft()) return;
       const t = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain();
       o.frequency.value = freq;
       g.gain.setValueAtTime(0, t);
@@ -88524,6 +88615,7 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
     __name(update, "update");
     return { unlock, chime, update, toggle() {
       unlock();
+      if (enabled && performance.now() - geweckt < 500) return enabled;
       enabled = !enabled;
       if (volume) volume.gain.setTargetAtTime(enabled ? 1 : 0, ctx.currentTime, 0.015);
       return enabled;
