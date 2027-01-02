@@ -9,7 +9,7 @@ window.SUCHDATEN = [
 {
 "a": "Projekt",
 "t": "Skitag",
-"x": "Skispiel im Browser: 12 Berge in Tirol aus amtlichen Höhendaten, mit Pisten, Liften und Tricks.",
+"x": "Skispiel im Browser: 12 Berge in Tirol aus amtlichen Höhendaten, mit Pisten, Liften, Tricks und gemeinsamer Bestenliste.",
 "u": "skitag.html"
 },
 {

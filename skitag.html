@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="same-origin">
 <meta name="theme-color" content="#17312f">
-<meta name="description" content="Skispiel im Browser: 12 Berge in Tirol aus amtlichen Höhendaten, mit Pisten, Liften und Tricks.">
+<meta name="description" content="Skispiel im Browser: 12 Berge in Tirol aus amtlichen Höhendaten, mit Pisten, Liften, Tricks und gemeinsamer Bestenliste.">
 <title>Skitag: KI-Werkstatt</title>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="KI-Werkstatt">
 <meta property="og:title" content="Skitag: KI-Werkstatt">
-<meta property="og:description" content="Skispiel im Browser: 12 Berge in Tirol aus amtlichen Höhendaten, mit Pisten, Liften und Tricks.">
+<meta property="og:description" content="Skispiel im Browser: 12 Berge in Tirol aus amtlichen Höhendaten, mit Pisten, Liften, Tricks und gemeinsamer Bestenliste.">
 <meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/skitag.html">
 <meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau.jpg">
 <meta property="og:image:width" content="1200">
@@ -51,15 +51,16 @@
 <span class="buehne-bild motiv"><img class="stich" src="bilder/motiv-skitag-stich.webp" srcset="bilder/motiv-skitag-stich-400.webp 400w, bilder/motiv-skitag-stich-560.webp 560w, bilder/motiv-skitag-stich.webp 720w" sizes="(max-width: 51.99rem) 13rem, 18rem" width="720" height="576" alt=""><img class="gemalt" data-src="bilder/motiv-skitag.webp" width="720" height="576" alt=""></span>
 <p class="zurueck"><a href="allgemein.html"><span aria-hidden="true">←</span> Allgemein</a></p>
 <h1>Skitag</h1>
-<p class="lead">Ein Skitag am Bildschirm: echte Berge, echte Pisten, deine Bestzeit.</p>
+<p class="lead">Ein Skitag am Bildschirm: echte Berge, echte Pisten und jeden Tag ein Rennen für alle.</p>
 
 <p class="bausatz-weg"><a href="bausatz/skitag.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500L6 21zM9 8h6M9 12h6"/></svg>Bausatz und Kassenzettel</a></p>
 </div>
   <ul class="regeln">
     <li>Piste wählen oder frei fahren.</li>
     <li>Punkte für Strecke, Tricks und Ankunft im Ziel.</li>
+    <li>Jeden Tag ein Rennen für alle, dazu Wochenwertung und eine Liste je Piste.</li>
     <li>Mit Lift und Skibus wieder nach oben.</li>
-    <li>Fahrer anpassen: Kleidung, Können, Ski oder Snowboard.</li>
+    <li>Fahrer anpassen: Kleidung, Können, Stimme, Ski oder Snowboard.</li>
     <li>Abseits der Piste gibt es Abzüge.</li>
   </ul>
 </section>
@@ -67,7 +68,8 @@
 <div class="skitag-schau" id="skitag-schau" role="region" aria-label="Bilder und Video aus dem Spiel">
 <div class="ss-bahn" id="ss-bahn" tabindex="0">
 <figure><a href="skitag-spiel/index.html#menue"><img src="bilder/skitag/plakat.webp" srcset="bilder/skitag/plakat-800.webp 800w, bilder/skitag/plakat.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" fetchpriority="high" alt="Skiplakat im Stil der 80er: Skifahrer mit gelber Jacke vor Sonne und Bergen"></a><figcaption>Skispiel im Browser</figcaption></figure>
-<figure><div class="ss-film"><video id="ss-video" muted playsinline preload="none" width="1280" height="720" poster="bilder/skitag/film.webp" title="Video: Abfahrt am Tag, Sprung im Snowpark, Buckelpiste im Schneefall, Abendlicht und Flutlicht"></video><button type="button" class="ss-start" id="ss-start" hidden aria-label="Video abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"/></svg></button></div><figcaption>20 Sekunden im Spiel, ohne Ton</figcaption></figure>
+<figure><div class="ss-film"><video id="ss-video" muted playsinline preload="none" width="1280" height="720" poster="bilder/skitag/film.webp" title="Video: Abfahrt am Tag, Backflip im Snowpark, Buckelpiste im Schneefall, Abendlicht und Flutlicht"></video><button type="button" class="ss-start" id="ss-start" hidden aria-label="Video abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"/></svg></button></div><figcaption>20 Sekunden im Spiel, ohne Ton</figcaption></figure>
+<figure><a href="skitag-spiel/index.html#beste"><img src="bilder/skitag/bestenliste.webp" srcset="bilder/skitag/bestenliste-800.webp 800w, bilder/skitag/bestenliste.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Zielkarte nach einer Abfahrt: Platz 3 von 5 in der gemeinsamen Bestenliste"></a><figcaption>Bestenliste, Namen erfunden</figcaption></figure>
 <figure><a href="skitag-spiel/index.html#menue"><img src="bilder/skitag/vice.webp" srcset="bilder/skitag/vice-800.webp 800w, bilder/skitag/vice.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Skifahrer in tiefer Abendsonne, Schnee und Himmel leuchten rosa und blau"></a><figcaption>Abendlicht in Rosa und Blau</figcaption></figure>
 <figure><a href="skitag-spiel/index.html#menue"><img src="bilder/skitag/neuschnee.webp" srcset="bilder/skitag/neuschnee-800.webp 800w, bilder/skitag/neuschnee.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Skifahrer im frischen Schnee, eine Schneefahne hinter den Ski"></a><figcaption>Frischer Neuschnee</figcaption></figure>
 <figure><a href="skitag-spiel/index.html#menue"><img src="bilder/skitag/buckel.webp" srcset="bilder/skitag/buckel-800.webp 800w, bilder/skitag/buckel.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Skifahrer auf einer Buckelpiste in der Sonne, darüber ein Sessellift"></a><figcaption>Nach drei Abfahrten: Buckelpiste</figcaption></figure>
@@ -86,6 +88,7 @@
 <div class="skitag-text">
 <a class="knopf haupt" href="skitag-spiel/index.html#menue">Skitag starten</a>
 <p><b>12 Berge in Tirol:</b> Zillertal Arena, Defereggental und SkiWelt Wilder Kaiser, gebaut aus amtlichen Höhendaten.</p>
+<p><b>Neu in Version 3.0:</b> die gemeinsame Bestenliste. Eingetragen wird nur, was du selbst abschickst, mit einem Spitznamen deiner Wahl. <a href="datenschutz.html#skitag">Datenschutz</a></p>
 <p>Der erste Start dauert rund 20 Sekunden und lädt rund 7 MB je Berg. Am PC mit Tastatur oder Gamepad, am Handy mit dem Finger, am besten quer.</p>
 <p class="skitag-quelle">Nicht zum Navigieren am Berg. Kein Angebot der Skigebiete. Gelände: © BEV, CC BY 4.0. Pisten: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a>. Grundlage: <a href="https://github.com/michaelbaeriswyl/OpenSki" rel="noopener">OpenSki</a>. Alle Quellen stehen im Spiel unter „So geht’s“.</p>
 </div>

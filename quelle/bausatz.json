@@ -46,8 +46,8 @@
   },
   "skitag": {
     "stand": [
-      "Dezember 2026",
-      "December 2026"
+      "Januar 2027",
+      "January 2027"
     ],
     "zeilen": [
       [
@@ -86,10 +86,12 @@
           "Game files"
         ],
         [
-          "134 MB für 12 Berge",
-          "134 MB for 12 mountains"
+          "140 MB für 12 Berge",
+          "140 MB for 12 mountains"
         ]
-      ]
+      ],
+      [["Stimmen aus der KI", "Voices from the AI"], ["rund 0,25 €", "about €0.25"]],
+      [["Bestenliste bei Cloudflare", "Leaderboard at Cloudflare"], ["0 €, Gratistarif", "€0, free plan"]]
     ],
     "summe": [
       [

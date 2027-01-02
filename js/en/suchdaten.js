@@ -9,7 +9,7 @@ window.SUCHDATEN = [
 {
 "a": "Project",
 "t": "Ski Day",
-"x": "Ski game in the browser: 12 mountains in Tyrol from official elevation data, with runs, lifts and tricks.",
+"x": "Ski game in the browser: 12 mountains in Tyrol from official elevation data, with runs, lifts, tricks and a shared leaderboard.",
 "u": "skitag.html"
 },
 {

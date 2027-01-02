@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="same-origin">
 <meta name="theme-color" content="#17312f">
-<meta name="description" content="Ski game in the browser: 12 mountains in Tyrol from official elevation data, with runs, lifts and tricks.">
+<meta name="description" content="Ski game in the browser: 12 mountains in Tyrol from official elevation data, with runs, lifts, tricks and a shared leaderboard.">
 <title>Ski Day: KI-Werkstatt</title>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="KI-Werkstatt">
 <meta property="og:title" content="Ski Day: KI-Werkstatt">
-<meta property="og:description" content="Ski game in the browser: 12 mountains in Tyrol from official elevation data, with runs, lifts and tricks.">
+<meta property="og:description" content="Ski game in the browser: 12 mountains in Tyrol from official elevation data, with runs, lifts, tricks and a shared leaderboard.">
 <meta property="og:url" content="https://andizzcorleone.github.io/ki-werkstatt/en/skitag.html">
 <meta property="og:image" content="https://andizzcorleone.github.io/ki-werkstatt/bilder/vorschau-en.jpg">
 <meta property="og:image:width" content="1200">
@@ -51,15 +51,16 @@
 <span class="buehne-bild motiv"><img class="stich" src="../bilder/motiv-skitag-stich.webp" srcset="../bilder/motiv-skitag-stich-400.webp 400w, ../bilder/motiv-skitag-stich-560.webp 560w, ../bilder/motiv-skitag-stich.webp 720w" sizes="(max-width: 51.99rem) 13rem, 18rem" width="720" height="576" alt=""><img class="gemalt" data-src="../bilder/motiv-skitag.webp" width="720" height="576" alt=""></span>
 <p class="zurueck"><a href="allgemein.html"><span aria-hidden="true">←</span> General</a></p>
 <h1>Ski Day</h1>
-<p class="lead">A day of skiing on your screen: real mountains, real runs, your best time.</p>
+<p class="lead">A day of skiing on your screen: real mountains, real runs and a daily race for everyone.</p>
 
 <p class="bausatz-weg"><a href="bausatz/skitag.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500L6 21zM9 8h6M9 12h6"/></svg>Kit and receipt</a></p>
 </div>
   <ul class="regeln">
     <li>Pick a run or ride freely.</li>
     <li>Points for distance, tricks and reaching the finish.</li>
+    <li>A daily race for everyone, plus weekly points and a list for every run.</li>
     <li>Take the lift or the ski bus back up.</li>
-    <li>Customise your rider: clothing, skill level, skis or snowboard.</li>
+    <li>Customise your rider: clothing, skill level, voice, skis or snowboard.</li>
     <li>Leaving the run costs points.</li>
   </ul>
 </section>
@@ -67,7 +68,8 @@
 <div class="skitag-schau" id="skitag-schau" role="region" aria-label="Pictures and video from the game">
 <div class="ss-bahn" id="ss-bahn" tabindex="0">
 <figure><a href="../skitag-spiel/index.html#menue"><img src="../bilder/skitag/plakat.webp" srcset="../bilder/skitag/plakat-800.webp 800w, ../bilder/skitag/plakat.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" fetchpriority="high" alt="1980s style ski poster: skier in a yellow jacket in front of sun and mountains"></a><figcaption>Ski game in your browser</figcaption></figure>
-<figure><div class="ss-film"><video id="ss-video" muted playsinline preload="none" width="1280" height="720" poster="../bilder/skitag/film.webp" title="Video: daytime run, jump in the snow park, moguls in falling snow, evening light and floodlights"></video><button type="button" class="ss-start" id="ss-start" hidden aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"/></svg></button></div><figcaption>20 seconds of play, no sound</figcaption></figure>
+<figure><div class="ss-film"><video id="ss-video" muted playsinline preload="none" width="1280" height="720" poster="../bilder/skitag/film.webp" title="Video: daytime run, backflip in the snow park, moguls in falling snow, evening light and floodlights"></video><button type="button" class="ss-start" id="ss-start" hidden aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"/></svg></button></div><figcaption>20 seconds of play, no sound</figcaption></figure>
+<figure><a href="../skitag-spiel/index.html#beste"><img src="../bilder/skitag/bestenliste.webp" srcset="../bilder/skitag/bestenliste-800.webp 800w, ../bilder/skitag/bestenliste.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Finish card after a run: 3rd of 5 on the shared leaderboard"></a><figcaption>Leaderboard, names made up</figcaption></figure>
 <figure><a href="../skitag-spiel/index.html#menue"><img src="../bilder/skitag/vice.webp" srcset="../bilder/skitag/vice-800.webp 800w, ../bilder/skitag/vice.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Skier in low evening sun, snow and sky glow pink and blue"></a><figcaption>Evening light in pink and blue</figcaption></figure>
 <figure><a href="../skitag-spiel/index.html#menue"><img src="../bilder/skitag/neuschnee.webp" srcset="../bilder/skitag/neuschnee-800.webp 800w, ../bilder/skitag/neuschnee.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Skier in fresh snow with a plume behind the skis"></a><figcaption>Fresh snow</figcaption></figure>
 <figure><a href="../skitag-spiel/index.html#menue"><img src="../bilder/skitag/buckel.webp" srcset="../bilder/skitag/buckel-800.webp 800w, ../bilder/skitag/buckel.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Skier on a mogul run in the sun, a chairlift overhead"></a><figcaption>After three descents: moguls</figcaption></figure>
@@ -86,7 +88,8 @@
 <div class="skitag-text">
 <a class="knopf haupt" href="../skitag-spiel/index.html#menue">Start Ski Day</a>
 <p><b>12 mountains in Tyrol:</b> Zillertal Arena, Defereggental and SkiWelt Wilder Kaiser, built from official elevation data. The game itself is in German.</p>
-<p>The first start takes 10 to 20 seconds and loads about 7 MB per mountain. Play with keyboard or gamepad on a PC, with your fingers on a phone, ideally in landscape.</p>
+<p><b>New in version 3.0:</b> the shared leaderboard. Only what you submit yourself is entered, under a nickname of your choice. <a href="datenschutz.html#skitag">Privacy</a></p>
+<p>The first start takes about 20 seconds and loads about 7 MB per mountain. Play with keyboard or gamepad on a PC, with your fingers on a phone, ideally in landscape.</p>
 <p class="skitag-quelle">Not for navigation on the mountain. Not affiliated with the ski resorts. Terrain: © BEV, CC BY 4.0. Runs: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>. Based on <a href="https://github.com/michaelbaeriswyl/OpenSki" rel="noopener">OpenSki</a>. All sources are listed in the game under “So geht’s”.</p>
 </div>
 </section>
