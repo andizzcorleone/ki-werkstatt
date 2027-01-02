@@ -973,5 +973,361 @@
         }
       ]
     }
+  },
+  "2026-kw53-iran": {
+    "kurz": "Neue Angriffe auf Iran",
+    "nah": [
+      28,
+      14,
+      78,
+      44
+    ],
+    "zoom": 3,
+    "einstieg": {
+      "text": "Die USA und Israel bombardieren wieder Ziele in Iran. Teheran schießt auf Israel, US-Stützpunkte und die Golfstaaten.",
+      "farbe": "rot",
+      "fokus": {
+        "gold": [
+          "Iran"
+        ]
+      },
+      "halte": [
+        {
+          "marke": "Teheran",
+          "titel": "Neue Angriffe",
+          "text": "Explosionen in mehreren iranischen Städten",
+          "ort": "teheran",
+          "szene": "nacht",
+          "bild": "azadi-turm"
+        },
+        {
+          "marke": "Maschhad",
+          "titel": "Modschtaba Chamenei",
+          "text": "war laut Medien ein Ziel, sein Zustand ist unbekannt",
+          "ort": "maschhad",
+          "szene": "nacht",
+          "kopf": "p-modschtaba",
+          "bei": "Ein Angriff gilt laut mehreren"
+        },
+        {
+          "marke": "Gegenschlag",
+          "titel": "Raketen",
+          "zahl": "≥ 30",
+          "text": "feuert Iran in der Nacht auf Israel",
+          "ort": "telaviv",
+          "szene": "antwort",
+          "von": "teheran",
+          "mass": "1.582 km",
+          "fokus": {
+            "gold": [
+              "Iran"
+            ],
+            "blau": [
+              "Israel"
+            ]
+          }
+        },
+        {
+          "marke": "Absage",
+          "titel": "Teheran sagte Nein",
+          "text": "zu direkten Gesprächen mit Washington",
+          "ort": "teheran",
+          "szene": "antwort",
+          "bei": "Erst am achtundzwanzigsten"
+        }
+      ]
+    },
+    "schichten": [
+      {
+        "text": "Im Süden Irans liegt die Straße von Hormus. Ein Viertel des Öls auf See kam vor dem Krieg durch diese Enge.",
+        "farbe": "rot",
+        "fokus": {
+          "gold": [
+            "Iran"
+          ]
+        },
+        "halte": [
+          {
+            "marke": "Iran",
+            "titel": "Iran",
+            "text": "Vom Kaspischen Meer bis zum Persischen Golf",
+            "ort": "teheran",
+            "szene": "lage",
+            "bild": "teheran-norden"
+          },
+          {
+            "marke": "Hormus",
+            "titel": "Straße von Hormus",
+            "text": "An der engsten Stelle 34 bis 39 Kilometer breit",
+            "ort": "hormus",
+            "szene": "hormus",
+            "linie": "fahrt",
+            "bild": "hormus-modis",
+            "fokus": {
+              "gold": [
+                "Iran"
+              ],
+              "blau": [
+                "Oman",
+                "United Arab Emirates"
+              ]
+            }
+          },
+          {
+            "marke": "Bombe",
+            "titel": "Insel in der Meerenge",
+            "text": "Hier fiel laut USA ihre stärkste nicht nukleare Bombe",
+            "ort": "hormus",
+            "szene": "hormus",
+            "bild": "moab",
+            "bei": "Auf einer Insel"
+          },
+          {
+            "marke": "Öl",
+            "titel": "des Öls auf See",
+            "zahl": "25 %",
+            "text": "lief vor dem Krieg durch die Meerenge",
+            "ort": "hormus",
+            "szene": "oel",
+            "fokus": {
+              "gold": [
+                "Iran"
+              ],
+              "blau": [
+                "Saudi Arabia",
+                "United Arab Emirates",
+                "Qatar",
+                "Kuwait",
+                "Bahrain"
+              ]
+            }
+          },
+          {
+            "marke": "Sperre",
+            "titel": "Minen und Drohnen",
+            "text": "Kleine Mittel reichen, um Reedereien abzuschrecken",
+            "ort": "hormus",
+            "szene": "oel",
+            "bild": "hormus-porter",
+            "bei": "Um eine solche Enge"
+          }
+        ]
+      },
+      {
+        "text": "Vom Putsch 1953 über das Atomabkommen bis zum Krieg von 2026 und einer Waffenruhe, die nicht hielt.",
+        "farbe": "petrol",
+        "fokus": {
+          "gold": [
+            "Iran"
+          ]
+        },
+        "halte": [
+          {
+            "marke": "1953",
+            "titel": "Mohammad Mossadegh",
+            "text": "wird mit Hilfe der USA und Großbritanniens gestürzt",
+            "ort": "teheran",
+            "szene": "misstrauen",
+            "kopf": "p-mossadegh"
+          },
+          {
+            "marke": "1988",
+            "titel": "Tote",
+            "zahl": "290",
+            "text": "US-Kriegsschiff schießt ein Passagierflugzeug ab",
+            "ort": "hormus",
+            "szene": "misstrauen",
+            "bild": "vincennes",
+            "bei": "1988 schoss ein"
+          },
+          {
+            "marke": "2015",
+            "titel": "Atomabkommen",
+            "text": "Iran begrenzt sein Programm, 2018 steigen die USA aus",
+            "ort": "teheran",
+            "szene": "atomstreit",
+            "bild": "atomabkommen-2015"
+          },
+          {
+            "marke": "2026",
+            "titel": "28. Februar 2026",
+            "text": "Der Krieg beginnt, Ali Chamenei wird getötet",
+            "ort": "teheran",
+            "szene": "kriegsbeginn",
+            "kopf": "p-ali-chamenei"
+          },
+          {
+            "marke": "Islamabad",
+            "titel": "Islamabad",
+            "text": "Pakistan vermittelt, der Frieden hält nur kurz",
+            "ort": "islamabad",
+            "szene": "waffenruhe",
+            "bild": "memorandum",
+            "fokus": {
+              "gold": [
+                "Iran"
+              ],
+              "blau": [
+                "Pakistan"
+              ]
+            }
+          },
+          {
+            "marke": "Blockade",
+            "titel": "Zwei Blockaden",
+            "text": "Die USA riegeln Irans Häfen ab, Iran greift Tanker an",
+            "ort": "golfvonoman",
+            "szene": "blockade",
+            "bild": "touska"
+          }
+        ]
+      },
+      {
+        "text": "Washington spricht von Gefahr, der neue Kongress will bremsen. Israel nimmt die Führung in Teheran ins Visier, die Golfstaaten sitzen dazwischen.",
+        "farbe": "rot",
+        "fokus": {
+          "gold": [
+            "Iran"
+          ],
+          "blau": [
+            "United States of America"
+          ]
+        },
+        "halte": [
+          {
+            "marke": "Washington",
+            "titel": "Donald Trump",
+            "text": "nennt Chemiewaffen und Anschlagspläne als Grund",
+            "ort": "washington",
+            "szene": "washington",
+            "kopf": "p-trump"
+          },
+          {
+            "marke": "Kongress",
+            "titel": "US-Kongress",
+            "text": "Die Demokraten wollen den Krieg per Gesetz beenden",
+            "ort": "washington",
+            "szene": "kongress",
+            "bild": "jeffries-schumer"
+          },
+          {
+            "marke": "Israel",
+            "titel": "Gadi Eisenkot",
+            "text": "regiert Israel seit Dezember, begleitet von Protesten",
+            "ort": "telaviv",
+            "szene": "israel",
+            "kopf": "p-eisenkot",
+            "fokus": {
+              "gold": [
+                "Israel"
+              ],
+              "rot": [
+                "Iran"
+              ]
+            }
+          },
+          {
+            "marke": "Teheran",
+            "titel": "Revolutionsgarden",
+            "text": "haben großen Einfluss, der oberste Führer zeigt sich nicht",
+            "ort": "teheran",
+            "szene": "teheran",
+            "kopf": "p-wahidi",
+            "fokus": {
+              "gold": [
+                "Iran"
+              ]
+            }
+          },
+          {
+            "marke": "Golfstaaten",
+            "titel": "Golfstaaten",
+            "zahl": "4",
+            "text": "schlugen 2026 selbst gegen Iran zurück",
+            "ort": "riad",
+            "szene": "golfstaaten",
+            "fokus": {
+              "gold": [
+                "Iran"
+              ],
+              "blau": [
+                "Saudi Arabia",
+                "United Arab Emirates",
+                "Kuwait",
+                "Bahrain"
+              ]
+            }
+          },
+          {
+            "marke": "Völkerrecht",
+            "titel": "Vereinte Nationen",
+            "text": "Gewalt ist verboten, Selbstverteidigung erlaubt",
+            "ort": "newyork",
+            "szene": "recht",
+            "bild": "sicherheitsrat"
+          }
+        ]
+      },
+      {
+        "text": "Folgen Gespräche, ein langer Krieg um die Meerenge oder ein Umbruch in Teheran?",
+        "farbe": "lila",
+        "fokus": {
+          "gold": [
+            "Iran"
+          ]
+        },
+        "halte": [
+          {
+            "marke": "1 Gespräche",
+            "titel": "Eine Welle, dann Gespräche",
+            "text": "Offene Meerenge gegen gelockerte Blockade",
+            "ort": "teheran",
+            "szene": "szen_welle"
+          },
+          {
+            "marke": "2 Langer Krieg",
+            "titel": "Ein langer Krieg um Hormus",
+            "text": "Tanker und Häfen im Visier, Öl und Gas teurer",
+            "ort": "hormus",
+            "szene": "szen_langer_krieg",
+            "bild": "hormus-traeger"
+          },
+          {
+            "marke": "3 Umbruch",
+            "titel": "Umbruch in Teheran",
+            "text": "Ein zweiter Nachfolger binnen eines Jahres",
+            "ort": "teheran",
+            "szene": "szen_umbruch"
+          }
+        ]
+      }
+    ],
+    "fazit": {
+      "text": "Bunker lassen sich aus der Luft zerstören. Eine Meerenge wird dadurch noch nicht sicher.",
+      "farbe": "petrol",
+      "fokus": {
+        "gold": [
+          "Iran"
+        ]
+      },
+      "halte": [
+        {
+          "marke": "Bilanz",
+          "titel": "Die offene Frage",
+          "text": "Wer bestimmt, ob Schiffe durch Hormus fahren?",
+          "ort": "hormus",
+          "szene": "bilanz",
+          "bild": "hormus-modis"
+        },
+        {
+          "marke": "Ausblick",
+          "titel": "Drei Zeichen",
+          "text": "Chameneis Zustand, der US-Kongress, die Zahl der Tanker",
+          "ort": "teheran",
+          "szene": "bilanz",
+          "bei": "Achte in den nächsten"
+        }
+      ]
+    }
   }
 }

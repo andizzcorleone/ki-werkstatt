@@ -230,6 +230,12 @@ window.SUCHDATEN = [
 },
 {
 "a": "Folge KW 53 2026",
+"t": "Neue Angriffe auf Iran",
+"x": "Was über die neuen Angriffe der USA und Israels auf Iran bekannt ist und warum so viel an der Straße von Hormus hängt.",
+"u": "weltlage.html#folge-2026-kw53-iran"
+},
+{
+"a": "Folge KW 53 2026",
 "t": "Angriff auf Havanna",
 "x": "Was über den US-Angriff auf Kuba bekannt ist und warum die Insel für Washington so wichtig ist.",
 "u": "weltlage.html#folge-2026-kw53-havanna"

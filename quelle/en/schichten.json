@@ -534,5 +534,188 @@
         ]
       ]
     }
+  },
+  "2026-kw53-iran": {
+    "kurz": "New strikes on Iran",
+    "einstieg": {
+      "text": "The US and Israel are again bombing targets in Iran. Tehran fires on Israel, US bases and the Gulf states.",
+      "halte": [
+        [
+          "Tehran",
+          "New strikes",
+          "Explosions in several Iranian cities"
+        ],
+        [
+          "Mashhad",
+          "Mojtaba Khamenei",
+          "was a target, media say, his condition is unknown",
+          {
+            "bei": "According to several media outlets"
+          }
+        ],
+        [
+          "Response",
+          "missiles",
+          "Iran fires at Israel that night"
+        ],
+        [
+          "Refusal",
+          "Tehran said no",
+          "to direct talks with Washington",
+          {
+            "bei": "Only on the twenty-eighth"
+          }
+        ]
+      ]
+    },
+    "schichten": [
+      {
+        "text": "In the south of Iran lies the Strait of Hormuz. Before the war, a quarter of all oil at sea came through it.",
+        "halte": [
+          [
+            "Iran",
+            "Iran",
+            "From the Caspian Sea to the Persian Gulf"
+          ],
+          [
+            "Hormuz",
+            "Strait of Hormuz",
+            "34 to 39 kilometres wide at its narrowest point"
+          ],
+          [
+            "Bomb",
+            "Island in the strait",
+            "The US says it dropped its most powerful non-nuclear bomb here",
+            {
+              "bei": "On one island in"
+            }
+          ],
+          [
+            "Oil",
+            "of all oil at sea",
+            "passed through the strait before the war"
+          ],
+          [
+            "Closure",
+            "Mines and drones",
+            "Small means are enough to deter shipping companies",
+            {
+              "bei": "Closing a passage like"
+            }
+          ]
+        ]
+      },
+      {
+        "text": "From the 1953 coup and the nuclear deal to the war of 2026 and a ceasefire that did not last.",
+        "halte": [
+          [
+            "1953",
+            "Mohammad Mosaddegh",
+            "is toppled with American and British help"
+          ],
+          [
+            "1988",
+            "deaths",
+            "A US warship shoots down a passenger plane",
+            {
+              "bei": "In 1988, a US"
+            }
+          ],
+          [
+            "2015",
+            "Nuclear deal",
+            "Iran limits its programme, in 2018 the US pulls out"
+          ],
+          [
+            "2026",
+            "28 February 2026",
+            "The war begins, Ali Khamenei is killed"
+          ],
+          [
+            "Islamabad",
+            "Islamabad",
+            "Pakistan mediates, the peace is short-lived"
+          ],
+          [
+            "Blockade",
+            "Two blockades",
+            "The US seals off Iran's ports, Iran attacks tankers"
+          ]
+        ]
+      },
+      {
+        "text": "Washington speaks of danger, the new Congress wants to apply the brakes. Israel targets the leadership in Tehran, the Gulf states are caught in between.",
+        "halte": [
+          [
+            "Washington",
+            "Donald Trump",
+            "cites chemical weapons and plots as the reason"
+          ],
+          [
+            "Congress",
+            "US Congress",
+            "The Democrats want to end the war by law"
+          ],
+          [
+            "Israel",
+            "Gadi Eisenkot",
+            "has led Israel since December, amid protests"
+          ],
+          [
+            "Tehran",
+            "Revolutionary Guards",
+            "have great influence, the supreme leader stays out of sight"
+          ],
+          [
+            "Gulf states",
+            "Gulf states",
+            "struck back at Iran themselves in 2026"
+          ],
+          [
+            "Law",
+            "United Nations",
+            "Force is prohibited, self-defence is allowed"
+          ]
+        ]
+      },
+      {
+        "text": "Will talks follow, a long war over the strait or upheaval in Tehran?",
+        "halte": [
+          [
+            "1 Talks",
+            "One wave, then talks",
+            "An open strait for a loosened blockade"
+          ],
+          [
+            "2 Long war",
+            "A long war over Hormuz",
+            "Tankers and ports under fire, oil and gas dearer"
+          ],
+          [
+            "3 Upheaval",
+            "Upheaval in Tehran",
+            "A second successor within a year"
+          ]
+        ]
+      }
+    ],
+    "fazit": {
+      "text": "Bunkers can be destroyed from the air. That alone does not make a strait safe.",
+      "halte": [
+        [
+          "Takeaway",
+          "The open question",
+          "Who decides whether ships pass through Hormuz?"
+        ],
+        [
+          "Outlook",
+          "Three signs",
+          "Khamenei's condition, the US Congress, the number of tankers",
+          {
+            "bei": "Over the next few"
+          }
+        ]
+      ]
+    }
   }
 }
