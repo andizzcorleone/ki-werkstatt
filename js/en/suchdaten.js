@@ -230,6 +230,12 @@ window.SUCHDATEN = [
 },
 {
 "a": "Episode, week 53 2026",
+"t": "New strikes on Iran",
+"x": "What is known about the new US and Israeli strikes on Iran and why so much depends on the Strait of Hormuz.",
+"u": "weltlage.html#folge-2026-kw53-iran"
+},
+{
+"a": "Episode, week 53 2026",
 "t": "Attack on Havana",
 "x": "What is known about the US attack on Cuba and why the island matters so much to Washington.",
 "u": "weltlage.html#folge-2026-kw53-havanna"
