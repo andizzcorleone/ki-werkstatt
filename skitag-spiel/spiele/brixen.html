@@ -4,7 +4,7 @@
 <meta name="openski-mountain" content="zillertal-brixen">
 <meta name="description" content="Skitag: echte Berge, echte Pisten, deine Bestzeit.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23ff6a1f%22 d=%22M1 21 9 6l4 8 3-5 7 12z%22/%3E%3C/svg%3E">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wblt1SYg9a/WdEuYJzQnLtEIwZ0uzalOcTzy32D9Y1c=' 'sha256-6vtuppb47s2Yc+MyL43m7e6w28SUETJ7z1vOn2TCviA='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wblt1SYg9a/WdEuYJzQnLtEIwZ0uzalOcTzy32D9Y1c=' 'sha256-muzH0/sqoOWhnCIpY1mvczNNlHbQQoTQ/OAL1gLP0Mc='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>SkiWelt Wilder Kaiser: Brixen · Hochbrixen · Skitag</title><style>/* required styles */
 
 .leaflet-pane,
@@ -1500,7 +1500,7 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 </pre></details>
-<p id="buildId">OpenSki · Build dc91dfc1</p>
+<p id="buildId">OpenSki · Build 5fbb8a04</p>
 </dialog>
 <script>(() => {
   var __create = Object.create;
@@ -70552,9 +70552,17 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
   // src/app/klick.js
   var KK = null;
   var kLetzt = 0;
+  function tonArt(an5) {
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = an5 ? "playback" : "ambient";
+    } catch {
+    }
+  }
+  __name(tonArt, "tonArt");
   function klickTon(stark, ctx, ziel2) {
     try {
       if (!ctx) {
+        if (!KK) tonArt(true);
         KK ??= new (globalThis.AudioContext ?? globalThis.webkitAudioContext)({ latencyHint: "interactive" });
         ctx = KK;
         if (ctx.state === "suspended") {
@@ -88278,6 +88286,7 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
     let ctx, volume, wind2, edge, filter, edgeFilter, swish, swishFilter, enabled = true;
     function init2() {
       if (ctx || !window.AudioContext) return;
+      tonArt(enabled);
       ctx = new AudioContext();
       volume = ctx.createGain();
       volume.gain.value = enabled ? 1 : 0;
@@ -88372,6 +88381,7 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
       unlock();
       if (enabled && performance.now() - geweckt < 500) return enabled;
       enabled = !enabled;
+      tonArt(enabled);
       if (volume) volume.gain.setTargetAtTime(enabled ? 1 : 0, ctx.currentTime, 0.015);
       return enabled;
     } };

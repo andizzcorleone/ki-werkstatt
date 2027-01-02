@@ -7,7 +7,8 @@
 @media(max-width:740px),(max-height:540px){.lade::after{background:linear-gradient(#0b1d1b33,#0b1d1b00 28%,#0b1d1bf0 76%)}.lb-text{bottom:max(18px,env(safe-area-inset-bottom))}.lb-tipps{height:118px;margin-top:14px;padding-left:14px}.lb-tipps p{left:14px;font-size:19px}.lb-tipps b{font-size:16px}}
 @media(max-height:540px) and (orientation:landscape){.lade::after{background:linear-gradient(90deg,#0b1d1bf0,#0b1d1ba6 60%,#0b1d1b26)}.lb-text{left:max(22px,env(safe-area-inset-left));max-width:470px}.lb-logo{margin-bottom:14px}.lb-tipps{height:86px}.lb-tipps p{font-size:17px}}
 </style></head><body><div class="lade"><img alt="" src="../start.jpg"><div class="lb-text"><div class="lb-logo"><span>SKITAG</span></div><div class="lb-balken"><i></i></div><small>Einen Moment</small></div></div><script>
-// Entschlüsselt die privaten Dateien der Website im Browser: PBKDF2-SHA-256, dann AES-256-GCM (Gegenstück: tresor.mjs).
+// Entschlüsselt die privaten Dateien der Website im Browser (Gegenstück: tresor.mjs).
+// Das Kennwort öffnet (PBKDF2, AES-GCM) nur den privaten Teil eines Schlüsselpaars (ECDH P-256), und der öffnet die Dateien. Zum Verschlüsseln reicht der offene Teil.
 // Gemerkt wird nur der fertige Schlüssel, nicht auslesbar, in der IndexedDB dieses Geräts. Nie das Kennwort.
 const tresor=(()=>{
   const ort='../privat/',db=f=>new Promise((ja,nein)=>{const r=indexedDB.open('skitag-privat',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onerror=()=>nein(r.error);r.onsuccess=()=>{const t=r.result.transaction('s','readwrite'),a=f(t.objectStore('s'));t.oncomplete=()=>{r.result.close();ja(a?.result)};t.onerror=()=>nein(t.error)}});
@@ -15,8 +16,12 @@ const tresor=(()=>{
   return {
     schluessel:()=>db(s=>s.get('k')),merke:k=>db(s=>s.put(k,'k')),zu:()=>db(s=>s.delete('k')),
     async ableiten(wort){const i=await(await hole(ort+'info.json')).json(),roh=await crypto.subtle.importKey('raw',new TextEncoder().encode(wort.normalize('NFC')),'PBKDF2',false,['deriveKey']);
-      return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(i.salz),c=>c.charCodeAt(0)),iterations:i.runden},roh,{name:'AES-GCM',length:256},false,['decrypt'])},
-    async lade(nr,k){const b=new Uint8Array(await(await hole(ort+nr+'.bin')).arrayBuffer()),klar=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:new TextEncoder().encode('skitag-'+nr)},k,b.subarray(12));
+      const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),s=b64(i.schloss),kek=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(i.salz),iterations:i.runden},roh,{name:'AES-GCM',length:256},false,['decrypt']);
+      return crypto.subtle.importKey('pkcs8',await crypto.subtle.decrypt({name:'AES-GCM',iv:s.subarray(0,12),additionalData:new TextEncoder().encode('skitag-schloss')},kek,s.subarray(12)),{name:'ECDH',namedCurve:'P-256'},false,['deriveBits'])},
+    async lade(nr,k){if(k.algorithm.name!=='ECDH')throw new DOMException('alter Schlüssel','OperationError'); // vor dem 02.01.2027 gemerkt: Kennwort neu eingeben
+      const b=new Uint8Array(await(await hole(ort+nr+'.bin')).arrayBuffer()),art=new TextEncoder().encode('skitag-'+nr),
+        gast=await crypto.subtle.importKey('raw',b.subarray(0,65),{name:'ECDH',namedCurve:'P-256'},false,[]),z=await crypto.subtle.importKey('raw',await crypto.subtle.deriveBits({name:'ECDH',public:gast},k,256),'HKDF',false,['deriveKey']),
+        ak=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:b.subarray(0,65),info:art},z,{name:'AES-GCM',length:256},false,['decrypt']),klar=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(65,77),additionalData:art},ak,b.subarray(77));
       return new Uint8Array(await new Response(new Blob([klar]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}};
 })();
 

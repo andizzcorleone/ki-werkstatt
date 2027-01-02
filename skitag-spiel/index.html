@@ -833,10 +833,12 @@ addEventListener('keydown',e=>{
 });
 // Klicken im Menü: leises Ticken beim Wechseln, satter Klick beim Wählen. Selbst erzeugt, 30 Millisekunden lang. Für Startseite und Spielmenü
 let KK=null,kLetzt=0;
+// iPhone ab iOS 16.4: Ton wie bei einem Video, also auch im Lautlos-Modus. Ist der Spielton aus, darf fremde Musik weiterlaufen
+function tonArt(an){try{if(navigator.audioSession)navigator.audioSession.type=an?'playback':'ambient'}catch{}}
 // stark: gewählt statt nur gewechselt
 function klickTon(stark,ctx,ziel){
   try{
-    if(!ctx){KK??=new (globalThis.AudioContext??globalThis.webkitAudioContext)({latencyHint:'interactive'});ctx=KK;if(ctx.state==='suspended'){ctx.resume();if(!navigator.userActivation?.hasBeenActive)return}}
+    if(!ctx){if(!KK)tonArt(true);KK??=new (globalThis.AudioContext??globalThis.webkitAudioContext)({latencyHint:'interactive'});ctx=KK;if(ctx.state==='suspended'){ctx.resume();if(!navigator.userActivation?.hasBeenActive)return}}
     const jetzt=performance.now();if(!stark&&jetzt-kLetzt<45)return;kLetzt=jetzt;const t=ctx.currentTime+.002,z=ziel??ctx.destination;
     const p=(f0,f1,laut,dauer,ab=0,art='sine')=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=art;o.frequency.setValueAtTime(f0,t+ab);o.frequency.exponentialRampToValueAtTime(f1,t+ab+dauer);g.gain.setValueAtTime(0,t+ab);g.gain.linearRampToValueAtTime(laut,t+ab+.0012);g.gain.exponentialRampToValueAtTime(.0004,t+ab+dauer);o.connect(g).connect(z);o.start(t+ab);o.stop(t+ab+dauer+.01)};
     if(stark){p(2100,620,.17,.045,0,'triangle');p(360,150,.20,.075);p(3300,1500,.07,.03,.052,'triangle')}else{p(2500,1250,.085,.028,0,'triangle');p(700,420,.045,.03)}
@@ -856,7 +858,8 @@ klickWeg(document.body);
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(function malt(t){requestAnimationFrame(malt);if(seite==='karte'||document.hidden||t-alt<30)return;const dt=Math.min(.1,(t-alt)/1000);alt=t;if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}
     g.clearRect(0,0,c.width,c.height);g.fillStyle='#ffffffd0';for(const q of f){q[1]+=dt*.035*q[2];q[0]+=dt*.012*Math.sin(t/1700+q[3]);if(q[1]>1.02){q[1]=-.02;q[0]=Math.random()}g.beginPath();g.arc(q[0]*c.width,q[1]*c.height,q[2],0,7);g.fill()}})}
 // --- Privater Bereich: Der Schlüssel entsteht im Browser aus dem Kennwort und bleibt auf diesem Gerät. Ohne ihn liegen nur verschlüsselte Dateien vor.
-// Entschlüsselt die privaten Dateien der Website im Browser: PBKDF2-SHA-256, dann AES-256-GCM (Gegenstück: tresor.mjs).
+// Entschlüsselt die privaten Dateien der Website im Browser (Gegenstück: tresor.mjs).
+// Das Kennwort öffnet (PBKDF2, AES-GCM) nur den privaten Teil eines Schlüsselpaars (ECDH P-256), und der öffnet die Dateien. Zum Verschlüsseln reicht der offene Teil.
 // Gemerkt wird nur der fertige Schlüssel, nicht auslesbar, in der IndexedDB dieses Geräts. Nie das Kennwort.
 const tresor=(()=>{
   const ort='privat/',db=f=>new Promise((ja,nein)=>{const r=indexedDB.open('skitag-privat',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onerror=()=>nein(r.error);r.onsuccess=()=>{const t=r.result.transaction('s','readwrite'),a=f(t.objectStore('s'));t.oncomplete=()=>{r.result.close();ja(a?.result)};t.onerror=()=>nein(t.error)}});
@@ -864,8 +867,12 @@ const tresor=(()=>{
   return {
     schluessel:()=>db(s=>s.get('k')),merke:k=>db(s=>s.put(k,'k')),zu:()=>db(s=>s.delete('k')),
     async ableiten(wort){const i=await(await hole(ort+'info.json')).json(),roh=await crypto.subtle.importKey('raw',new TextEncoder().encode(wort.normalize('NFC')),'PBKDF2',false,['deriveKey']);
-      return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(i.salz),c=>c.charCodeAt(0)),iterations:i.runden},roh,{name:'AES-GCM',length:256},false,['decrypt'])},
-    async lade(nr,k){const b=new Uint8Array(await(await hole(ort+nr+'.bin')).arrayBuffer()),klar=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:new TextEncoder().encode('skitag-'+nr)},k,b.subarray(12));
+      const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),s=b64(i.schloss),kek=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(i.salz),iterations:i.runden},roh,{name:'AES-GCM',length:256},false,['decrypt']);
+      return crypto.subtle.importKey('pkcs8',await crypto.subtle.decrypt({name:'AES-GCM',iv:s.subarray(0,12),additionalData:new TextEncoder().encode('skitag-schloss')},kek,s.subarray(12)),{name:'ECDH',namedCurve:'P-256'},false,['deriveBits'])},
+    async lade(nr,k){if(k.algorithm.name!=='ECDH')throw new DOMException('alter Schlüssel','OperationError'); // vor dem 02.01.2027 gemerkt: Kennwort neu eingeben
+      const b=new Uint8Array(await(await hole(ort+nr+'.bin')).arrayBuffer()),art=new TextEncoder().encode('skitag-'+nr),
+        gast=await crypto.subtle.importKey('raw',b.subarray(0,65),{name:'ECDH',namedCurve:'P-256'},false,[]),z=await crypto.subtle.importKey('raw',await crypto.subtle.deriveBits({name:'ECDH',public:gast},k,256),'HKDF',false,['deriveKey']),
+        ak=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:b.subarray(0,65),info:art},z,{name:'AES-GCM',length:256},false,['decrypt']),klar=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(65,77),additionalData:art},ak,b.subarray(77));
       return new Uint8Array(await new Response(new Blob([klar]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}};
 })();
 
