@@ -4,7 +4,7 @@
 <meta name="openski-mountain" content="zillertal-scheffau">
 <meta name="description" content="Skitag: echte Berge, echte Pisten, deine Bestzeit.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23ff6a1f%22 d=%22M1 21 9 6l4 8 3-5 7 12z%22/%3E%3C/svg%3E">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wblt1SYg9a/WdEuYJzQnLtEIwZ0uzalOcTzy32D9Y1c=' 'sha256-dRfYRoqrEnKed8oZ3ydHR63ZTD2Br6WGLRsO7UJ8xEo='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wblt1SYg9a/WdEuYJzQnLtEIwZ0uzalOcTzy32D9Y1c=' 'sha256-M270ewPDdmVAHGCfjYv/PYT7zJUsk5KY51qqjzo5j+U='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'self' https://werkstatt-dienst.ki-werkstatt.workers.dev; base-uri 'none'; form-action 'none'">
 <title>SkiWelt Wilder Kaiser: Scheffau · Brandstadl · Skitag</title><style>/* required styles */
 
 .leaflet-pane,
@@ -1273,6 +1273,14 @@ body[data-mode=loading] #loading{bottom:auto;top:42%;font:600 20px/1.35 var(--sc
 @media(max-width:740px),(max-height:540px){#spielmenue .sm-wahl:has([aria-label="Nach Rempler"]),#spielmenue .sm-wahl:has([aria-label=Tempo]){gap:6px}#spielmenue .sm-wahl [aria-label="Nach Rempler"]:has(button:nth-child(4)) button{padding:0 3px;font-size:14.5px;min-width:36px;letter-spacing:-.01em}#spielmenue .sm-wahl [aria-label=Tempo]:has(button:nth-child(4)) button{padding:0 4px;font-size:15px}}
 @media(max-height:540px) and (orientation:landscape){#spielmenue .sm-wahl [aria-label="Nach Rempler"]:has(button:nth-child(4)) button{padding:0 2px;font-size:14px}}
 @media(max-height:540px) and (orientation:landscape){#spielmenue .sm-wahl [aria-label=Tempo]:has(button:nth-child(4)) button{padding:0 2px;font-size:14px}}
+/* Zielkarte: für alle eintragen */
+#zielkarte .zk-alle{display:block;width:100%;min-height:46px;margin-top:6px;border-radius:5px;background:#ffcf33;color:#14263d;font-size:18px;font-weight:700}#zielkarte[data-netz]>:not(.zk-netz){display:none!important}.zk-netz{align-self:start;margin:auto 0}
+#zielkarte .zk-netz h3{font-size:32px;font-style:italic;font-weight:800;margin:0 0 10px}.zk-netz form{display:grid;gap:10px}#zielkarte .zk-netz :is(button,.zk-paar a){min-height:50px;border-radius:6px;font-size:19px;font-weight:700;background:#ffffff1f;display:grid;place-items:center;width:100%;box-sizing:border-box}#zielkarte .zk-netz :is(button,.zk-paar a).haupt{background:var(--orange);color:#14263d}#zielkarte .zk-netz button:disabled{opacity:.6}
+.zk-netz form>input{height:54px;box-sizing:border-box;width:100%;font:700 22px var(--schmal);padding:0 14px;border:2px solid #ffcf33;border-radius:6px;background:#0b2140;color:#fff}.zk-netz input::placeholder{color:#c9d6e6}.zk-haken{display:flex;align-items:center;gap:12px;min-height:46px;font-size:18px;font-weight:600}.zk-haken input{width:26px;height:26px;margin:0;accent-color:#ff6a1f;flex:none}
+#zielkarte .zk-netz .zk-meldung{min-height:20px;font-size:17px;font-weight:600;color:#ffcf33}#zielkarte .zk-netz .zk-fein{font-size:16px;line-height:1.35;margin-top:10px}#zielkarte .zk-fein a{text-decoration:underline}#zielkarte .zk-netz .zk-platz{font:italic 800 46px/1.1 var(--schmal);margin-bottom:12px}
+.zk-netz ol{list-style:none;margin:0;padding:0;font-size:20px}.zk-netz li{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;min-height:40px;padding:2px 10px;background:#ffffff14;border-radius:4px;margin-bottom:4px}.zk-netz li.ich{background:#ff6b1f59}.zk-netz :is(i,em){font-style:normal;font-variant-numeric:tabular-nums}.zk-netz em{font-weight:700}.zk-netz li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zk-paar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}#zielkarte .zk-netz button.leise{background:none;font-size:16px;font-weight:600;min-height:44px;text-decoration:underline;margin-top:4px}
+@media(max-height:400px){#zielkarte .zk-netz{grid-column:1/-1;width:min(560px,100%)}#zielkarte .zk-netz h3{font-size:24px;margin-bottom:5px}#zielkarte .zk-netz .zk-platz{font-size:28px;margin-bottom:6px}.zk-netz li{min-height:30px;font-size:17px}.zk-netz form{gap:6px}#zielkarte .zk-netz :is(button,.zk-paar a){min-height:44px}.zk-netz form>input{height:46px}#zielkarte .zk-netz .zk-fein{font-size:14.5px;margin-top:5px}.zk-paar{margin-top:8px}}
 #rufe{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden}
 #rufe b{position:absolute;left:0;top:0;padding:6px 12px 7px;border-radius:14px;background:#fff;color:#16202c;font:800 16px/1.15 system-ui,sans-serif;white-space:nowrap;box-shadow:0 3px 14px rgba(8,18,32,.38);transform-origin:50% 100%;will-change:transform}
 #rufe b::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top:9px solid #fff}
@@ -1500,7 +1508,7 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 </pre></details>
-<p id="buildId">OpenSki · Build 02fd6da9</p>
+<p id="buildId">OpenSki · Build 3ccf28cd</p>
 </dialog>
 <script>(() => {
   var __create = Object.create;
@@ -1680,9 +1688,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         var isArray = Array.isArray || function(obj) {
           return Object.prototype.toString.call(obj) === "[object Array]";
         };
-        function indexOf(array, el5) {
+        function indexOf(array, el6) {
           for (var i = 0; i < array.length; i++) {
-            if (array[i] === el5) {
+            if (array[i] === el6) {
               return i;
             }
           }
@@ -2998,10 +3006,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
               return;
             }
             var path = getPropagationPath(e);
-            if (path.some(function(el5) {
-              return el5 instanceof HTMLLabelElement && el5.attributes.for;
-            }) && !path.some(function(el5) {
-              return el5 instanceof HTMLInputElement || el5 instanceof HTMLSelectElement;
+            if (path.some(function(el6) {
+              return el6 instanceof HTMLLabelElement && el6.attributes.for;
+            }) && !path.some(function(el6) {
+              return el6 instanceof HTMLInputElement || el6 instanceof HTMLSelectElement;
             })) {
               return;
             }
@@ -3040,106 +3048,106 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
           return typeof id2 === "string" ? document.getElementById(id2) : id2;
         }
         __name(get, "get");
-        function getStyle(el5, style2) {
-          var value = el5.style[style2] || el5.currentStyle && el5.currentStyle[style2];
+        function getStyle(el6, style2) {
+          var value = el6.style[style2] || el6.currentStyle && el6.currentStyle[style2];
           if ((!value || value === "auto") && document.defaultView) {
-            var css = document.defaultView.getComputedStyle(el5, null);
+            var css = document.defaultView.getComputedStyle(el6, null);
             value = css ? css[style2] : null;
           }
           return value === "auto" ? null : value;
         }
         __name(getStyle, "getStyle");
         function create$1(tagName, className, container) {
-          var el5 = document.createElement(tagName);
-          el5.className = className || "";
+          var el6 = document.createElement(tagName);
+          el6.className = className || "";
           if (container) {
-            container.appendChild(el5);
+            container.appendChild(el6);
           }
-          return el5;
+          return el6;
         }
         __name(create$1, "create$1");
-        function remove(el5) {
-          var parent = el5.parentNode;
+        function remove(el6) {
+          var parent = el6.parentNode;
           if (parent) {
-            parent.removeChild(el5);
+            parent.removeChild(el6);
           }
         }
         __name(remove, "remove");
-        function empty(el5) {
-          while (el5.firstChild) {
-            el5.removeChild(el5.firstChild);
+        function empty(el6) {
+          while (el6.firstChild) {
+            el6.removeChild(el6.firstChild);
           }
         }
         __name(empty, "empty");
-        function toFront(el5) {
-          var parent = el5.parentNode;
-          if (parent && parent.lastChild !== el5) {
-            parent.appendChild(el5);
+        function toFront(el6) {
+          var parent = el6.parentNode;
+          if (parent && parent.lastChild !== el6) {
+            parent.appendChild(el6);
           }
         }
         __name(toFront, "toFront");
-        function toBack(el5) {
-          var parent = el5.parentNode;
-          if (parent && parent.firstChild !== el5) {
-            parent.insertBefore(el5, parent.firstChild);
+        function toBack(el6) {
+          var parent = el6.parentNode;
+          if (parent && parent.firstChild !== el6) {
+            parent.insertBefore(el6, parent.firstChild);
           }
         }
         __name(toBack, "toBack");
-        function hasClass(el5, name) {
-          if (el5.classList !== void 0) {
-            return el5.classList.contains(name);
+        function hasClass(el6, name) {
+          if (el6.classList !== void 0) {
+            return el6.classList.contains(name);
           }
-          var className = getClass(el5);
+          var className = getClass(el6);
           return className.length > 0 && new RegExp("(^|\\s)" + name + "(\\s|$)").test(className);
         }
         __name(hasClass, "hasClass");
-        function addClass(el5, name) {
-          if (el5.classList !== void 0) {
+        function addClass(el6, name) {
+          if (el6.classList !== void 0) {
             var classes = splitWords(name);
             for (var i = 0, len = classes.length; i < len; i++) {
-              el5.classList.add(classes[i]);
+              el6.classList.add(classes[i]);
             }
-          } else if (!hasClass(el5, name)) {
-            var className = getClass(el5);
-            setClass(el5, (className ? className + " " : "") + name);
+          } else if (!hasClass(el6, name)) {
+            var className = getClass(el6);
+            setClass(el6, (className ? className + " " : "") + name);
           }
         }
         __name(addClass, "addClass");
-        function removeClass(el5, name) {
-          if (el5.classList !== void 0) {
-            el5.classList.remove(name);
+        function removeClass(el6, name) {
+          if (el6.classList !== void 0) {
+            el6.classList.remove(name);
           } else {
-            setClass(el5, trim3((" " + getClass(el5) + " ").replace(" " + name + " ", " ")));
+            setClass(el6, trim3((" " + getClass(el6) + " ").replace(" " + name + " ", " ")));
           }
         }
         __name(removeClass, "removeClass");
-        function setClass(el5, name) {
-          if (el5.className.baseVal === void 0) {
-            el5.className = name;
+        function setClass(el6, name) {
+          if (el6.className.baseVal === void 0) {
+            el6.className = name;
           } else {
-            el5.className.baseVal = name;
+            el6.className.baseVal = name;
           }
         }
         __name(setClass, "setClass");
-        function getClass(el5) {
-          if (el5.correspondingElement) {
-            el5 = el5.correspondingElement;
+        function getClass(el6) {
+          if (el6.correspondingElement) {
+            el6 = el6.correspondingElement;
           }
-          return el5.className.baseVal === void 0 ? el5.className : el5.className.baseVal;
+          return el6.className.baseVal === void 0 ? el6.className : el6.className.baseVal;
         }
         __name(getClass, "getClass");
-        function setOpacity(el5, value) {
-          if ("opacity" in el5.style) {
-            el5.style.opacity = value;
-          } else if ("filter" in el5.style) {
-            _setOpacityIE(el5, value);
+        function setOpacity(el6, value) {
+          if ("opacity" in el6.style) {
+            el6.style.opacity = value;
+          } else if ("filter" in el6.style) {
+            _setOpacityIE(el6, value);
           }
         }
         __name(setOpacity, "setOpacity");
-        function _setOpacityIE(el5, value) {
+        function _setOpacityIE(el6, value) {
           var filter = false, filterName = "DXImageTransform.Microsoft.Alpha";
           try {
-            filter = el5.filters.item(filterName);
+            filter = el6.filters.item(filterName);
           } catch (e) {
             if (value === 1) {
               return;
@@ -3150,7 +3158,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             filter.Enabled = value !== 100;
             filter.Opacity = value;
           } else {
-            el5.style.filter += " progid:" + filterName + "(opacity=" + value + ")";
+            el6.style.filter += " progid:" + filterName + "(opacity=" + value + ")";
           }
         }
         __name(_setOpacityIE, "_setOpacityIE");
@@ -3164,23 +3172,23 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
           return false;
         }
         __name(testProp, "testProp");
-        function setTransform(el5, offset, scale2) {
+        function setTransform(el6, offset, scale2) {
           var pos = offset || new Point(0, 0);
-          el5.style[TRANSFORM] = (Browser.ie3d ? "translate(" + pos.x + "px," + pos.y + "px)" : "translate3d(" + pos.x + "px," + pos.y + "px,0)") + (scale2 ? " scale(" + scale2 + ")" : "");
+          el6.style[TRANSFORM] = (Browser.ie3d ? "translate(" + pos.x + "px," + pos.y + "px)" : "translate3d(" + pos.x + "px," + pos.y + "px,0)") + (scale2 ? " scale(" + scale2 + ")" : "");
         }
         __name(setTransform, "setTransform");
-        function setPosition(el5, point2) {
-          el5._leaflet_pos = point2;
+        function setPosition(el6, point2) {
+          el6._leaflet_pos = point2;
           if (Browser.any3d) {
-            setTransform(el5, point2);
+            setTransform(el6, point2);
           } else {
-            el5.style.left = point2.x + "px";
-            el5.style.top = point2.y + "px";
+            el6.style.left = point2.x + "px";
+            el6.style.top = point2.y + "px";
           }
         }
         __name(setPosition, "setPosition");
-        function getPosition(el5) {
-          return el5._leaflet_pos || new Point(0, 0);
+        function getPosition(el6) {
+          return el6._leaflet_pos || new Point(0, 0);
         }
         __name(getPosition, "getPosition");
         var disableTextSelection;
@@ -3410,14 +3418,14 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
           return this;
         }
         __name(stopPropagation, "stopPropagation");
-        function disableScrollPropagation(el5) {
-          addOne(el5, "wheel", stopPropagation);
+        function disableScrollPropagation(el6) {
+          addOne(el6, "wheel", stopPropagation);
           return this;
         }
         __name(disableScrollPropagation, "disableScrollPropagation");
-        function disableClickPropagation(el5) {
-          on(el5, "mousedown touchstart dblclick contextmenu", stopPropagation);
-          el5["_leaflet_disable_click"] = true;
+        function disableClickPropagation(el6) {
+          on(el6, "mousedown touchstart dblclick contextmenu", stopPropagation);
+          el6["_leaflet_disable_click"] = true;
           return this;
         }
         __name(disableClickPropagation, "disableClickPropagation");
@@ -3441,10 +3449,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             return ev.composedPath();
           }
           var path = [];
-          var el5 = ev.target;
-          while (el5) {
-            path.push(el5);
-            el5 = el5.parentNode;
+          var el6 = ev.target;
+          while (el6) {
+            path.push(el6);
+            el6 = el6.parentNode;
           }
           return path;
         }
@@ -3491,19 +3499,19 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
           );
         }
         __name(getWheelDelta, "getWheelDelta");
-        function isExternalTarget(el5, e) {
+        function isExternalTarget(el6, e) {
           var related = e.relatedTarget;
           if (!related) {
             return true;
           }
           try {
-            while (related && related !== el5) {
+            while (related && related !== el6) {
               related = related.parentNode;
             }
           } catch (err) {
             return false;
           }
-          return related !== el5;
+          return related !== el6;
         }
         __name(isExternalTarget, "isExternalTarget");
         var DomEvent = {
@@ -3528,13 +3536,13 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
           // duration in seconds (`0.25` by default) and easing linearity factor (3rd
           // argument of the [cubic bezier curve](https://cubic-bezier.com/#0,0,.5,1),
           // `0.5` by default).
-          run: /* @__PURE__ */ __name(function(el5, newPos, duration, easeLinearity) {
+          run: /* @__PURE__ */ __name(function(el6, newPos, duration, easeLinearity) {
             this.stop();
-            this._el = el5;
+            this._el = el6;
             this._inProgress = true;
             this._duration = duration || 0.25;
             this._easeOutPower = 1 / Math.max(easeLinearity || 0.5, 0.2);
-            this._startPos = getPosition(el5);
+            this._startPos = getPosition(el6);
             this._offset = newPos.subtract(this._startPos);
             this._startTime = +/* @__PURE__ */ new Date();
             this.fire("start");
@@ -4545,22 +4553,22 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             }
             return targets;
           }, "_findEventTargets"),
-          _isClickDisabled: /* @__PURE__ */ __name(function(el5) {
-            while (el5 && el5 !== this._container) {
-              if (el5["_leaflet_disable_click"]) {
+          _isClickDisabled: /* @__PURE__ */ __name(function(el6) {
+            while (el6 && el6 !== this._container) {
+              if (el6["_leaflet_disable_click"]) {
                 return true;
               }
-              el5 = el5.parentNode;
+              el6 = el6.parentNode;
             }
           }, "_isClickDisabled"),
           _handleDOMEvent: /* @__PURE__ */ __name(function(e) {
-            var el5 = e.target || e.srcElement;
-            if (!this._loaded || el5["_leaflet_disable_events"] || e.type === "click" && this._isClickDisabled(el5)) {
+            var el6 = e.target || e.srcElement;
+            if (!this._loaded || el6["_leaflet_disable_events"] || e.type === "click" && this._isClickDisabled(el6)) {
               return;
             }
             var type = e.type;
             if (type === "mousedown") {
-              preventOutline(el5);
+              preventOutline(el6);
             }
             this._fireDOMEvent(e, type);
           }, "_handleDOMEvent"),
@@ -6463,10 +6471,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
               img.style.height = size6.y + "px";
             }
           }, "_setIconStyles"),
-          _createImg: /* @__PURE__ */ __name(function(src, el5) {
-            el5 = el5 || document.createElement("img");
-            el5.src = src;
-            return el5;
+          _createImg: /* @__PURE__ */ __name(function(src, el6) {
+            el6 = el6 || document.createElement("img");
+            el6.src = src;
+            return el6;
           }, "_createImg"),
           _getIconUrl: /* @__PURE__ */ __name(function(name) {
             return Browser.retina && this.options[name + "RetinaUrl"] || this.options[name + "Url"];
@@ -6502,9 +6510,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             return path && strip(path, /^(.*)marker-icon\.png$/, 1);
           }, "_stripUrl"),
           _detectIconPath: /* @__PURE__ */ __name(function() {
-            var el5 = create$1("div", "leaflet-default-icon-path", document.body);
-            var path = getStyle(el5, "background-image") || getStyle(el5, "backgroundImage");
-            document.body.removeChild(el5);
+            var el6 = create$1("div", "leaflet-default-icon-path", document.body);
+            var path = getStyle(el6, "background-image") || getStyle(el6, "backgroundImage");
+            document.body.removeChild(el6);
             path = this._stripUrl(path);
             if (path) {
               return path;
@@ -7965,23 +7973,23 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         __name(videoOverlay, "videoOverlay");
         var SVGOverlay = ImageOverlay.extend({
           _initImage: /* @__PURE__ */ __name(function() {
-            var el5 = this._image = this._url;
-            addClass(el5, "leaflet-image-layer");
+            var el6 = this._image = this._url;
+            addClass(el6, "leaflet-image-layer");
             if (this._zoomAnimated) {
-              addClass(el5, "leaflet-zoom-animated");
+              addClass(el6, "leaflet-zoom-animated");
             }
             if (this.options.className) {
-              addClass(el5, this.options.className);
+              addClass(el6, this.options.className);
             }
-            el5.onselectstart = falseFn;
-            el5.onmousemove = falseFn;
+            el6.onselectstart = falseFn;
+            el6.onmousemove = falseFn;
           }, "_initImage")
           // @method getElement(): SVGElement
           // Returns the instance of [`SVGElement`](https://developer.mozilla.org/docs/Web/API/SVGElement)
           // used by this overlay.
         });
-        function svgOverlay(el5, bounds2, options) {
-          return new SVGOverlay(el5, bounds2, options);
+        function svgOverlay(el6, bounds2, options) {
+          return new SVGOverlay(el6, bounds2, options);
         }
         __name(svgOverlay, "svgOverlay");
         var DivOverlay = Layer.extend({
@@ -8821,19 +8829,19 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             }
           }, "_addFocusListeners"),
           _addFocusListenersOnLayer: /* @__PURE__ */ __name(function(layer2) {
-            var el5 = typeof layer2.getElement === "function" && layer2.getElement();
-            if (el5) {
-              on(el5, "focus", function() {
+            var el6 = typeof layer2.getElement === "function" && layer2.getElement();
+            if (el6) {
+              on(el6, "focus", function() {
                 this._tooltip._source = layer2;
                 this.openTooltip();
               }, this);
-              on(el5, "blur", this.closeTooltip, this);
+              on(el6, "blur", this.closeTooltip, this);
             }
           }, "_addFocusListenersOnLayer"),
           _setAriaDescribedByOnLayer: /* @__PURE__ */ __name(function(layer2) {
-            var el5 = typeof layer2.getElement === "function" && layer2.getElement();
-            if (el5) {
-              el5.setAttribute("aria-describedby", this._tooltip._container.id);
+            var el6 = typeof layer2.getElement === "function" && layer2.getElement();
+            if (el6) {
+              el6.setAttribute("aria-describedby", this._tooltip._container.id);
             }
           }, "_setAriaDescribedByOnLayer"),
           _openTooltip: /* @__PURE__ */ __name(function(e) {
@@ -20354,22 +20362,22 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         te[6] = be + af * d2;
         te[10] = a * c;
       } else if (euler.order === "YXZ") {
-        const ce = c * e, cf = c * f2, de3 = d2 * e, df = d2 * f2;
+        const ce = c * e, cf = c * f2, de4 = d2 * e, df = d2 * f2;
         te[0] = ce + df * b;
-        te[4] = de3 * b - cf;
+        te[4] = de4 * b - cf;
         te[8] = a * d2;
         te[1] = a * f2;
         te[5] = a * e;
         te[9] = -b;
-        te[2] = cf * b - de3;
+        te[2] = cf * b - de4;
         te[6] = df + ce * b;
         te[10] = a * c;
       } else if (euler.order === "ZXY") {
-        const ce = c * e, cf = c * f2, de3 = d2 * e, df = d2 * f2;
+        const ce = c * e, cf = c * f2, de4 = d2 * e, df = d2 * f2;
         te[0] = ce - df * b;
         te[4] = -a * f2;
-        te[8] = de3 + cf * b;
-        te[1] = cf + de3 * b;
+        te[8] = de4 + cf * b;
+        te[1] = cf + de4 * b;
         te[5] = a * e;
         te[9] = df - ce * b;
         te[2] = -a * d2;
@@ -58610,9 +58618,9 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
   var directional = shape(speedProfile);
 
   // src/rendering/poles.mjs
-  function clearPole(side2, hand2, axis2, sh, el5, body, hip, knee, ankle, plant, length3) {
+  function clearPole(side2, hand2, axis2, sh, el6, body, hip, knee, ankle, plant, length3) {
     const pin = plant?.poleSide === side2 ? plant.weight : 0;
-    const elbowStart = el5.clone(), start3 = hand2.clone(), dir = axis2.clone();
+    const elbowStart = el6.clone(), start3 = hand2.clone(), dir = axis2.clone();
     const tip = start3.clone().addScaledVector(dir, length3);
     const center = start3.clone();
     let angle = 0, shift = 0, run, dx2;
@@ -58653,23 +58661,23 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       if (pin === 1) hand2.copy(tip).addScaledVector(axis2, -length3);
     }
     if (hand2.equals(start3) && axis2.equals(dir)) return;
-    refitArm(hand2, axis2, sh, el5, start3, elbowStart, center);
+    refitArm(hand2, axis2, sh, el6, start3, elbowStart, center);
   }
   __name(clearPole, "clearPole");
-  function refitArm(hand2, axis2, sh, el5, start3, elbowStart, center) {
+  function refitArm(hand2, axis2, sh, el6, start3, elbowStart, center) {
     const arm = center.subVectors(hand2, sh);
     const l2 = arm.length();
     arm.normalize();
     const pole = axis2.clone().addScaledVector(arm, -axis2.dot(arm));
-    const bend = el5.clone().sub(sh);
+    const bend = el6.clone().sub(sh);
     bend.addScaledVector(arm, -bend.dot(arm));
     const change = hand2.distanceTo(start3);
     bend.addScaledVector(pole, -Math.min(0.1, change * 0.7)).normalize();
-    el5.lerpVectors(sh, hand2, 0.5).addScaledVector(bend, Math.sqrt(Math.max(0, 0.315 ** 2 - 0.25 * l2 * l2)));
-    el5.lerp(elbowStart, Math.max(0, 1 - change / 0.075));
+    el6.lerpVectors(sh, hand2, 0.5).addScaledVector(bend, Math.sqrt(Math.max(0, 0.315 ** 2 - 0.25 * l2 * l2)));
+    el6.lerp(elbowStart, Math.max(0, 1 - change / 0.075));
   }
   __name(refitArm, "refitArm");
-  function clearSkis(side2, hand2, axis2, sh, el5, supports2, length3, center, normal) {
+  function clearSkis(side2, hand2, axis2, sh, el6, supports2, length3, center, normal) {
     let depth, lever, start3, moved = false;
     function check(t, r) {
       const x2 = t * axis2.x - center.x, y = t * axis2.y - center.y, z2 = t * axis2.z - center.z;
@@ -58711,7 +58719,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
         axis2.addScaledVector(normal, depth / lever).normalize();
       }
     }
-    if (start3) refitArm(hand2, axis2, sh, el5, start3, el5.clone(), center);
+    if (start3) refitArm(hand2, axis2, sh, el6, start3, el6.clone(), center);
     return moved;
   }
   __name(clearSkis, "clearSkis");
@@ -58981,7 +58989,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     return lebe;
   }
   __name(fahrleben, "fahrleben");
-  function armeBuckel(V8, s2, seite, sh, el5, hand2, body) {
+  function armeBuckel(V8, s2, seite, sh, el6, hand2, body) {
     const A2 = body.userData.arme, B4 = A2?.buckel ?? 0;
     if (B4 < 0.03 || s2.fall || s2.sitz) return;
     let o, u;
@@ -59002,7 +59010,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     const k = B4 * (s2.ohne ? 0.94 : 0.85);
     o.setLength(0.286).add(sh);
     u.setLength(0.29).add(o);
-    el5.lerp(o, k);
+    el6.lerp(o, k);
     hand2.lerp(u, k);
   }
   __name(armeBuckel, "armeBuckel");
@@ -59020,17 +59028,17 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     if (A2) A2.hocke = k;
   }
   __name(hocke, "hocke");
-  function armeRudern(V8, s2, seite, sh, el5, hand2, body) {
+  function armeRudern(V8, s2, seite, sh, el6, hand2, body) {
     const w2 = s2.wackel || 0;
     if (w2 < 0.12 || s2.fall || s2.sitz) return;
     const k = weich9(w2, 0.12, 0.55), p2 = s2.wankph || 0, q = s2.wank || 0, hoch3 = 0.2 * seite * q / (w2 || 1), b = cos3(p2 + seite * 0.8);
     const o = V8(seite * 0.245, -0.07 + 0.13 * hoch3 * 5 * 0.2 + 0.07 * b, -0.03 + 0.07 * sin4(p2 * 1.1 + seite)).setLength(0.286).add(sh), u = V8(seite * 0.205, 0.06 + hoch3 + 0.11 * b, -0.12 + 0.12 * sin4(p2 * 1.1 + seite + 0.6)).setLength(0.29).add(o);
-    el5.lerp(o, k);
+    el6.lerp(o, k);
     hand2.lerp(u, k);
   }
   __name(armeRudern, "armeRudern");
   var gestik = { g: null, rumpf: null };
-  function armeGeste(V8, s2, seite, sh, el5, hand2) {
+  function armeGeste(V8, s2, seite, sh, el6, hand2) {
     const g = gestik.g;
     if (!g || seite !== 1 || s2.fall || s2.summitPreview) return;
     g.ab ??= s2.t || 0;
@@ -59059,19 +59067,19 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     }
     o.setLength(0.286).add(sh);
     u.setLength(0.29).add(o);
-    el5.lerp(o, k);
+    el6.lerp(o, k);
     hand2.lerp(u, k);
   }
   __name(armeGeste, "armeGeste");
-  function armeHocke(V8, s2, seite, sh, el5, hand2, body) {
+  function armeHocke(V8, s2, seite, sh, el6, hand2, body) {
     const k = body.userData.arme?.hocke ?? 0;
     if (!k) return;
     const o = V8(-seite * 0.05, -0.235, -0.155).setLength(0.286).add(sh), u = V8(-seite * 0.085, 0.075, -0.27).setLength(0.29).add(o);
-    el5.lerp(o, k);
+    el6.lerp(o, k);
     hand2.lerp(u, k);
   }
   __name(armeHocke, "armeHocke");
-  function armeOhne(V8, s2, seite, sh, el5, hand2, w2, A2) {
+  function armeOhne(V8, s2, seite, sh, el6, hand2, w2, A2) {
     const tu = s2.tuck ?? 0, f2 = 1 - 0.8 * tu, ab = s2.brake ?? 0, q = abs4(s2.quer ?? 0) / 1.2, k = (A2?.kurve ?? 0) * f2, sw = (A2?.schwung ?? 0) * f2, st3 = (A2?.stoss ?? 0) * f2, fa = (A2?.fahrt ?? 0) * f2, t = A2?.t ?? 0;
     const inn = max5(0, seite * k), aus3 = max5(0, -seite * k), holt = max5(0, -seite * sw), laesst = max5(0, seite * sw);
     const sk = s2.schritt ?? 0, ph = -seite * sin4(2 * PI3 * ((s2.takt ?? 0) - 0.04)), vor3 = max5(0, ph) * sk, rueck = max5(0, -ph) * sk, n2 = 0.5 * sin4(t * 1.13 + seite * 1.9) + 0.5 * sin4(t * 2.07 + seite);
@@ -59085,11 +59093,11 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     }
     o.setLength(0.286).add(sh);
     u.setLength(0.29).add(o);
-    el5.lerp(o, w2);
+    el6.lerp(o, w2);
     hand2.lerp(u, w2);
   }
   __name(armeOhne, "armeOhne");
-  function armeLuft(V8, s2, seite, sh, el5, hand2, w2) {
+  function armeLuft(V8, s2, seite, sh, el6, hand2, w2) {
     const t = s2.t ?? 0, halb = /* @__PURE__ */ __name((x2) => {
       x2 = abs4(x2 ?? 0) % 360;
       return min5(1, min5(x2, 360 - x2) / 60);
@@ -59106,7 +59114,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       u.lerp(V8(-seite * 0.01, -0.2, -0.21).setLength(0.29).add(o), H3);
     }
     w2 *= 0.92 * (1 - (s2.trick?.halt ?? 0));
-    el5.lerp(o, w2);
+    el6.lerp(o, w2);
     hand2.lerp(u, w2);
   }
   __name(armeLuft, "armeLuft");
@@ -60171,10 +60179,10 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     const targetJoint = V(), targetWrist = V(), priorTip = V();
     const balance = new Quaternion(), terrainFrame = new Quaternion();
     for (const side2 of [-1, 1]) {
-      let braceArm = function(sh, el5, hand2, w2) {
+      let braceArm = function(sh, el6, hand2, w2) {
         hand2.lerp(dynamic(side2, "hand"), w2);
         dynamic.wrist(hand2, sh, side2);
-        el5.copy(dynamic.bend(sh, hand2, el5.clone().lerp(dynamic(side2, "elbow"), w2), 0.315, 0.091, elbow));
+        el6.copy(dynamic.bend(sh, hand2, el6.clone().lerp(dynamic(side2, "elbow"), w2), 0.315, 0.091, elbow));
       };
       __name(braceArm, "braceArm");
       const foot = group(root);
@@ -60236,33 +60244,33 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
         const halfSpan = (body.userData.down ? 0.194 : 0.214) + (body.userData.shoulderEase ?? 0);
         const sh = shoulder.position.copy(V(side2 * halfSpan, body.userData.down ? 0.374 : 0.405, 0).applyQuaternion(body.quaternion).add(body.position));
         if (brakeGrip) {
-          const hand3 = glove.position, el6 = elbow.position;
-          brakeGrip(side2, sh, el6, hand3, root, s2, body.quaternion);
-          if (dynamic) braceArm(sh, el6, hand3, fall2.doll.weight);
-          align(upper, sh, el6);
-          align(sleeve4, el6, hand3);
-          cuff.position.lerpVectors(el6, hand3, 0.845);
+          const hand3 = glove.position, el7 = elbow.position;
+          brakeGrip(side2, sh, el7, hand3, root, s2, body.quaternion);
+          if (dynamic) braceArm(sh, el7, hand3, fall2.doll.weight);
+          align(upper, sh, el7);
+          align(sleeve4, el7, hand3);
+          cuff.position.lerpVectors(el7, hand3, 0.845);
           return hand3.clone().applyQuaternion(root.quaternion);
         }
-        const el5 = elbow.position.copy(sh).add(V(side2 * (0.154 + 0.032 * inside2 + 0.109 * fly3 - 0.047 * tuck), -0.236 + 0.078 * tuck + 0.074 * fly3, -0.052 - 0.048 * swing + 0.086 * tuck + 0.083 * inside2));
-        const hand2 = glove.position.copy(el5).add(V(side2 * (0.039 + 0.057 * inside2 - 0.098 * tuck + 0.068 * fly3), -0.065 - 0.126 * inside2 - 0.042 * tuck - 0.061 * swing + 0.034 * compress, -0.285 - 0.047 * swing + 0.064 * fly3));
+        const el6 = elbow.position.copy(sh).add(V(side2 * (0.154 + 0.032 * inside2 + 0.109 * fly3 - 0.047 * tuck), -0.236 + 0.078 * tuck + 0.074 * fly3, -0.052 - 0.048 * swing + 0.086 * tuck + 0.083 * inside2));
+        const hand2 = glove.position.copy(el6).add(V(side2 * (0.039 + 0.057 * inside2 - 0.098 * tuck + 0.068 * fly3), -0.065 - 0.126 * inside2 - 0.042 * tuck - 0.061 * swing + 0.034 * compress, -0.285 - 0.047 * swing + 0.064 * fly3));
         const rest3 = stance ? restWeight(s2) : 0;
         if (rest3) {
-          const fore = hand2.clone().sub(el5), upperArm = el5.clone().sub(sh);
+          const fore = hand2.clone().sub(el6), upperArm = el6.clone().sub(sh);
           const a = MathUtils.lerp(upperArm.length(), 0.286, rest3), b = MathUtils.lerp(fore.length(), 0.295, rest3);
           upperArm.lerp(V(side2 * (body.userData.down ? 0.0746 : 0.086), -0.282, body.userData.down ? 0.0557 : 0.014), rest3).setLength(a);
           fore.lerp(V(side2 * (body.userData.down ? 0.0238 : 0.019), -0.25, body.userData.down ? -0.278 : -0.155), rest3).setLength(b);
-          el5.copy(sh).add(upperArm);
-          hand2.copy(el5).add(fore);
+          el6.copy(sh).add(upperArm);
+          hand2.copy(el6).add(fore);
         }
         if (glide2) {
           const joint = targetJoint.set(side2 * (0.071 - 0.061 * tuck), -0.277 + 0.016 * tuck, 0.058 - 0.056 * tuck).add(sh);
-          el5.lerp(joint, glide2);
+          el6.lerp(joint, glide2);
           hand2.lerp(joint.set(joint.x - side2 * (0.04 + 0.07 * tuck), joint.y - 0.132 + 0.024 * tuck, joint.z - 0.258 - 0.01 * tuck), glide2);
         }
         if (s2.guard) {
           hand2.z += 0.17 * s2.guard;
-          el5.z += 0.08 * s2.guard;
+          el6.z += 0.08 * s2.guard;
           hand2.y += 0.12 * s2.guard;
         }
         const stroke = (s2.pole || 0) * (1 - 0.92 * (s2.pivot?.weight || 0)), phase = ((s2.stroke || 0) - 0.1) * Math.PI * 2;
@@ -60273,7 +60281,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
           const axis3 = wrist.clone().sub(sh).normalize();
           const out2 = strokeBend(side2, axis3);
           const target = sh.clone().lerp(wrist, 0.5).addScaledVector(out2, sqrt3(max6(0, 0.315 ** 2 - 0.25 * sh.distanceToSquared(wrist))));
-          el5.lerp(target, stroke);
+          el6.lerp(target, stroke);
         }
         if (fall2) {
           const low2 = side2 === fall2.side;
@@ -60284,23 +60292,23 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
           const out2 = V(side2, 0.56, 0.54);
           out2.addScaledVector(v2, -out2.dot(v2)).normalize();
           const target = sh.clone().lerp(hand2, 0.5).addScaledVector(out2, sqrt3(max6(0, 0.315 ** 2 - 0.25 * sh.distanceToSquared(hand2))));
-          el5.lerp(target, fall2.brace);
+          el6.lerp(target, fall2.brace);
         }
-        if (dynamic) braceArm(sh, el5, hand2, fall2.doll.weight);
+        if (dynamic) braceArm(sh, el6, hand2, fall2.doll.weight);
         const jump = stance?.jump;
         if (jump) {
           const { weight, gather, reach } = jump;
           const upper2 = targetJoint.set(side2 * (0.116 + 0.036 * gather), -0.255 + 0.042 * gather, 8e-3 - 0.064 * reach).setLength(0.286).add(sh);
-          el5.lerp(upper2, weight);
+          el6.lerp(upper2, weight);
           const fore = targetWrist.set(side2 * (0.037 - 0.052 * gather), -0.13 + 0.06 * gather, -0.253 - 0.038 * reach).setLength(0.295);
           hand2.lerp(fore.add(upper2), weight);
         }
-        if (s2.ohne && !jump) armeOhne(V, s2, side2, sh, el5, hand2, (1 - (fall2?.brace ?? 0)) * (1 - 0.7 * fly3), body.userData.arme);
-        if (s2.ohne && jump && !fall2) armeLuft(V, s2, side2, sh, el5, hand2, jump.weight);
-        armeBuckel(V, s2, side2, sh, el5, hand2, body);
-        armeHocke(V, s2, side2, sh, el5, hand2, body);
-        armeRudern(V, s2, side2, sh, el5, hand2, body);
-        armeGeste(V, s2, side2, sh, el5, hand2);
+        if (s2.ohne && !jump) armeOhne(V, s2, side2, sh, el6, hand2, (1 - (fall2?.brace ?? 0)) * (1 - 0.7 * fly3), body.userData.arme);
+        if (s2.ohne && jump && !fall2) armeLuft(V, s2, side2, sh, el6, hand2, jump.weight);
+        armeBuckel(V, s2, side2, sh, el6, hand2, body);
+        armeHocke(V, s2, side2, sh, el6, hand2, body);
+        armeRudern(V, s2, side2, sh, el6, hand2, body);
+        armeGeste(V, s2, side2, sh, el6, hand2);
         if (s2.sitz) {
           hand2.lerp(targetWrist.set(side2 * 0.2, 0.9, -0.47), s2.sitz);
           const n2 = hand2.clone().sub(sh), d2 = min6(0.6, n2.length());
@@ -60308,7 +60316,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
           hand2.copy(sh).addScaledVector(n2, d2);
           const out2 = V(side2 * 0.7, -0.8, 0.2);
           out2.addScaledVector(n2, -out2.dot(n2)).normalize();
-          el5.lerp(sh.clone().lerp(hand2, 0.5).addScaledVector(out2, sqrt3(max6(0, 0.315 ** 2 - 0.25 * d2 * d2))), s2.sitz);
+          el6.lerp(sh.clone().lerp(hand2, 0.5).addScaledVector(out2, sqrt3(max6(0, 0.315 ** 2 - 0.25 * d2 * d2))), s2.sitz);
         }
         const axisPole = V(side2 * (0.21 + 0.107 * inside2), -0.76 + 0.25 * tuck + 0.31 * fly3, 0.923 + 0.29 * inside2 + 0.34 * tuck - 0.87 * swing).normalize();
         const handHeight = hand2.clone().applyQuaternion(terrainFrame).y;
@@ -60356,12 +60364,12 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
           hand2.lerp(wrist, mix);
           axisPole.lerp(axis3, mix).normalize();
           const fore = hand2.clone().sub(sh).normalize();
-          const out2 = el5.clone().sub(sh);
+          const out2 = el6.clone().sub(sh);
           out2.addScaledVector(fore, -out2.dot(fore));
           const guide = strokeBend(side2, fore, s2.pivot ? 0.48 : 0.34);
           out2.lerp(guide.multiplyScalar(0.18), Math.max(stroke, mix));
           out2.addScaledVector(fore, -fore.dot(out2)).normalize();
-          el5.copy(sh).lerp(hand2, 0.5).addScaledVector(out2, sqrt3(max6(0, 0.315 ** 2 - 0.25 * hand2.distanceToSquared(sh))));
+          el6.copy(sh).lerp(hand2, 0.5).addScaledVector(out2, sqrt3(max6(0, 0.315 ** 2 - 0.25 * hand2.distanceToSquared(sh))));
         }
         if ((p2 || rest3 || stroke) && stance?.height) {
           const gripPoint = hand2.clone().applyQuaternion(root.quaternion);
@@ -60385,7 +60393,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
             axisPole.lerp(lifted, p2 ? 1 : MathUtils.smoothstep(max6(rest3, stroke), 0, 0.33)).normalize();
           }
         }
-        if (!fall2 && !s2.ohne) clearPole(side2, hand2, axisPole, sh, el5, body, hip, kn, ankle, p2, length3);
+        if (!fall2 && !s2.ohne) clearPole(side2, hand2, axisPole, sh, el6, body, hip, kn, ankle, p2, length3);
         if (!fall2 && !s2.ohne && stance && side2 * (hand2.x - foot.position.x) < 0.25) {
           const pin = p2?.poleSide === side2 ? p2.weight : 0;
           const inverse3 = foot.quaternion.clone().invert();
@@ -60404,7 +60412,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
         priorTip.copy(hand2).addScaledVector(axisPole, length3);
         let allowance = 0.018;
         for (let pass = s2.ohne ? 4 : 0; pass < 4; pass++) {
-          if (!clearSkis(side2, hand2, axisPole, sh, el5, supports2, length3, targetJoint, targetWrist) && pass === 0) break;
+          if (!clearSkis(side2, hand2, axisPole, sh, el6, supports2, length3, targetJoint, targetWrist) && pass === 0) break;
           if (pass === 3 || fall2 || !stance?.height) break;
           const point3 = targetJoint.copy(hand2).addScaledVector(axisPole, length3).applyQuaternion(root.quaternion);
           if (pass === 0) {
@@ -60417,9 +60425,9 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
           const gain = max6(0.16, 1 - lift2.dot(axisPole) ** 2);
           axisPole.addScaledVector(lift2, min6(0.18, depth / (length3 * gain))).normalize();
         }
-        align(upper, sh, el5);
-        align(sleeve4, el5, hand2);
-        cuff.position.lerpVectors(el5, hand2, 0.845);
+        align(upper, sh, el6);
+        align(sleeve4, el6, hand2);
+        cuff.position.lerpVectors(el6, hand2, 0.845);
         const kurz2 = s2.ohne ? 0.02 : 1, at = /* @__PURE__ */ __name((t) => hand2.clone().addScaledVector(axisPole, t * kurz2), "at");
         if (basket) basket.scale.setScalar(kurz2);
         const point2 = at(length3);
@@ -67508,8 +67516,8 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
   var rede = globalThis.speechSynthesis;
   function waehleStimme(hoch3) {
     if (!stimmen2?.length) {
-      const l2 = rede?.getVoices?.() ?? [], at = l2.filter((v2) => /^de[-_]AT/i.test(v2.lang)), de3 = l2.filter((v2) => /^de/i.test(v2.lang));
-      stimmen2 = at.length ? at : de3;
+      const l2 = rede?.getVoices?.() ?? [], at = l2.filter((v2) => /^de[-_]AT/i.test(v2.lang)), de4 = l2.filter((v2) => /^de/i.test(v2.lang));
+      stimmen2 = at.length ? at : de4;
     }
     if (!stimmen2.length) return null;
     const frau = /* @__PURE__ */ __name((v2) => /katja|hedda|anna|petra|ingrid|helena|marlene|vicki|female|seraphina|amala|leni|google deutsch/i.test(v2.name), "frau"), p2 = stimmen2.filter((v2) => frau(v2) === hoch3 > 1.1);
@@ -69468,11 +69476,242 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     }
   };
 
-  // src/app/ziel.js
+  // src/app/netzliste.js
+  var NETZ = ((a) => /^https?:\/\//.test(a) && /^http/.test(location.protocol) ? a : "")("https://werkstatt-dienst.ki-werkstatt.workers.dev");
+  var FACHN = "skitag-netz";
+  var alleN = /* @__PURE__ */ __name(() => {
+    try {
+      const d2 = JSON.parse(localStorage.getItem(FACHN));
+      return d2 && typeof d2 === "object" ? d2 : {};
+    } catch {
+      return {};
+    }
+  }, "alleN");
+  var profil = /* @__PURE__ */ __name((sp2) => {
+    const a = alleN();
+    return Object.hasOwn(a, sp2) ? a[sp2] : null;
+  }, "profil");
+  function profilSetze(sp2, p2) {
+    const a = alleN();
+    if (p2) Object.defineProperty(a, sp2, { value: p2, enumerable: true, configurable: true, writable: true });
+    else delete a[sp2];
+    try {
+      localStorage.setItem(FACHN, JSON.stringify(a));
+    } catch {
+    }
+  }
+  __name(profilSetze, "profilSetze");
+  var genau = /* @__PURE__ */ __name((h) => {
+    const s2 = h / 100;
+    return Math.floor(s2 / 60) + ":" + (s2 % 60).toFixed(2).padStart(5, "0").replace(".", ",");
+  }, "genau");
+  var KS = (() => {
+    const k = [], ist = /* @__PURE__ */ __name((n2) => {
+      for (let i = 2; i * i <= n2; i++) if (n2 % i === 0) return false;
+      return true;
+    }, "ist");
+    for (let n2 = 2; k.length < 64; n2++) if (ist(n2)) k.push(Math.floor(Math.cbrt(n2) % 1 * 2 ** 32) | 0);
+    return k;
+  })();
+  function block(H3, M4, o) {
+    const w2 = new Int32Array(64);
+    for (let i = 0; i < 16; i++) w2[i] = M4[o + 4 * i] << 24 | M4[o + 4 * i + 1] << 16 | M4[o + 4 * i + 2] << 8 | M4[o + 4 * i + 3];
+    const r = /* @__PURE__ */ __name((x2, n2) => x2 >>> n2 | x2 << 32 - n2, "r");
+    for (let i = 16; i < 64; i++) {
+      const a2 = w2[i - 15], b2 = w2[i - 2];
+      w2[i] = w2[i - 16] + (r(a2, 7) ^ r(a2, 18) ^ a2 >>> 3) + w2[i - 7] + (r(b2, 17) ^ r(b2, 19) ^ b2 >>> 10) | 0;
+    }
+    let [a, b, c, d2, e, f2, g, h] = H3;
+    for (let i = 0; i < 64; i++) {
+      const t = h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + (e & f2 ^ ~e & g) + KS[i] + w2[i] | 0, u = (r(a, 2) ^ r(a, 13) ^ r(a, 22)) + (a & b ^ a & c ^ b & c) | 0;
+      h = g;
+      g = f2;
+      f2 = e;
+      e = d2 + t | 0;
+      d2 = c;
+      c = b;
+      b = a;
+      a = t + u | 0;
+    }
+    return [H3[0] + a | 0, H3[1] + b | 0, H3[2] + c | 0, H3[3] + d2 | 0, H3[4] + e | 0, H3[5] + f2 | 0, H3[6] + g | 0, H3[7] + h | 0];
+  }
+  __name(block, "block");
+  function sha(text) {
+    const t = new TextEncoder().encode(text), n2 = t.length, M4 = new Uint8Array(n2 + 72 >> 6 << 6);
+    M4.set(t);
+    M4[n2] = 128;
+    new DataView(M4.buffer).setUint32(M4.length - 4, n2 * 8);
+    let H3 = [1779033703, 3144134277, 1013904242, 2773480762, 1359893119, 2600822924, 528734635, 1541459225].map((x2) => x2 | 0);
+    for (let o = 0; o < M4.length; o += 64) H3 = block(H3, M4, o);
+    return H3;
+  }
+  __name(sha, "sha");
+  async function loese({ aufgabe, schwere }) {
+    for (let i = 0; ; i++) {
+      if (sha(aufgabe + ":" + i)[0] >>> 32 - schwere === 0) return { aufgabe, loesung: String(i) };
+      if (i % 1500 === 1499) await new Promise((r) => setTimeout(r));
+    }
+  }
+  __name(loese, "loese");
+  var FEHLER = { vergeben: "Den Namen gibt es schon. Nimm bitte einen anderen.", name: "Bitte 2 bis 14 Buchstaben oder Ziffern, ohne Schimpfwort und ohne Link.", unmoeglich: "Diese Zeit passt nicht zur Strecke und z\xE4hlt hier nicht.", "zu viele": "F\xFCr heute sind es genug Eintr\xE4ge. Morgen geht es weiter.", gesperrt: "Dieser Name ist gesperrt.", pause: "Die Liste macht gerade Pause." };
+  async function ruf3(weg2, daten3) {
+    const c = new AbortController(), u = setTimeout(() => c.abort(), 12e3);
+    let a, d2;
+    try {
+      a = await fetch(NETZ + weg2, { signal: c.signal, credentials: "omit", referrerPolicy: "no-referrer", ...daten3 ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten3) } : {} });
+      d2 = await a.json();
+    } catch {
+      throw Error("Die Liste ist gerade nicht erreichbar.");
+    } finally {
+      clearTimeout(u);
+    }
+    if (!a.ok) throw Object.assign(Error(FEHLER[d2?.fehler] ?? "Das hat nicht geklappt. Versuch es sp\xE4ter noch einmal."), { grund: d2?.fehler });
+    return d2;
+  }
+  __name(ruf3, "ruf");
+  async function eintragen(sp2, lauf3, name, auto) {
+    const p2 = profil(sp2), k = p2?.k ?? [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const r = await ruf3("/ski/eintrag", { k, name, ...lauf3, ...await loese(await ruf3("/aufgabe")) });
+    profilSetze(sp2, { k, w: r.wer, name: r.name ?? name, auto });
+    return r;
+  }
+  __name(eintragen, "eintragen");
+  async function loeschen(sp2) {
+    const p2 = profil(sp2);
+    if (p2) {
+      await ruf3("/ski/loeschen", { k: p2.k });
+      profilSetze(sp2, null);
+    }
+  }
+  __name(loeschen, "loeschen");
+
+  // src/app/netzziel.js
   var el = /* @__PURE__ */ __name((t, c = "", s2 = "") => Object.assign(document.createElement(t), { className: c, textContent: s2 }), "el");
   var de = /* @__PURE__ */ __name((n2) => Math.round(n2).toLocaleString("de-DE"), "de");
+  function netzKnopf(z2, lauf3) {
+    if (!NETZ || !(lauf3.z > 0)) return null;
+    const sp2 = /* @__PURE__ */ __name(() => lies3().aktiv, "sp"), daten3 = { piste: lauf3.id, tempo: lauf3.tempo || "normal", zeit: Math.round(lauf3.z * 100), punkte: Math.round(lauf3.p), gleich: neu.stufe === 0 && !wahl.sk.length }, b = el("button", "zk-alle", "F\xFCr alle eintragen"), t = el("section", "zk-netz");
+    let fertig3 = null, laeuft3 = false;
+    const zu3 = /* @__PURE__ */ __name(() => {
+      delete z2.dataset.netz;
+      t.remove();
+      b.focus({ preventScroll: true });
+    }, "zu"), auf2 = /* @__PURE__ */ __name((...k) => {
+      t.replaceChildren(...k);
+      if (!t.isConnected) z2.append(t);
+      z2.dataset.netz = "";
+      z2.scrollTop = 0;
+    }, "auf"), knopf = /* @__PURE__ */ __name((s2, tun, c = "") => {
+      const k = el("button", c, s2);
+      k.type = "button";
+      k.onclick = tun;
+      return k;
+    }, "knopf");
+    const ich2 = /* @__PURE__ */ __name((l2) => l2?.zeilen.find((q) => q[1] === fertig3.wer), "ich"), platz2 = /* @__PURE__ */ __name((l2) => {
+      const q = ich2(l2);
+      return q ? "Platz " + q[0] + " von " + l2.alle : "";
+    }, "platz");
+    async function sende(name, auto) {
+      if (laeuft3) return;
+      laeuft3 = true;
+      try {
+        fertig3 = await eintragen(sp2(), daten3, name, auto);
+        b.textContent = "F\xFCr alle: " + (platz2(fertig3.tag) || platz2(fertig3.piste) || platz2(fertig3.woche));
+      } finally {
+        laeuft3 = false;
+      }
+    }
+    __name(sende, "sende");
+    function frage2(fehler2 = "") {
+      const p3 = profil(sp2()), f2 = el("form"), e = el("input"), l2 = el("label", "zk-haken"), h = el("input"), m2 = el("p", "zk-meldung", fehler2), los = el("button", "haupt", "Eintragen");
+      Object.assign(e, { maxLength: 14, value: p3?.name ?? (sp2() === "Gast" ? "" : sp2()), placeholder: "Dein Spitzname", autocomplete: "off", spellcheck: false, required: true });
+      e.setAttribute("aria-label", "Dein Spitzname f\xFCr alle");
+      h.type = "checkbox";
+      h.checked = !!p3?.auto;
+      l2.append(h, el("span", "", "Ab jetzt jede Abfahrt eintragen"));
+      los.type = "submit";
+      m2.setAttribute("role", "status");
+      const d2 = el("p", "zk-fein", "Alle k\xF6nnen lesen: Spitzname, Piste, Tempo, Zeit, Punkte. Nimm besser nicht deinen vollen Namen. "), a = el("a", "", "Datenschutz");
+      a.href = "../../datenschutz.html#skitag";
+      d2.append(a);
+      f2.append(e, l2, m2, los, knopf("Zur\xFCck", zu3));
+      f2.onsubmit = async (q) => {
+        q.preventDefault();
+        if (laeuft3) return;
+        los.disabled = true;
+        m2.textContent = "Wird eingetragen \u2026";
+        try {
+          await sende(e.value, h.checked);
+          zeig2();
+        } catch (x2) {
+          m2.textContent = x2.message;
+          los.disabled = false;
+          if (["name", "vergeben"].includes(x2.grund)) e.select();
+        }
+      };
+      auf2(el("h3", "", "Unter welchem Namen?"), f2, d2);
+      e.focus({ preventScroll: true });
+    }
+    __name(frage2, "frage");
+    function zeig2() {
+      const [titel, l2] = fertig3.tag ? ["Rennen des Tages", fertig3.tag] : fertig3.piste ? [lauf3.name, fertig3.piste] : ["Diese Woche", fertig3.woche], w2 = ich2(l2), i = l2.zeilen.indexOf(w2), von = Math.max(0, Math.min(i - 2, l2.zeilen.length - 4)), o = el("ol"), zeit = l2 !== fertig3.woche;
+      for (const q of l2.zeilen.slice(von, von + 4)) {
+        const e = el("li", q === w2 ? "ich" : "");
+        e.append(el("i", "", q[0] + "."), el("b", "", q[2]), el("em", "", zeit ? genau(q[3]) : de(q[3])));
+        o.append(e);
+      }
+      const mehr = [...fertig3.tag ? ["Auf dieser Piste insgesamt: " + platz2(fertig3.piste)] : [], ...zeit ? ["Diese Woche: " + platz2(fertig3.woche) + ", " + de(ich2(fertig3.woche)?.[3] ?? 0) + " Punkte"] : [], ...fertig3.zaehlt ? [] : ["Zeiten z\xE4hlen nur auf pr\xE4parierter Piste ohne Schikanen. Deine Punkte z\xE4hlen f\xFCr die Woche."]];
+      if (w2 && zeit && w2[3] < daten3.zeit) mehr.unshift("Deine bessere Zeit " + genau(w2[3]) + " bleibt stehen.");
+      const listen = el("a", "", "Alle Listen");
+      listen.href = "../index.html#beste";
+      const weg2 = knopf("Meine Eintr\xE4ge l\xF6schen", async () => {
+        if (weg2.dataset.sicher === void 0) {
+          weg2.dataset.sicher = "";
+          weg2.textContent = "Wirklich alle l\xF6schen?";
+          return;
+        }
+        weg2.disabled = true;
+        try {
+          await loeschen(sp2());
+          fertig3 = null;
+          b.textContent = "F\xFCr alle eintragen";
+          zu3();
+        } catch (x2) {
+          weg2.disabled = false;
+          weg2.textContent = x2.message;
+        }
+      }, "leise");
+      auf2(el("h3", "", titel), el("p", "zk-platz", platz2(l2)), o, ...mehr.map((s2) => el("p", "zk-fein", s2)), el("div", "zk-paar"), weg2);
+      if (profil(sp2())?.auto) {
+        const aus3 = knopf("Nicht mehr automatisch eintragen", () => {
+          profilSetze(sp2(), { ...profil(sp2()), auto: false });
+          aus3.replaceWith(el("p", "zk-fein", "Ausgeschaltet. Ab jetzt entscheidest du nach jeder Abfahrt."));
+        }, "leise");
+        weg2.before(aus3);
+      }
+      t.querySelector(".zk-paar").append(knopf("Zur\xFCck", zu3, "haupt"), listen);
+      t.querySelector(".haupt").focus({ preventScroll: true });
+    }
+    __name(zeig2, "zeig");
+    b.type = "button";
+    b.onclick = () => laeuft3 ? 0 : fertig3 ? zeig2() : frage2();
+    const p2 = profil(sp2());
+    if (p2?.auto) {
+      b.textContent = "Wird eingetragen \u2026";
+      sende(p2.name, true).catch((x2) => {
+        b.textContent = "F\xFCr alle eintragen";
+        b.onclick = () => fertig3 ? zeig2() : frage2(x2.message);
+      });
+    }
+    return b;
+  }
+  __name(netzKnopf, "netzKnopf");
+
+  // src/app/ziel.js
+  var el2 = /* @__PURE__ */ __name((t, c = "", s2 = "") => Object.assign(document.createElement(t), { className: c, textContent: s2 }), "el");
+  var de2 = /* @__PURE__ */ __name((n2) => Math.round(n2).toLocaleString("de-DE"), "de");
   var seit = 0;
-  var z = el("section");
+  var z = el2("section");
   z.id = "zielkarte";
   z.hidden = true;
   z.setAttribute("aria-label", "Auswertung");
@@ -69495,18 +69734,18 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
   }
   __name(vorschlaege, "vorschlaege");
   function rang(lauf3) {
-    const o = el("div", "zk-rang"), male2 = /* @__PURE__ */ __name(() => {
-      const d2 = lies3(), l2 = jePiste(d2, lauf3.id), i = l2.findIndex((b) => b.w === d2.aktiv), g = gesamt(d2), von = Math.max(1, Math.min(i, l2.length - 2)), t = el("ol", "");
+    const o = el2("div", "zk-rang"), netz8 = netzKnopf(z, lauf3), male2 = /* @__PURE__ */ __name(() => {
+      const d2 = lies3(), l2 = jePiste(d2, lauf3.id), i = l2.findIndex((b) => b.w === d2.aktiv), g = gesamt(d2), von = Math.max(1, Math.min(i, l2.length - 2)), t = el2("ol", "");
       for (const j of [0, von, von + 1]) {
         const b = l2[j];
         if (!b) continue;
-        const q = el("li", b.w === d2.aktiv ? "ich" : "");
-        q.append(el("i", "", j + 1 + "."), el("b", "", b.w), el("span", "", zeitText(b.z)), el("em", "", de(b.p)));
+        const q = el2("li", b.w === d2.aktiv ? "ich" : "");
+        q.append(el2("i", "", j + 1 + "."), el2("b", "", b.w), el2("span", "", zeitText(b.z)), el2("em", "", de2(b.p)));
         t.append(q);
       }
-      o.replaceChildren(el("h3", "", "Bestenliste"), t);
+      o.replaceChildren(el2("h3", "", "Bestenliste"), t);
       if (d2.aktiv === "Gast") {
-        const f2 = el("form", ""), e = el("input"), k = el("button", "", "Eintragen");
+        const f2 = el2("form", ""), e = el2("input"), k = el2("button", "", "Speichern");
         Object.assign(e, { maxLength: 14, placeholder: "Dein Name", autocomplete: "off", spellcheck: false });
         e.setAttribute("aria-label", "Dein Name f\xFCr die Bestenliste");
         k.type = "submit";
@@ -69524,42 +69763,43 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
           z.querySelector(".haupt")?.focus({ preventScroll: true });
         };
         o.append(f2);
-      } else o.append(el("p", "", "Gesamt Platz " + (g.findIndex((b) => b.w === d2.aktiv) + 1) + " von " + g.length + ", " + de(g.find((b) => b.w === d2.aktiv)?.p ?? 0) + " Punkte"));
+      } else o.append(el2("p", "", "Gesamt Platz " + (g.findIndex((b) => b.w === d2.aktiv) + 1) + " von " + g.length + ", " + de2(g.find((b) => b.w === d2.aktiv)?.p ?? 0) + " Punkte"));
+      if (netz8) o.append(netz8);
     }, "male");
     male2();
     return o;
   }
   __name(rang, "rang");
   function zeige({ lauf: lauf3, r, alt: alt3, altz, bonus, neue, fest, spitze, trick, schwung: schwung3, ueberholt, meter, wk, abseits }) {
-    const kopf2 = el("div", "zk-kopf"), p2 = el("b", "zk-punkte"), ziffer = el("span", "", de(lauf3.p));
+    const kopf2 = el2("div", "zk-kopf"), p2 = el2("b", "zk-punkte"), ziffer = el2("span", "", de2(lauf3.p));
     p2.append(ziffer, " Punkte");
-    kopf2.append(el("small", "", lauf3.name + " geschafft"), p2, el("p", "zk-rekord" + (r.neu ? " neu" : ""), (r.neu ? "Neuer pers\xF6nlicher Bestwert" : "Dein Bestwert: " + de(alt3.p)) + " \xB7 Platz " + r.platz));
+    kopf2.append(el2("small", "", lauf3.name + " geschafft"), p2, el2("p", "zk-rekord" + (r.neu ? " neu" : ""), (r.neu ? "Neuer pers\xF6nlicher Bestwert" : "Dein Bestwert: " + de2(alt3.p)) + " \xB7 Platz " + r.platz));
     if (lauf3.gz) {
-      const g = grenzen(lauf3.gz), m2 = medaille(lauf3.z, lauf3.gz), nach2 = m2 < 3 ? Math.max(1, Math.ceil(lauf3.z - g[m2 + 1])) : 0, b = el("p", "zk-med");
-      b.append(el("i", "med gross m" + m2), el("b", "", m2 ? MEDAILLE[m2] : "Noch keine Medaille"), el("span", "", m2 === 3 ? "Goldzeit " + zeitText(g[3]) : "Bis " + MEDAILLE[m2 + 1] + " fehl" + (nach2 === 1 ? "t 1 Sekunde" : "en " + nach2 + " Sekunden")));
+      const g = grenzen(lauf3.gz), m2 = medaille(lauf3.z, lauf3.gz), nach2 = m2 < 3 ? Math.max(1, Math.ceil(lauf3.z - g[m2 + 1])) : 0, b = el2("p", "zk-med");
+      b.append(el2("i", "med gross m" + m2), el2("b", "", m2 ? MEDAILLE[m2] : "Noch keine Medaille"), el2("span", "", m2 === 3 ? "Goldzeit " + zeitText(g[3]) : "Bis " + MEDAILLE[m2 + 1] + " fehl" + (nach2 === 1 ? "t 1 Sekunde" : "en " + nach2 + " Sekunden")));
       kopf2.append(b);
     }
-    const w2 = el("div", "zk-werte"), d2 = altz ? lauf3.z - altz : null;
-    for (const [a, b, c] of [[zeitText(lauf3.z), d2 === null ? "Zeit" + (lauf3.tempo === "normal" ? "" : ", " + TEMPONAME[lauf3.tempo]) : d2 <= 0 ? "Bestzeit, " + (-d2).toFixed(1).replace(".", ",") + " s schneller" : "Zeit, " + d2.toFixed(1).replace(".", ",") + " s langsamer", d2 !== null && d2 <= 0], [de(spitze * 3.6) + " km/h", "Spitze"], [de(meter / 10) + " + " + bonus, "Strecke + Ziel"], [de(trick), "Tricks"]]) {
-      const e = el("div", c ? "gut" : "");
-      e.append(el("b", "", a), el("span", "", b));
+    const w2 = el2("div", "zk-werte"), d2 = altz ? lauf3.z - altz : null;
+    for (const [a, b, c] of [[zeitText(lauf3.z), d2 === null ? "Zeit" + (lauf3.tempo === "normal" ? "" : ", " + TEMPONAME[lauf3.tempo]) : d2 <= 0 ? "Bestzeit, " + (-d2).toFixed(1).replace(".", ",") + " s schneller" : "Zeit, " + d2.toFixed(1).replace(".", ",") + " s langsamer", d2 !== null && d2 <= 0], [de2(spitze * 3.6) + " km/h", "Spitze"], [de2(meter / 10) + " + " + bonus, "Strecke + Ziel"], [de2(trick), "Tricks"]]) {
+      const e = el2("div", c ? "gut" : "");
+      e.append(el2("b", "", a), el2("span", "", b));
       w2.append(e);
     }
-    const v2 = vorschlaege(innerHeight < 700 || innerWidth < 500 ? 3 : 4), n2 = el("div", "zk-weiter");
-    if (v2.length) n2.append(el("h3", "", "Weiter geht\u2019s"));
+    const v2 = vorschlaege(innerHeight < 700 || innerWidth < 500 ? 3 : 4), n2 = el2("div", "zk-weiter");
+    if (v2.length) n2.append(el2("h3", "", "Weiter geht\u2019s"));
     v2.forEach((q, i) => {
-      const f2 = kurz(q.id), b = el("button", "zk-anschluss" + (i ? "" : " haupt")), t = el("span", "zk-name"), nr2 = el("i", f2.s, f2.nr || "\u2605");
-      t.append(el("b", "", (q.id === piste.id ? "Nochmal " : "") + f2.n), el("small", "", (q.lift ? "Lift: " + q.lift : "Direkt von hier") + " \xB7 " + de(Math.round(f2.m / 10) * 10) + " m"));
+      const f2 = kurz(q.id), b = el2("button", "zk-anschluss" + (i ? "" : " haupt")), t = el2("span", "zk-name"), nr2 = el2("i", f2.s, f2.nr || "\u2605");
+      t.append(el2("b", "", (q.id === piste.id ? "Nochmal " : "") + f2.n), el2("small", "", (q.lift ? "Lift: " + q.lift : "Direkt von hier") + " \xB7 " + de2(Math.round(f2.m / 10) * 10) + " m"));
       b.append(nr2, t);
-      if (q.neu) b.append(el("em", "", "neu"));
+      if (q.neu) b.append(el2("em", "", "neu"));
       b.onclick = () => {
         zu();
         q.lift ? liftfahrt.los(q.lift, () => wechsle(q.id)) : wechsle(q.id);
       };
       n2.append(b);
     });
-    const komma = /* @__PURE__ */ __name((v3) => Math.abs(v3).toFixed(1).replace(".", ","), "komma"), mehr = [...piste.hz ? [lauf3.z <= piste.hz ? "\u2713 " + piste.von + " geschlagen, " + komma(piste.hz - lauf3.z) + " s schneller" : piste.von + " bleibt vorn, dir fehlen " + komma(lauf3.z - piste.hz) + " s"] : [], ...schwung3?.n > 1 ? [schwung3.n + " saubere Schw\xFCnge, l\xE4ngste Kette " + schwung3.max + ": +" + schwung3.p + " Punkte"] : [], ...ueberholt > 1 ? [ueberholt + " Fahrer \xFCberholt: +" + 2 * ueberholt + " Punkte"] : [], ...wk?.zeile ?? [], ...abseits ? ["Abseits der Piste " + de(abseits.m) + " m: \u2212" + abseits.p + " Punkte, +" + abseits.s + " s"] : []];
-    const k = el("div", "knoepfe" + (location.protocol === "file:" || piste.id === "park" ? "" : " voll")), noch = el("button", v2.length ? "" : "haupt", "Nochmal"), renn = el("button", "", wk?.platz ? "Revanche" : "Rennen"), tore2 = el("button", "", "Torlauf"), karte2 = el("a", "", "Pistenkarte"), frei4 = el("button", "", "Frei weiterfahren"), buch = el("a", "", "Pistenbuch");
+    const komma = /* @__PURE__ */ __name((v3) => Math.abs(v3).toFixed(1).replace(".", ","), "komma"), mehr = [...piste.hz ? [lauf3.z <= piste.hz ? "\u2713 " + piste.von + " geschlagen, " + komma(piste.hz - lauf3.z) + " s schneller" : piste.von + " bleibt vorn, dir fehlen " + komma(lauf3.z - piste.hz) + " s"] : [], ...schwung3?.n > 1 ? [schwung3.n + " saubere Schw\xFCnge, l\xE4ngste Kette " + schwung3.max + ": +" + schwung3.p + " Punkte"] : [], ...ueberholt > 1 ? [ueberholt + " Fahrer \xFCberholt: +" + 2 * ueberholt + " Punkte"] : [], ...wk?.zeile ?? [], ...abseits ? ["Abseits der Piste " + de2(abseits.m) + " m: \u2212" + abseits.p + " Punkte, +" + abseits.s + " s"] : []];
+    const k = el2("div", "knoepfe" + (location.protocol === "file:" || piste.id === "park" ? "" : " voll")), noch = el2("button", v2.length ? "" : "haupt", "Nochmal"), renn = el2("button", "", wk?.platz ? "Revanche" : "Rennen"), tore2 = el2("button", "", "Torlauf"), karte2 = el2("a", "", "Pistenkarte"), frei4 = el2("button", "", "Frei weiterfahren"), buch = el2("a", "", "Pistenbuch");
     renn.onclick = () => {
       willRennen();
       zu();
@@ -69570,7 +69810,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       zu();
       document.getElementById("retry").click();
     };
-    const teile = location.protocol === "file:" || piste.id === "park" ? null : el("button", "", "Freund fordern");
+    const teile = location.protocol === "file:" || piste.id === "park" ? null : el2("button", "", "Freund fordern");
     if (teile) teile.onclick = async () => {
       const s2 = lies3(), url = forderLink(lauf3.z, s2.aktiv), text = "Schlag meine Zeit: " + zeitText(lauf3.z) + " auf " + lauf3.name;
       try {
@@ -69594,7 +69834,8 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     karte2.href = "../index.html#karte-" + document.documentElement.dataset.ski;
     buch.href = "../index.html#skitag";
     k.append(noch, ...piste.id === "park" ? [] : [renn, tore2], ...teile ? [teile] : [], frei4, karte2, buch);
-    z.replaceChildren(kopf2, w2, ...mehr.map((t) => el("p", "zk-mehr" + (/^(✓|Rennen: Platz 1)/.test(t) ? " gut" : /^Abseits/.test(t) ? " schlecht" : ""), t)), rang(lauf3), ...neue.length ? [el("p", "zk-abz", "\u2605 Neues Abzeichen: " + neue.join(", "))] : [], ...fest ? [] : [el("p", "", "Der Browser l\xE4sst kein Speichern zu.")], n2, k);
+    delete z.dataset.netz;
+    z.replaceChildren(kopf2, w2, ...mehr.map((t) => el2("p", "zk-mehr" + (/^(✓|Rennen: Platz 1)/.test(t) ? " gut" : /^Abseits/.test(t) ? " schlecht" : ""), t)), rang(lauf3), ...neue.length ? [el2("p", "zk-abz", "\u2605 Neues Abzeichen: " + neue.join(", "))] : [], ...fest ? [] : [el2("p", "", "Der Browser l\xE4sst kein Speichern zu.")], n2, k);
     z.hidden = false;
     z.scrollTop = 0;
     seit = performance.now();
@@ -69604,9 +69845,9 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       ziffer.textContent = "0";
       (/* @__PURE__ */ __name((function lauf_() {
         const t = Math.min(1, (performance.now() - t0) / 900);
-        ziffer.textContent = de(lauf3.p * (1 - (1 - t) ** 3));
+        ziffer.textContent = de2(lauf3.p * (1 - (1 - t) ** 3));
         if (t < 1 && !z.hidden) requestAnimationFrame(lauf_);
-        else ziffer.textContent = de(lauf3.p);
+        else ziffer.textContent = de2(lauf3.p);
       }), "lauf_"))();
     }
   }
@@ -69618,13 +69859,16 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       return;
     }
     if (z.hidden || document.body.dataset.mode !== "ski" || e.metaKey || e.ctrlKey || e.altKey) return;
-    const l2 = [...z.querySelectorAll("button,a")], i = l2.indexOf(document.activeElement), stopp = /* @__PURE__ */ __name(() => {
+    const l2 = [...z.querySelectorAll("button,a")].filter((e2) => e2.offsetParent), i = l2.indexOf(document.activeElement), stopp = /* @__PURE__ */ __name(() => {
       e.preventDefault();
       e.stopImmediatePropagation();
     }, "stopp");
     if (e.code === "Escape") {
       stopp();
-      zu();
+      if (z.dataset.netz !== void 0) {
+        delete z.dataset.netz;
+        z.querySelector(".zk-netz")?.remove();
+      } else zu();
     } else if (/^Arrow/.test(e.code)) {
       stopp();
       const r = /Down|Right/.test(e.code) ? 1 : -1;
@@ -69889,7 +70133,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
   }, "lade");
   lade2();
   var mach2 = /* @__PURE__ */ __name((t, k, s2 = "") => Object.assign(document.createElement(t), { className: k, textContent: s2 }), "mach");
-  var de2 = /* @__PURE__ */ __name((n2) => Math.round(n2).toLocaleString("de-DE"), "de");
+  var de3 = /* @__PURE__ */ __name((n2) => Math.round(n2).toLocaleString("de-DE"), "de");
   var zeile = mach2("div", "lzeile lpunkt");
   var stand2 = mach2("b", "lpunkte", "0 Punkte");
   var serieE = mach2("span", "lserie");
@@ -70264,7 +70508,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       if (!s2.fall) l.top = Math.max(l.top, s2.v);
       if (!l.topGesagt && l.top > 17 && l.top > topAlt + 0.3 && s2.v < l.top - 1.4 && !s2.fall && !l.fertig) {
         l.topGesagt = true;
-        if (topAlt > 8) sage("Neuer Temporekord", de2(l.top * 3.6) + " km/h", "trick");
+        if (topAlt > 8) sage("Neuer Temporekord", de3(l.top * 3.6) + " km/h", "trick");
       }
       if (leben.ueberholt !== l.vorbei) {
         if (leben.ueberholt > l.vorbei && !l.fertig) {
@@ -70299,7 +70543,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
           l.bester = p2;
           l.besterName = e.name;
         }
-        sage(e.name, "+" + de2(p2) + (e.schanze && l.serie > 1 ? " (x" + l.serie + ")" : ""), "trick");
+        sage(e.name, "+" + de3(p2) + (e.schanze && l.serie > 1 ? " (x" + l.serie + ")" : ""), "trick");
         klang("trick", Math.max(1, l.serie));
       }
       for (const e of skiMeldung.splice(0)) {
@@ -70374,7 +70618,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       }
       if (jetzt > naechstes2) {
         naechstes2 = jetzt + 150;
-        const t = de2(punkteJetzt()) + " Punkte", f2 = l.serie > 1 ? "x" + l.serie : "";
+        const t = de3(punkteJetzt()) + " Punkte", f2 = l.serie > 1 ? "x" + l.serie : "";
         if (stand2.textContent !== t) stand2.textContent = t;
         if (serieE.textContent !== f2) serieE.textContent = f2;
       }
@@ -70704,15 +70948,15 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
   __name(padMenue, "padMenue");
 
   // src/rendering/fahrer-wahl.js
-  var el2 = /* @__PURE__ */ __name((t, c, s2 = "") => Object.assign(document.createElement(t), { className: c, textContent: s2 }), "el");
+  var el3 = /* @__PURE__ */ __name((t, c, s2 = "") => Object.assign(document.createElement(t), { className: c, textContent: s2 }), "el");
   var teil3 = 0;
   function fahrerWahl(wohin, geaendert, bild4) {
-    const reiter = el2("div", "fw-reiter"), feld3 = el2("div", "fw-feld");
+    const reiter = el3("div", "fw-reiter"), feld3 = el3("div", "fw-feld");
     reiter.setAttribute("role", "group");
     reiter.setAttribute("aria-label", "Bereich");
     wohin.append(reiter, feld3);
     TEILE2.forEach(([name], i) => {
-      const b = el2("button", "", name);
+      const b = el3("button", "", name);
       b.type = "button";
       b.onclick = () => {
         teil3 = i;
@@ -70730,13 +70974,13 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     function male2() {
       [...reiter.children].forEach((b, i) => b.setAttribute("aria-pressed", i === teil3));
       feld3.replaceChildren(...TEILE2[teil3][1].filter((r) => !r[4] || r[4](fahrer)).map(([k, name, art, werte2]) => {
-        const z2 = el2("div", "fw-zeile"), g = el2("div", "fw-" + art);
-        z2.append(el2("span", "", name), g);
+        const z2 = el3("div", "fw-zeile"), g = el3("div", "fw-" + art);
+        z2.append(el3("span", "", name), g);
         g.setAttribute("role", "group");
         g.setAttribute("aria-label", name);
         if (art === "zahl") {
           const stell = /* @__PURE__ */ __name((d2) => {
-            const b = el2("button", "", d2 < 0 ? "\u2212" : "+");
+            const b = el3("button", "", d2 < 0 ? "\u2212" : "+");
             b.type = "button";
             b.setAttribute("aria-label", d2 < 0 ? "Kleiner" : "Gr\xF6\xDFer");
             let uhr3;
@@ -70758,7 +71002,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
             b.onpointerup = b.onpointerleave = b.onpointercancel = aus3;
             return b;
           }, "stell");
-          const e = el2("input", "");
+          const e = el3("input", "");
           e.type = "text";
           e.inputMode = "numeric";
           e.maxLength = 2;
@@ -70776,7 +71020,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
           return z2;
         }
         for (const [w2, t, f2] of werte2) {
-          const b = el2("button", "", art === "farbe" ? "" : t);
+          const b = el3("button", "", art === "farbe" ? "" : t);
           b.type = "button";
           b.dataset.k = k;
           b.dataset.w = w2;
@@ -70957,7 +71201,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
 
   // src/app/menue.js
   var $ = /* @__PURE__ */ __name((i) => document.getElementById(i), "$");
-  var el3 = /* @__PURE__ */ __name((t, c, s2 = "") => Object.assign(document.createElement(t), { className: c, textContent: s2 }), "el");
+  var el4 = /* @__PURE__ */ __name((t, c, s2 = "") => Object.assign(document.createElement(t), { className: c, textContent: s2 }), "el");
   var FACH9 = "skitag-grafik";
   var lies5 = /* @__PURE__ */ __name(() => {
     try {
@@ -70972,7 +71216,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     dispatchEvent(new Event("skitag-kamera"));
   }, "setzeKamera");
   function menue() {
-    const m2 = el3("section", "");
+    const m2 = el4("section", "");
     m2.id = "spielmenue";
     m2.setAttribute("aria-label", "Pause");
     document.body.append(m2);
@@ -70990,8 +71234,8 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     }, "oeffne");
     addEventListener("willausruestung", () => oeffne("fahrer"));
     const punkt2 = /* @__PURE__ */ __name((text, tun, art = "") => {
-      const b = el3("button", "sm-punkt " + art);
-      b.append(el3("span", "", text));
+      const b = el4("button", "sm-punkt " + art);
+      b.append(el4("span", "", text));
       b.onclick = tun;
       return b;
     }, "punkt");
@@ -71009,12 +71253,12 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     }
     __name(grafikName, "grafikName");
     function wahl2(name, werte2, jetzt, setze2) {
-      const z2 = el3("div", "sm-wahl"), g = el3("div", "sm-werte");
+      const z2 = el4("div", "sm-wahl"), g = el4("div", "sm-werte");
       g.setAttribute("role", "group");
       g.setAttribute("aria-label", name);
-      z2.append(el3("span", "", name), g);
+      z2.append(el4("span", "", name), g);
       for (const [w2, t] of werte2) {
-        const b = el3("button", "", t);
+        const b = el4("button", "", t);
         b.setAttribute("aria-pressed", w2 === jetzt);
         b.onclick = () => {
           setze2(w2);
@@ -71035,7 +71279,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
             await frage();
             setTimeout(() => {
               if (m2.querySelector(".sm-neig")) return;
-              if (!neigung.da) m2.querySelector(".sm-tafel")?.append(el3("p", "sm-neig", "Der Browser gibt den Lagesensor hier nicht frei. N\xF6tig ist eine Adresse mit https. Die Tasten gehen weiter."));
+              if (!neigung.da) m2.querySelector(".sm-tafel")?.append(el4("p", "sm-neig", "Der Browser gibt den Lagesensor hier nicht frei. N\xF6tig ist eine Adresse mit https. Die Tasten gehen weiter."));
             }, 900);
           }
         }));
@@ -71044,10 +71288,10 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     }
     __name(lenken, "lenken");
     function reiter(tafel2, werte2, art = "") {
-      const r = el3("div", "sm-reiter " + art);
+      const r = el4("div", "sm-reiter " + art);
       r.setAttribute("role", "group");
       for (const [k, t] of werte2) {
-        const b = el3("button", "", t);
+        const b = el4("button", "", t);
         b.setAttribute("aria-pressed", teil4[seite] === k);
         b.onclick = () => {
           teil4[seite] = k;
@@ -71068,7 +71312,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
         if (leute2) leben.neu();
       }, "setz");
       if (!park) reiter(tafel2, [["himmel", "Himmel und Schnee"], ["schikanen", "Schikanen" + (wahl.sk.length ? " (" + wahl.sk.length + ")" : "")]], "nurhandy");
-      const a = el3("div", "sm-teil" + (park || teil4.umgebung === "himmel" ? "" : " zu")), b = el3("div", "sm-teil" + (teil4.umgebung === "schikanen" ? "" : " zu"));
+      const a = el4("div", "sm-teil" + (park || teil4.umgebung === "himmel" ? "" : " zu")), b = el4("div", "sm-teil" + (teil4.umgebung === "schikanen" ? "" : " zu"));
       const setze2 = {
         zeit: /* @__PURE__ */ __name((w2) => {
           const neu3 = w2 !== wahl.zeit;
@@ -71097,12 +71341,12 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       }
       if (!park) {
         for (const [titel, liste2] of GRUPPEN) {
-          const g = el3("div", "sm-schalter");
+          const g = el4("div", "sm-schalter");
           g.setAttribute("role", "group");
           g.setAttribute("aria-label", titel);
-          g.append(el3("span", "", titel));
+          g.append(el4("span", "", titel));
           for (const k of liste2) {
-            const q = el3("button", "", NAMEN[k]);
+            const q = el4("button", "", NAMEN[k]);
             q.setAttribute("aria-pressed", wahl.sk.includes(k));
             q.title = TIPP[k];
             q.onclick = () => {
@@ -71117,12 +71361,12 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
           b.append(g);
         }
       }
-      tafel2.append(a, b, el3("p", "sm-tipp", tipp || "Tippe etwas an, das Bild zeigt es sofort."));
+      tafel2.append(a, b, el4("p", "sm-tipp", tipp || "Tippe etwas an, das Bild zeigt es sofort."));
       if (!park) {
-        const z2 = el3("div", "sm-bonus");
-        z2.append(el3("span", "", bonusText(wahl.sk.length)));
+        const z2 = el4("div", "sm-bonus");
+        z2.append(el4("span", "", bonusText(wahl.sk.length)));
         if (wahl.sk.length) {
-          const q = el3("button", "sm-aus", "Alle aus");
+          const q = el4("button", "sm-aus", "Alle aus");
           q.onclick = () => {
             setz([]);
             tipp = "Alle Schikanen sind aus.";
@@ -71145,24 +71389,24 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       m2.toggleAttribute("data-schnell", schnell);
       schau.an = seite === "fahrer";
       schau.szene = seite === "umgebung";
-      const tafel2 = el3("div", "sm-tafel"), end2 = modus() === "end";
+      const tafel2 = el4("div", "sm-tafel"), end2 = modus() === "end";
       if (seite === "haupt") {
-        tafel2.append(el3("small", "", document.querySelector("#lauf .lname")?.textContent || document.title.split(" \xB7 ")[0]), el3("h2", "", end2 ? rand.ziel ? "Kartenrand" : gerettet() ? "Gerettet!" : "Lauf beendet" : "Pause"));
-        const w2 = el3("div", "sm-zahlen");
+        tafel2.append(el4("small", "", document.querySelector("#lauf .lname")?.textContent || document.title.split(" \xB7 ")[0]), el4("h2", "", end2 ? rand.ziel ? "Kartenrand" : gerettet() ? "Gerettet!" : "Lauf beendet" : "Pause"));
+        const w2 = el4("div", "sm-zahlen");
         for (const d2 of $("summary").children) if (d2.firstChild.textContent !== "Uhrzeit") {
-          const q = el3("div", "");
-          q.append(el3("b", "", d2.lastChild.textContent), el3("span", "", d2.firstChild.textContent));
+          const q = el4("div", "");
+          q.append(el4("b", "", d2.lastChild.textContent), el4("span", "", d2.firstChild.textContent));
           w2.append(q);
         }
         tafel2.append(w2);
-        if (end2 && gerettet()) tafel2.append(el3("p", "sm-hund", "Der Lawinenhund hat dich gefunden. " + ((q) => /^[1-9]/.test(q) ? "Deine " + q + " z\xE4hlen. " : "")(document.querySelector("#lauf .lpunkte")?.textContent ?? "") + "Gut zu wissen: Wer in den ersten Minuten ausgegraben wird, \xFCberlebt in \xFCber 90\xA0% der F\xE4lle. Nach etwa 15 Minuten sinkt die Chance schnell. Quelle: alpenverein.de"));
+        if (end2 && gerettet()) tafel2.append(el4("p", "sm-hund", "Der Lawinenhund hat dich gefunden. " + ((q) => /^[1-9]/.test(q) ? "Deine " + q + " z\xE4hlen. " : "")(document.querySelector("#lauf .lpunkte")?.textContent ?? "") + "Gut zu wissen: Wer in den ersten Minuten ausgegraben wird, \xFCberlebt in \xFCber 90\xA0% der F\xE4lle. Nach etwa 15 Minuten sinkt die Chance schnell. Quelle: alpenverein.de"));
         if (!end2) tafel2.append(punkt2("Weiterfahren", () => $("resume").click(), "haupt"));
-        if (end2 && rand.ziel) tafel2.append(el3("p", "", "Hier endet dieser Berg. Nebenan geht es weiter."), punkt2("Weiterfahren", () => {
+        if (end2 && rand.ziel) tafel2.append(el4("p", "", "Hier endet dieser Berg. Nebenan geht es weiter."), punkt2("Weiterfahren", () => {
           location.href = rand.ziel.url;
         }, "haupt"));
         const liste2 = [punkt2(end2 && !rand.ziel ? "Noch einmal" : "Neustart", () => $("retry").click(), end2 && !rand.ziel ? "haupt" : "")];
-        const fuss = el3("div", "sm-fuss"), klein = /* @__PURE__ */ __name((t, tun) => {
-          const b = el3("button", "", t);
+        const fuss = el4("div", "sm-fuss"), klein = /* @__PURE__ */ __name((t, tun) => {
+          const b = el4("button", "", t);
           b.onclick = tun;
           return b;
         }, "klein"), laut = /* @__PURE__ */ __name(() => $("audio").getAttribute("aria-pressed") === "true", "laut"), ton2 = klein(laut() ? "Ton aus" : "Ton an", () => {
@@ -71174,9 +71418,9 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
         }));
         tafel2.append(...end2 ? liste2.filter(Boolean) : liste2, punkt2("Schnee & Wetter" + (wahl.sk.length && piste.id !== "park" ? " (" + wahl.sk.length + ")" : ""), () => zeige3("umgebung")), punkt2("Einstellungen", () => zeige3("wahl")), fuss);
       } else {
-        const z2 = el3("button", "sm-zurueck", schnell ? "\u2715 Schlie\xDFen" : "\u2190 Zur\xFCck");
+        const z2 = el4("button", "sm-zurueck", schnell ? "\u2715 Schlie\xDFen" : "\u2190 Zur\xFCck");
         z2.onclick = () => schnell ? $("resume").click() : zeige3(oben());
-        tafel2.append(z2, el3("h2", "", { hilfe: "So geht's", fahrer: "Fahrer", umgebung: "Schnee & Wetter", wahl: "Einstellungen", mehr: "Mehr" }[seite]));
+        tafel2.append(z2, el4("h2", "", { hilfe: "So geht's", fahrer: "Fahrer", umgebung: "Schnee & Wetter", wahl: "Einstellungen", mehr: "Mehr" }[seite]));
         if (seite === "mehr") tafel2.append(...end2 ? [] : [punkt2("Fahrer", () => zeige3("fahrer"))], ...piste.frei || end2 ? [] : [punkt2("Frei fahren", () => {
           dispatchEvent(new Event("willfrei"));
           $("resume").click();
@@ -71185,9 +71429,9 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
         }), punkt2("So geht's", () => zeige3("hilfe")));
         else if (seite === "hilfe") {
           const t = matchMedia("(pointer:coarse)").matches ? [["\u25C0 \u25B6", "Schwingen, in der Luft drehen"], ["Schub", "Anschieben, tief in die Hocke. In der Luft: Salto vorw\xE4rts"], ["Bremse", "Bremsen. In der Luft: Salto r\xFCckw\xE4rts"], ["Sprung", "Springen. In der Luft halten: Grab"], ["Neigen", "Lenken mit dem Handy: unter Einstellungen einschalten"]] : document.body.hasAttribute("data-controller") ? [["Stick", "Schwingen, in der Luft drehen"], ["RT", "Anschieben, tief in die Hocke. In der Luft: Salto"], ["LT", "Bremsen. In der Luft: Salto r\xFCckw\xE4rts"], ["A", "Springen. In der Luft halten: Grab. Im Men\xFC: \xF6ffnen"], ["B", "Zur\xFCck, an Lift und Haltestelle: einsteigen"], ["Y", "Neustart"], ["X", "Karte der Umgebung"], ["Men\xFC", "Pause"]] : [["A D / \u2190 \u2192", "Schwingen, in der Luft drehen"], ["W / \u2191", "Anschieben, tief in die Hocke. In der Luft: Salto"], ["S / \u2193", "Bremsen. In der Luft: Salto r\xFCckw\xE4rts"], ["Leertaste", "Springen, halten f\xFCr mehr H\xF6he. In der Luft halten: Grab"], ["R", "Neustart"], ["M", "Karte der Umgebung"], ["C / U", "Helmkamera / Schnee & Wetter"], ["E", "An Lift und Haltestelle einsteigen"], ["Esc", "Pause"]];
-          const l2 = el3("dl", "sm-hilfe");
-          for (const [a, b] of t) l2.append(el3("dt", "", a), el3("dd", "", b));
-          tafel2.append(l2, el3("p", "", "Tricks gehen auf jeder Piste: Sprung halten, loslassen, in der Luft einen Trick antippen. Im Snowpark z\xE4hlen sie doppelt, dort steigt der Faktor bis x5. Abseits der Piste gibt es Abzug, Tricks z\xE4hlen dort nicht."));
+          const l2 = el4("dl", "sm-hilfe");
+          for (const [a, b] of t) l2.append(el4("dt", "", a), el4("dd", "", b));
+          tafel2.append(l2, el4("p", "", "Tricks gehen auf jeder Piste: Sprung halten, loslassen, in der Luft einen Trick antippen. Im Snowpark z\xE4hlen sie doppelt, dort steigt der Faktor bis x5. Abseits der Piste gibt es Abzug, Tricks z\xE4hlen dort nicht."));
         } else if (seite === "fahrer") {
           schau.kopf = false;
           fahrerWahl(tafel2, (k, w2) => {
@@ -71209,7 +71453,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
             dispatchEvent(new Event("skitag-tempo"));
           }), wahl2("Fahrhilfe", [[true, "An"], [false, "Aus"]], hilfeAn(), setzeHilfe), wahl2("St\xF6cke", [["mit", "Mit"], ["ohne", "Ohne"]], wahl.stoecke, (w2) => setzeWahl({ stoecke: w2 })), wahl2("Fahrfehler", [[true, "An"], [false, "Aus"]], wahl.stuerze, (w2) => setzeWahl({ stuerze: w2 })), wahl2("Kraft", [[true, "An"], [false, "Aus"]], wahl.kraft, (w2) => setzeWahl({ kraft: w2 })));
           lenken(tafel2);
-          tafel2.append(el3("p", "", "Bestzeiten und Medaillen z\xE4hlen je Tempo getrennt. Die Fahrhilfe zeigt die goldene Linie: Wird sie rot, bist du zu schnell."), el3("p", "lang", "Ohne St\xF6cke l\xE4ufst du im Skating-Schritt an. Fahrfehler: Wer zu schnell zu hart einlenkt, rutscht weg. Kraft: Hocke, Bremsen und St\xFCrze machen m\xFCde, Lift und H\xFCtte erholen."));
+          tafel2.append(el4("p", "", "Bestzeiten und Medaillen z\xE4hlen je Tempo getrennt. Die Fahrhilfe zeigt die goldene Linie: Wird sie rot, bist du zu schnell."), el4("p", "lang", "Ohne St\xF6cke l\xE4ufst du im Skating-Schritt an. Fahrfehler: Wer zu schnell zu hart einlenkt, rutscht weg. Kraft: Hocke, Bremsen und St\xFCrze machen m\xFCde, Lift und H\xFCtte erholen."));
         } else {
           const d2 = lies5(), setz = /* @__PURE__ */ __name((w2) => {
             try {
@@ -71232,9 +71476,9 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
           if (document.fullscreenEnabled) tafel2.append(wahl2("Vollbild", [[true, "An"], [false, "Aus"]], !!document.fullscreenElement, (w2) => w2 ? document.documentElement.requestFullscreen().then(() => zeige3("wahl")).catch(() => {
           }) : document.exitFullscreen?.().then(() => zeige3("wahl")).catch(() => {
           })));
-          const g = grafikName(), p2 = el3("p", "lang", "Auto passt die Sch\xE4rfe an, damit das Bild fl\xFCssig bleibt.");
+          const g = grafikName(), p2 = el4("p", "lang", "Auto passt die Sch\xE4rfe an, damit das Bild fl\xFCssig bleibt.");
           tafel2.append(p2);
-          if (g) tafel2.append(el3("p", "lang", "Grafikkarte: " + g + "."));
+          if (g) tafel2.append(el4("p", "lang", "Grafikkarte: " + g + "."));
         }
       }
       m2.replaceChildren(tafel2);
@@ -71260,7 +71504,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
         document.activeElement?.blur?.();
       }
     }).observe(document.body, { attributes: true, attributeFilter: ["data-mode"] });
-    const kw = el3("div", "");
+    const kw = el4("div", "");
     kw.id = "kamerawahl";
     kw.hidden = true;
     kw.setAttribute("role", "group");
@@ -71275,7 +71519,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       uhr3 = setTimeout(zu3, ms);
     }, "spaeter");
     const fuelle = /* @__PURE__ */ __name(() => kw.replaceChildren(...KAMERA.map(([w2, t]) => {
-      const b = el3("button", "", t);
+      const b = el4("button", "", t);
       b.setAttribute("aria-pressed", (gefuehl().abstand ?? "nah") === w2);
       b.onclick = () => {
         setzeKamera(w2);
@@ -74074,26 +74318,26 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
 
   // src/app/controller-menu.js
   function controllerMenu(mode, press, planner2) {
-    const el5 = /* @__PURE__ */ __name((id2) => document.getElementById(id2), "el");
-    const click = /* @__PURE__ */ __name((id2) => el5(id2).click(), "click");
+    const el6 = /* @__PURE__ */ __name((id2) => document.getElementById(id2), "el");
+    const click = /* @__PURE__ */ __name((id2) => el6(id2).click(), "click");
     const accept = press.has(0), cancel = press.has(1), menu = press.has(9);
     const dx2 = Number(press.has(15)) - Number(press.has(14));
     const dy = Number(press.has(13)) - Number(press.has(12));
     let rows2, initial;
-    const about = el5("credits");
+    const about = el6("credits");
     if (about.open) {
       if (cancel || menu) return about.close();
       if (dx2) return about.scrollBy(0, dx2 * about.clientHeight * 0.65);
       rows2 = [...about.querySelectorAll("button,summary,details[open] a")];
     } else if (mode === "map") {
-      if (!el5("details").hidden) {
+      if (!el6("details").hidden) {
         if (cancel || press.has(2)) return click("mapBack");
-        if (menu || accept && document.activeElement === el5("start")) return click("start");
+        if (menu || accept && document.activeElement === el6("start")) return click("start");
         if (accept) {
           planner2.pickCenter();
-          if (!el5("start").disabled) el5("start").focus();
+          if (!el6("start").disabled) el6("start").focus();
         } else if (dx2 || dy || press.has(4) || press.has(5)) {
-          el5("map").focus();
+          el6("map").focus();
           planner2.pan(dx2, dy, Number(press.has(5)) - Number(press.has(4)));
         }
         return;
@@ -74102,20 +74346,20 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       rows2 = [
         document.querySelector("#sports [aria-pressed=true]"),
         document.querySelector("#jackets :checked"),
-        el5("hour"),
-        el5("mapToggle"),
-        el5("creditsButton"),
-        el5("makeMountain")
+        el6("hour"),
+        el6("mapToggle"),
+        el6("creditsButton"),
+        el6("makeMountain")
       ];
-      initial = el5("mapToggle");
+      initial = el6("mapToggle");
     } else if (mode === "route") {
       if (menu || cancel || press.has(2)) return click("continueRun");
-      rows2 = [el5("continueRun"), el5("newRun")];
+      rows2 = [el6("continueRun"), el6("newRun")];
     } else if (mode === "paused" || mode === "end") {
       if (press.has(3)) return click("retry");
       if (cancel || menu) return click(mode === "paused" ? "resume" : "backToStart");
-      rows2 = [el5("retry"), el5("backToStart")];
-      if (mode === "paused") rows2.unshift(el5("resume"));
+      rows2 = [el6("retry"), el6("backToStart")];
+      if (mode === "paused") rows2.unshift(el6("resume"));
     } else return;
     const current = rows2.includes(document.activeElement) ? document.activeElement : initial ?? rows2[0];
     const step3 = dy || (mode === "map" ? 0 : dx2);
@@ -74127,7 +74371,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       return;
     }
     if (!dx2) return;
-    if (current === el5("hour")) {
+    if (current === el6("hour")) {
       current.stepUp(dx2);
       current.dispatchEvent(new Event("input"));
     } else if (current.matches("#sports button,#jackets input")) {
@@ -75083,7 +75327,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
 
   // src/app/map.js
   var import_leaflet = __toESM(require_leaflet_src(), 1);
-  var el4 = /* @__PURE__ */ __name((id2) => document.getElementById(id2), "el");
+  var el5 = /* @__PURE__ */ __name((id2) => document.getElementById(id2), "el");
   var ll = /* @__PURE__ */ __name(([x2, z2]) => [-z2, x2], "ll");
   var bounds = /* @__PURE__ */ __name(([l2, t, r, b]) => [[-b, l2], [-t, r]], "bounds");
   var bearing = /* @__PURE__ */ __name((a) => String((Math.round(a / rad3) % 360 + 360) % 360).padStart(3, "0") + "\xB0", "bearing");
@@ -75250,7 +75494,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     let extent, position, run = [];
     function fit(box) {
       extent = box;
-      if (!el4("map").clientWidth) return;
+      if (!el5("map").clientWidth) return;
       if (!kartenbild) {
         kartenbild = true;
         reliefOverlay.setUrl(relief2(land8).toDataURL("image/jpeg", 0.94));
@@ -75302,7 +75546,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       if (!drop) return;
       const p2 = map.latLngToContainerPoint(ll(position ?? [drop.x, drop.z]));
       const size6 = map.getSize();
-      el4("pinName").style.marginLeft = clamp2(p2.x, 40, size6.x - 40) - p2.x + "px";
+      el5("pinName").style.marginLeft = clamp2(p2.x, 40, size6.x - 40) - p2.x + "px";
       for (const { marker, anchor, kind } of labels) {
         const a = map.latLngToContainerPoint(ll(anchor));
         const hide = kind === "minor" && a.distanceTo(p2) < 65;
@@ -75317,8 +75561,8 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       html: '<svg viewBox="0 0 24 24"><path fill="white" d="M12 1L21 21L12 17L3 21Z"/></svg><span id="pinName"></span>'
     }), zIndexOffset: 1e3 }).addTo(map);
     function info() {
-      const title = el4("hint");
-      el4("runLabel").textContent = sport2 === "flight" ? "Choose your launch" : "Choose your start";
+      const title = el5("hint");
+      el5("runLabel").textContent = sport2 === "flight" ? "Choose your launch" : "Choose your start";
       if (orbit) {
         title.textContent = !inRelief(drop) ? "Your start is outside this view. Tap to move it." : "Drag to turn or tilt. Tap to pick a start.";
         return;
@@ -75335,11 +75579,11 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       const { x: x2, z: z2, heading, name } = drop;
       const { degrees } = land8.slope(x2, z2);
       const elevation2 = Math.round(land8.height(x2, z2)).toLocaleString("en-US") + " m";
-      el4("elev").textContent = elevation2;
-      el4("grade").textContent = Math.round(degrees) + "\xB0";
-      el4("compass").textContent = bearing(heading);
-      el4("degree").value = parseInt(bearing(heading));
-      el4("degree").setAttribute("aria-valuetext", bearing(heading));
+      el5("elev").textContent = elevation2;
+      el5("grade").textContent = Math.round(degrees) + "\xB0";
+      el5("compass").textContent = bearing(heading);
+      el5("degree").value = parseInt(bearing(heading));
+      el5("degree").setAttribute("aria-valuetext", bearing(heading));
       pin.setLatLng(ll([x2, z2])).getElement().firstChild.style.transform = "rotate(" + heading + "rad)";
       let problem = sport2 !== "flight" && land8.obstacle(x2, z2);
       if (!problem && sport2 === "speed") {
@@ -75347,12 +75591,12 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
         const blocked = /* @__PURE__ */ __name((s2) => sailContact(land8, s2) || cableContact(land8, s2), "blocked");
         if (blocked(rider) || blocked({ ...rider, inflation: 1, launched: true })) problem = "No room for the wing";
       }
-      el4("warning").textContent = problem ? problem + " \xB7 Choose a different point." : sport2 === "flight" ? "" : degrees > 42 ? "Very steep terrain" : degrees < 4 ? "Flat terrain \xB7 Push off to get moving." : "";
-      el4("start").disabled = !!problem;
-      el4("pinName").textContent = (name || "Your start") + "\n" + elevation2;
+      el5("warning").textContent = problem ? problem + " \xB7 Choose a different point." : sport2 === "flight" ? "" : degrees > 42 ? "Very steep terrain" : degrees < 4 ? "Flat terrain \xB7 Push off to get moving." : "";
+      el5("start").disabled = !!problem;
+      el5("pinName").textContent = (name || "Your start") + "\n" + elevation2;
       placeLabels();
       const place = name === "Top lift" ? "the top lift" : name || elevation2;
-      el4("start").textContent = (sport2 === "flight" ? "Launch from " : "Ride from ") + place;
+      el5("start").textContent = (sport2 === "flight" ? "Launch from " : "Ride from ") + place;
     }
     __name(update, "update");
     function choose(x2, z2, preset) {
@@ -75367,25 +75611,25 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       update();
       info();
     });
-    el4("degree").oninput = (e) => {
+    el5("degree").oninput = (e) => {
       drop.heading = e.target.value * rad3;
       update();
     };
-    el4("auto").onclick = () => {
+    el5("auto").onclick = () => {
       drop.heading = drop.suggested;
       update();
     };
     function adjust(open) {
-      el4("direction").hidden = !open;
-      el4("bearing").setAttribute("aria-expanded", String(open));
+      el5("direction").hidden = !open;
+      el5("bearing").setAttribute("aria-expanded", String(open));
     }
     __name(adjust, "adjust");
-    el4("bearing").onclick = () => adjust(el4("direction").hidden);
-    el4("start").onclick = () => {
+    el5("bearing").onclick = () => adjust(el5("direction").hidden);
+    el5("start").onclick = () => {
       showMap(false);
       launch2(drop, full, sport2);
     };
-    const node = el4("map");
+    const node = el5("map");
     function pick(point2) {
       if (position || !inside(full, point2.lng, -point2.lat)) return;
       extent = void 0;
@@ -75409,7 +75653,7 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
     views.setAttribute("role", "group");
     views.setAttribute("aria-label", "Map view");
     views.innerHTML = '<button id="show2d" aria-pressed="true">2D</button><button id="show3d" aria-pressed="false">3D</button>';
-    el4("runLabel").after(views);
+    el5("runLabel").after(views);
     views.hidden = !manifest_default.reliefOverview;
     let orbit = null;
     function changeView(enabled, closing = false) {
@@ -75423,10 +75667,10 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
           });
         } catch (error2) {
           console.warn("3D map unavailable", error2);
-          el4("mountainMap")?.remove();
+          el5("mountainMap")?.remove();
           releaseMountain();
           fit();
-          el4("hint").textContent = "3D unavailable. Tap the 2D map to pick a start.";
+          el5("hint").textContent = "3D unavailable. Tap the 2D map to pick a start.";
           return;
         }
       } else {
@@ -75434,18 +75678,18 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
         orbit = null;
       }
       node.classList.toggle("inactive", enabled);
-      el4("show3d").setAttribute("aria-pressed", String(enabled));
-      el4("show2d").setAttribute("aria-pressed", String(!enabled));
+      el5("show3d").setAttribute("aria-pressed", String(enabled));
+      el5("show2d").setAttribute("aria-pressed", String(!enabled));
       info();
       if (!enabled && !closing) fit();
     }
     __name(changeView, "changeView");
-    el4("show3d").onclick = () => changeView(true);
-    el4("show2d").onclick = () => changeView(false);
+    el5("show3d").onclick = () => changeView(true);
+    el5("show2d").onclick = () => changeView(false);
     const first2 = manifest_default.starts[0];
     choose(first2.x, first2.z, first2);
     function overview(points) {
-      const compact = el4("map").clientHeight < 260 ? manifest_default.compactOverview : null;
+      const compact = el5("map").clientHeight < 260 ? manifest_default.compactOverview : null;
       const box = [...compact ?? manifest_default.overview ?? full];
       for (const [x2, z2] of [...points, [drop.x, drop.z]]) {
         box[0] = Math.min(box[0], x2 - 160);
@@ -75463,27 +75707,27 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
         releaseMountain();
       }
       document.body.classList.toggle("mapping", open);
-      el4("mapToggle").setAttribute("aria-expanded", String(open));
+      el5("mapToggle").setAttribute("aria-expanded", String(open));
       adjust(false);
-      el4("details").hidden = !open;
-      el4("map").inert = !open;
-      el4("details").scrollTop = 0;
+      el5("details").hidden = !open;
+      el5("map").inert = !open;
+      el5("details").scrollTop = 0;
       if (open && !views.hidden) changeView(true);
     }
     __name(showMap, "showMap");
     showMap(false);
-    el4("mapToggle").onclick = () => {
+    el5("mapToggle").onclick = () => {
       showMap(true);
-      (el4("start").disabled ? orbit ? el4("show3d") : node : el4("start")).focus({ preventScroll: true });
+      (el5("start").disabled ? orbit ? el5("show3d") : node : el5("start")).focus({ preventScroll: true });
     };
-    el4("mapBack").onclick = () => {
+    el5("mapBack").onclick = () => {
       showMap(false);
-      el4("mapToggle").focus({ preventScroll: true });
+      el5("mapToggle").focus({ preventScroll: true });
     };
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && document.body.classList.contains("mapping")) {
         e.preventDefault();
-        el4("mapBack").click();
+        el5("mapBack").click();
       }
     });
     function home(points) {
@@ -75505,12 +75749,12 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       if (track) track.remove();
       track = import_leaflet.default.polyline([...points, position].map(ll), { color: "#db381b", weight: 4, interactive: false }).addTo(map);
       pin.setLatLng(ll(position)).getElement().firstChild.style.transform = "rotate(" + s2.heading + "rad)";
-      el4("position").textContent = manifest_default.name + " \xB7 " + Math.round(s2.y + s2.air).toLocaleString("en-US") + " m";
-      el4("details").hidden = false;
+      el5("position").textContent = manifest_default.name + " \xB7 " + Math.round(s2.y + s2.air).toLocaleString("en-US") + " m";
+      el5("details").hidden = false;
       node.inert = false;
-      el4("details").scrollTop = 0;
+      el5("details").scrollTop = 0;
       fit([s2.x - 850, s2.z - 850, s2.x + 850, s2.z + 850]);
-      el4("continueRun").focus({ preventScroll: true });
+      el5("continueRun").focus({ preventScroll: true });
     }
     __name(openRoute, "openRoute");
     function closeRoute() {
@@ -75540,8 +75784,8 @@ vec3 frozenLake(vec3 p,vec3 ray,float dist,float light,float daylight,vec3 shelf
       drop = { x: x2, z: z2, heading: p2.heading * rad3, suggested: p2.heading * rad3, name: p2.name };
       update();
       info();
-      el4("start").disabled = false;
-      el4("start").click();
+      el5("start").disabled = false;
+      el5("start").click();
     }
     __name(springe, "springe");
     return { springe, home, openRoute, closeRoute, pan, relief: reliefOverlay.getElement(), pickCenter: /* @__PURE__ */ __name(() => orbit ? orbit.pickCenter() : pick(map.getCenter()), "pickCenter") };
@@ -75819,7 +76063,7 @@ nav button:hover,nav button:focus-visible{background:#edf3fa}
         select(custom);
       }
     }
-    el4("map").after(root);
+    el5("map").after(root);
     let w2, h, ceiling, floor10, blocked, compact, lastYaw, lastTilt, top3;
     function resize() {
       cancelAnimationFrame(frame);
@@ -83752,28 +83996,28 @@ float wingShadow(vec3 point,vec3 lightDir){
         reachAxis.normalize();
         bendAxis.set(0.71 * side2, -0.58, 0.77);
         bendAxis.addScaledVector(reachAxis, -bendAxis.dot(reachAxis)).normalize();
-        const el5 = elbow.position.lerpVectors(sh, palm, 0.5).addScaledVector(bendAxis, lift2);
-        el5.lerp(V7(side2 * 0.29, 0.14, 0.096), slack);
+        const el6 = elbow.position.lerpVectors(sh, palm, 0.5).addScaledVector(bendAxis, lift2);
+        el6.lerp(V7(side2 * 0.29, 0.14, 0.096), slack);
         palm.lerp(V7(side2 * 0.31, -0.087, -0.11 + 0.16 * side2 * (1 - slack)), slack);
-        el5.y -= 0.016 * slack;
+        el6.y -= 0.016 * slack;
         palm.y -= 0.016 * slack;
         if (s2.walk?.onFoot) {
-          el5.lerp(V7(side2 * 0.29, 0.124, 0.068), s2.walk.moving);
+          el6.lerp(V7(side2 * 0.29, 0.124, 0.068), s2.walk.moving);
           palm.lerp(V7(side2 * 0.31, -0.113, -0.083), s2.walk.moving);
           const stride2 = step3.z - s2.walk.speed * 0.018;
           pendulum += (stride2 - pendulum) * (1 - Math.exp(-dt * 15));
           const angle = 0.98 * pendulum;
           const c = cos27(angle), d2 = sin29(angle);
-          for (const p2 of [el5, palm]) {
+          for (const p2 of [el6, palm]) {
             const y = p2.y - shoulder.position.y, z2 = p2.z;
             p2.y = shoulder.position.y + c * y - d2 * z2;
             p2.z = d2 * y + c * z2;
           }
-          for (const p2 of [el5, palm, shoulder.position]) p2.applyQuaternion(body.quaternion);
+          for (const p2 of [el6, palm, shoulder.position]) p2.applyQuaternion(body.quaternion);
         } else pendulum = 0;
-        align(upper, shoulder.position, el5);
-        align(sleeve4, el5, palm);
-        cuff.position.lerpVectors(el5, palm, 0.83);
+        align(upper, shoulder.position, el6);
+        align(sleeve4, el6, palm);
+        cuff.position.lerpVectors(el6, palm, 0.83);
         const mountPoint = /* @__PURE__ */ __name((p2) => p2.clone().applyMatrix4(pilot2.matrix), "mountPoint");
         const strap = mountPoint(V7(side2 * 0.198, 0.095, -0.097).applyQuaternion(body.quaternion).add(body.position));
         const end2 = ring2.position.copy(ringPoint(side2, pilot2, slack));
@@ -88742,22 +88986,22 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
   __name(timeLabel, "timeLabel");
   function error(e) {
     document.body.dataset.mode = "loading";
-    el4("loading").classList.add("failed");
-    el4("message").textContent = "Der Berg l\xE4sst sich nicht laden. N\xF6tig ist ein aktueller Browser mit WebGL 2.";
+    el5("loading").classList.add("failed");
+    el5("message").textContent = "Der Berg l\xE4sst sich nicht laden. N\xF6tig ist ein aktueller Browser mit WebGL 2.";
     console.error(e);
   }
   __name(error, "error");
   function retryDownload() {
     document.body.dataset.mode = "loading";
-    el4("loading").classList.add("failed");
-    el4("message").textContent = "Could not download the mountain. Check your connection.";
+    el5("loading").classList.add("failed");
+    el5("message").textContent = "Could not download the mountain. Check your connection.";
     const retry = document.createElement("button");
     retry.textContent = "Retry";
-    el4("loading").append(retry);
+    el5("loading").append(retry);
     return new Promise((resolve) => {
       retry.onclick = () => {
         retry.remove();
-        el4("loading").classList.remove("failed");
+        el5("loading").classList.remove("failed");
         resolve();
       };
     });
@@ -88768,10 +89012,10 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
     if (/(^#|&)x=/.test(location.hash)) {
       vorhang = ladebild((new URLSearchParams(location.hash.slice(1)).get("n") || "Piste").slice(0, 60));
     }
-    const about = el4("credits");
-    if (false) setupCounts(el4("excludeCounts"));
+    const about = el5("credits");
+    if (false) setupCounts(el5("excludeCounts"));
     function showAbout(build = false) {
-      const creator = el4("creator");
+      const creator = el5("creator");
       for (const panel of about.querySelectorAll("details")) panel.open = build && panel === creator;
       about.showModal();
       about.scrollTop = 0;
@@ -88781,9 +89025,9 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
       }
     }
     __name(showAbout, "showAbout");
-    el4("creditsButton").onclick = () => showAbout();
-    el4("makeMountain").onclick = () => showAbout(true);
-    const hour = el4("hour");
+    el5("creditsButton").onclick = () => showAbout();
+    el5("makeMountain").onclick = () => showAbout(true);
+    const hour = el5("hour");
     hour.value = stunde();
     addEventListener("skitag-tageszeit", () => {
       hour.value = stunde();
@@ -88792,20 +89036,20 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
     });
     function showHour() {
       const text = timeLabel(hour.valueAsNumber);
-      el4("timeLabel").value = text;
+      el5("timeLabel").value = text;
       hour.setAttribute("aria-valuetext", text);
     }
     __name(showHour, "showHour");
     hour.oninput = showHour;
     showHour();
-    const ride = el4("mapToggle"), label = ride.textContent;
+    const ride = el5("mapToggle"), label = ride.textContent;
     let jacket2 = document.querySelector("#jackets :checked").value;
-    el4("jackets").onchange = (e) => {
+    el5("jackets").onchange = (e) => {
       jacket2 = e.target.value;
     };
     selectSport();
     const friends = null ? raceAction(ride) : null;
-    el4("planner").inert = false;
+    el5("planner").inert = false;
     let land8, cache2;
     while (!land8) {
       const requests = new AbortController();
@@ -88856,10 +89100,10 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
       }
     })(), "miniBauen");
     const fx = sound(land8);
-    const inputs = controls2(), clock = frameClock({ steadyMotion: true }), budget = renderBudget(), ctx2 = el4("mini").getContext("2d");
+    const inputs = controls2(), clock = frameClock({ steadyMotion: true }), budget = renderBudget(), ctx2 = el5("mini").getContext("2d");
     const alpine = new URLSearchParams(location.search).get("look") === "alpine";
     let sport2, mode, drop, area2, draw, s2, points = [];
-    const resetTouch = touchControls(el4("touch"), inputs, () => mode === "ski");
+    const resetTouch = touchControls(el5("touch"), inputs, () => mode === "ski");
     const poll = gamepad();
     let bildNr = 0, halbNr = 0;
     let usingPad = false, padJump = false, padDescend = false;
@@ -88880,7 +89124,7 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
     }
     __name(set, "set");
     const preview = summitPreview(land8, fx, (state, frame2) => {
-      draw ??= view(land8, el4("mountain"), alpine, void 0, hour.valueAsNumber);
+      draw ??= view(land8, el5("mountain"), alpine, void 0, hour.valueAsNumber);
       draw({ ...state, date: defaultDate }, 0, 2, frame2);
     });
     set("map");
@@ -88899,9 +89143,9 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
     let waiting = false, flying = false;
     function setControls(walking = false, announce = true) {
       const flight = sport2 === "flight", board = sport2 === "board", speed = sport2 === "speed";
-      el4("finish").hidden = !walking;
-      el4("journey").textContent = flight ? "Flown" : "Distance";
-      el4("measure").textContent = walking ? "Walked" : flight ? "Clearance" : "Descent";
+      el5("finish").hidden = !walking;
+      el5("journey").textContent = flight ? "Flown" : "Distance";
+      el5("measure").textContent = walking ? "Walked" : flight ? "Clearance" : "Descent";
       waiting = speed && !s2.launched;
       flying = speed && !!s2.air;
       const [turn, drive, brake, action] = walking ? ["Drehen", "Gehen", "Zur\xFCck", "Fertig"] : flight ? ["Kurve", "Tempo", "Bremse", "Sinken"] : flying ? ["Kurve", "Sturzflug", "Abfangen", "Sinken"] : ["Schwingen", speed ? waiting ? "Anlauf" : "Hocke" : "Schub", "Bremse", "Sprung"];
@@ -88913,17 +89157,17 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
         actions.forEach((a, i) => a[0] = buttons[i]);
         actions.push(["X / \u25A1", "Karte"]);
       }
-      el4("help").replaceChildren(...actions.map(([key, action2]) => {
+      el5("help").replaceChildren(...actions.map(([key, action2]) => {
         const pair = document.createElement("span"), kbd = document.createElement("kbd");
         kbd.textContent = key;
         pair.append(kbd, " " + action2);
         return pair;
       }));
       if (!announce) return;
-      el4("help").getAnimations().forEach((animation) => animation.cancel());
-      el4("help").hidden = flight && !walking;
-      el4("help").style.opacity = waiting ? "1" : "";
-      if (!waiting && !el4("help").hidden) el4("help").animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: 0.88 }, { opacity: 0 }], 7500);
+      el5("help").getAnimations().forEach((animation) => animation.cancel());
+      el5("help").hidden = flight && !walking;
+      el5("help").style.opacity = waiting ? "1" : "";
+      if (!waiting && !el5("help").hidden) el5("help").animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: 0.88 }, { opacity: 0 }], 7500);
     }
     __name(setControls, "setControls");
     const plannerUI = planner(land8, mapImage, (point2, region, activity) => {
@@ -88933,7 +89177,7 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
       try {
         if (draw) go();
         else {
-          draw = view(land8, el4("mountain"), alpine, void 0, hour.valueAsNumber);
+          draw = view(land8, el5("mountain"), alpine, void 0, hour.valueAsNumber);
           set("waiting");
           {
             const b = draw.bereit(spawn());
@@ -88952,7 +89196,7 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
     ride.removeAttribute("aria-busy");
     ride.disabled = false;
     ride.removeAttribute("aria-live");
-    const miniButton = el4("miniButton");
+    const miniButton = el5("miniButton");
     const marks = new Path2D();
     for (let i = 1; i < 24; i++) {
       if (i % 6 === 0) continue;
@@ -88998,7 +89242,7 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
       launch(session, pose2) {
         sport2 = session.sport;
         area2 = [0, 0, 6e3, 6e3];
-        draw ??= view(land8, el4("mountain"), alpine, void 0, session.hour);
+        draw ??= view(land8, el5("mountain"), alpine, void 0, session.hour);
         launch2({ ...start(land8, pose2), ...pose2, sport: sport2, jacket: session.id, hour: session.hour, date: defaultDate, race: session });
       },
       reset(pose2) {
@@ -89049,8 +89293,8 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
       rand.ziel = null;
       if (s2.end === "Area boundary") nachbar(s2);
       set(paused ? "paused" : "end");
-      el4("title").textContent = paused ? "Paused" : s2.end;
-      el4("resume").hidden = !paused;
+      el5("title").textContent = paused ? "Paused" : s2.end;
+      el5("resume").hidden = !paused;
       const distance = { ski: "Strecke", board: "Strecke", flight: "Geflogen", speed: "Strecke" }[sport2];
       const stats = [
         ["Uhrzeit", timeLabel(s2.hour)],
@@ -89059,7 +89303,7 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
         ["Spitze", Math.round(3.6 * s2.top) + " km/h"]
       ];
       if (s2.walk?.anchor) stats.push(["Walked", Math.round(s2.walk.travel) + " m"]);
-      el4("summary").replaceChildren(...stats.map(([label2, value]) => {
+      el5("summary").replaceChildren(...stats.map(([label2, value]) => {
         const cell3 = document.createElement("div"), key = document.createElement("dt"), amount = document.createElement("dd");
         key.textContent = label2;
         amount.textContent = value;
@@ -89076,7 +89320,7 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
     }
     __name(back, "back");
     function reading(id2, value) {
-      const label2 = el4(id2);
+      const label2 = el5(id2);
       if (label2.textContent !== value) label2.textContent = value;
     }
     __name(reading, "reading");
@@ -89198,18 +89442,18 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
     __name(controller, "controller");
     menue();
     let lost = false;
-    el4("mountain").addEventListener("webglcontextlost", (event) => {
+    el5("mountain").addEventListener("webglcontextlost", (event) => {
       event.preventDefault();
       lost = true;
       race?.close();
       set("loading");
       if (about.open) about.close();
-      el4("loading").classList.add("failed");
-      el4("message").textContent = "Die Grafik wurde unterbrochen. Bitte neu laden.";
+      el5("loading").classList.add("failed");
+      el5("message").textContent = "Die Grafik wurde unterbrochen. Bitte neu laden.";
       const reload = document.createElement("button");
       reload.textContent = "Neu laden";
       reload.onclick = () => location.reload();
-      el4("loading").append(reload);
+      el5("loading").append(reload);
       reload.focus();
     }, { once: true });
     function frame(now) {
@@ -89286,16 +89530,16 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
       }
     }
     __name(frame, "frame");
-    el4("retry").onclick = go;
-    el4("pause").onclick = stop;
-    el4("finish").onclick = () => {
+    el5("retry").onclick = go;
+    el5("pause").onclick = stop;
+    el5("finish").onclick = () => {
       if (mode === "ski" && s2.walk?.anchor) {
         s2.end = s2.walk.outcome;
         stop();
       }
     };
-    el4("resume").onclick = () => set("ski");
-    el4("backToStart").onclick = el4("newRun").onclick = back;
+    el5("resume").onclick = () => set("ski");
+    el5("backToStart").onclick = el5("newRun").onclick = back;
     function openRoute() {
       if (race?.active) return;
       set("route");
@@ -89305,13 +89549,13 @@ vec3 valleyGlass(vec3 origin,vec3 ray){
     function resumeRoute() {
       plannerUI.closeRoute();
       set("ski");
-      el4("openRoute").focus({ preventScroll: true });
+      el5("openRoute").focus({ preventScroll: true });
     }
     __name(resumeRoute, "resumeRoute");
-    el4("openRoute").onclick = el4("miniButton").onclick = openRoute;
-    el4("continueRun").onclick = resumeRoute;
-    el4("setup").onclick = (e) => {
-      if (mode === "route" && e.target === el4("setup")) resumeRoute();
+    el5("openRoute").onclick = el5("miniButton").onclick = openRoute;
+    el5("continueRun").onclick = resumeRoute;
+    el5("setup").onclick = (e) => {
+      if (mode === "route" && e.target === el5("setup")) resumeRoute();
     };
     window.addEventListener("keydown", (e) => {
       if (race?.open || mode === "map" || mode === "loading" || e.metaKey || e.ctrlKey || e.altKey) return;

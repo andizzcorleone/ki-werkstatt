@@ -22,6 +22,12 @@
   <h2>The “Ski Day” game</h2>
   <p>If you challenge a friend, your nickname and time are part of the link after the #. That part is not sent to the server, but anyone who gets the link can read it. Steering by tilting uses the motion sensor only on your device and only if you turn it on. If you open the private area, your browser keeps its key (IndexedDB) until you lock it again.</p>
   <p>Snow depths and the weather forecast are only loaded when you press the button. Your browser then contacts Open-Meteo in Switzerland directly and transmits your IP address and the coordinates of the ski area, not your own location. Your browser remembers that you agreed (localStorage) and loads the weather by itself next time. You can find more in the <a href="https://open-meteo.com/en/terms" rel="noopener">terms of use and privacy notes of Open-Meteo</a>.</p>
+  <h3 id="skitag">Shared leaderboard in the “Ski Day” game</h3>
+  <p>Your browser only transmits your nickname, run, speed level, time and points once you tap “Für alle eintragen” at the finish and then “Eintragen”. Anyone can then read your nickname, times and points. It is better not to use your full name. If you choose “Ab jetzt jede Abfahrt eintragen”, this happens by itself after every run until you switch it off again at the finish or in the leaderboard.</p>
+  <p>So that only you can change and delete your entries, the game stores a random key in your browser (localStorage). The database only holds a check value of it. To prevent mass submissions, I derive a daily changing value from your IP address, which is deleted at night. I do not store the IP address itself.</p>
+  <p>The list is hosted by Cloudflare, Inc., USA. Cloudflare also receives your IP address and technical details of your browser when you merely view the list. Data may be transferred to the USA in the process. According to its own information, Cloudflare relies on the EU-US Data Privacy Framework (Art. 45 GDPR) and on standard contractual clauses (Art. 46 GDPR). You can read more in <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare’s privacy policy</a>.</p>
+  <p>By submitting an entry you consent to this (Art. 6(1)(a) GDPR). You can withdraw your consent at any time with “Meine Einträge löschen” in the leaderboard. If you no longer have the key, send me an email. The legal basis for showing the list and for protection against abuse is Art. 6(1)(f) GDPR; my legitimate interest is a working and fair game.</p>
+  <p>Results of the daily race are deleted after about a week, weekly points after about three weeks. Best times and the nickname disappear if you do not submit anything for a year.</p>
 <!-- Dienst -->
   <h2>Join in</h2>
   <p>If you vote or send a message, your input goes to a service at Cloudflare, Inc., USA. Cloudflare processes technically necessary data such as your IP address. I do not store it, only a daily changing value against multiple entries that is deleted after two days. I delete messages after 30 days and only publish what I approve. The legal basis is Art. 6(1)(f) GDPR; my interest is exchange with visitors and protection against abuse.</p><!-- Ende Dienst -->
@@ -35,6 +41,6 @@
   <h2>Your rights</h2>
   <p>You have the right to access, rectification, erasure, restriction of processing and data portability. You can also lodge a complaint with a data protection authority, for example where you live.</p>
   <p><strong>Objection:</strong> Where I process data on the basis of legitimate interests, you can object at any time on grounds relating to your particular situation (Art. 21 GDPR).</p>
-  <p>As of December 2026</p>
+  <p>As of January 2027</p>
 </div>
 </section>
