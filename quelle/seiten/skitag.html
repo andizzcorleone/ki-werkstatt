@@ -8,9 +8,27 @@
   </ul>
 <!-- Ende Bühne -->
 <section class="skitag" aria-label="Spiel">
-<a class="skitag-bild" href="skitag-spiel/index.html"><img src="bilder/skitag-fahrt.webp" width="1600" height="900" alt="Skifahrer auf einer präparierten Piste, oben die Anzeigen für Punkte und Zeit"></a>
+<div class="skitag-schau" id="skitag-schau" role="region" aria-label="Bilder und Video aus dem Spiel">
+<div class="ss-bahn" id="ss-bahn" tabindex="0">
+<figure><a href="skitag-spiel/index.html#menue"><img src="bilder/skitag/plakat.webp" srcset="bilder/skitag/plakat-800.webp 800w, bilder/skitag/plakat.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" fetchpriority="high" alt="Skiplakat im Stil der 80er: Skifahrer mit gelber Jacke vor Sonne und Bergen"></a><figcaption>Skispiel im Browser</figcaption></figure>
+<figure><div class="ss-film"><video id="ss-video" muted playsinline preload="none" width="1280" height="720" poster="bilder/skitag/film.webp" title="Video: Abfahrt am Tag, Sprung im Snowpark, Buckelpiste im Schneefall, Abendlicht und Flutlicht"></video><button type="button" class="ss-start" id="ss-start" hidden aria-label="Video abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"/></svg></button></div><figcaption>20 Sekunden im Spiel, ohne Ton</figcaption></figure>
+<figure><a href="skitag-spiel/index.html#menue"><img src="bilder/skitag/vice.webp" srcset="bilder/skitag/vice-800.webp 800w, bilder/skitag/vice.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Skifahrer in tiefer Abendsonne, Schnee und Himmel leuchten rosa und blau"></a><figcaption>Abendlicht in Rosa und Blau</figcaption></figure>
+<figure><a href="skitag-spiel/index.html#menue"><img src="bilder/skitag/neuschnee.webp" srcset="bilder/skitag/neuschnee-800.webp 800w, bilder/skitag/neuschnee.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Skifahrer im frischen Schnee, eine Schneefahne hinter den Ski"></a><figcaption>Unberührter Neuschnee</figcaption></figure>
+<figure><a href="skitag-spiel/index.html#menue"><img src="bilder/skitag/buckel.webp" srcset="bilder/skitag/buckel-800.webp 800w, bilder/skitag/buckel.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Skifahrer auf einer Buckelpiste in der Sonne, darüber ein Sessellift"></a><figcaption>Nach drei Abfahrten: Buckelpiste</figcaption></figure>
+<figure><a href="skitag-spiel/index.html#menue"><img src="bilder/skitag/schneefall.webp" srcset="bilder/skitag/schneefall-800.webp 800w, bilder/skitag/schneefall.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Skifahrer auf einer Buckelpiste, dichter Schneefall"></a><figcaption>Buckelpiste im Schneefall</figcaption></figure>
+<figure><a href="skitag-spiel/index.html#menue"><img src="bilder/skitag/flutlicht.webp" srcset="bilder/skitag/flutlicht-800.webp 800w, bilder/skitag/flutlicht.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Skifahrer bei Nacht auf einer Piste mit Flutlichtmasten, im Tal leuchten die Häuser"></a><figcaption>Flutlichtpiste in Söll</figcaption></figure>
+<figure><a href="skitag-spiel/index.html#menue"><img src="bilder/skitag/mondlicht.webp" srcset="bilder/skitag/mondlicht-800.webp 800w, bilder/skitag/mondlicht.webp 1600w" sizes="(max-width: 51.99rem) 100vw, 70vw" width="1600" height="900" loading="lazy" alt="Skifahrer bei Nacht, die Stirnlampe beleuchtet die Piste"></a><figcaption>Mondlicht und Stirnlampe</figcaption></figure>
+</div>
+<div class="ss-leiste" id="ss-leiste" hidden>
+<p id="ss-text"></p>
+<button type="button" id="ss-halt" aria-label="Diashow anhalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu-aus" d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/><path class="zu-an" d="M7 4.500v15l12-7.500z"/></svg></button>
+<button type="button" id="ss-vor" aria-label="Voriges Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="ss-zahl"></span>
+<button type="button" id="ss-nach" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</div>
 <div class="skitag-text">
-<a class="knopf haupt" href="skitag-spiel/index.html">Skitag starten</a>
+<a class="knopf haupt" href="skitag-spiel/index.html#menue">Skitag starten</a>
 <p><b>12 Berge in Tirol:</b> Zillertal Arena, Defereggental und SkiWelt Wilder Kaiser, gebaut aus amtlichen Höhendaten.</p>
 <p>Der erste Start dauert rund 20 Sekunden und lädt rund 7 MB je Berg. Am PC mit Tastatur oder Gamepad, am Handy mit dem Finger, am besten quer.</p>
 <p class="skitag-quelle">Nicht zum Navigieren am Berg. Kein Angebot der Skigebiete. Gelände: © BEV, CC BY 4.0. Pisten: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a>. Grundlage: <a href="https://github.com/michaelbaeriswyl/OpenSki" rel="noopener">OpenSki</a>. Alle Quellen stehen im Spiel unter „So geht’s“.</p>

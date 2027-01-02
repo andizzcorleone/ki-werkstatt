@@ -96,6 +96,10 @@
       "einseitig": true,
       "motiv": "ski",
       "bild": "motiv-skitag",
+      "startseite_winter": 1,
+      "skripte": [
+        "skitag"
+      ],
       "karte": "Echte Pisten in Tirol im Browser hinunterfahren.",
       "stand": "Läuft im Browser",
       "beschreibung": "Skispiel im Browser: 12 Berge in Tirol aus amtlichen Höhendaten, mit Pisten, Liften und Tricks.",

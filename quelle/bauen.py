@@ -12,6 +12,7 @@ import html
 import json
 import re
 import sys
+from datetime import date
 from itertools import groupby
 from pathlib import Path
 from urllib.parse import urlparse
@@ -32,6 +33,7 @@ e = html.escape
 # Öffentliche Adresse, für Linkvorschau und Fehlerseite. Bei einer eigenen Domain hier ändern.
 ADRESSE = "https://andizzcorleone.github.io/ki-werkstatt/"
 KARTEN_JE_BEREICH = 2 # so viele Karten zeigt die Startseite je Bereich, der Rest steht auf der Bereichsseite
+WINTER = date.today().month in (12, 1, 2, 3, 4)   # in der Skisaison gilt „startseite_winter“ aus projekte.json vor „startseite“
 FOLGEN_AKTUELL = 5    # so viele Folgen stehen mit Player auf der Projektseite, der Rest im Archiv
 AUDIO_WARNUNG = 500   # MB, ab hier sollte das Audio umziehen (GitHub Pages erlaubt 1 GB)
 VORLAGEN = ("podcast", "anwendung", "beschreibung")
@@ -210,7 +212,7 @@ def hand(kategorien, projekte):
     """Startseite: je Bereich ein Feld mit der neuesten Folge und zwei Karten, dazu der Weg zu allen. Zuerst liegt die Sendung, dann was in projekte.json unter „startseite“ vorn steht."""
     teile, platz = [], 0
     for i, k in enumerate(kategorien.values(), 1):
-        da = sorted((p for p in projekte if p["kategorie"] == k["id"] and not p.get("archiv")), key=lambda p: (not neuester_ton(p), p.get("startseite", 99)))
+        da = sorted((p for p in projekte if p["kategorie"] == k["id"] and not p.get("archiv")), key=lambda p: (not neuester_ton(p), (WINTER and p.get("startseite_winter")) or p.get("startseite", 99)))
         p, ton = da[0], neuester_ton(da[0])
         neu = f'<p class="bereich-neu"><a class="sp-play" href="{ton["url"]}" data-hoeren="{ton_daten(ton)}" aria-label="{e(p["titel"])}{T(" anhören")}">{PLAY}</a><a href="{ton["url"]}"><small>{T("Neueste Folge")}</small>{e(ton["titel"])}</a></p>' if ton else ""
         teile.append(f'<span class="feld feld-{i} feld-{k["farbe"]}" aria-hidden="true"></span>\n<div class="bereich bereich-{i}">\n<h2><a href="{k["id"]}.html">{e(k["titel"])}</a></h2>\n<a class="bereich-alle" href="{k["id"]}.html" aria-label="{e(k["titel"])}: {T("Alle {} ansehen").format(len(da))}">{T("Alle {} ansehen").format(len(da))} <span aria-hidden="true">→</span></a>\n{neu}\n</div>')

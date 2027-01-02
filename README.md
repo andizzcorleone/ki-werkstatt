@@ -34,7 +34,7 @@ Je Technologie ein `<li>` in `quelle/seiten/ueber-mich.html` und ein Zeichen in 
 3. Inhalt als `quelle/seiten/<id>.html` schreiben (bei `podcast` freiwillig).
 4. `python quelle/bauen.py` ausführen. Fehlende oder falsche Angaben werden gemeldet.
 
-Auf der Startseite liegen je Bereich zwei Karten: zuerst die Sendung, dann das Projekt mit der kleinsten Zahl unter `"startseite"`. `"archiv": true` verschiebt ein Projekt ins Archiv. Skripte für eine Anwendung liegen in `js/` und stehen im Feld `skripte`.
+Auf der Startseite liegen je Bereich zwei Karten: zuerst die Sendung, dann das Projekt mit der kleinsten Zahl unter `"startseite"`. Von Dezember bis April zählt stattdessen `"startseite_winter"`, falls vorhanden (Skitag); der Wechsel kommt mit dem nächsten Bau. `"archiv": true` verschiebt ein Projekt ins Archiv. Skripte für eine Anwendung liegen in `js/` und stehen im Feld `skripte`.
 
 ## Bausatz und Kassenzettel
 Jedes Projekt braucht einen Eintrag in `quelle/bausatz.json`, daraus entsteht `bausatz/<id>.html`. Jeder Text steht als `[deutsch, englisch]`.
@@ -80,6 +80,7 @@ Abstimmung und Zuschriften laufen über einen getrennten Dienst (`claudesplaygro
 ## Skitag
 `skitag.html` ist die Projektseite, das Spiel selbst liegt fertig gebaut in `skitag-spiel/` (eigene CSP, keine fremden Server). Gebaut wird es außerhalb dieses Repositorys, hier nichts von Hand ändern.
 
+- Diashow auf der Projektseite: Bilder in `bilder/skitag/` (1600 und 800 Pixel breit), Video in `film/skitag.mp4` und `film/skitag-klein.mp4`, Ablauf in `js/skitag.js`.
 - `skitag-spiel/privat/` enthält verschlüsselte Dateien (PBKDF2-SHA-256 mit 1 Mio. Runden, AES-256-GCM). Sie beziehen sich auf die genauen Bytes von `skitag-spiel/spiele/`, deshalb steht der Ordner in `.gitattributes` auf `-text`. Nach jedem neuen Bau müssen sie neu erzeugt werden.
 - Kennwörter und unverschlüsselte private Inhalte gehören nie in dieses Repository.
 

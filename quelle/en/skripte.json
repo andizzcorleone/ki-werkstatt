@@ -238,6 +238,10 @@
     "\"Beenden\"": "\"Close\"",
     "\"Weiterhören ab \"": "\"Resume at \""
   },
+  "skitag.js": {
+    "\"Diashow anhalten\"": "\"Pause slideshow\"",
+    "\"Diashow abspielen\"": "\"Play slideshow\""
+  },
   "fenster.js": {
     "\"Zurück zur Seite\"": "\"Back to the page\"",
     "\"Fenster-Vollbild\"": "\"Window fullscreen\"",
